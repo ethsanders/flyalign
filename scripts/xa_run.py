@@ -14,10 +14,12 @@ ap.add_argument('--brain', required=True, choices=X.BRAINS); ap.add_argument('--
 ap.add_argument('--stage', required=True, choices=['pilot', 'mix'])
 ap.add_argument('--out', default=str(X.RES)); ap.add_argument('--seconds', type=float, default=0.5); ap.add_argument('--trials', type=int, default=2)
 ap.add_argument('--guard', type=int, default=2000); ap.add_argument('--limit', type=int, default=0)
+ap.add_argument('--set', action='append', default=[], metavar='KEY=VALUE', help='override a neuron parameter of this brain (model-mismatch test), e.g. --set v_th=-0.04325')
+ap.add_argument('--w-mult', type=float, default=1.0, help='extra multiplier on this brain\'s recurrent synapse weight (model-mismatch test)')
 ap.add_argument('--no-calibration', action='store_true', help='male brain with w_scale = 1 (sensitivity analysis)')
 a = ap.parse_args()
 out = Path(a.out); out.mkdir(parents=True, exist_ok=True); tag = f'{a.brain}_{a.side}' + ('_uncal' if a.no_calibration else '')
-p = LIFParams(); T = int(round(a.seconds / p.dt)); si = X.SIDES.index(a.side)
+p = LIFParams(**{k: float(v) for k, v in (kv.split('=') for kv in a.set)}); T = int(round(a.seconds / p.dt)); si = X.SIDES.index(a.side)
 B = X.load('both', calibrate=not a.no_calibration); brain = B[a.brain]
 chan = brain.sensory_channels(5)
 if a.stage == 'pilot':
@@ -26,7 +28,7 @@ else:
     items = json.load(open(out / 'library.json'))['mixtures']
 if a.limit: items = items[:a.limit]
 del B
-W = brain.weights(p.w_syn)
+W = brain.weights(p.w_syn * a.w_mult)
 part = out / f'partial_{a.stage}_{tag}.pkl'
 done = pickle.load(open(part, 'rb')) if part.exists() else {}
 t0 = time.time()
@@ -55,7 +57,7 @@ pickle.dump(done, open(part, 'wb'))
 M = sp.vstack([done[m['id']]['counts'] for m in items]).tocsr().astype(np.int32)
 name = 'pilot' if a.stage == 'pilot' else 'counts'
 sp.save_npz(out / f'{name}_{tag}.npz', M)
-json.dump(dict(brain=a.brain, side=a.side, stage=a.stage, seconds=a.seconds, trials=a.trials, guard=a.guard, params=p.to_dict(), w_scale=brain.w_scale,
+json.dump(dict(brain=a.brain, side=a.side, stage=a.stage, seconds=a.seconds, trials=a.trials, guard=a.guard, params=p.to_dict(), w_mult=a.w_mult, w_scale=brain.w_scale,
                calibration=brain.info.get('calibration'), connectome=brain.con.provenance, env=environment(),
                items=[dict(id=m['id'], **{k: done[m['id']][k] for k in ('n_driven', 'ignited_at_step', 'tracked', 'spikes', 'active')}) for m in items]),
           open(out / f"{'pilot' if a.stage == 'pilot' else 'meta'}_{tag}.json", 'w'), indent=1)
