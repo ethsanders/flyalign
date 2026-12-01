@@ -1,0 +1,149 @@
+"""A `Brain` is one wiring instance with the labels the cross-individual analyses need: cell type, side and
+which neurons are sensory.  Two loaders: FlyWire (female, Shiu et al. files + Schlegel et al. annotations) and the
+male CNS (Berg et al. 2026, v1.0).  Everything downstream (stimulus libraries, frames, group wiring) is written
+against this class, so adding another animal means adding another loader.
+
+Frames: activity is summarised per (cell type, side) group and written in a *stimulus-centred* order
+[stimulated side | other side], so that 'left stimulation of brain A' and 'right stimulation of brain B' line up.
+"""
+from __future__ import annotations
+from dataclasses import dataclass, field
+from pathlib import Path
+import numpy as np
+import pandas as pd
+import scipy.sparse as sp
+from .connectome import Connectome, sha256_file
+
+SIDES = ("left", "right")
+
+
+@dataclass
+class Brain:
+    name: str
+    con: Connectome
+    cell_type: np.ndarray           # (N,) str, '' = untyped
+    side: np.ndarray                # (N,) 0 = left, 1 = right, -1 = centre / unknown
+    sensory: np.ndarray             # (N,) bool
+    w_scale: float = 1.0            # multiplies w_syn (synapse-detection calibration, see calibrate_to)
+    info: dict = field(default_factory=dict)
+
+    @property
+    def n(self) -> int:
+        return self.con.n
+
+    def weights(self, w_syn: float, dtype=np.float64):
+        return self.con.weights(w_syn * self.w_scale, dtype)
+
+    # ---- loaders ---------------------------------------------------------------------------------------
+    @classmethod
+    def flywire(cls, data_dir, annot_tsv, version: str = "783") -> "Brain":
+        from .annotations import Annotations
+        d = Path(data_dir)
+        con = Connectome.from_shiu_files(d / f"Completeness_{version}.csv", d / f"Connectivity_{version}.parquet")
+        ann = Annotations.load(annot_tsv, con); t = ann.table
+        ct = t["cell_type"].fillna("").astype(str).values
+        info = dict(dataset=f"FlyWire v{version} (Shiu et al. files), annotations Schlegel et al.", cell_class=t["cell_class"].fillna("").astype(str).values)
+        return cls(f"flywire{version}", con, ct, ann.side(), (t["super_class"] == "sensory").values, 1.0, info)
+
+    @classmethod
+    def malecns_prebuilt(cls, folder, drop_vnc: bool = True) -> "Brain":
+        """Male CNS v1.0 from the network files published by the brainfly project (MIT code, CC BY 4.0 data):
+        weights.npz holds signed synapse counts divided by each neuron's total input; the integer counts are
+        recovered exactly here (checked: every recovered value is within 0.02 of an integer and row totals match).
+        Signs follow that build: GABA, glutamate and histamine consensus transmitters are inhibitory.
+        Cell type = the FlyWire-matched type where the male CNS annotations give one, else the male type.
+        With drop_vnc the nerve-cord neurons are removed so the model covers what FlyWire covers (brain + optic lobes,
+        with ascending axons left without their cord inputs)."""
+        folder = Path(folder)
+        b = np.load(folder / "brain.npz", allow_pickle=False)
+        W = sp.load_npz(folder / "weights.npz").tocsr()                 # rows postsynaptic
+        n = W.shape[0]; ip = W.indptr; d = np.abs(W.data).astype(np.float64)
+        rows = np.repeat(np.arange(n), np.diff(ip)); nz = np.flatnonzero(np.diff(ip) > 0)
+        inv_min = np.zeros(n); inv_min[nz] = 1.0 / np.minimum.reduceat(d, ip[:-1][nz])
+        total = np.zeros(n); pending = nz
+        for k in range(1, 200):                                         # row total = k / (smallest weight), smallest k that makes every entry an integer
+            tk = np.zeros(n); tk[pending] = np.rint(k * inv_min[pending])
+            m = np.isin(rows, pending); c = d[m] * tk[rows[m]]
+            bad = np.zeros(n, bool); np.logical_or.at(bad, rows[m], np.abs(c - np.rint(c)) > 0.02)
+            good = pending[~bad[pending]]; total[good] = tk[good]; pending = pending[bad[pending]]
+            if len(pending) == 0:
+                break
+        if len(pending):
+            raise ValueError(f"could not recover integer synapse counts for {len(pending)} neurons")
+        cnt = np.rint(d * total[rows]).astype(np.int32) * np.sign(W.data).astype(np.int32)
+        C = sp.csr_matrix((cnt, (W.indices, rows)), shape=(n, n), dtype=np.int32)       # rows presynaptic
+        sc = b["superclass"].astype(str)
+        keep = np.ones(n, bool)
+        if drop_vnc:
+            keep = ~(np.char.startswith(sc, "vnc") | (sc == "ENS"))
+        ki = np.flatnonzero(keep); C = C[ki][:, ki].tocsr(); C.sort_indices()
+        prov = dict(source="github.com/joshuabradley012/brainfly release brain-v2 (built from MaleCNS v1.0 flat files, minconf 0.5)",
+                    sha256_brain=sha256_file(folder / "brain.npz"), sha256_weights=sha256_file(folder / "weights.npz"),
+                    drop_vnc=drop_vnc, n_neurons=int(len(ki)), n_connections=int(C.nnz), n_synapses=int(np.abs(C.data).sum()))
+        con = Connectome(ids=b["ids"][ki].astype(np.int64), counts=C, provenance=prov)
+        side = pd.Series(b["side"][ki].astype(str)).map({"L": 0, "R": 1}).fillna(-1).astype(int).values
+        info = dict(dataset="MaleCNS v1.0 (Berg et al. 2026), via brainfly prebuilt files", superclass=sc[ki])
+        return cls("malecns1.0", con, b["cell_type"][ki].astype(str), side, np.char.find(sc[ki], "sensory") >= 0, 1.0, info)
+
+    # ---- groups ----------------------------------------------------------------------------------------
+    def group_matrix(self, types: np.ndarray, which: str = "all"):
+        """P (N, 2T): neuron -> (type, side) group, columns ordered type*2 + side.  which: all | readout | sensory.
+        Returns (P, n_per_group)."""
+        lut = {t: i for i, t in enumerate(types)}
+        code = np.array([lut.get(t, -1) for t in self.cell_type])
+        ok = (code >= 0) & (self.side >= 0)
+        if which == "readout": ok &= ~self.sensory
+        if which == "sensory": ok &= self.sensory
+        i = np.flatnonzero(ok)
+        P = sp.csr_matrix((np.ones(len(i)), (i, code[i] * 2 + self.side[i])), shape=(self.n, 2 * len(types)))
+        return P, np.asarray(P.sum(0)).ravel()
+
+    def group_wiring(self, types: np.ndarray):
+        """Signed synapse totals between (type, side) groups, in units of the reference synapse (w_scale applied)."""
+        P, n = self.group_matrix(types, "all")
+        return (P.T @ self.con.counts.astype(float) @ P).tocsr() * self.w_scale, n
+
+    def sensory_channels(self, min_per_side: int = 5) -> dict:
+        """{type: (left idx, right idx)} for sensory cell types with at least min_per_side neurons on each side."""
+        out = {}
+        s = pd.DataFrame(dict(t=self.cell_type, side=self.side, i=np.arange(self.n)))[self.sensory & (self.cell_type != "") & (self.side >= 0)]
+        for t, g in s.groupby("t"):
+            l, r = g.i.values[g.side.values == 0], g.i.values[g.side.values == 1]
+            if len(l) >= min_per_side and len(r) >= min_per_side:
+                out[str(t)] = (l, r)
+        return out
+
+    def mean_input(self, types: np.ndarray):
+        """Mean number of input synapses per neuron (unsigned, raw counts) for each type, readout neurons only; NaN if absent."""
+        tot = np.asarray(abs(self.con.counts).sum(0)).ravel().astype(float)
+        lut = {t: i for i, t in enumerate(types)}
+        code = np.array([lut.get(t, -1) for t in self.cell_type]); ok = (code >= 0) & ~self.sensory
+        s = np.bincount(code[ok], weights=tot[ok], minlength=len(types)); k = np.bincount(code[ok], minlength=len(types))
+        return np.where(k > 0, s / np.maximum(k, 1), np.nan)
+
+    def calibrate_to(self, ref: "Brain", types: np.ndarray) -> float:
+        """Set w_scale so that a typical neuron receives as much total synaptic weight as its counterpart in `ref`:
+        w_scale = median over shared types of (ref mean input synapses) / (own mean input synapses).
+        Uses wiring only; corrects for the two datasets detecting different numbers of synapses per contact."""
+        a, b = ref.mean_input(types), self.mean_input(types)
+        m = np.isfinite(a) & np.isfinite(b) & (a > 0) & (b > 0)
+        self.w_scale = float(np.median(a[m] / b[m]))
+        self.info["calibration"] = dict(reference=ref.name, n_types=int(m.sum()), w_scale=self.w_scale,
+                                        iqr=[float(np.quantile(a[m] / b[m], q)) for q in (0.25, 0.75)])
+        return self.w_scale
+
+
+def shared_types(*brains: Brain) -> np.ndarray:
+    """Cell types that have at least one non-sensory neuron on each side in every brain (sorted)."""
+    sets = []
+    for b in brains:
+        ok = (b.cell_type != "") & ~b.sensory
+        l = set(b.cell_type[ok & (b.side == 0)]); r = set(b.cell_type[ok & (b.side == 1)])
+        sets.append(l & r)
+    return np.array(sorted(set.intersection(*sets)))
+
+
+def frame_order(n_types: int, stim_side: int) -> np.ndarray:
+    """Column order that turns [type*2 + side] into [stimulated side | other side]."""
+    a = np.arange(n_types) * 2
+    return np.concatenate([a + stim_side, a + 1 - stim_side])
