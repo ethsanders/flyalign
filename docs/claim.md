@@ -18,7 +18,17 @@ brains are simulated; nothing here touches recorded activity.
 difference between two brains' responses to new stimuli, and linear maps learned from paired activity do not
 generalise across stimulus channels.
 
-Which version the paper is written around is Ethan's decision. It has not been made.
+**Ethan's decision (2026-12-01).** Work toward the medium claim, provisionally. It stands only if (a) the rerun
+from the official male files holds and (b) stronger learned baselines still fail on new channels. If (b) fails, the
+paper falls back to the safe version and he is told.
+
+**Target beyond medium, to be earned digitally (same decision).** If the result survives a model-class test (rate
+model, conductance-based model, randomised per-cell-type parameters) and a second pair of animals, the claim
+becomes: "Across connectome-constrained models and several fly brains, wiring-derived translation generalises to
+unseen stimuli where learned translation does not." If it fails the model-class test, that is said plainly and the
+claim stays model-specific.
+
+**Off the table.** Any claim about real individuals: no pair of animals has both a connectome and recorded activity.
 
 ## Evidence (numbers are in the named documents, generated from result files)
 
@@ -58,13 +68,18 @@ Which version the paper is written around is Ethan's decision. It has not been m
   activity between them on held-out stimuli.
 - Berg et al. 2026 (male CNS), Schlegel et al. 2024 (FlyWire annotations and cell typing).
 
-## Still missing, in priority order
+## Still missing, in priority order (Ethan's order of 2026-12-01; the full list is in the project's internal notes)
 
-1. Rerun from the official male files (`docs/analysis_plan_official_rerun.md`, frozen).
-2. Stronger learned baselines and a learning curve.
-3. Stimulation across animals, both directions, dose rule fixed beforehand, read out from unstimulated cells only.
-4. Reconstruction-only pair (FlyWire v630 against v783).
-5. Robustness: calibration sensitivity, log-rate metric, size versus pattern as a planned analysis, more mismatch
+1. Rerun from the official male files (`docs/analysis_plan_official_rerun.md`, frozen). Condition (a) of the decision.
+2. Model-class test: does the wiring correction still beat learned maps on new channels under a rate model, a
+   conductance-based model and randomised per-cell-type parameters? Needed for the target claim.
+3. Stronger learned baselines and a learning curve. Condition (b) of the decision.
+4. More animals: which other public connectomes (hemibrain, BANC) load as a `Brain` with matched cell types, for a
+   female-to-female pair that separates individual from sex differences. Needed for the target claim.
+5. Stimulation across animals, both directions, dose rule fixed beforehand, read out from unstimulated cells only.
+6. Literature task: public fly calcium-imaging datasets recorded across individuals, and whether any can test the
+   model's predicted between-brain variability. Report what exists before proposing an analysis.
+7. Reconstruction-only pair (FlyWire v630 against v783).
+8. Robustness: calibration sensitivity, log-rate metric, size versus pattern as a planned analysis, more mismatch
    variants chosen before running, smell and vision stimuli.
-6. Literature review; then a fly neuroscientist reader (Ethan said to leave this for later).
-7. Ethan's decision on the claim version.
+9. Literature review; then a fly neuroscientist reader (Ethan said to leave this for later).
