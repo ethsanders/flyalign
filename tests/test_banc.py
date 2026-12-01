@@ -31,7 +31,8 @@ def test_banc_loader_agrees_with_the_tables():
     e['pre'] = e['pre'].astype(np.int64); e['post'] = e['post'].astype(np.int64)
     inside = e[e['pre'].isin(pos) & e['post'].isin(pos) & (e['pre'] != e['post'])]
     assert b.con.counts.nnz == len(inside) and int(abs(b.con.counts).sum()) == int(inside['count'].sum())
-    for _, r in inside.sample(2000, random_state=0).iterrows():
-        i, j = pos[int(r['pre'])], pos[int(r['post'])]
-        assert b.con.counts[i, j] == (-1 if inh[i] else 1) * int(r['count'])
+    smp = inside.sample(2000, random_state=0)                              # (iterating rows would turn the 18-digit ids into floats)
+    for p_, q_, c_ in zip(smp['pre'].to_numpy(), smp['post'].to_numpy(), smp['count'].to_numpy()):
+        i, j = pos[int(p_)], pos[int(q_)]
+        assert b.con.counts[i, j] == (-1 if inh[i] else 1) * int(c_)
     assert b.con.counts.diagonal().sum() == 0
