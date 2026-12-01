@@ -77,12 +77,34 @@ w(table(['predictor'] + [lab(r) for r in prim] + ['beats r0 in'], [[NAME[k]] + [
 if within:
     w('## Within one animal, left vs right, current size (reported, not part of the predictions)\n')
     w(table(['predictor'] + [lab(r) for r in within], [[NAME[k]] + [f3(N(r, 'x1', k)['median']) for r in within] for k in ('r0_anatomical',) + ACT + (HYB, 'W_diff')]) + '\n')
+# ---- post hoc: the MLP of the frozen plan is numerically broken on new channels ----------------------------------------
+POST = 'mlp_robust'
+if all(POST in r['new_channels'][s] for r in prim for s in sizes):
+    NAME[POST] = 'MLP, corrected preprocessing (post hoc)'
+    w('## Defined scores, and a corrected MLP (post hoc, not in the plan)\n')
+    w('A score is undefined when a prediction is constant or not finite. Number of test stimuli with a defined score, smallest and largest over sizes:\n')
+    w(table(['predictor'] + [lab(r) for r in prim], [[NAME[k]] + [f"{min(N(r, s, k)['n'] for s in sizes)} to {max(N(r, s, k)['n'] for s in sizes)}" for r in prim] for k in ACT + (HYB, POST, 'W_diff')]) + '\n')
+    w("The MLP of the plan divides each input by that unit's own standard deviation over the fitting stimuli. A unit that is silent in fitting and active for a new channel is divided by about 1e-6, the output overflows, and the score is undefined for most test stimuli. "
+      'Where it fails B1, W-diff is ahead by a wide margin on the few stimuli with a defined score, but with so few stimuli the test cannot reach p < 0.01. '
+      'That is a defect of my preprocessing, found after the run. `MLPRobust` (one scale for all units, predicted log-rate kept in the fitted range) is the same network without it. It was written after the results above were seen, so it is reported here and does not replace the planned verdicts.\n')
+    ACT2 = tuple(k for k in ACT if k != 'mlp') + (POST,)
+    b1p = [(lab(r), s, k) for r in prim for s in sizes for k in ACT2 if not w_beats(N(r, s, k))]
+    genp = {s: sum(beats_r0(N(r, s, POST)) for r in prim) for s in sizes}
+    w(table(['direction'] + [f'{s}' for s in sizes] + [f'W-diff minus it at {sizes[-1]} (p)', 'known channels'],
+            [[lab(r)] + [f3(N(r, s, POST)['median']) for s in sizes] + [f"{N(r, sizes[-1], POST)['W_diff_minus_this']['median']:+.3f} ({fp(N(r, sizes[-1], POST)['W_diff_minus_this']['wilcoxon_p'])})", f3(r['known_channels'][POST]['median'])] for r in prim]) + '\n')
+    w(f"With the corrected MLP in place of the planned one, B1 would read: {yn(not b1p).lower()}" + ('' if not b1p else ' (' + '; '.join(f'{NAME[k]} {s} {p}' for p, s, k in b1p[:8]) + ')')
+      + '. The corrected MLP beats r0 on new channels in this many of the four directions, by size: ' + ', '.join(f'{s}: {n}' for s, n in genp.items()) + '.\n')
+    summary.update(post_hoc=dict(B1_with_corrected_mlp=not b1p, B1_failures_with_corrected_mlp=b1p, corrected_mlp_beats_r0_in=genp,
+                                 defined_scores={k: {lab(r): [N(r, s, k)['n'] for s in sizes] for r in prim} for k in ACT + (HYB, POST, 'W_diff')}))
+    json.dump(summary, open(OUT / 'summary.json', 'w'), indent=1)
 w('## What this does and does not show\n')
 w('- Five learners and five training-set sizes do not exhaust learned maps. The statement is about these learners, with up to four times the paired data of the main study, on 25 touch and taste channels, in one neuron model.')
 w('- The wired ridge is a hybrid: it learns its weights from paired activity but takes its inputs from the target wiring. Its row says what wiring used as structure for a learned map achieves; it is not an activity-only learner.')
 w('- The MLP is small and trained for a fixed number of steps.\n')
 w('## Deviations from the plan\n')
-w('- None.')
+w('- Two analysis jobs ran at the same time on the first attempt (19065 and 19067; a waiting session that had lost its connection submitted the second). They compute the same thing and wrote the same files. The numbers in this document come from a later single run.')
+w('- The corrected MLP and the table of defined scores are post hoc (see that section). The planned verdicts B1 to B4 are computed with the learners of the plan, including the defective MLP.')
+w('- No other deviations.')
 Path('docs/baselines_results.md').write_text('\n'.join(L) + '\n', encoding='utf-8', newline='\n')
 print(f'B1 {yn(B1)} | B2 {yn(B2)} | B3 {yn(B3)} | B4 {yn(B4)} | reproduces main: {repro} | closest: {closest}')
 print('learners beating r0 on known channels (of 4):', learned); print('directions in which a learner beats r0 on new channels:', summary['directions_in_which_a_learner_beats_r0'])

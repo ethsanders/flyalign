@@ -54,3 +54,12 @@ def test_select_leaves_whole_groups_out_and_returns_a_model_fitted_on_everything
     assert np.allclose(m.predict(X), L.Ridge(X, Y, **h).predict(X))
     best = max(L.Ridge.grid, key=lambda hh: np.nanmedian(np.concatenate([primary(L.Ridge(X[g != k], Y[g != k], **hh).predict(X[g == k]), Ytr[g == k]) for k in range(4)])))
     assert h == best
+
+
+def test_robust_mlp_stays_finite_on_units_that_were_silent_in_fitting():
+    torch = pytest.importorskip('torch'); X, Y, Ytr, _ = frames(); L.MLP.device = 'cpu'; L.MLP.steps = 200
+    Xf, Yf = X[:40].copy(), Y[:40].copy(); Xf[:, :5] = 0; Yf[:, :5] = 0                 # five units never active in fitting
+    xt = X[40:].copy(); xt[:, :5] = 50.0                                                 # ... and strongly active at test
+    old = L.MLP(Xf, Yf, hidden=32, decay=1e-3).predict(xt); new = L.MLPRobust(Xf, Yf, hidden=32, decay=1e-3).predict(xt)
+    assert np.isfinite(new).all() and new.max() < 1e4
+    assert (not np.isfinite(old).all()) or old.max() > 1e6, 'the planned MLP is expected to blow up here; if it does not, the docstring of MLPRobust is wrong'

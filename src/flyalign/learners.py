@@ -79,6 +79,33 @@ class MLP:
         return np.maximum(np.expm1((l + t.relu(((l - self.mu) / self.sd) @ W1 + b1) @ W2 + b2).cpu().numpy().astype(np.float64)), 0)
 
 
+class MLPRobust(MLP):
+    """POST HOC, added after the frozen run of docs/analysis_plan_baselines.md.  `MLP` divides every input by that
+    unit's own standard deviation over the fitting stimuli; a unit that is silent in fitting and active for a new
+    channel is then divided by about 1e-6, the output overflows and the score is undefined (9 to 28 of about 170 test
+    stimuli had a defined score).  That is a defect of the preprocessing, not a property of learned maps.  This
+    version uses one scale for all units and keeps the predicted log-rate inside the range seen in fitting (plus 1).
+    Everything else is as in `MLP`."""
+
+    def __init__(self, X, Y, hidden, decay, **_):
+        import torch
+        dev = self.device or ('cuda' if torch.cuda.is_available() else 'cpu'); self.t = torch; self.dev = dev
+        g = torch.Generator().manual_seed(0); U = X.shape[1]
+        L = torch.tensor(np.log1p(X), dtype=torch.float32, device=dev); T = torch.tensor(np.log1p(Y), dtype=torch.float32, device=dev) - L
+        self.mu, self.sd = L.mean(0, keepdim=True), L.std() + 1e-6; self.top = float(np.log1p(max(X.max(), Y.max()))) + 1.0
+        W1 = (torch.randn(U, hidden, generator=g) / np.sqrt(U)).to(dev).requires_grad_(); b1 = torch.zeros(hidden, device=dev, requires_grad=True)
+        W2 = torch.zeros(hidden, U, device=dev, requires_grad=True); b2 = torch.zeros(U, device=dev, requires_grad=True)
+        opt = torch.optim.AdamW([W1, b1, W2, b2], lr=self.lr, weight_decay=decay); Z = (L - self.mu) / self.sd
+        for _ in range(self.steps):
+            opt.zero_grad(); loss = ((torch.relu(Z @ W1 + b1) @ W2 + b2 - T) ** 2).mean(); loss.backward(); opt.step()
+        self.w = [p.detach() for p in (W1, b1, W2, b2)]
+
+    def predict(self, x):
+        t = self.t; l = t.tensor(np.log1p(x), dtype=t.float32, device=self.dev); W1, b1, W2, b2 = self.w
+        out = (l + t.relu(((l - self.mu) / self.sd) @ W1 + b1) @ W2 + b2).clamp(0.0, self.top)
+        return np.expm1(out.cpu().numpy().astype(np.float64))
+
+
 class WiredRidge:
     """HYBRID: per target unit, ridge regression of the correction on the source activity of the groups that are
     presynaptic to it in the target animal's wiring (at most `fan` strongest, by absolute synapse total).  The weights
@@ -129,4 +156,6 @@ def select(cls, X, Y, Ytr, groups, extra=None):
 
 
 LEARNERS = dict(ridge_cf=Ridge, reduced_rank=ReducedRank, kernel_ridge=KernelRidge, mlp=MLP, wired_ridge=WiredRidge)
+POST_HOC = dict(mlp_robust=MLPRobust)          # not in the frozen plan; reported separately
+LEARNERS.update(POST_HOC)
 ACTIVITY_ONLY = ('ridge_cf', 'reduced_rank', 'kernel_ridge', 'mlp')
