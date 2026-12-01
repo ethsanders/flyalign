@@ -22,7 +22,7 @@ pre, post, w = (tab.column(c).to_numpy() for c in ('body_pre', 'body_post', 'wei
 ip = np.searchsorted(ids, pre); ip[ip == n] = 0; iq = np.searchsorted(ids, post); iq[iq == n] = 0
 keep = (ids[ip] == pre) & (ids[iq] == post)
 C = sp.csr_matrix((w[keep].astype(np.int32) * sign[ip[keep]], (ip[keep], iq[keep])), shape=(n, n), dtype=np.int32)
-sc = nodes['superclass'].astype(str).to_numpy(); kv = ~(np.char.startswith(sc, 'vnc') | (sc == 'ENS')); ki = np.flatnonzero(kv)
+sc = nodes['superclass'].astype(str).to_numpy(dtype=str); kv = ~(np.char.startswith(sc, 'vnc') | (sc == 'ENS')); ki = np.flatnonzero(kv)
 C = C[ki][:, ki].tocsr(); C.sort_indices()
 ref = Brain.malecns_prebuilt(a.prebuilt)
 print('official rebuild :', len(ki), 'neurons,', C.nnz, 'connections,', int(abs(C).sum()), 'synapses')
