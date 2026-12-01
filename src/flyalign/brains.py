@@ -126,6 +126,44 @@ class Brain:
         info = dict(dataset="MaleCNS v1.0 (Berg et al. 2026), official flat files", superclass=sc[ki])
         return cls("malecns1.0", con, ct, side, np.char.find(sc[ki], "sensory") >= 0, 1.0, info)
 
+    @classmethod
+    def banc(cls, raw_dir, drop_vnc: bool = True, min_count: int = 1) -> "Brain":
+        """BANC v888 (Bates, Phelps, Kim, Yang et al. 2026; one adult female, brain and nerve cord) from the two
+        compiled tables banc_888_meta.feather and banc_888_edgelist_simple_v2.feather (CC BY 4.0).
+        Rules, parallel to the male CNS loader: neurons = rows with a super_class other than glia, trachea or
+        not_a_neuron; with drop_vnc only the central brain and optic lobes are kept, plus ascending neurons
+        (super_class ascending*, sensory_ascending), as for the male brain; GABA, glutamate and histamine predicted
+        transmitters inhibitory, everything else (and no prediction) excitatory; cell type = fafb_cell_type (the
+        FlyWire-matched type) where given, else cell_type; side from the side column; sensory = super_class
+        containing 'sensory'.  Connections: integer synapse counts as published, at least min_count synapses (the
+        FlyWire and male files used here are not thresholded, so the default is 1).
+        Known limits (docs/more_animals.md): the optic lobes are not complete, sensory subtypes are annotated more
+        finely on one side than on the other, and synapse detection differs several-fold from FlyWire's."""
+        import pyarrow.feather as feather
+        raw = Path(raw_dir); f_meta = raw / "banc_888_meta.feather"; f_edge = raw / "banc_888_edgelist_simple_v2.feather"
+        cols = ["banc_888_id", "super_class", "region", "side", "cell_type", "fafb_cell_type", "neurotransmitter_predicted"]
+        m = feather.read_table(f_meta, columns=cols).to_pandas(); s = lambda c: m[c].fillna("").astype(str).to_numpy(dtype=str)
+        sc, region = s("super_class"), s("region")
+        keep = ~np.isin(sc, ["", "glia", "trachea", "not_a_neuron"])
+        if drop_vnc:
+            keep &= np.isin(region, ["central_brain", "optic_lobe"]) | np.char.startswith(sc, "ascending") | (sc == "sensory_ascending")
+        ids_all = m["banc_888_id"].astype(np.int64).to_numpy(); o = np.argsort(ids_all[keep], kind="stable"); ki = np.flatnonzero(keep)[o]
+        ids = ids_all[ki]; n = len(ids); assert len(np.unique(ids)) == n
+        nt = s("neurotransmitter_predicted")[ki]; sign = np.where(np.isin(nt, ["gaba", "glutamate", "histamine"]), -1, 1).astype(np.int32)
+        e = feather.read_table(f_edge, columns=["pre", "post", "count"]).to_pandas()
+        pre, post, w = e["pre"].astype(np.int64).to_numpy(), e["post"].astype(np.int64).to_numpy(), e["count"].to_numpy(); del e
+        ip = np.searchsorted(ids, pre); ip[ip == n] = 0; iq = np.searchsorted(ids, post); iq[iq == n] = 0
+        ok = (ids[ip] == pre) & (ids[iq] == post) & (w >= min_count) & (pre != post)
+        C = sp.csr_matrix((w[ok].astype(np.int32) * sign[ip[ok]], (ip[ok], iq[ok])), shape=(n, n), dtype=np.int32); C.sort_indices()
+        prov = dict(source="BANC v888 compiled tables (gs://lee-lab_brain-and-nerve-cord-fly-connectome/compiled_data/banc_888, CC BY 4.0), v2 synapses",
+                    sha256_meta=sha256_file(f_meta), sha256_edgelist=sha256_file(f_edge), drop_vnc=drop_vnc, min_count=min_count,
+                    n_neurons=int(n), n_connections=int(C.nnz), n_synapses=int(np.abs(C.data).sum()))
+        con = Connectome(ids=ids, counts=C, provenance=prov)
+        ft, ct = s("fafb_cell_type")[ki], s("cell_type")[ki]; cell_type = np.where(ft != "", ft, ct).astype(str)
+        side = pd.Series(s("side")[ki]).map({"left": 0, "right": 1}).fillna(-1).astype(int).to_numpy()
+        info = dict(dataset="BANC v888 (Bates, Phelps, Kim, Yang et al. 2026)", superclass=sc[ki], region=region[ki])
+        return cls("banc888", con, cell_type, side, np.char.find(sc[ki], "sensory") >= 0, 1.0, info)
+
     # ---- groups ----------------------------------------------------------------------------------------
     def group_matrix(self, types: np.ndarray, which: str = "all"):
         """P (N, 2T): neuron -> (type, side) group, columns ordered type*2 + side.  which: all | readout | sensory.
