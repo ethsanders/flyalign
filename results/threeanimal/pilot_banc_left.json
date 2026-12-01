@@ -1,0 +1,158 @@
+{
+ "brain": "banc",
+ "side": "left",
+ "stage": "pilot",
+ "seconds": 0.5,
+ "trials": 2,
+ "guard": 2000,
+ "params": {
+  "dt": 0.0001,
+  "v_0": -0.052,
+  "v_rst": -0.052,
+  "v_th": -0.045,
+  "t_mbr": 0.02,
+  "tau": 0.005,
+  "t_rfc": 0.0022,
+  "t_dly": 0.0018,
+  "w_syn": 0.000275,
+  "f_poi": 250.0
+ },
+ "w_scale": 2.0857343640196766,
+ "calibration": {
+  "reference": "flywire783",
+  "n_types": 5979,
+  "w_scale": 2.0857343640196766,
+  "iqr": [
+   1.4426284189575709,
+   2.9836245490069024
+  ]
+ },
+ "backend": "torch",
+ "device": "cuda",
+ "device_name": "NVIDIA H200",
+ "batch": 128,
+ "torch": "2.15.0+cu132",
+ "connectome": {
+  "source": "BANC v888 compiled tables (gs://lee-lab_brain-and-nerve-cord-fly-connectome/compiled_data/banc_888, CC BY 4.0), v2 synapses",
+  "sha256_meta": "60a7c2252841c9f05aef0803c84bc3be7802b211f6bd2a40cef123ee3ad6265f",
+  "sha256_edgelist": "363fdef3813b72a5e45a42f17034cd5a544b654c838929cecf6e1ce5f60625cb",
+  "drop_vnc": true,
+  "min_count": 1,
+  "n_neurons": 124943,
+  "n_connections": 7972989,
+  "n_synapses": 22639184
+ },
+ "env": {
+  "python": "3.13.18",
+  "platform": "Linux-5.14.0-687.65.1.el9_8.x86_64-x86_64-with-glibc2.34",
+  "machine": "x86_64",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pandas": "3.0.5",
+  "pyarrow": "26.0.1",
+  "brian2": null,
+  "flyalign": "0.1.0"
+ },
+ "wall_s": 4.7,
+ "step_loop_s": 4.4,
+ "items": [
+  {
+   "id": "BM_InOm",
+   "n_driven": 456,
+   "ignited_at_step": null,
+   "spikes": 45234,
+   "active": 459
+  },
+  {
+   "id": "BM_MaPa",
+   "n_driven": 15,
+   "ignited_at_step": null,
+   "spikes": 1525,
+   "active": 20
+  },
+  {
+   "id": "BM_Taste",
+   "n_driven": 65,
+   "ignited_at_step": 1400,
+   "spikes": 18844,
+   "active": 5134
+  },
+  {
+   "id": "BM_Vib",
+   "n_driven": 15,
+   "ignited_at_step": null,
+   "spikes": 1600,
+   "active": 23
+  },
+  {
+   "id": "BM_vOcci_vPoOr",
+   "n_driven": 155,
+   "ignited_at_step": null,
+   "spikes": 15509,
+   "active": 158
+  },
+  {
+   "id": "JO-A",
+   "n_driven": 47,
+   "ignited_at_step": 1600,
+   "spikes": 19551,
+   "active": 6023
+  },
+  {
+   "id": "JO-B",
+   "n_driven": 159,
+   "ignited_at_step": 1000,
+   "spikes": 29401,
+   "active": 7524
+  },
+  {
+   "id": "JO-C",
+   "n_driven": 34,
+   "ignited_at_step": null,
+   "spikes": 3367,
+   "active": 44
+  },
+  {
+   "id": "JO-E",
+   "n_driven": 197,
+   "ignited_at_step": 1100,
+   "spikes": 25272,
+   "active": 4063
+  },
+  {
+   "id": "JO-F",
+   "n_driven": 50,
+   "ignited_at_step": 3500,
+   "spikes": 14742,
+   "active": 4154
+  },
+  {
+   "id": "LB1e",
+   "n_driven": 13,
+   "ignited_at_step": null,
+   "spikes": 2004,
+   "active": 89
+  },
+  {
+   "id": "TPMN2",
+   "n_driven": 38,
+   "ignited_at_step": null,
+   "spikes": 5246,
+   "active": 144
+  },
+  {
+   "id": "aPhM1",
+   "n_driven": 10,
+   "ignited_at_step": null,
+   "spikes": 1119,
+   "active": 15
+  },
+  {
+   "id": "claw_tpGRN",
+   "n_driven": 17,
+   "ignited_at_step": null,
+   "spikes": 1860,
+   "active": 22
+  }
+ ]
+}
