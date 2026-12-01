@@ -6,7 +6,7 @@
 #   sim     : plan steps 3 and 4 and the simulations of step 6, GPU runner, official male brain
 #   analyze : plan steps 2 and 5 and the analyses of step 6 (no GPU), plus a re-analysis of the prebuilt-based study
 #             on this machine to confirm that the analysis itself reproduces
-# Step 7 (the results document) is scripts/xa_official_report.py.
+#   report  : plan step 7, scripts/xa_official_report.py -> docs/official_rerun_results.md (no GPU)
 set -uo pipefail
 source "$VENV/bin/activate"
 export FLYALIGN_FW_DATA="$DATA/Drosophila_brain_model"
@@ -72,5 +72,8 @@ analyze)
   rm -f $R/counts_*.npz $R/meta_*.json $R/library.json                  # copies of the inputs; results.json and the log stay
   tail -n 3 $R/analyze.log $NEW/analyze.log $NEW/exploratory.log ${NEW}_mismatch_A/analyze.log ${NEW}_mismatch_B/analyze.log
   [ $ok = 1 ] && echo "ANALYZE DONE" || { echo "ANALYZE FAILED"; exit 1; } ;;
-*) echo "usage: job_official_rerun.sbatch check | sim | analyze"; exit 2 ;;
+report)
+  set -e
+  python scripts/xa_official_report.py ;;
+*) echo "usage: job_official_rerun.sbatch check | sim | analyze | report"; exit 2 ;;
 esac

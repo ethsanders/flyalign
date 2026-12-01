@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# bash cluster/submit.sh bootstrap | malecns | validate | benchmark | mix <library.json> <out dir> | official check|sim|analyze
+# bash cluster/submit.sh bootstrap | malecns | validate | benchmark | mix <library.json> <out dir> | official check|sim|analyze|report
 set -euo pipefail
 cd "$(dirname "$0")/.."; source cluster/site.env; mkdir -p logs
 common=(--output=logs/%x-%A_%a.out --export=ALL,VENV="$VENV",DATA="$DATA")
@@ -15,7 +15,8 @@ case "${1:-}" in
   official)  case "${2:-}" in
                check|sim) sbatch "${opts[@]}" --job-name=official-$2 --time=01:00:00 cluster/job_official_rerun.sbatch "$2" ;;
                analyze)   sbatch "${cpu[@]}" --cpus-per-task=10 --job-name=official-$2 --time=01:30:00 cluster/job_official_rerun.sbatch "$2" ;;
-               *) echo "usage: bash cluster/submit.sh official check|sim|analyze"; exit 2 ;;
+               report)    sbatch "${cpu[@]}" --cpus-per-task=2 --job-name=official-$2 --time=00:15:00 cluster/job_official_rerun.sbatch "$2" ;;
+               *) echo "usage: bash cluster/submit.sh official check|sim|analyze|report"; exit 2 ;;
              esac ;;
-  *) echo "usage: bash cluster/submit.sh bootstrap | malecns | validate | benchmark | mix <library.json> <out dir> | official check|sim|analyze"; exit 2 ;;
+  *) echo "usage: bash cluster/submit.sh bootstrap | malecns | validate | benchmark | mix <library.json> <out dir> | official check|sim|analyze|report"; exit 2 ;;
 esac
