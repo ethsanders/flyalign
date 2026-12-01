@@ -72,3 +72,46 @@ class Stimulus:
             for s in range(hi - lo):
                 b, j = np.nonzero(r[:, s, :])
                 yield (b, tg[j])
+
+
+class MultiStimulus:
+    """A different stimulus in every instance of one batched run.
+
+    instances : list of dicts {'targets': index array, 'rate_hz': float, 'key': hashable/int}
+    Instance b receives independent Bernoulli(rate*dt) input events on its own targets.  Its raster
+    depends only on (seed, key), so the same (stimulus, trial) gives the same input whatever else is
+    in the batch.
+    """
+
+    def __init__(self, instances, n_steps: int, dt: float = 1e-4, seed: int = 0, chunk: int = 2000):
+        self.inst = [dict(targets=np.asarray(i['targets'], dtype=np.int64), rate_hz=float(i['rate_hz']), key=int(i['key']))
+                     for i in instances]
+        self.B, self.n_steps, self.dt, self.seed, self.chunk = len(self.inst), n_steps, dt, seed, chunk
+
+    @property
+    def driven_per_instance(self):
+        return [i['targets'] for i in self.inst]
+
+    def __iter__(self):
+        return self.events()
+
+    def events(self):
+        for ci, lo in enumerate(range(0, self.n_steps, self.chunk)):
+            hi = min(lo + self.chunk, self.n_steps)
+            steps, bs, ns = [], [], []
+            for b, i in enumerate(self.inst):
+                if i['rate_hz'] <= 0 or len(i['targets']) == 0:
+                    continue
+                rng = np.random.default_rng(np.random.SeedSequence([0x4D57, int(self.seed), i['key'], ci]))
+                s, j = np.nonzero(rng.random((hi - lo, len(i['targets']))) < i['rate_hz'] * self.dt)
+                steps.append(s); bs.append(np.full(len(s), b, dtype=np.int64)); ns.append(i['targets'][j])
+            if steps:
+                steps = np.concatenate(steps); bs = np.concatenate(bs); ns = np.concatenate(ns)
+                o = np.argsort(steps, kind='stable'); steps, bs, ns = steps[o], bs[o], ns[o]
+                bounds = np.searchsorted(steps, np.arange(hi - lo + 1))
+            for k in range(hi - lo):
+                if len(steps):
+                    sl = slice(bounds[k], bounds[k + 1])
+                    yield (bs[sl], ns[sl])
+                else:
+                    yield (np.empty(0, np.int64), np.empty(0, np.int64))

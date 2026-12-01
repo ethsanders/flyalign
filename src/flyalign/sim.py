@@ -53,9 +53,17 @@ class BatchedLIF:
             self.N = self.W.shape[0]
         self.dtype = np.dtype(dtype)
         self.kg, self.kv, self.c = (self.dtype.type(x) for x in params.propagators())
-        self.rfc_steps = np.full(self.N, params.rfc_steps, dtype=np.int32)
+        # refractory period in steps, per instance and neuron.  no_refractory_idx may be one index
+        # array (applies to every instance) or a list with one index array per instance.
+        self.rfc_steps = np.full((self.B, self.N), params.rfc_steps, dtype=np.int16)
         if no_refractory_idx is not None:
-            self.rfc_steps[np.asarray(no_refractory_idx)] = 0
+            if isinstance(no_refractory_idx, (list, tuple)) and len(no_refractory_idx) and np.ndim(no_refractory_idx[0]) == 1:
+                if len(no_refractory_idx) != self.B:
+                    raise ValueError("need one no_refractory index array per instance")
+                for b, idx in enumerate(no_refractory_idx):
+                    self.rfc_steps[b, np.asarray(idx, dtype=np.int64)] = 0
+            else:
+                self.rfc_steps[:, np.asarray(no_refractory_idx, dtype=np.int64)] = 0
         self.reset_state()
 
     # ------------------------------------------------------------------------------------------
@@ -199,7 +207,7 @@ class CompactLIF(BatchedLIF):
         B, nA = self.B, self.nA
         new = dict(v=np.empty((cap, B), self.dtype), g=np.empty((cap, B), self.dtype),
                    last=np.empty((cap, B), np.int32), _tmp=np.empty((cap, B), self.dtype),
-                   _nr=np.empty((cap, B), bool), _rfc=np.empty((cap, 1), np.int32))
+                   _nr=np.empty((cap, B), bool), _rfc=np.empty((cap, B), np.int32))
         if self._cap:
             for k, a in new.items():
                 a[:nA] = getattr(self, k)[:nA]
@@ -218,7 +226,7 @@ class CompactLIF(BatchedLIF):
                 self._alloc(max(2 * self._cap, nA + k))
             sl = slice(nA, nA + k)
             self.v[sl] = self.p.v_0; self.g[sl] = 0; self.last[sl] = -(1 << 30); self._nr[sl] = True
-            self._rfc[sl, 0] = self.rfc_steps[new]
+            self._rfc[sl] = self.rfc_steps[:, new].T
             self._lut[new] = np.arange(nA, nA + k)
             self._cols = np.concatenate([self._cols, new])
             self.nA = nA + k

@@ -1,5 +1,5 @@
 import numpy as np, scipy.sparse as sp, pytest
-from flyalign import BatchedLIF, CompactLIF, LIFParams, Stimulus, Channel, SpikeRecord
+from flyalign import BatchedLIF, CompactLIF, LIFParams, Stimulus, Channel, MultiStimulus, SpikeRecord
 
 
 def random_net(n, density, seed, scale=1.0, p=LIFParams()):
@@ -122,3 +122,21 @@ def test_metrics_sanity():
     assert abs(M.linear_cka(X, X @ Q) - 1) < 1e-9          # invariant to rotation
     assert M.linear_cka(X, rng.normal(size=(200, 7))) < 0.3
     assert abs(M.r2_score(X, X) - 1) < 1e-12 and np.allclose(M.unit_correlation(X, 2 * X + 1), 1)
+
+
+@pytest.mark.parametrize('cls', [BatchedLIF, CompactLIF])
+def test_multistimulus_batch_equals_separate_runs(cls):
+    """Different stimuli per instance (with per-instance zero-refractory sets) must give exactly what
+    each stimulus gives when simulated alone."""
+    p = LIFParams(); W = random_net(300, 0.15, 31); T = 2000
+    specs = [dict(targets=np.arange(0, 10), rate_hz=300, key=1), dict(targets=np.arange(5, 30), rate_hz=150, key=2),
+             dict(targets=np.arange(100, 104), rate_hz=800, key=3)]
+    ms = MultiStimulus(specs, T, p.dt, seed=9)
+    sim = cls(W, p, n_batch=3, no_refractory_idx=ms.driven_per_instance); rec = SpikeRecord(3, 300, p.dt)
+    sim.run(T, ms, rec); s, b, i = rec.arrays()
+    assert len(s) > 600
+    for k, sp in enumerate(specs):
+        one = MultiStimulus([sp], T, p.dt, seed=9)
+        sim1 = cls(W, p, n_batch=1, no_refractory_idx=one.driven_per_instance); r1 = SpikeRecord(1, 300, p.dt)
+        sim1.run(T, one, r1); m = b == k
+        assert np.array_equal(s[m], r1.arrays()[0]) and np.array_equal(i[m], r1.arrays()[2])

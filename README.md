@@ -12,14 +12,15 @@ in one run, time-varying shared stimuli, per-brain wiring perturbations, a stepp
 stimulation hooks, and checksummed outputs.
 
 Status: Phase 0 (reproduction, backend decision) is complete; the Phase 1 core exists and is tested.
-Phases 2–4 (alignment, stimulation, experiments) are interface stubs. See `docs/`.
+The study now uses real wiring instances as individuals (left vs right hemisphere of FlyWire v783 first);
+see `docs/study_design.md` for the design and the first results. Phases 2–4 are interface stubs.
 
 ## Quick start
 
 ```bash
 git clone --depth 1 https://github.com/philshiu/Drosophila_brain_model ref   # data + reference code (MIT)
 pip install -e ".[test]"            # add ",reference" to also install Brian2 for the validation tests
-pytest -q                           # 13 tests; the Brian2 comparisons are skipped if Brian2 is absent
+pytest -q                           # 15 tests; the Brian2 comparisons are skipped if Brian2 is absent
 python examples/run_eight_brains.py --data ref
 ```
 
@@ -53,6 +54,17 @@ Paths default to the layout used during development; pass `--data` to point at y
 reference repository (the two `ref_*.py` scripts have the path at the top of the file). Brian2 caches
 compiled code per trial index, so run `ref_run.py` in chunks of at most 10 seeds per process. Exact package versions used are in `requirements-lock.txt`.
 
+## Hemisphere (mirror-twin) analyses
+
+```bash
+git clone --depth 1 https://github.com/flyconnectome/flywire_annotations annot    # cell types and sides (v783 IDs)
+python scripts/hemisphere_structure.py     # left-vs-right wiring variability   -> results/twins/structure.json
+python scripts/twin_pilot.py               # 0.2 s pilot of 110 bilateral stimuli -> results/twins/pilot.json
+python scripts/twin_run.py --pilot results/twins/pilot.json --trials 4          # -> twin_counts.npz, twin_meta.json
+python scripts/twin_analyze.py             # -> results/twins/twin_results.json
+python scripts/ignition_sweep.py           # olfactory drive-rate sweep          -> results/twins/ignition_sweep.json
+```
+
 ## Layout
 
 ```
@@ -66,7 +78,10 @@ results/        raw spike records, reference re-runs, generated tables
 
 ## Data and licences
 
-- Code: MIT (`LICENSE`).
+- Code: MIT (`LICENSE`). The project owner has approved moving to GPL if GPL-licensed simulator code is
+  adopted later (see the amendment in `docs/ADR-0001-backend.md`).
+- Cell-type and side annotations come from `flyconnectome/flywire_annotations` (Schlegel et al. 2024); they
+  are read from a clone and not redistributed here. Check that repository for its terms.
 - The reference model code and the two connectome files it ships are MIT-licensed by Shiu and Spiller.
   The connectome itself derives from FlyWire; follow the FlyWire terms and cite the FlyWire papers
   (Dorkenwald et al. 2024; Schlegel et al. 2024) and Shiu et al. 2024 in any use. This repository does

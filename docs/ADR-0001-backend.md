@@ -28,7 +28,7 @@ No change to simulator dynamics is merged unless both still pass in float64.
 | Many brains per run | no | per-backend | yes | yes |
 | Per-brain wiring | rebuild per brain | rebuild per brain | not provided | yes, shared sparsity pattern |
 | Per-step read / stimulate | no | no (generated code) | would need changes | yes (`step`, `state`, controller hook) |
-| Licence compatible with MIT | yes | yes (GPL tools used, not vendored) | no | yes |
+| Licence | MIT | GPL-family tools | GPL-2.0-or-later | MIT |
 | Runs without a GPU | yes | no | CUDA path | yes |
 
 Measured cost for 1 s of model time under 150 Hz sugar drive (same machine): Brian2 8.4 s per brain
@@ -54,3 +54,11 @@ with a warm compile cache (44–104 s cold); flyalign 3.7 s for one brain, 1.2 s
 - stimuli activate most of the brain, or
 - the model itself changes (conductance synapses, per-neuron parameters, gap junctions), at which
   point Brian2's flexibility may be worth more than batching.
+
+## Amendment, 2026-12-01: licence
+
+The original brief required MIT or Apache-2.0. The project owner dropped that requirement: GPL is
+acceptable. fly-brain's code may therefore be adopted if it proves useful, at which point this
+repository is relicensed to GPL-2.0-or-later (all code so far is ours or MIT, so that is permitted).
+Nothing of theirs is used yet, because their advantage is GPU execution and no GPU was available;
+the repository stays MIT until GPL code is actually incorporated.

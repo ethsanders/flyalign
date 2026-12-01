@@ -6,8 +6,8 @@ spike-level validation of this implementation against the authors' Brian2 refere
 from .params import LIFParams
 from .connectome import Connectome
 from .sim import BatchedLIF, CompactLIF
-from .stimulus import Stimulus, Channel
+from .stimulus import Stimulus, Channel, MultiStimulus
 from .record import SpikeRecord
 
 __version__ = "0.1.0"
-__all__ = ["LIFParams", "Connectome", "BatchedLIF", "CompactLIF", "Stimulus", "Channel", "SpikeRecord"]
+__all__ = ["LIFParams", "Connectome", "BatchedLIF", "CompactLIF", "Stimulus", "Channel", "MultiStimulus", "SpikeRecord"]
