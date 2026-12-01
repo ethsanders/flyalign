@@ -213,6 +213,16 @@ for name, ch in (('pilot (26 single channels)', ch_pilot), ('main study', ch_mix
                                 f"{c['spikes_before']:,}", f"{c['spikes_now']:,}", f"{c['spikes_moved']:,}", c['neurons_with_a_changed_count'], c['largest_count_change']])
 w(table(['run', 'instance', 'stimuli', 'guard tripped before / now', 'guard status changed', 'compared', 'changed at all', 'spikes before', 'spikes now', 'sum of absolute count changes', 'neurons with a changed count', 'largest change of one count'], rows) + '\n')
 
+why_p = NEW / 'corrected_connections_activity.json'
+if why_p.exists():
+    y = J(why_p); rr = y['runs']
+    w('### Why so few (exploratory, `scripts/xa_official_why.py`, written after the result above was seen)\n')
+    w(f"The {y['connections']} corrected connections run from {y['presynaptic_neurons']} presynaptic neurons onto {y['postsynaptic_neurons']} postsynaptic neurons "
+      f"(postsynaptic superclasses: {', '.join(f'{k} {v}' for k, v in sorted(y['postsynaptic_superclass'].items(), key=lambda kv: -kv[1]))}). "
+      'Whether they can matter for these stimuli depends on whether those neurons are active. Spikes are summed over all stimuli and trials of a run, ignited stimuli included:\n')
+    w(table(['run', 'presynaptic neurons that fire', 'their spikes', 'corrected connections with a firing presynaptic neuron', 'postsynaptic neurons that fire', 'their spikes', 'all spikes in the run'],
+            [[k, f"{v['presynaptic_neurons_that_fire']} of {y['presynaptic_neurons']}", f"{v['their_spikes']:,}", f"{v['connections_with_a_firing_presynaptic_neuron']} of {y['connections']}",
+              f"{v['postsynaptic_neurons_that_fire']} of {y['postsynaptic_neurons']}", f"{v['their_spikes_post']:,}", f"{v['all_spikes']:,}"] for k, v in rr.items()]) + '\n')
 w('## R1: the primary new-channel table, before and now\n')
 rows = []
 for pn in new['across_primary']:
