@@ -216,13 +216,25 @@ w(table(['run', 'instance', 'stimuli', 'guard tripped before / now', 'guard stat
 why_p = NEW / 'corrected_connections_activity.json'
 if why_p.exists():
     y = J(why_p); rr = y['runs']
-    w('### Why so few (exploratory, `scripts/xa_official_why.py`, written after the result above was seen)\n')
+    w('### Why none (exploratory,`scripts/xa_official_why.py`, written after the result above was seen)\n')
     w(f"The {y['connections']} corrected connections run from {y['presynaptic_neurons']} presynaptic neurons onto {y['postsynaptic_neurons']} postsynaptic neurons "
       f"(postsynaptic superclasses: {', '.join(f'{k} {v}' for k, v in sorted(y['postsynaptic_superclass'].items(), key=lambda kv: -kv[1]))}). "
       'Whether they can matter for these stimuli depends on whether those neurons are active. Spikes are summed over all stimuli and trials of a run, ignited stimuli included:\n')
     w(table(['run', 'presynaptic neurons that fire', 'their spikes', 'corrected connections with a firing presynaptic neuron', 'postsynaptic neurons that fire', 'their spikes', 'all spikes in the run'],
             [[k, f"{v['presynaptic_neurons_that_fire']} of {y['presynaptic_neurons']}", f"{v['their_spikes']:,}", f"{v['connections_with_a_firing_presynaptic_neuron']} of {y['connections']}",
               f"{v['postsynaptic_neurons_that_fire']} of {y['postsynaptic_neurons']}", f"{v['their_spikes_post']:,}", f"{v['all_spikes']:,}"] for k, v in rr.items()]) + '\n')
+    ac = y.get('main_study_connections_with_a_firing_presynaptic_neuron', [])
+    if ac:
+        on_driven = sum(c['post_is_a_stimulated_sensory_type'] for c in ac); step = max(abs(c['official'] - c['used_so_far']) for c in ac)
+        pm = meta_new['left']['params']; mv = lambda x: f'{1e3 * x:.2f} mV'
+        w(f"In the main study {len(ac)} corrected connections have a presynaptic neuron that fires. {on_driven} of the {len(ac)} end on a neuron of a stimulated sensory type "
+          f"({', '.join(sorted({c['post_type'] for c in ac}))}); the largest correction among them is {step} synapse(s), which is {mv(step * pm['w_syn'] * meta_new['left']['w_scale'])} of synaptic input, "
+          f"against the {mv(pm['w_syn'] * pm['f_poi'])} that each input event adds to a stimulated neuron. "
+          + ('So the corrected connections that see any activity end on neurons whose spikes are set by the stimulus itself, and the remaining ones have silent presynaptic neurons. That is why no spike moved; '
+             'it is a statement about these 25 touch and taste channels, not about the male connectome in general (most corrected connections are in the optic lobe and would matter for visual stimuli).\n'
+             if on_driven == len(ac) else '**Not all of them end on stimulated neurons, so this does not by itself explain the unchanged spike counts.**\n'))
+        w(table(['presynaptic type', 'postsynaptic type', 'postsynaptic superclass', 'synapses: official / used before', 'presynaptic spikes (left, right)', 'postsynaptic spikes (left, right)'],
+                [[c['pre_type'], c['post_type'], c['post_superclass'], f"{c['official']} / {c['used_so_far']}", f"{c.get('pre_spikes_left', 0):,}, {c.get('pre_spikes_right', 0):,}", f"{c.get('post_spikes_left', 0):,}, {c.get('post_spikes_right', 0):,}"] for c in ac]) + '\n')
 w('## R1: the primary new-channel table, before and now\n')
 rows = []
 for pn in new['across_primary']:
