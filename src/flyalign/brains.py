@@ -87,6 +87,45 @@ class Brain:
         info = dict(dataset="MaleCNS v1.0 (Berg et al. 2026), via brainfly prebuilt files", superclass=sc[ki])
         return cls("malecns1.0", con, b["cell_type"][ki].astype(str), side, np.char.find(sc[ki], "sensory") >= 0, 1.0, info)
 
+    @classmethod
+    def malecns_official(cls, raw_dir, drop_vnc: bool = True) -> "Brain":
+        """Male CNS v1.0 from the official flat files (minconf 0.5): body annotations, consensus transmitters and
+        connection weights, read directly, so the synapse counts are the published integers.
+        Same rules as malecns_prebuilt, and the same result except for the connection counts that route cannot
+        recover (tests/test_malecns_official.py): neurons = annotated bodies with a superclass; GABA, glutamate and
+        histamine consensus transmitters inhibitory, everything else excitatory; cell type = flywireType where
+        given, else type; side = somaSide where given, else rootSide; drop_vnc removes superclass vnc* and ENS."""
+        import pyarrow.feather as feather
+        raw = Path(raw_dir)
+        f_ann = raw / "body-annotations-male-cns-v1.0-minconf-0.5.feather"
+        f_nt = raw / "body-neurotransmitters-male-cns-v1.0.feather"
+        f_w = raw / "connectome-weights-male-cns-v1.0-minconf-0.5.feather"
+        nodes = feather.read_table(f_ann, columns=["bodyId", "superclass", "flywireType", "type", "somaSide", "rootSide"]).to_pandas()
+        nodes = nodes[nodes["superclass"].fillna("") != ""].drop_duplicates("bodyId").sort_values("bodyId").set_index("bodyId")
+        ids = nodes.index.to_numpy(np.int64); n = len(ids)
+        nt = feather.read_table(f_nt, columns=["body", "consensus_nt"]).to_pandas()
+        nt = nt.drop_duplicates("body").set_index("body")["consensus_nt"].reindex(ids).fillna("unclear").str.lower()
+        sign = np.where(nt.str.contains("gaba|glutamate|histamine").to_numpy(dtype=bool), -1, 1).astype(np.int32)
+        tab = feather.read_table(f_w, columns=["body_pre", "body_post", "weight"], memory_map=True)
+        pre, post, w = (tab.column(c).to_numpy() for c in ("body_pre", "body_post", "weight"))
+        ip = np.searchsorted(ids, pre); ip[ip == n] = 0; iq = np.searchsorted(ids, post); iq[iq == n] = 0
+        ok = (ids[ip] == pre) & (ids[iq] == post)                        # both ends are annotated bodies
+        C = sp.csr_matrix((w[ok].astype(np.int32) * sign[ip[ok]], (ip[ok], iq[ok])), shape=(n, n), dtype=np.int32)   # rows presynaptic
+        del tab, pre, post, w, ip, iq, ok
+        sc = nodes["superclass"].astype(str).to_numpy(dtype=str)
+        keep = np.ones(n, bool)
+        if drop_vnc:
+            keep = ~(np.char.startswith(sc, "vnc") | (sc == "ENS"))
+        ki = np.flatnonzero(keep); C = C[ki][:, ki].tocsr(); C.sort_indices()
+        prov = dict(source="MaleCNS v1.0 official flat files (storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome, minconf 0.5)",
+                    sha256_annotations=sha256_file(f_ann), sha256_neurotransmitters=sha256_file(f_nt), sha256_weights=sha256_file(f_w),
+                    drop_vnc=drop_vnc, n_neurons=int(len(ki)), n_connections=int(C.nnz), n_synapses=int(np.abs(C.data).sum()))
+        con = Connectome(ids=ids[ki], counts=C, provenance=prov)
+        side = nodes["somaSide"].combine_first(nodes["rootSide"]).map({"L": 0, "R": 1}).fillna(-1).astype(int).to_numpy()[ki]
+        ct = nodes["flywireType"].combine_first(nodes["type"]).fillna("").astype(str).to_numpy(dtype=str)[ki]
+        info = dict(dataset="MaleCNS v1.0 (Berg et al. 2026), official flat files", superclass=sc[ki])
+        return cls("malecns1.0", con, ct, side, np.char.find(sc[ki], "sensory") >= 0, 1.0, info)
+
     # ---- groups ----------------------------------------------------------------------------------------
     def group_matrix(self, types: np.ndarray, which: str = "all"):
         """P (N, 2T): neuron -> (type, side) group, columns ordered type*2 + side.  which: all | readout | sensory.

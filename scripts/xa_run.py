@@ -17,10 +17,11 @@ ap.add_argument('--guard', type=int, default=2000); ap.add_argument('--limit', t
 ap.add_argument('--set', action='append', default=[], metavar='KEY=VALUE', help='override a neuron parameter of this brain (model-mismatch test), e.g. --set v_th=-0.04325')
 ap.add_argument('--w-mult', type=float, default=1.0, help='extra multiplier on this brain\'s recurrent synapse weight (model-mismatch test)')
 ap.add_argument('--no-calibration', action='store_true', help='male brain with w_scale = 1 (sensitivity analysis)')
+ap.add_argument('--male-source', default=None, choices=X.MALE_SOURCES, help='male connectome: prebuilt (default, superseded) or official flat files')
 a = ap.parse_args()
 out = Path(a.out); out.mkdir(parents=True, exist_ok=True); tag = f'{a.brain}_{a.side}' + ('_uncal' if a.no_calibration else '')
 p = LIFParams(**{k: float(v) for k, v in (kv.split('=') for kv in a.set)}); T = int(round(a.seconds / p.dt)); si = X.SIDES.index(a.side)
-B = X.load('both', calibrate=not a.no_calibration); brain = B[a.brain]
+B = X.load('both', calibrate=not a.no_calibration, male_source=a.male_source); brain = B[a.brain]
 chan = brain.sensory_channels(5)
 if a.stage == 'pilot':
     items = [dict(id=c, channels=[c], rates=[100.0]) for c in X.candidate_channels(B['flywire'], B['male'])]

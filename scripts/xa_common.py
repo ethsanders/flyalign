@@ -1,24 +1,36 @@
 """Shared pieces of the cross-animal study (docs/analysis_plan_crossanimal.md)."""
-import json
+import json, os
 from pathlib import Path
 import numpy as np
 from flyalign.brains import Brain, shared_types
 
-FW_DATA = '/home/claude/ref/Drosophila_brain_model'
-FW_ANNOT = '/home/claude/data/annot/flywire_annotations/supplemental_files/Supplemental_file1_neuron_annotations.tsv'
-MALE = '/home/claude/data/malecns_prebuilt'
-RES = Path('results/crossanimal')
+# Data locations, the male-brain source and the results folder can be set from the environment, so that the analysis
+# scripts run unchanged on another machine or on another results folder.  The defaults are those of the machine the
+# first results were made on, and the male source stays 'prebuilt' so that those results remain reproducible.
+FW_DATA = os.environ.get('FLYALIGN_FW_DATA', '/home/claude/ref/Drosophila_brain_model')
+FW_ANNOT = os.environ.get('FLYALIGN_FW_ANNOT', '/home/claude/data/annot/flywire_annotations/supplemental_files/Supplemental_file1_neuron_annotations.tsv')
+MALE = os.environ.get('FLYALIGN_MALE', '/home/claude/data/malecns_prebuilt')
+MALE_RAW = os.environ.get('FLYALIGN_MALE_RAW', '/home/claude/data/malecns_raw')
+MALE_SOURCE = os.environ.get('FLYALIGN_MALE_SOURCE', 'prebuilt')
+MALE_SOURCES = ('prebuilt', 'official')
+RES = Path(os.environ.get('FLYALIGN_XA_RES', 'results/crossanimal'))
 CLASSES = ('gustatory', 'mechanosensory')
 BRAINS = ('flywire', 'male'); SIDES = ('left', 'right')
 
 
-def load(which, fw_data=FW_DATA, fw_annot=FW_ANNOT, male=MALE, calibrate=True):
+def load(which, fw_data=FW_DATA, fw_annot=FW_ANNOT, male=MALE, calibrate=True, male_source=None, male_raw=MALE_RAW):
     """Returns dict of the requested brains ('flywire', 'male' or 'both').  The male brain is calibrated to FlyWire
-    (wiring-only rule, Brain.calibrate_to), which needs both, so 'male' loads FlyWire as well."""
+    (wiring-only rule, Brain.calibrate_to), which needs both, so 'male' loads FlyWire as well.
+    male_source: 'prebuilt' (third-party build, known defect, see Brain.malecns_prebuilt) or 'official' (flat files in
+    male_raw); None takes FLYALIGN_MALE_SOURCE, which defaults to 'prebuilt'."""
+    male_source = male_source or MALE_SOURCE
+    if male_source not in MALE_SOURCES:
+        raise ValueError(f'male_source must be one of {MALE_SOURCES}, got {male_source!r}')
     fw = Brain.flywire(fw_data, fw_annot)
     if which == 'flywire':
         return dict(flywire=fw)
-    ma = Brain.malecns_prebuilt(male)
+    ma = Brain.malecns_official(male_raw) if male_source == 'official' else Brain.malecns_prebuilt(male)
+    ma.info['male_source'] = male_source
     if calibrate:
         ma.calibrate_to(fw, shared_types(fw, ma))
     return dict(flywire=fw, male=ma)
