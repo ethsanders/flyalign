@@ -32,8 +32,8 @@ New channels, median pattern correlation with the target animal:
   raised threshold mostly scales rates down (male spikes fall from about 1.27 to 0.98 million on the left), and a
   pattern correlation does not see a change of scale. Variant A is therefore a weak test under this metric. In
   variant B the cost is large: W-diff falls from 0.84 to 0.91 down to 0.62 to 0.73.
-- **M3, the learned map absorbs a mismatch it has seen: held in A (0.97 to 0.98), failed in one direction of B**
-  (0.87 for male right to FlyWire right; the other three are 0.91 to 0.94).
+- **M3, the learned map absorbs a mismatch it has seen: held in A (0.97 to 0.98), failed in two of the four directions of B**
+  (0.865 for FlyWire left to male left and 0.870 for male right to FlyWire right; the other two are 0.91 and 0.94).
 
 ## What this does and does not show
 
