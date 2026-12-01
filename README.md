@@ -1,0 +1,80 @@
+# flyalign
+
+An open testbed for cross-individual activity alignment and virtual stimulation on a whole-brain
+*Drosophila* connectome model.
+
+The neuron and synapse model is the leaky integrate-and-fire model of Shiu et al. 2024
+([paper](https://www.nature.com/articles/s41586-024-07763-9),
+[reference code](https://github.com/philshiu/Drosophila_brain_model)). This package re-implements it
+as a batched NumPy/SciPy simulator that produces **the same spikes as the reference Brian2 code,
+step for step, when given the same input**, and adds what the reference does not have: many brains
+in one run, time-varying shared stimuli, per-brain wiring perturbations, a stepping API with
+stimulation hooks, and checksummed outputs.
+
+Status: Phase 0 (reproduction, backend decision) is complete; the Phase 1 core exists and is tested.
+Phases 2–4 (alignment, stimulation, experiments) are interface stubs. See `docs/`.
+
+## Quick start
+
+```bash
+git clone --depth 1 https://github.com/philshiu/Drosophila_brain_model ref   # data + reference code (MIT)
+pip install -e ".[test]"            # add ",reference" to also install Brian2 for the validation tests
+pytest -q                           # 13 tests; the Brian2 comparisons are skipped if Brian2 is absent
+python examples/run_eight_brains.py --data ref
+```
+
+```python
+from flyalign import Connectome, CompactLIF, LIFParams, Stimulus, Channel, SpikeRecord
+from flyalign.populations import POPULATIONS
+
+p = LIFParams()
+con = Connectome.from_shiu_files("ref/2023_03_23_completeness_630_final.csv",
+                                 "ref/2023_03_23_connectivity_630_final.parquet")
+stim = Stimulus([Channel("sugar", con.index_of(POPULATIONS["sugar"]), 100.0)],
+                n_steps=10_000, seed=0, shared=False, n_batch=30)        # 30 independent 1 s trials
+sim = CompactLIF(con.weights(p.w_syn), p, n_batch=30, no_refractory_idx=stim.driven_neurons)
+rec = sim.run(10_000, stim, SpikeRecord(30, con.n, p.dt))
+print(rec.counts()[:, con.index_of([720575940660219265])[0]].mean())     # MN9 rate in Hz
+```
+
+## Reproducing Phase 0
+
+```bash
+python scripts/ref_det.py --rate 150 --seed 0 --out out/det.parquet          # Brian2, fixed input raster
+python scripts/validate_vs_brian.py --ref out/det.parquet --compact          # spike-for-spike comparison
+python scripts/ref_run.py --rate 100 --seeds 0 1 2 3 4 5 6 7 8 9 --out results/phase0/reference/ref_sugar100.parquet
+python scripts/phase0_run.py                                                 # 35 conditions, 30 trials each
+python scripts/phase0_analyze.py                                             # -> results/phase0/tables.{json,md}
+python scripts/check_input_statistics.py                                     # input statistics, cascade counts
+python scripts/benchmark.py                                                  # -> results/phase0/benchmark.json
+```
+
+Paths default to the layout used during development; pass `--data` to point at your clone of the
+reference repository (the two `ref_*.py` scripts have the path at the top of the file). Brian2 caches
+compiled code per trial index, so run `ref_run.py` in chunks of at most 10 seeds per process. Exact package versions used are in `requirements-lock.txt`.
+
+## Layout
+
+```
+src/flyalign/   params, connectome, sim (BatchedLIF, CompactLIF), stimulus, record, metrics,
+                align/ (Phase 2 interface), control/ (Phase 3 interface)
+scripts/        reference runs, validation, Phase 0 simulations and analysis
+tests/          unit tests incl. spike-exact comparison with Brian2 on small random networks
+docs/           phase0_report.md, ADR-0001-backend.md, interfaces.md
+results/        raw spike records, reference re-runs, generated tables
+```
+
+## Data and licences
+
+- Code: MIT (`LICENSE`).
+- The reference model code and the two connectome files it ships are MIT-licensed by Shiu and Spiller.
+  The connectome itself derives from FlyWire; follow the FlyWire terms and cite the FlyWire papers
+  (Dorkenwald et al. 2024; Schlegel et al. 2024) and Shiu et al. 2024 in any use. This repository does
+  not redistribute connectome files; it reads them from a clone of the reference repository and records
+  their SHA-256 in every output.
+- MaleCNS data is not used yet.
+
+## Citing
+
+Shiu, P. K., Sterne, G. R., Spiller, N., et al. A *Drosophila* computational brain model reveals
+sensorimotor processing. *Nature* 634, 210–219 (2024).

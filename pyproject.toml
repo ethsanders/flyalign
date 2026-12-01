@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flyalign"
+version = "0.1.0"
+description = "Multi-instance whole-brain Drosophila LIF simulation, activity alignment and virtual stimulation testbed"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "pandas>=2.0", "pyarrow>=12"]
+
+[project.optional-dependencies]
+reference = ["brian2>=2.5.1", "cython", "setuptools"]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
