@@ -230,7 +230,8 @@ if why_p.exists():
         w(f"In the main study {len(ac)} corrected connections have a presynaptic neuron that fires. {on_driven} of the {len(ac)} end on a neuron of a stimulated sensory type "
           f"({', '.join(sorted({c['post_type'] for c in ac}))}); the largest correction among them is {step} synapse(s), which is {mv(step * pm['w_syn'] * meta_new['left']['w_scale'])} of synaptic input, "
           f"against the {mv(pm['w_syn'] * pm['f_poi'])} that each input event adds to a stimulated neuron. "
-          + ('So the corrected connections that see any activity end on neurons whose spikes are set by the stimulus itself, and the remaining ones have silent presynaptic neurons. That is why no spike moved; '
+          + ('When such a neuron is stimulated its spikes are set by the input events; when it is not, it is silent in these runs (see the table) and one synapse more does not bring it to threshold. '
+             'All other corrected connections have silent presynaptic neurons. That is why no spike moved; '
              'it is a statement about these 25 touch and taste channels, not about the male connectome in general (most corrected connections are in the optic lobe and would matter for visual stimuli).\n'
              if on_driven == len(ac) else '**Not all of them end on stimulated neurons, so this does not by itself explain the unchanged spike counts.**\n'))
         w(table(['presynaptic type', 'postsynaptic type', 'postsynaptic superclass', 'synapses: official / used before', 'presynaptic spikes (left, right)', 'postsynaptic spikes (left, right)'],
