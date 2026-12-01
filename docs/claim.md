@@ -47,11 +47,14 @@ model-class test, that is said plainly and the claim stays model-specific.
 |---|---|---|
 | Simulator identical to Brian2, spike for spike | `docs/phase0_report.md` | tested |
 | Left/right halves of FlyWire differ; learned ladder; wiring predictor | `docs/ladder_results.md`, `docs/wiring_results.md` | planned |
-| Stress tests, synthetic individuals, first stimulation rung (one direction) | `docs/stress_stim_results.md` | planned; stimulation dose not robust |
+| Stress tests, synthetic individuals, first stimulation rung (one direction) | `docs/stress_stim_results.md` | planned; stimulation dose not robust; **the stimulation gain there was read on all units and is probably the driven cells themselves (see `docs/xstim_results.md`)** |
 | Two animals, new channels: 0.59-0.68 uncorrected, 0.42-0.59 learned, 0.84-0.91 wiring | `docs/official_rerun_results.md` (supersedes `docs/crossanimal_results.md`; numbers identical) | planned, all five predictions held; confirmed on the male brain built from the official files |
 | Size versus pattern (62-89 % pattern) | same | exploratory |
 | Model mismatch: wiring still beats no correction; 0.62-0.73 under the harsher variant | `docs/official_rerun_results.md` (supersedes `docs/mismatch_results.md`; numbers identical) | planned; two of three predictions failed in one variant each |
 | Stronger learned baselines, learning curve: learned maps gain at most 0.019 on new channels, wiring 0.16 to 0.23; two of four predictions failed | `docs/baselines_results.md` | planned; B1 (formally, through a defective MLP) and B2 failed, B3 and B4 held |
+| Metric check: W-diff better than r0 and than every learned map under log-rate correlation (0.71-0.77 against 0.51-0.57 and 0.54-0.60) and with the 20 or 100 loudest units removed; under rank correlation better than r0 in 3 of 4 directions | `docs/metrics_results.md` | planned; Q1 failed in one direction under the rank metric; the planned log-error metric was ill-defined (a corrected one, post hoc, favours W-diff 4 of 4) |
+| Stimulation across animals: no improvement on cells that receive no drive; on all cells the gain is the driven cells themselves and a wrong-wiring control gains almost as much | `docs/xstim_results.md` | planned; **negative**: X1 held in 1 of 4 directions, X2 in 0 |
+| Three animals (FlyWire, male, BANC): not testable, BANC ignites under the calibrated weights and 4 of 14 channels survive the pilot | `docs/threeanimal_results.md` | planned; no translation analysed; the female-to-female pair is open |
 | GPU simulator equals the NumPy reference on an H200 | `results/validate_gpu/` (pilot, four instances), `results/gpu_check_prebuilt/` (whole library, main study and both mismatch variants: 1,010 stimuli, 0 differ) | validated |
 | Rerun from the official male files: no spike count changed, calibration scalar unchanged, all verdicts unchanged | `docs/official_rerun_results.md` | planned, both predictions (R1, R2) held |
 
@@ -69,7 +72,12 @@ model-class test, that is said plainly and the claim stays model-specific.
 6. Calibration scalar: rule-based, one number; sensitivity curve missing.
 7. Narrow stimulus set (25 touch and taste channels): true. Smell is blocked in FlyWire by a known transmitter error
    (philshiu/Drosophila_brain_model issue 11); vision untested.
-8. Correlation rewards a few loud units: log-rate and per-unit error not yet reported for the two-animal study.
+8. Correlation rewards a few loud units: largely answered (`docs/metrics_results.md`). The agreement between two animals
+   is indeed carried by few units (about 50 of some 2,000 analysed units are active per stimulus; without the 100
+   loudest, r0 is 0.13 in one direction), but the wiring correction stays ahead of no correction and of every learned
+   map under log-rate correlation and with the 20 or 100 loudest units removed, in all four directions. Under rank
+   correlation it is ahead of no correction in three of four directions and behind in one. The claim should name the
+   metric.
 9. Cell-type matching taken on trust: true.
 10. Male data from a third-party copy: answered. 763 connections differed; the study was rerun from the official
     files and nothing changed, because for these touch and taste stimuli the corrected connections either have
