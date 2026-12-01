@@ -1,0 +1,256 @@
+{
+ "brain": "male",
+ "side": "left",
+ "stage": "pilot",
+ "seconds": 0.5,
+ "trials": 2,
+ "guard": 2000,
+ "params": {
+  "dt": 0.0001,
+  "v_0": -0.052,
+  "v_rst": -0.052,
+  "v_th": -0.045,
+  "t_mbr": 0.02,
+  "tau": 0.005,
+  "t_rfc": 0.0022,
+  "t_dly": 0.0018,
+  "w_syn": 0.000275,
+  "f_poi": 250.0
+ },
+ "model": {
+  "model": "het_indep",
+  "sigma": 0.25,
+  "seed": 20261201,
+  "per_animal": true,
+  "n_types": 8745,
+  "gap_factor_quartiles": [
+   0.851,
+   1.0058,
+   1.1881
+  ]
+ },
+ "w_scale": 0.5583333333333333,
+ "calibration": {
+  "reference": "flywire783",
+  "n_types": 6949,
+  "w_scale": 0.5583333333333333,
+  "iqr": [
+   0.42087737078326337,
+   0.7000726216412491
+  ]
+ },
+ "male_source": "official",
+ "backend": "torch",
+ "device": "cuda",
+ "device_name": "NVIDIA H200",
+ "batch": 128,
+ "torch": "2.15.0+cu132",
+ "connectome": {
+  "source": "MaleCNS v1.0 official flat files (storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome, minconf 0.5)",
+  "sha256_annotations": "2177e246113e4cfbf1e7772ec37c6da1955ff22e8063d0b1f833101f99a9a3b2",
+  "sha256_neurotransmitters": "95c9289220663abeb3409f3ad9e5a7f8a53f8093f5139d15502cd08da8879621",
+  "sha256_weights": "e35da783d1c686b2b58b3b87cd6a403ae43bfcfba8bff28e08ef752c1a56afc1",
+  "drop_vnc": true,
+  "n_neurons": 146221,
+  "n_connections": 21884935,
+  "n_synapses": 101220515
+ },
+ "env": {
+  "python": "3.13.18",
+  "platform": "Linux-5.14.0-687.65.1.el9_8.x86_64-x86_64-with-glibc2.34",
+  "machine": "x86_64",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pandas": "3.0.5",
+  "pyarrow": "26.0.1",
+  "brian2": null,
+  "flyalign": "0.1.0"
+ },
+ "wall_s": 6.5,
+ "step_loop_s": 5.8,
+ "instances_per_s": 9.016,
+ "items": [
+  {
+   "id": "BM_InOm",
+   "n_driven": 340,
+   "ignited_at_step": null,
+   "spikes": 57716.0,
+   "active": 1352
+  },
+  {
+   "id": "BM_MaPa",
+   "n_driven": 6,
+   "ignited_at_step": null,
+   "spikes": 878.0,
+   "active": 30
+  },
+  {
+   "id": "BM_Taste",
+   "n_driven": 23,
+   "ignited_at_step": null,
+   "spikes": 5476.0,
+   "active": 145
+  },
+  {
+   "id": "BM_Vib",
+   "n_driven": 12,
+   "ignited_at_step": null,
+   "spikes": 4607.0,
+   "active": 286
+  },
+  {
+   "id": "BM_vOcci_vPoOr",
+   "n_driven": 5,
+   "ignited_at_step": null,
+   "spikes": 551.0,
+   "active": 16
+  },
+  {
+   "id": "JO-B1_a",
+   "n_driven": 12,
+   "ignited_at_step": null,
+   "spikes": 1527.0,
+   "active": 47
+  },
+  {
+   "id": "JO-B1_b",
+   "n_driven": 7,
+   "ignited_at_step": null,
+   "spikes": 872.0,
+   "active": 34
+  },
+  {
+   "id": "JO-CL",
+   "n_driven": 13,
+   "ignited_at_step": null,
+   "spikes": 1597.0,
+   "active": 27
+  },
+  {
+   "id": "JO-CM",
+   "n_driven": 16,
+   "ignited_at_step": null,
+   "spikes": 2881.0,
+   "active": 100
+  },
+  {
+   "id": "JO-ED1",
+   "n_driven": 13,
+   "ignited_at_step": null,
+   "spikes": 2009.0,
+   "active": 46
+  },
+  {
+   "id": "JO-ED2_a",
+   "n_driven": 23,
+   "ignited_at_step": null,
+   "spikes": 3672.0,
+   "active": 101
+  },
+  {
+   "id": "JO-ED2_b",
+   "n_driven": 11,
+   "ignited_at_step": null,
+   "spikes": 2304.0,
+   "active": 64
+  },
+  {
+   "id": "JO-ED2_c",
+   "n_driven": 9,
+   "ignited_at_step": null,
+   "spikes": 1478.0,
+   "active": 38
+  },
+  {
+   "id": "JO-EV1",
+   "n_driven": 31,
+   "ignited_at_step": null,
+   "spikes": 7829.0,
+   "active": 197
+  },
+  {
+   "id": "JO-EV2",
+   "n_driven": 20,
+   "ignited_at_step": null,
+   "spikes": 4461.0,
+   "active": 109
+  },
+  {
+   "id": "JO-EV3",
+   "n_driven": 22,
+   "ignited_at_step": null,
+   "spikes": 14386.0,
+   "active": 1034
+  },
+  {
+   "id": "JO-EV5",
+   "n_driven": 13,
+   "ignited_at_step": null,
+   "spikes": 3124.0,
+   "active": 99
+  },
+  {
+   "id": "JO-EV6",
+   "n_driven": 14,
+   "ignited_at_step": null,
+   "spikes": 2278.0,
+   "active": 79
+  },
+  {
+   "id": "JO-FV",
+   "n_driven": 36,
+   "ignited_at_step": null,
+   "spikes": 4374.0,
+   "active": 89
+  },
+  {
+   "id": "LB1c",
+   "n_driven": 9,
+   "ignited_at_step": null,
+   "spikes": 5930.0,
+   "active": 314
+  },
+  {
+   "id": "LB1e",
+   "n_driven": 11,
+   "ignited_at_step": null,
+   "spikes": 4550.0,
+   "active": 306
+  },
+  {
+   "id": "TPMN1",
+   "n_driven": 20,
+   "ignited_at_step": null,
+   "spikes": 19185.0,
+   "active": 720
+  },
+  {
+   "id": "TPMN2",
+   "n_driven": 6,
+   "ignited_at_step": null,
+   "spikes": 1286.0,
+   "active": 51
+  },
+  {
+   "id": "aPhM1",
+   "n_driven": 11,
+   "ignited_at_step": null,
+   "spikes": 1589.0,
+   "active": 36
+  },
+  {
+   "id": "claw_tpGRN",
+   "n_driven": 25,
+   "ignited_at_step": null,
+   "spikes": 17692.0,
+   "active": 738
+  },
+  {
+   "id": "dorsal_tpGRN",
+   "n_driven": 5,
+   "ignited_at_step": null,
+   "spikes": 1652.0,
+   "active": 103
+  }
+ ]
+}

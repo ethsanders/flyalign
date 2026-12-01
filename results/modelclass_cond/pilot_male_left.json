@@ -1,0 +1,249 @@
+{
+ "brain": "male",
+ "side": "left",
+ "stage": "pilot",
+ "seconds": 0.5,
+ "trials": 2,
+ "guard": 2000,
+ "params": {
+  "dt": 0.0001,
+  "v_0": -0.052,
+  "v_rst": -0.052,
+  "v_th": -0.045,
+  "t_mbr": 0.02,
+  "tau": 0.005,
+  "t_rfc": 0.0022,
+  "t_dly": 0.0018,
+  "w_syn": 0.000275,
+  "f_poi": 250.0
+ },
+ "model": {
+  "model": "cond",
+  "e_exc": 0.0,
+  "e_inh": -0.08
+ },
+ "w_scale": 0.5583333333333333,
+ "calibration": {
+  "reference": "flywire783",
+  "n_types": 6949,
+  "w_scale": 0.5583333333333333,
+  "iqr": [
+   0.42087737078326337,
+   0.7000726216412491
+  ]
+ },
+ "male_source": "official",
+ "backend": "torch",
+ "device": "cuda",
+ "device_name": "NVIDIA H200",
+ "batch": 128,
+ "torch": "2.15.0+cu132",
+ "connectome": {
+  "source": "MaleCNS v1.0 official flat files (storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome, minconf 0.5)",
+  "sha256_annotations": "2177e246113e4cfbf1e7772ec37c6da1955ff22e8063d0b1f833101f99a9a3b2",
+  "sha256_neurotransmitters": "95c9289220663abeb3409f3ad9e5a7f8a53f8093f5139d15502cd08da8879621",
+  "sha256_weights": "e35da783d1c686b2b58b3b87cd6a403ae43bfcfba8bff28e08ef752c1a56afc1",
+  "drop_vnc": true,
+  "n_neurons": 146221,
+  "n_connections": 21884935,
+  "n_synapses": 101220515
+ },
+ "env": {
+  "python": "3.13.18",
+  "platform": "Linux-5.14.0-687.65.1.el9_8.x86_64-x86_64-with-glibc2.34",
+  "machine": "x86_64",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pandas": "3.0.5",
+  "pyarrow": "26.0.1",
+  "brian2": null,
+  "flyalign": "0.1.0"
+ },
+ "wall_s": 9.3,
+ "step_loop_s": 9.0,
+ "instances_per_s": 5.791,
+ "items": [
+  {
+   "id": "BM_InOm",
+   "n_driven": 340,
+   "ignited_at_step": null,
+   "spikes": 49487.0,
+   "active": 878
+  },
+  {
+   "id": "BM_MaPa",
+   "n_driven": 6,
+   "ignited_at_step": null,
+   "spikes": 672.0,
+   "active": 12
+  },
+  {
+   "id": "BM_Taste",
+   "n_driven": 23,
+   "ignited_at_step": null,
+   "spikes": 4755.0,
+   "active": 105
+  },
+  {
+   "id": "BM_Vib",
+   "n_driven": 12,
+   "ignited_at_step": null,
+   "spikes": 3488.0,
+   "active": 151
+  },
+  {
+   "id": "BM_vOcci_vPoOr",
+   "n_driven": 5,
+   "ignited_at_step": null,
+   "spikes": 527.0,
+   "active": 11
+  },
+  {
+   "id": "JO-B1_a",
+   "n_driven": 12,
+   "ignited_at_step": null,
+   "spikes": 1475.0,
+   "active": 45
+  },
+  {
+   "id": "JO-B1_b",
+   "n_driven": 7,
+   "ignited_at_step": null,
+   "spikes": 711.0,
+   "active": 12
+  },
+  {
+   "id": "JO-CL",
+   "n_driven": 13,
+   "ignited_at_step": null,
+   "spikes": 1489.0,
+   "active": 23
+  },
+  {
+   "id": "JO-CM",
+   "n_driven": 16,
+   "ignited_at_step": null,
+   "spikes": 2330.0,
+   "active": 52
+  },
+  {
+   "id": "JO-ED1",
+   "n_driven": 13,
+   "ignited_at_step": null,
+   "spikes": 1780.0,
+   "active": 31
+  },
+  {
+   "id": "JO-ED2_a",
+   "n_driven": 23,
+   "ignited_at_step": null,
+   "spikes": 3284.0,
+   "active": 74
+  },
+  {
+   "id": "JO-ED2_b",
+   "n_driven": 11,
+   "ignited_at_step": null,
+   "spikes": 1898.0,
+   "active": 40
+  },
+  {
+   "id": "JO-ED2_c",
+   "n_driven": 9,
+   "ignited_at_step": null,
+   "spikes": 1358.0,
+   "active": 29
+  },
+  {
+   "id": "JO-EV1",
+   "n_driven": 31,
+   "ignited_at_step": null,
+   "spikes": 6170.0,
+   "active": 154
+  },
+  {
+   "id": "JO-EV2",
+   "n_driven": 20,
+   "ignited_at_step": null,
+   "spikes": 4172.0,
+   "active": 97
+  },
+  {
+   "id": "JO-EV3",
+   "n_driven": 22,
+   "ignited_at_step": null,
+   "spikes": 4222.0,
+   "active": 110
+  },
+  {
+   "id": "JO-EV5",
+   "n_driven": 13,
+   "ignited_at_step": null,
+   "spikes": 2451.0,
+   "active": 68
+  },
+  {
+   "id": "JO-EV6",
+   "n_driven": 14,
+   "ignited_at_step": null,
+   "spikes": 1829.0,
+   "active": 41
+  },
+  {
+   "id": "JO-FV",
+   "n_driven": 36,
+   "ignited_at_step": null,
+   "spikes": 4070.0,
+   "active": 64
+  },
+  {
+   "id": "LB1c",
+   "n_driven": 9,
+   "ignited_at_step": null,
+   "spikes": 5474.0,
+   "active": 200
+  },
+  {
+   "id": "LB1e",
+   "n_driven": 11,
+   "ignited_at_step": null,
+   "spikes": 5058.0,
+   "active": 188
+  },
+  {
+   "id": "TPMN1",
+   "n_driven": 20,
+   "ignited_at_step": null,
+   "spikes": 3808.0,
+   "active": 117
+  },
+  {
+   "id": "TPMN2",
+   "n_driven": 6,
+   "ignited_at_step": null,
+   "spikes": 1093.0,
+   "active": 30
+  },
+  {
+   "id": "aPhM1",
+   "n_driven": 11,
+   "ignited_at_step": null,
+   "spikes": 1456.0,
+   "active": 27
+  },
+  {
+   "id": "claw_tpGRN",
+   "n_driven": 25,
+   "ignited_at_step": null,
+   "spikes": 3362.0,
+   "active": 57
+  },
+  {
+   "id": "dorsal_tpGRN",
+   "n_driven": 5,
+   "ignited_at_step": null,
+   "spikes": 966.0,
+   "active": 37
+  }
+ ]
+}

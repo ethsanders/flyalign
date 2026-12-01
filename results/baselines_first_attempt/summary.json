@@ -1,0 +1,259 @@
+{
+ "plan": "docs/analysis_plan_baselines.md",
+ "B1": false,
+ "B1_failures": [
+  [
+   "male left -> FlyWire left",
+   "x0.5",
+   "mlp"
+  ],
+  [
+   "male left -> FlyWire left",
+   "x1",
+   "mlp"
+  ],
+  [
+   "male left -> FlyWire left",
+   "x2",
+   "mlp"
+  ],
+  [
+   "male left -> FlyWire left",
+   "x4",
+   "mlp"
+  ]
+ ],
+ "B1_closest": {
+  "W_diff_minus_learner": 0.1475,
+  "p": 3.3554296007213795e-28,
+  "pair": "FlyWire left -> male left",
+  "size": "x2",
+  "learner": "ridge_cf"
+ },
+ "B2": false,
+ "directions_in_which_a_learner_beats_r0": {
+  "r3_ridge_identity x0.25": 0,
+  "r3_ridge_identity x0.5": 0,
+  "r3_ridge_identity x1": 0,
+  "r3_ridge_identity x2": 0,
+  "r3_ridge_identity x4": 0,
+  "ridge_cf x0.25": 2,
+  "ridge_cf x0.5": 3,
+  "ridge_cf x1": 4,
+  "ridge_cf x2": 4,
+  "ridge_cf x4": 4,
+  "reduced_rank x0.25": 1,
+  "reduced_rank x0.5": 4,
+  "reduced_rank x1": 4,
+  "reduced_rank x2": 3,
+  "reduced_rank x4": 4,
+  "kernel_ridge x0.25": 4,
+  "kernel_ridge x0.5": 4,
+  "kernel_ridge x1": 4,
+  "kernel_ridge x2": 4,
+  "kernel_ridge x4": 4,
+  "mlp x0.25": 0,
+  "mlp x0.5": 0,
+  "mlp x1": 0,
+  "mlp x2": 0,
+  "mlp x4": 0
+ },
+ "B3": true,
+ "B3_detail": [
+  {
+   "pair": "FlyWire left -> male left",
+   "best_at_x1": "kernel_ridge",
+   "gap_at_x1": 0.1635,
+   "best_at_largest": "ridge_cf",
+   "gap_at_largest": 0.1497,
+   "holds": true
+  },
+  {
+   "pair": "FlyWire right -> male right",
+   "best_at_x1": "kernel_ridge",
+   "gap_at_x1": 0.1848,
+   "best_at_largest": "kernel_ridge",
+   "gap_at_largest": 0.1787,
+   "holds": true
+  },
+  {
+   "pair": "male left -> FlyWire left",
+   "best_at_x1": "ridge_cf",
+   "gap_at_x1": 0.1649,
+   "best_at_largest": "kernel_ridge",
+   "gap_at_largest": 0.1659,
+   "holds": true
+  },
+  {
+   "pair": "male right -> FlyWire right",
+   "best_at_x1": "ridge_cf",
+   "gap_at_x1": 0.2068,
+   "best_at_largest": "reduced_rank",
+   "gap_at_largest": 0.2159,
+   "holds": true
+  }
+ ],
+ "B4": true,
+ "wired_ridge_beats_r0_in": 3,
+ "W_diff_beats_wired_ridge_in": 4,
+ "learners_beating_r0_on_known_channels_in": {
+  "r3_ridge_identity": 4,
+  "ridge_cf": 4,
+  "reduced_rank": 4,
+  "kernel_ridge": 4,
+  "mlp": 4,
+  "wired_ridge": 4
+ },
+ "condition_b_of_the_claim_decision_met": false,
+ "reproduces_main_analysis": true,
+ "n_fit": {
+  "FlyWire left -> male left": {
+   "x0.25": [
+    30,
+    30,
+    30,
+    30,
+    30
+   ],
+   "x0.5": [
+    60,
+    59,
+    59,
+    59,
+    59
+   ],
+   "x1": [
+    120,
+    118,
+    118,
+    118,
+    118
+   ],
+   "x2": [
+    240,
+    236,
+    236,
+    236,
+    236
+   ],
+   "x4": [
+    480,
+    472,
+    472,
+    472,
+    472
+   ]
+  },
+  "FlyWire right -> male right": {
+   "x0.25": [
+    30,
+    30,
+    30,
+    30,
+    30
+   ],
+   "x0.5": [
+    60,
+    60,
+    60,
+    60,
+    60
+   ],
+   "x1": [
+    120,
+    120,
+    120,
+    120,
+    120
+   ],
+   "x2": [
+    240,
+    240,
+    240,
+    240,
+    240
+   ],
+   "x4": [
+    480,
+    477,
+    477,
+    477,
+    477
+   ]
+  },
+  "male left -> FlyWire left": {
+   "x0.25": [
+    30,
+    30,
+    30,
+    30,
+    30
+   ],
+   "x0.5": [
+    60,
+    59,
+    59,
+    59,
+    59
+   ],
+   "x1": [
+    120,
+    118,
+    118,
+    118,
+    118
+   ],
+   "x2": [
+    240,
+    236,
+    236,
+    236,
+    236
+   ],
+   "x4": [
+    480,
+    472,
+    472,
+    472,
+    472
+   ]
+  },
+  "male right -> FlyWire right": {
+   "x0.25": [
+    30,
+    30,
+    30,
+    30,
+    30
+   ],
+   "x0.5": [
+    60,
+    60,
+    60,
+    60,
+    60
+   ],
+   "x1": [
+    120,
+    120,
+    120,
+    120,
+    120
+   ],
+   "x2": [
+    240,
+    240,
+    240,
+    240,
+    240
+   ],
+   "x4": [
+    480,
+    477,
+    477,
+    477,
+    477
+   ]
+  }
+ }
+}
