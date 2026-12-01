@@ -1,0 +1,100 @@
+{
+ "brain": "male",
+ "side": "left",
+ "stage": "mix",
+ "seconds": 0.5,
+ "trials": 2,
+ "guard": 2000,
+ "params": {
+  "dt": 0.0001,
+  "v_0": -0.052,
+  "v_rst": -0.052,
+  "v_th": -0.045,
+  "t_mbr": 0.02,
+  "tau": 0.005,
+  "t_rfc": 0.0022,
+  "t_dly": 0.0018,
+  "w_syn": 0.000275,
+  "f_poi": 250.0
+ },
+ "w_scale": 0.5583333333333333,
+ "backend": "torch",
+ "device": "cuda",
+ "device_name": "NVIDIA H200",
+ "delivery": "integer",
+ "batch": 16,
+ "torch": "2.15.0+cu132",
+ "connectome": {
+  "source": "github.com/joshuabradley012/brainfly release brain-v2 (built from MaleCNS v1.0 flat files, minconf 0.5)",
+  "sha256_brain": "8fba1e790aabe8655ad0895c3fdcbb8e458f4bd5088fb601c48126b67cd9902f",
+  "sha256_weights": "e00e3f2a9828c921fe1f093cc567bf45a85adad0526176be0aa1b8be09336eeb",
+  "drop_vnc": true,
+  "n_neurons": 146221,
+  "n_connections": 21884935,
+  "n_synapses": 101216238
+ },
+ "env": {
+  "python": "3.13.18",
+  "platform": "Linux-5.14.0-687.65.1.el9_8.x86_64-x86_64-with-glibc2.34",
+  "machine": "x86_64",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pandas": "3.0.5",
+  "pyarrow": "26.0.1",
+  "brian2": null,
+  "flyalign": "0.1.0"
+ },
+ "wall_s": 4.6,
+ "step_loop_s": 4.3,
+ "instances_per_s": 3.685,
+ "items": [
+  {
+   "id": "f0s000",
+   "n_driven": 340,
+   "ignited_at_step": null,
+   "spikes": 55827
+  },
+  {
+   "id": "f0s001",
+   "n_driven": 340,
+   "ignited_at_step": null,
+   "spikes": 20849
+  },
+  {
+   "id": "f0s002",
+   "n_driven": 16,
+   "ignited_at_step": null,
+   "spikes": 2098
+  },
+  {
+   "id": "f0s003",
+   "n_driven": 16,
+   "ignited_at_step": null,
+   "spikes": 2359
+  },
+  {
+   "id": "f0s004",
+   "n_driven": 22,
+   "ignited_at_step": null,
+   "spikes": 9868
+  },
+  {
+   "id": "f0s005",
+   "n_driven": 22,
+   "ignited_at_step": null,
+   "spikes": 24038
+  },
+  {
+   "id": "f0s006",
+   "n_driven": 9,
+   "ignited_at_step": null,
+   "spikes": 804
+  },
+  {
+   "id": "f0s007",
+   "n_driven": 9,
+   "ignited_at_step": null,
+   "spikes": 287
+  }
+ ]
+}
