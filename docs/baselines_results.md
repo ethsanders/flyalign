@@ -2,7 +2,9 @@
 
 Plan: `docs/analysis_plan_baselines.md` (frozen before any learner was fitted to brain data). Written by `scripts/xa_baselines_report.py` from `results/baselines/`; the verdicts are also in `results/baselines/summary.json`. Two-animal study on the male brain from the official files; new channels; hyper-parameters of the new learners tuned by leaving whole channel folds out.
 
-**Outcome. B1 failed: the wiring correction does not beat every activity-only learner (4 of 100 comparisons fail). **Condition (b) of the claim decision is NOT met; by that decision the claim falls back to the safe version.** The closest any activity-only learner comes: W-diff ahead by 0.147 (median over test stimuli, p = 3e-28; ridge, channel-fold tuning, x2, FlyWire left -> male left). B2 failed, B3 held, B4 held.**
+**Outcome. B1 failed: the wiring correction does not beat every activity-only learner (4 of 100 comparisons fail). Condition (b) of the claim decision is NOT met as the plan defines it; by that decision the claim falls back to the safe version. The closest any activity-only learner comes: W-diff ahead by 0.147 (median over test stimuli, p = 3e-28; ridge, channel-fold tuning, x2, FlyWire left -> male left). B2 failed, B3 held, B4 held.**
+
+All 4 failing B1 comparisons involve the planned MLP, which has a numerical defect: it gives a defined score for only a small minority of the test stimuli (section 'Defined scores' below). With a corrected MLP, written after the result was seen, W-diff beats every activity-only learner in every comparison. The planned verdict is reported as it came out; the corrected one is post hoc. B2 does not depend on the MLP.
 
 | prediction | rule | outcome |
 |---|---|---|
