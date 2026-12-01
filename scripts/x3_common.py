@@ -30,8 +30,9 @@ def load3(which=ANIMALS):
 
 def channels(brain, min_per_side: int = 5) -> dict:
     """{channel: (left idx, right idx)} over sensory neurons with a cell type and a side, by channel_name."""
-    out = {}; ok = np.flatnonzero(brain.sensory & (brain.cell_type != '') & (brain.side >= 0) & (np.char.find(brain.cell_type.astype(str), 'unclear') < 0))
-    names = np.array([channel_name(t) for t in brain.cell_type[ok]])
+    out = {}; ct = np.asarray(brain.cell_type, dtype=str)                 # FlyWire's cell types arrive as a pandas string array
+    ok = np.flatnonzero(np.asarray(brain.sensory, dtype=bool) & (ct != '') & (brain.side >= 0) & (np.char.find(ct, 'unclear') < 0))
+    names = np.array([channel_name(t) for t in ct[ok]])
     for c in np.unique(names):
         i = ok[names == c]; l, r = i[brain.side[i] == 0], i[brain.side[i] == 1]
         if len(l) >= min_per_side and len(r) >= min_per_side:
