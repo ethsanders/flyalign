@@ -1,6 +1,11 @@
 # Analysis plan: three animals (FlyWire female, male CNS, BANC female)
 
-DRAFT, not frozen. To be frozen (this line replaced by the freeze statement) before any simulation on BANC.
+Frozen 2026-12-01, before any simulation on BANC and before any simulation with the channel set defined below, with
+one exception stated here: a smoke test of the runner (two pilot stimuli, BANC left and FlyWire left) was run to see
+that the code executes. Its outputs were deleted unread; only exit codes and run times were looked at (both exit 0,
+about 25 s). Known from the wiring alone, before any simulation: the 14 candidate channels listed below, and the
+calibration scalars 0.5583 for the male brain and 2.0857 for BANC. Deviations go at the end of
+`docs/threeanimal_results.md`.
 
 ## Why
 
