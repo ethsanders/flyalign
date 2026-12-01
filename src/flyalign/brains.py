@@ -48,8 +48,10 @@ class Brain:
     @classmethod
     def malecns_prebuilt(cls, folder, drop_vnc: bool = True) -> "Brain":
         """Male CNS v1.0 from the network files published by the brainfly project (MIT code, CC BY 4.0 data):
-        weights.npz holds signed synapse counts divided by each neuron's total input; the integer counts are
-        recovered exactly here (checked: every recovered value is within 0.02 of an integer and row totals match).
+        weights.npz holds signed synapse counts divided by each neuron's total input; integer counts are
+        recovered here only up to a factor common to all inputs of a neuron, which that division erases.
+        KNOWN DEFECT: against the official files 763 of 21,884,935 connections come out too small (380 postsynaptic
+        neurons).  Use the official files for anything that is reported (docs/analysis_plan_official_rerun.md).
         Signs follow that build: GABA, glutamate and histamine consensus transmitters are inhibitory.
         Cell type = the FlyWire-matched type where the male CNS annotations give one, else the male type.
         With drop_vnc the nerve-cord neurons are removed so the model covers what FlyWire covers (brain + optic lobes,

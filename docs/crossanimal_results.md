@@ -1,5 +1,13 @@
 # Translation between two different animals: results
 
+> **Correction, 2026-12-01, after the cluster check.** The male connectome used for everything below is not identical
+> to the official one. Rebuilding it from the official files on the cluster showed 763 of 21,884,935 connections with
+> a smaller synapse count here (380 postsynaptic neurons, 4,277 synapses in total; ids, cell types and signs identical).
+> Cause: the third-party build divides each neuron's inputs by their total, which erases any factor common to all of
+> a neuron's inputs, and `Brain.malecns_prebuilt` cannot restore it. Whether any number below changes is untested;
+> `docs/analysis_plan_official_rerun.md` is the frozen plan for the rerun. Until it is done, treat these numbers as
+> provisional.
+
 Plan: `docs/analysis_plan_crossanimal.md` (frozen in commit 948af73, before the pilot). Every number below is
 written by a script from `results/crossanimal/results.json` and `exploratory.json`; regenerate with
 `scripts/xa_run.py` (pilot, then mix, four instances), `scripts/xa_library.py`, `scripts/xa_analyze.py`,
