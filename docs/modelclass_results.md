@@ -152,8 +152,10 @@ New channels (last column: known channels, ridge / W-diff):
 
 - All classes are point neurons on the same wiring with the same sign rule; three keep the LIF threshold. A pass says the result is not an artefact of one parameter set, of current-based synapses or of spiking. It is not evidence about recorded activity.
 - The rate network is the easy case (stated in the plan): above threshold its transfer function is close to the threshold-linear function the predictor fits.
+- MC2 and MC3 compare with the learned rungs of the main study, whose hyper-parameters are tuned on mixed channels. `docs/baselines_results.md` (finished after this plan was frozen) shows that learners tuned by leaving channel folds out do slightly better on new channels in the Shiu model (at most 0.02 over no correction). Those learners were not run in these classes, so MC3 here says that the main study's ladder does not carry over, and no more.
 - Each class was run once with constants fixed in advance and not fitted to data.
 
 ## Deviations from the plan
 
-- None.
+- The first analysis job (19055) was marked failed by Slurm although all four analyses had written their results: while it ran, I stashed and restored untracked files in the repository on the cluster, which replaced its log files. The analyses were run again from scratch (job 19118) and this document is generated from that second run; the first run's results are kept in `results/modelclass_first_attempt/` for comparison.
+- No other deviations.
