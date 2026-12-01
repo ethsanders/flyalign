@@ -21,7 +21,21 @@ generalise across stimulus channels.
 **Ethan's decision (2026-12-01).** Work toward the medium claim, provisionally. It stands only if (a) the rerun
 from the official male files holds and (b) stronger learned baselines still fail on new channels. If (b) fails, the
 paper falls back to the safe version and he is told. **Condition (a) is met** (`docs/official_rerun_results.md`:
-R1 and R2 held). Condition (b) is open.
+R1 and R2 held).
+
+**Condition (b) is NOT met as the frozen plan defines it** (`docs/baselines_results.md`, 2026-12-01), so by the
+decision above the working claim is the safe version until Ethan says otherwise. What happened, in order of weight:
+- Learned maps tuned for generalisation across channels (ridge, reduced-rank ridge, kernel ridge) do beat no
+  correction on new channels, in three or four of the four directions at most training sizes. The gains are small:
+  at most 0.019 in median correlation. "Learned maps do not generalise across channels" is therefore wrong as
+  written, in the medium, the target and the safe version alike (the safe version says it of linear maps).
+- The wiring correction beats every one of these learners in every direction and at every training size from a
+  quarter to four times the paired data, by 0.147 to 0.23 in median correlation, and the gap does not close with data.
+- The formal failure of B1 comes from the MLP I specified, which is numerically broken on new channels (a defined
+  score on 9 to 28 of about 170 test stimuli). A corrected MLP, written after the result was seen, loses to the
+  wiring correction everywhere and does not beat no correction.
+- Wording the evidence supports, for Ethan to accept or change: replace "where learned translation does not" by
+  "far better than translation learned from paired activity, which gains little on stimuli it has not seen".
 
 **Target beyond medium, to be earned digitally (same decision).** If the result survives a model-class test (rate
 model, conductance-based model, randomised per-cell-type parameters) and a second pair of animals, the claim
@@ -41,6 +55,7 @@ claim stays model-specific.
 | Two animals, new channels: 0.59-0.68 uncorrected, 0.42-0.59 learned, 0.84-0.91 wiring | `docs/official_rerun_results.md` (supersedes `docs/crossanimal_results.md`; numbers identical) | planned, all five predictions held; confirmed on the male brain built from the official files |
 | Size versus pattern (62-89 % pattern) | same | exploratory |
 | Model mismatch: wiring still beats no correction; 0.62-0.73 under the harsher variant | `docs/official_rerun_results.md` (supersedes `docs/mismatch_results.md`; numbers identical) | planned; two of three predictions failed in one variant each |
+| Stronger learned baselines, learning curve: learned maps gain at most 0.019 on new channels, wiring 0.16 to 0.23; two of four predictions failed | `docs/baselines_results.md` | planned; B1 (formally, through a defective MLP) and B2 failed, B3 and B4 held |
 | GPU simulator equals the NumPy reference on an H200 | `results/validate_gpu/` (pilot, four instances), `results/gpu_check_prebuilt/` (whole library, main study and both mismatch variants: 1,010 stimuli, 0 differ) | validated |
 | Rerun from the official male files: no spike count changed, calibration scalar unchanged, all verdicts unchanged | `docs/official_rerun_results.md` | planned, both predictions (R1, R2) held |
 
@@ -50,7 +65,10 @@ claim stays model-specific.
 2. Circularity (same model generates and corrects): open, the most serious. Bounded by the mismatch test, not removed.
    A full answer needs recorded activity from two animals.
 3. Reconstruction differences, not individuality (arXiv 2610.29205): open. FlyWire v630 against v783 would bound it.
-4. Ridge is a weak learned baseline: open. Needs non-linear and low-rank learners and a learning curve.
+4. Ridge is a weak learned baseline: answered, and the answer changes the wording (`docs/baselines_results.md`).
+   Five learners tuned by leaving channel folds out, at a quarter to four times the paired data: three of them
+   beat no correction on new channels by at most 0.019; the wiring correction is 0.147 to 0.23 ahead of the best
+   of them everywhere. A wiring-masked learned map does not close the gap either.
 5. "The other animal just has fewer sensory neurons": answered only by an exploratory analysis; make it planned.
 6. Calibration scalar: rule-based, one number; sensitivity curve missing.
 7. Narrow stimulus set (25 touch and taste channels): true. Smell is blocked in FlyWire by a known transmitter error
@@ -79,7 +97,8 @@ claim stays model-specific.
    decision is met.
 2. Model-class test: does the wiring correction still beat learned maps on new channels under a rate model, a
    conductance-based model and randomised per-cell-type parameters? Needed for the target claim.
-3. Stronger learned baselines and a learning curve. Condition (b) of the decision.
+3. ~~Stronger learned baselines and a learning curve.~~ Done 2026-12-01, `docs/baselines_results.md`. Condition (b)
+   is not met as defined; Ethan to decide the wording (see the decision block above).
 4. More animals: which other public connectomes (hemibrain, BANC) load as a `Brain` with matched cell types, for a
    female-to-female pair that separates individual from sex differences. Needed for the target claim.
 5. Stimulation across animals, both directions, dose rule fixed beforehand, read out from unstimulated cells only.

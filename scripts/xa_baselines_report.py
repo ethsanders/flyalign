@@ -48,8 +48,8 @@ L = []; w = L.append
 w('# Stronger learned baselines and a learning curve: results\n')
 w('Plan: `docs/analysis_plan_baselines.md` (frozen before any learner was fitted to brain data). Written by `scripts/xa_baselines_report.py` from `results/baselines/`; the verdicts are also in `results/baselines/summary.json`. '
   'Two-animal study on the male brain from the official files; new channels; hyper-parameters of the new learners tuned by leaving whole channel folds out.\n')
-w(f"**Outcome. B1 {yn(B1).lower()}" + (': at every training-set size and in every primary direction the wiring correction beats every activity-only learner. **Condition (b) of the claim decision is met.**' if B1 else
-   f": the wiring correction does not beat every activity-only learner ({len(b1_fail)} of {4 * len(sizes) * len(ACT)} comparisons fail). **Condition (b) of the claim decision is NOT met; by that decision the claim falls back to the safe version.**")
+w(f"**Outcome. B1 {yn(B1).lower()}" + (': at every training-set size and in every primary direction the wiring correction beats every activity-only learner. Condition (b) of the claim decision is met.' if B1 else
+   f": the wiring correction does not beat every activity-only learner ({len(b1_fail)} of {4 * len(sizes) * len(ACT)} comparisons fail). Condition (b) of the claim decision is NOT met as the plan defines it; by that decision the claim falls back to the safe version.")
   + f" The closest any activity-only learner comes: W-diff ahead by {closest[0]:.3f} (median over test stimuli, p = {fp(closest[1])}; {NAME[closest[4]]}, {closest[3]}, {closest[2]}). "
   f"B2 {yn(B2).lower()}, B3 {yn(B3).lower()}, B4 {yn(B4).lower()}.**\n")
 w(table(['prediction', 'rule', 'outcome'], [
@@ -94,6 +94,10 @@ if all(POST in r['new_channels'][s] for r in prim for s in sizes):
             [[lab(r)] + [f3(N(r, s, POST)['median']) for s in sizes] + [f"{N(r, sizes[-1], POST)['W_diff_minus_this']['median']:+.3f} ({fp(N(r, sizes[-1], POST)['W_diff_minus_this']['wilcoxon_p'])})", f3(r['known_channels'][POST]['median'])] for r in prim]) + '\n')
     w(f"With the corrected MLP in place of the planned one, B1 would read: {yn(not b1p).lower()}" + ('' if not b1p else ' (' + '; '.join(f'{NAME[k]} {s} {p}' for p, s, k in b1p[:8]) + ')')
       + '. The corrected MLP beats r0 on new channels in this many of the four directions, by size: ' + ', '.join(f'{s}: {n}' for s, n in genp.items()) + '.\n')
+    if b1_fail and all(k == 'mlp' for _, _, k in b1_fail):
+        L.insert(3, f"All {len(b1_fail)} failing B1 comparisons involve the planned MLP, which has a numerical defect: it gives a defined score for only a small minority of the test stimuli (section 'Defined scores' below). "
+                    + ('With a corrected MLP, written after the result was seen, W-diff beats every activity-only learner in every comparison. ' if not b1p else 'With a corrected MLP, written after the result was seen, B1 still fails. ')
+                    + 'The planned verdict is reported as it came out; the corrected one is post hoc. B2 does not depend on the MLP.\n')
     summary.update(post_hoc=dict(B1_with_corrected_mlp=not b1p, B1_failures_with_corrected_mlp=b1p, corrected_mlp_beats_r0_in=genp,
                                  defined_scores={k: {lab(r): [N(r, s, k)['n'] for s in sizes] for r in prim} for k in ACT + (HYB, POST, 'W_diff')}))
     json.dump(summary, open(OUT / 'summary.json', 'w'), indent=1)
