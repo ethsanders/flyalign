@@ -39,6 +39,19 @@ w(table(['direction', 'condition', '0.25', '0.5', '1', '2'], [[lab(r), NAME[c]] 
 w('## Cost and guard\n')
 w(table(['direction', 'neurons stimulated (median, wiring-chosen, dose 1)', 'summed absolute drive, mV of g per s', 'stimuli tripping the guard, by run (only runs with any)'],
         [[lab(r), r['cost_at_dose_1']['wiring']['median_neurons'], r['cost_at_dose_1']['wiring']['median_abs_drive_mV_per_s'], ', '.join(f'{k}: {v}' for k, v in r['guard_tripped'].items() if v) or 'none'] for r in R]) + '\n')
+w('## Reading the two outcomes together\n')
+pu = [r['outcomes']['unstimulated_units'] for r in R]; au = [r['outcomes']['all_units'] for r in R]
+w(f"- On all units the wiring-chosen stimulation raises agreement in every direction (medians {min(o['medians']['no_stimulation'] for o in au):.3f} to {max(o['medians']['no_stimulation'] for o in au):.3f} without, "
+  f"{min(o['medians']['wiring'] for o in au):.3f} to {max(o['medians']['wiring'] for o in au):.3f} with). On the units that receive no drive it does not "
+  f"(median change {min(o['versus_no_stimulation']['wiring']['median_difference'] for o in pu):+.4f} to {max(o['versus_no_stimulation']['wiring']['median_difference'] for o in pu):+.4f}), and neither does the oracle "
+  f"({min(o['versus_no_stimulation']['oracle']['median_difference'] for o in pu):+.4f} to {max(o['versus_no_stimulation']['oracle']['median_difference'] for o in pu):+.4f}). "
+  'As fixed in the plan, a gain that appears only on all units is a gain on the stimulated cells themselves: the drive moves the cells it is applied to and the change does not travel on to the rest in a way that helps.')
+w(f"- On all units the \"wrong wiring\" control gains almost as much as the wiring-chosen pattern (wiring-chosen ahead by {min(o['wiring_versus_control']['permuted']['median_difference'] for o in au):.3f} to {max(o['wiring_versus_control']['permuted']['median_difference'] for o in au):.3f}). "
+  'Both push the units with the largest wanted change towards the target; knowing the wiring adds little to that. The "wrong places" control lowers agreement and the "wrong target" control leaves it unchanged, so what matters on all units is driving the right cells towards the right target, not the wiring-derived prediction.')
+w(f"- The primary outcome is undefined for many stimuli ({min(o['n_excluded'] for o in pu)} to {max(o['n_excluded'] for o in pu)} excluded per direction, against {min(o['n_excluded'] for o in au)} to {max(o['n_excluded'] for o in au)} on all units): "
+  'once the up to 100 units stimulated in any condition are removed, the remaining units are silent in at least one trial for those stimuli and a correlation cannot be computed. Without the stimulated units the two animals agree much less to begin with '
+  f"({min(o['medians']['no_stimulation'] for o in pu):.3f} to {max(o['medians']['no_stimulation'] for o in pu):.3f}), which says that the agreement measured on all units is carried by a small number of strongly responding units. "
+  'This property of the metric was not anticipated in the plan.\n')
 w('## What this does and does not show\n')
 w('- The actuator adds current to every non-sensory neuron of a cell type at once; no experiment can do that today. Both animals run in one neuron model.')
 w('- The oracle is a reference, not an upper bound: it uses the same crude conversion from wanted rate to drive.')
