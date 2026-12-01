@@ -4,6 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."; source cluster/site.env; mkdir -p logs
 common=(--output=logs/%x-%A_%a.out --export=ALL,VENV="$VENV",DATA="$DATA")
 [ -n "$PARTITION" ] && common+=(--partition="$PARTITION"); [ -n "$ACCOUNT" ] && common+=(--account="$ACCOUNT")
+[ -n "${AFTER:-}" ] && common+=(--dependency=afterok:"$AFTER")     # AFTER=<job id> bash cluster/submit.sh ... : start only when that job has succeeded
 opts=(--gres="$GPU_REQUEST" --cpus-per-task="$CPUS" --mem="$MEM" "${common[@]}")          # one GPU
 cpu=(--nodelist="$CPU_NODE" --mem="$MEM" "${common[@]}")                                  # no GPU, on the node that holds the data
 case "${1:-}" in
