@@ -51,9 +51,16 @@ def without_loudest(k):
 def log_error(Pm, Yt, Ym):
     e = np.abs(np.log1p(np.maximum(Pm, 0)) - np.log1p(Yt)); act = (Pm > 0) | (Yt > 0); e = np.where(act, e, np.nan)
     with np.errstate(all='ignore'): return np.nanmedian(e, axis=1)
+def log_error_target_active(Pm, Yt, Ym):
+    # POST HOC (not in the plan): M4 takes its units from 'active in the prediction or in the target'.  The learned maps give a
+    # small non-zero value to almost every unit, so their median is taken over some 2,000 units that are silent in the target
+    # and scored as nearly perfect, while r0 and W-diff are scored on the few hundred units that respond.  Here the units
+    # are the same for every predictor: those active in the target animal's trial mean.
+    e = np.where(Ym > 0, np.abs(np.log1p(np.maximum(Pm, 0)) - np.log1p(Yt)), np.nan)
+    with np.errstate(all='ignore'): return np.nanmedian(e, axis=1)
 METRICS = dict(M0_pearson_rate=(lambda Pm, Yt, Ym: tr_.corr_rows(Pm, Yt), +1), M1_pearson_log_rate=(lambda Pm, Yt, Ym: tr_.corr_rows(np.log1p(np.maximum(Pm, 0)), np.log1p(Yt)), +1),
                M2_spearman=(lambda Pm, Yt, Ym: tr_.corr_rows(rank_rows(Pm), rank_rows(Yt)), +1), M3a_pearson_without_20_loudest=(without_loudest(20), +1),
-               M3b_pearson_without_100_loudest=(without_loudest(100), +1), M4_median_abs_log_error=(log_error, -1))
+               M3b_pearson_without_100_loudest=(without_loudest(100), +1), M4_median_abs_log_error=(log_error, -1), X1_posthoc_log_error_on_target_active_units=(log_error_target_active, -1))
 te_all = np.flatnonzero(ok); result = dict(plan='docs/analysis_plan_metrics.md', source='_'.join(src), target='_'.join(tgt), n_units=nU, n_stimuli=int(len(te_all)), metrics={})
 for mname, (fn, sign) in METRICS.items():
     with np.errstate(invalid='ignore'):
@@ -63,7 +70,7 @@ for mname, (fn, sign) in METRICS.items():
         d = sign * (a_ - b_); g = np.isfinite(d)
         return dict(n=int(g.sum()), median_difference=round(float(np.median(d[g])), 4), wilcoxon_p=tr_.wilcoxon_p(d), n_better=int((d[g] > 1e-12).sum()), n_worse=int((d[g] < -1e-12).sum()))
     med = {k: round(float(np.nanmedian(v)), 4) for k, v in sc.items()}; best = (max if sign > 0 else min)(LEARNED, key=lambda k: med[k])
-    result['metrics'][mname] = dict(higher_is_better=sign > 0, medians=med, n_defined={k: int(np.isfinite(v).sum()) for k, v in sc.items()}, ceiling=round(float(np.nanmedian(ceil)), 4),
+    result['metrics'][mname] = dict(higher_is_better=sign > 0, medians=med, n_defined={k: int(np.isfinite(v).sum()) for k, v in sc.items()}, median_units_predicted_nonzero={k: int(np.median((pred[k][te_all] > 0).sum(1))) for k in PRED}, median_units_active_in_target=int(np.median((Y[te_all] > 0).sum(1))), ceiling=round(float(np.nanmedian(ceil)), 4),
                                     W_diff_vs_r0=cmp_(sc['W_diff'], sc['r0_anatomical']), best_learned=best, W_diff_vs_best_learned=cmp_(sc['W_diff'], sc[best]),
                                     learned_vs_r0={k: cmp_(sc[k], sc['r0_anatomical']) for k in LEARNED})
 json.dump(result, open(out / f"pair_{result['source']}__{result['target']}.json", 'w'), indent=1)
