@@ -253,4 +253,7 @@ Prebuilt-based (superseded):
 - Plan step 1 says the loader test should show that the official brain equals the prebuilt one except for the listed connections. The test (`tests/test_malecns_official.py`) also compares neuron ids, cell types, sides, the sensory flag and the superclass. The side rule (somaSide, else rootSide) is not stated in the official files or in the plan; it was found by matching the prebuilt labels and reproduces them for every annotated body.
 - `scripts/gpu_run.py` gained `--set` and `--w-mult` (the options `xa_run.py` already had) so that the mismatch variants could be run with the GPU runner. The plan allows either runner.
 - `scripts/xa_analyze.py` and `scripts/xa_exploratory.py` were run unchanged; data paths, the male source and the results folder are passed through environment variables read in `scripts/xa_common.py`.
-- Counts of ignited stimuli can differ between the two runners in what is stored for an ignited stimulus (the NumPy runner stops all trials of the stimulus, the GPU runner freezes the trial that ignited); such st
+- Counts of ignited stimuli can differ between the two runners in what is stored for an ignited stimulus (the NumPy runner stops all trials of the stimulus, the GPU runner freezes the trial that ignited); such stimuli are excluded from the analysis by rule in both cases.
+- The first analysis job (19025) ran five analyses in parallel in 48 GB, one of them was killed for lack of memory, and the stage was run again with 200 GB (job 19028). Nothing else differed between the two attempts.
+- The section "Why none" is exploratory and was added after the result was seen.
+- No other deviations.
