@@ -94,3 +94,29 @@ class Connectome:
         if sigma_w > 0:
             w = w * rng.lognormal(mean=-0.5 * sigma_w ** 2, sigma=sigma_w, size=w.shape)
         return sp.csr_matrix((w.astype(dtype), self.counts.indices, self.counts.indptr), shape=self.counts.shape)
+
+
+RATIO_BINS = [(1, 1), (2, 2), (3, 3), (4, 4), (5, 6), (7, 9), (10, 14), (15, 19), (20, 29), (30, 49), (50, 99), (100, 10 ** 9)]
+
+
+def mirror_ratio_kernel(count_a, count_b):
+    """Empirical distribution of (count on the other side / count on this side), per count bin,
+    from paired counts of mirror-image connections.  Both directions are pooled."""
+    a = np.concatenate([count_a, count_b]).astype(float); b = np.concatenate([count_b, count_a]).astype(float)
+    return [np.sort(b[(a >= lo) & (a <= hi)] / a[(a >= lo) & (a <= hi)]) for lo, hi in RATIO_BINS]
+
+
+def empirical_individual(con: "Connectome", kernel, seed: int) -> "Connectome":
+    """Synthetic individual: every synapse count c becomes round(c * r), r drawn from the measured
+    mirror-ratio distribution of its count bin.  Signs and the sparsity pattern are kept (lost
+    connections are stored as zeros; no connection can appear)."""
+    rng = np.random.default_rng(np.random.SeedSequence([0xE1D, int(seed)]))
+    c = con.counts.copy(); mag = np.abs(c.data).astype(np.int64); new = mag.copy()
+    for (lo, hi), ratios in zip(RATIO_BINS, kernel):
+        m = np.flatnonzero((mag >= lo) & (mag <= hi))
+        if len(m):
+            new[m] = np.rint(mag[m] * ratios[rng.integers(0, len(ratios), len(m))]).astype(np.int64)
+    c.data = (np.sign(c.data) * new).astype(c.data.dtype)
+    return Connectome(con.ids, c, {**con.provenance, "synthetic": "empirical mirror-ratio kernel", "seed": int(seed),
+                                   "synapses_before": int(mag.sum()), "synapses_after": int(new.sum()),
+                                   "connections_lost": int(((new == 0) & (mag > 0)).sum())})

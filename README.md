@@ -68,6 +68,9 @@ python scripts/sign_probe.py               # transmitter-sign variants vs igniti
 python scripts/mixture_run.py --side left & python scripts/mixture_run.py --side right; wait
 python scripts/mixture_analyze.py          # -> results/mixtures/ladder_results.json
 python scripts/mixture_exploratory.py      # exploratory stimulus-lookup baseline
+# wiring-informed translation and synthetic individuals (docs/analysis_plan_wiring.md, docs/wiring_results.md)
+python scripts/wiring_translation.py       # -> results/mixtures/wiring_results.json  (--control same|permuted)
+python scripts/synthetic_run.py && python scripts/synthetic_analyze.py   # -> results/synthetic/
 ```
 
 ## Layout

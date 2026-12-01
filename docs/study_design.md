@@ -48,6 +48,13 @@ mixtures of channels seen in training, and gives little (0.75 to 0.84) or negati
 for channels never seen. A stimulus-only lookup scores 0.96 on known channels, so the known-channel result
 is not evidence of a general translation.
 
+## Wiring-informed translation (done; see `docs/wiring_results.md`)
+
+Propagating one hemisphere's response through both sides' cell-type wiring and correcting by the
+difference gives 0.905 and 0.895 on unknown channels (anatomical matching 0.750 and 0.769; learned ridge
+map 0.842 and 0.701). Synthetic individuals from the measured left-right distribution give 0.83-0.87
+against the original; 5% synapse loss gives 0.992, i.e. the same brain.
+
 ## Planned design
 
 - Stimuli: random mixtures of sensory channels at random rates (a few hundred), whole channels held out.
