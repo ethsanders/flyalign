@@ -5,43 +5,39 @@ on; if the two disagree, this file wins.
 
 ## The claim
 
-**Recommended (medium).** When two fly brains are run through the same whole-brain model, a map learned from their
-paired activity translates the stimuli it was trained on and any difference that is the same for every stimulus. A
-correction computed from the two wiring diagrams, using no activity from the target brain, also translates
-stimulus-specific differences on stimuli the pair never shared. This holds between a female and a male brain and
-between the two halves of each.
+**Working claim (medium, wording corrected 2026-12-01; Ethan's decision).** When two fly brains are run through the
+same whole-brain model, a map learned from their paired activity translates the stimuli it was trained on and any
+difference that is the same for every stimulus; on stimuli it has not seen it gains little (at most 0.02 in median
+pattern correlation over no correction, with up to four times the paired data). A correction computed from the two
+wiring diagrams, using no activity from the target brain, also translates stimulus-specific differences on stimuli
+the pair never shared (a gain of 0.16 to 0.23 there). This holds between a female and a male brain and between the
+two halves of each.
 
 **Strong (not supported, do not use).** "Wiring is enough to translate neural activity between individuals." Both
 brains are simulated; nothing here touches recorded activity.
 
-**Safe (fallback).** In the Shiu et al. model, wiring differences at the level of cell types account for most of the
-difference between two brains' responses to new stimuli, and linear maps learned from paired activity do not
-generalise across stimulus channels.
+**Ethan's decisions (2026-12-01).**
+1. Work toward the medium claim, provisionally: it stands only if (a) the rerun from the official male files holds
+   and (b) stronger learned baselines still fail on new channels; if (b) fails, fall back to the safe version and
+   tell him.
+2. Condition (a) is met (`docs/official_rerun_results.md`: R1 and R2 held).
+3. Condition (b) was not met as the frozen plan defined it (`docs/baselines_results.md`): learned maps tuned by
+   leaving channel folds out do beat no correction on new channels, by at most 0.019, and one planned comparison
+   failed through a numerically defective MLP. The wiring correction is 0.147 to 0.23 ahead of every learned map at
+   every training size. He was told, and decided: **"Keep medium, corrected"**. The medium claim stays, with the
+   statement about learned maps replaced by what was measured (the wording above). "Learned translation does not
+   generalise" is not to be written anywhere.
 
-**Ethan's decision (2026-12-01).** Work toward the medium claim, provisionally. It stands only if (a) the rerun
-from the official male files holds and (b) stronger learned baselines still fail on new channels. If (b) fails, the
-paper falls back to the safe version and he is told. **Condition (a) is met** (`docs/official_rerun_results.md`:
-R1 and R2 held).
+**Safe (fallback), with the same correction.** In the Shiu et al. model, wiring differences at the level of cell
+types account for most of the difference between two brains' responses to new stimuli, and maps learned from paired
+activity gain little on stimulus channels they were not fitted on.
 
-**Condition (b) is NOT met as the frozen plan defines it** (`docs/baselines_results.md`, 2026-12-01), so by the
-decision above the working claim is the safe version until Ethan says otherwise. What happened, in order of weight:
-- Learned maps tuned for generalisation across channels (ridge, reduced-rank ridge, kernel ridge) do beat no
-  correction on new channels, in three or four of the four directions at most training sizes. The gains are small:
-  at most 0.019 in median correlation. "Learned maps do not generalise across channels" is therefore wrong as
-  written, in the medium, the target and the safe version alike (the safe version says it of linear maps).
-- The wiring correction beats every one of these learners in every direction and at every training size from a
-  quarter to four times the paired data, by 0.147 to 0.23 in median correlation, and the gap does not close with data.
-- The formal failure of B1 comes from the MLP I specified, which is numerically broken on new channels (a defined
-  score on 9 to 28 of about 170 test stimuli). A corrected MLP, written after the result was seen, loses to the
-  wiring correction everywhere and does not beat no correction.
-- Wording the evidence supports, for Ethan to accept or change: replace "where learned translation does not" by
-  "far better than translation learned from paired activity, which gains little on stimuli it has not seen".
-
-**Target beyond medium, to be earned digitally (same decision).** If the result survives a model-class test (rate
-model, conductance-based model, randomised per-cell-type parameters) and a second pair of animals, the claim
-becomes: "Across connectome-constrained models and several fly brains, wiring-derived translation generalises to
-unseen stimuli where learned translation does not." If it fails the model-class test, that is said plainly and the
-claim stays model-specific.
+**Target beyond medium, to be earned digitally.** If the result survives a model-class test (rate model,
+conductance-based model, randomised per-cell-type parameters) and a second pair of animals, the claim becomes:
+"Across connectome-constrained models and several fly brains, wiring-derived translation generalises to unseen
+stimuli far better than translation learned from paired activity, which gains little there." (Ethan's wording of
+2026-12-01 ended "where learned translation does not"; corrected in line with decision 3.) If it fails the
+model-class test, that is said plainly and the claim stays model-specific.
 
 **Off the table.** Any claim about real individuals: no pair of animals has both a connectome and recorded activity.
 
@@ -98,7 +94,7 @@ claim stays model-specific.
 2. Model-class test: does the wiring correction still beat learned maps on new channels under a rate model, a
    conductance-based model and randomised per-cell-type parameters? Needed for the target claim.
 3. ~~Stronger learned baselines and a learning curve.~~ Done 2026-12-01, `docs/baselines_results.md`. Condition (b)
-   is not met as defined; Ethan to decide the wording (see the decision block above).
+   was not met as defined; Ethan decided to keep the medium claim with the wording corrected (decision 3 above).
 4. More animals: which other public connectomes (hemibrain, BANC) load as a `Brain` with matched cell types, for a
    female-to-female pair that separates individual from sex differences. Needed for the target claim.
 5. Stimulation across animals, both directions, dose rule fixed beforehand, read out from unstimulated cells only.
