@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# bash cluster/submit.sh bootstrap | malecns | validate | benchmark | mix <library.json> <out dir> | official <stage> | modelclass <stage>
+# bash cluster/submit.sh bootstrap | malecns | validate | benchmark | mix <library.json> <out dir> | official <stage> | modelclass <stage> | baselines <stage>
 set -euo pipefail
 cd "$(dirname "$0")/.."; source cluster/site.env; mkdir -p logs
 common=(--output=logs/%x-%A_%a.out --export=ALL,VENV="$VENV",DATA="$DATA")
@@ -24,5 +24,11 @@ case "${1:-}" in
                report)     sbatch "${cpu[@]}" --cpus-per-task=2 --job-name=modelclass-$2 --time=00:15:00 cluster/job_modelclass.sbatch "$2" ;;
                *) echo "usage: bash cluster/submit.sh modelclass anchor|sim|analyze|report"; exit 2 ;;
              esac ;;
-  *) echo "usage: bash cluster/submit.sh bootstrap | malecns | validate | benchmark | mix <library.json> <out dir> | official check|sim|analyze|report | modelclass anchor|sim|analyze|report"; exit 2 ;;
+  baselines) case "${2:-}" in
+               sim)     sbatch "${opts[@]}" --job-name=baselines-$2 --time=01:00:00 cluster/job_baselines.sbatch "$2" ;;
+               analyze) sbatch "${opts[@]}" --mem=160G --cpus-per-task=32 --job-name=baselines-$2 --time=06:00:00 cluster/job_baselines.sbatch "$2" ;;
+               report)  sbatch "${cpu[@]}" --cpus-per-task=2 --job-name=baselines-$2 --time=00:15:00 cluster/job_baselines.sbatch "$2" ;;
+               *) echo "usage: bash cluster/submit.sh baselines sim|analyze|report"; exit 2 ;;
+             esac ;;
+  *) echo "usage: bash cluster/submit.sh bootstrap | malecns | validate | benchmark | mix <library.json> <out dir> | official check|sim|analyze|report | modelclass anchor|sim|analyze|report | baselines sim|analyze|report"; exit 2 ;;
 esac
