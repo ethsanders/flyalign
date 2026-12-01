@@ -20,7 +20,8 @@ generalise across stimulus channels.
 
 **Ethan's decision (2026-12-01).** Work toward the medium claim, provisionally. It stands only if (a) the rerun
 from the official male files holds and (b) stronger learned baselines still fail on new channels. If (b) fails, the
-paper falls back to the safe version and he is told.
+paper falls back to the safe version and he is told. **Condition (a) is met** (`docs/official_rerun_results.md`:
+R1 and R2 held). Condition (b) is open.
 
 **Target beyond medium, to be earned digitally (same decision).** If the result survives a model-class test (rate
 model, conductance-based model, randomised per-cell-type parameters) and a second pair of animals, the claim
@@ -37,10 +38,11 @@ claim stays model-specific.
 | Simulator identical to Brian2, spike for spike | `docs/phase0_report.md` | tested |
 | Left/right halves of FlyWire differ; learned ladder; wiring predictor | `docs/ladder_results.md`, `docs/wiring_results.md` | planned |
 | Stress tests, synthetic individuals, first stimulation rung (one direction) | `docs/stress_stim_results.md` | planned; stimulation dose not robust |
-| Two animals, new channels: 0.59-0.68 uncorrected, 0.42-0.59 learned, 0.84-0.91 wiring | `docs/crossanimal_results.md` | planned, all five predictions held; **provisional until the official-file rerun** |
+| Two animals, new channels: 0.59-0.68 uncorrected, 0.42-0.59 learned, 0.84-0.91 wiring | `docs/official_rerun_results.md` (supersedes `docs/crossanimal_results.md`; numbers identical) | planned, all five predictions held; confirmed on the male brain built from the official files |
 | Size versus pattern (62-89 % pattern) | same | exploratory |
-| Model mismatch: wiring still beats no correction; 0.62-0.73 under the harsher variant | `docs/mismatch_results.md` | planned; two of three predictions failed in one variant each |
-| GPU simulator equals the NumPy reference on an H200 | `NOTES_FROM_CLUSTER.md` (cluster session) | validated |
+| Model mismatch: wiring still beats no correction; 0.62-0.73 under the harsher variant | `docs/official_rerun_results.md` (supersedes `docs/mismatch_results.md`; numbers identical) | planned; two of three predictions failed in one variant each |
+| GPU simulator equals the NumPy reference on an H200 | `results/validate_gpu/` (pilot, four instances), `results/gpu_check_prebuilt/` (whole library, main study and both mismatch variants: 1,010 stimuli, 0 differ) | validated |
+| Rerun from the official male files: no spike count changed, calibration scalar unchanged, all verdicts unchanged | `docs/official_rerun_results.md` | planned, both predictions (R1, R2) held |
 
 ## Referee objections
 
@@ -55,7 +57,10 @@ claim stays model-specific.
    (philshiu/Drosophila_brain_model issue 11); vision untested.
 8. Correlation rewards a few loud units: log-rate and per-unit error not yet reported for the two-animal study.
 9. Cell-type matching taken on trust: true.
-10. Male data from a third-party copy: checked, 763 connections differ; rerun planned.
+10. Male data from a third-party copy: answered. 763 connections differed; the study was rerun from the official
+    files and nothing changed, because for these touch and taste stimuli the corrected connections either have
+    silent presynaptic neurons or end on stimulated sensory neurons (`docs/official_rerun_results.md`). This is a
+    statement about these 25 channels: most corrected connections are in the optic lobe and would matter for vision.
 
 ## Prior work found so far (two searches, not a review)
 
@@ -70,7 +75,8 @@ claim stays model-specific.
 
 ## Still missing, in priority order (Ethan's order of 2026-12-01; the full list is in the project's internal notes)
 
-1. Rerun from the official male files (`docs/analysis_plan_official_rerun.md`, frozen). Condition (a) of the decision.
+1. ~~Rerun from the official male files.~~ Done 2026-12-01, `docs/official_rerun_results.md`. Condition (a) of the
+   decision is met.
 2. Model-class test: does the wiring correction still beat learned maps on new channels under a rate model, a
    conductance-based model and randomised per-cell-type parameters? Needed for the target claim.
 3. Stronger learned baselines and a learning curve. Condition (b) of the decision.

@@ -100,7 +100,8 @@ results/        raw spike records, reference re-runs, generated tables
   (Dorkenwald et al. 2024; Schlegel et al. 2024) and Shiu et al. 2024 in any use. This repository does
   not redistribute connectome files; it reads them from a clone of the reference repository and records
   their SHA-256 in every output.
-- MaleCNS data is not used yet.
+- Male CNS v1.0 (Berg et al. 2026) is read from the official flat files (`Brain.malecns_official`); they are downloaded by
+  `cluster/bootstrap.sh` and not redistributed here. Check the release for its terms and cite it in any use.
 
 ## Citing
 
@@ -111,5 +112,7 @@ sensorimotor processing. *Nature* 634, 210–219 (2024).
 
 `docs/analysis_plan_crossanimal.md` and `docs/crossanimal_results.md`: translation between FlyWire (female) and the
 male CNS connectome. `src/flyalign/brains.py` holds the `Brain` abstraction both load into; `src/flyalign/translate.py`
-the predictors; `scripts/xa_*.py` the study. `src/flyalign/sim_torch.py` is a PyTorch backend, checked on CPU against
-the NumPy reference and not yet run on a GPU; `cluster/README.md` says how to validate and use it under Slurm.
+the predictors; `scripts/xa_*.py` the study. `src/flyalign/sim_torch.py` is a PyTorch backend, spike for spike equal to
+the NumPy reference on CPU and on an NVIDIA H200 (`results/validate_gpu/`, `results/gpu_check_prebuilt/`);
+`cluster/README.md` says how to validate and use it under Slurm. The numbers to cite for the two-animal study are in
+`docs/official_rerun_results.md` (male brain from the official files); `docs/claim.md` holds the state of the claim.

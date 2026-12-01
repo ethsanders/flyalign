@@ -7,6 +7,11 @@
 > a neuron's inputs, and `Brain.malecns_prebuilt` cannot restore it. Whether any number below changes is untested;
 > `docs/analysis_plan_official_rerun.md` is the frozen plan for the rerun. Until it is done, treat these numbers as
 > provisional.
+>
+> **Outcome of the rerun, 2026-12-01.** Done: `docs/official_rerun_results.md`. On the male brain built from the
+> official files no spike count changed in any analysed stimulus, the calibration scalar is the same, and every
+> median and verdict below is unchanged. The numbers in this document are superseded by that one as the source to
+> cite; they happen to be identical.
 
 Plan: `docs/analysis_plan_crossanimal.md` (frozen in commit 948af73, before the pilot). Every number below is
 written by a script from `results/crossanimal/results.json` and `exploratory.json`; regenerate with
@@ -103,7 +108,8 @@ from paired activity on other channels. W-diff = correction computed from the tw
 - The two datasets differ by individual, sex, imaging method and reconstruction pipeline at once (see arXiv 2610.29205
   on reconstruction differences in the compass circuit). This study cannot say which of these the correction is fixing.
 - The male connectome used here was recovered from a third-party build of the official release, not from the
-  official files; `cluster/malecns_from_official.py` is the check, not yet run.
+  official files; `cluster/malecns_from_official.py` is the check, not yet run. (Since run: 763 connections differ;
+  the rerun from the official files is `docs/official_rerun_results.md`.)
 
 ## Exploratory (decided after seeing the results above)
 

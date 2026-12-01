@@ -4,6 +4,11 @@ Plan: `docs/analysis_plan_mismatch.md` (frozen before these simulations). The ma
 parameters; FlyWire, the stimuli, the input spike trains and the predictor are those of the main two-animal study.
 Numbers written by script from `results/crossanimal_mismatch_{A,B}/results.json`.
 
+> **2026-12-01.** These runs used the male brain recovered from a third-party build, which differs from the official
+> files in 763 connections. Both variants were rerun on the male brain built from the official files
+> (`docs/official_rerun_results.md`): no spike count changed in any analysed stimulus and every number and verdict
+> below is unchanged. That document supersedes this one as the source to cite.
+
 New channels, median pattern correlation with the target animal:
 
 | variant | source -> target | stimuli analysed | r0 | r3 ridge | W-diff | W-diff in the matched study | better / worse than r0 (p) | folds positive | channels better / worse (p) | ridge on known channels |

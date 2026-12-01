@@ -278,6 +278,8 @@ w('- Plan step 1 says the loader test should show that the official brain equals
 w('- `scripts/gpu_run.py` gained `--set` and `--w-mult` (the options `xa_run.py` already had) so that the mismatch variants could be run with the GPU runner. The plan allows either runner.')
 w('- `scripts/xa_analyze.py` and `scripts/xa_exploratory.py` were run unchanged; data paths, the male source and the results folder are passed through environment variables read in `scripts/xa_common.py`.')
 w('- Counts of ignited stimuli can differ between the two runners in what is stored for an ignited stimulus (the NumPy runner stops all trials of the stimulus, the GPU runner freezes the trial that ignited); such stimuli are excluded from the analysis by rule in both cases.')
+w('- The first analysis job (19025) ran five analyses in parallel in 48 GB, one of them was killed for lack of memory, and the stage was run again with 200 GB (job 19028). Nothing else differed between the two attempts.')
+w('- The section "Why none" is exploratory and was added after the result was seen.')
 w('- No other deviations.')
 Path('docs/official_rerun_results.md').write_text('\n'.join(L) + '\n', encoding='utf-8', newline='\n')
 print(f"R1 {held(R1)} (largest change {abs(r1_max['diff']):.4f}) | R2 {held(R2)} | coded rules reproduce documented verdicts: {rules_reproduce}")
