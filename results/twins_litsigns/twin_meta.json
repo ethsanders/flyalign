@@ -1,0 +1,4505 @@
+{
+ "skipped_ignition": [
+  "HRN_VP1d",
+  "HRN_VP1l",
+  "HRN_VP4",
+  "HRN_VP5",
+  "ORN_D",
+  "ORN_DA1",
+  "ORN_DA2",
+  "ORN_DA4m",
+  "ORN_DC1",
+  "ORN_DC2",
+  "ORN_DC3",
+  "ORN_DC4",
+  "ORN_DL1",
+  "ORN_DL2d",
+  "ORN_DL2v",
+  "ORN_DL3",
+  "ORN_DL4",
+  "ORN_DL5",
+  "ORN_DM1",
+  "ORN_DM2",
+  "ORN_DM3",
+  "ORN_DM4",
+  "ORN_DM5",
+  "ORN_DM6",
+  "ORN_DP1l",
+  "ORN_DP1m",
+  "ORN_V",
+  "ORN_VA1d",
+  "ORN_VA1v",
+  "ORN_VA2",
+  "ORN_VA3",
+  "ORN_VA4",
+  "ORN_VA5",
+  "ORN_VA6",
+  "ORN_VA7l",
+  "ORN_VC1",
+  "ORN_VC2",
+  "ORN_VC3",
+  "ORN_VC4",
+  "ORN_VC5",
+  "ORN_VL1",
+  "ORN_VL2a",
+  "ORN_VL2p",
+  "ORN_VM1",
+  "ORN_VM2",
+  "ORN_VM3",
+  "ORN_VM4",
+  "ORN_VM5d",
+  "ORN_VM5v",
+  "ORN_VM6l",
+  "ORN_VM6m",
+  "ORN_VM6v",
+  "ORN_VM7d",
+  "ORN_VM7v",
+  "TRN_VP1m"
+ ],
+ "rate_hz": 100.0,
+ "seconds": 1.0,
+ "trials": 4,
+ "seed": 0,
+ "min_per_side": 5,
+ "params": {
+  "dt": 0.0001,
+  "v_0": -0.052,
+  "v_rst": -0.052,
+  "v_th": -0.045,
+  "t_mbr": 0.02,
+  "tau": 0.005,
+  "t_rfc": 0.0022,
+  "t_dly": 0.0018,
+  "w_syn": 0.000275,
+  "f_poi": 250.0
+ },
+ "connectome": {
+  "path_comp": "Completeness_783.csv",
+  "path_con": "Connectivity_783.parquet",
+  "sha256_comp": "bbb847a4cc2caaa7a16349722d220c087317b946d148d4d592d94d250617a311",
+  "sha256_con": "efeb23fb99098e9c390f6869969b2a121a2ee92c833cfc45ecb2c1d8e1af0347",
+  "n_neurons": 138639,
+  "n_connections": 15091983,
+  "n_synapses": 54492922,
+  "sign_correction": "known_nt, Shiu rule",
+  "n_neurons_flipped": 2890
+ },
+ "env": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pandas": "3.0.5",
+  "pyarrow": "26.0.1",
+  "brian2": "2.11.0",
+  "flyalign": "0.1.0"
+ },
+ "wall_s": 309.4,
+ "n_tracked": [
+  1127,
+  750,
+  1787,
+  1063,
+  1884,
+  1818,
+  5243,
+  1786,
+  9091,
+  3298,
+  16395,
+  2285,
+  17183,
+  4493,
+  3085,
+  3105,
+  2449,
+  2640,
+  17545,
+  20306,
+  6934,
+  14215,
+  6498,
+  12186,
+  6892,
+  1141,
+  26133,
+  42837,
+  12228,
+  3430,
+  9888,
+  8571,
+  20342,
+  19044,
+  7153,
+  14689,
+  8185,
+  14036,
+  2342,
+  923,
+  80,
+  10247,
+  88,
+  1627,
+  443,
+  645,
+  64,
+  1192,
+  65,
+  60,
+  43,
+  2053,
+  376,
+  1886,
+  1349,
+  2253,
+  3028,
+  776,
+  600,
+  432,
+  647,
+  703,
+  478,
+  3497,
+  106,
+  122,
+  188,
+  31,
+  1267,
+  892,
+  8096,
+  10530,
+  3103,
+  1303,
+  1652,
+  725,
+  5724,
+  5220,
+  2482,
+  21389,
+  10573,
+  23960,
+  75,
+  2030,
+  4997,
+  7351,
+  599,
+  3464,
+  69,
+  67,
+  2069,
+  1083,
+  5301,
+  2515,
+  9647,
+  4310,
+  59,
+  3663,
+  5118,
+  5267,
+  1727,
+  891,
+  1776,
+  1015,
+  272,
+  1224,
+  34100,
+  40602,
+  6355,
+  7868
+ ],
+ "stimuli": [
+  {
+   "name": "LB1a",
+   "cell_class": "gustatory",
+   "n_left": 8,
+   "n_right": 8
+  },
+  {
+   "name": "LB1c",
+   "cell_class": "gustatory",
+   "n_left": 5,
+   "n_right": 6
+  },
+  {
+   "name": "LB1e",
+   "cell_class": "gustatory",
+   "n_left": 11,
+   "n_right": 12
+  },
+  {
+   "name": "LB3a",
+   "cell_class": "gustatory",
+   "n_left": 15,
+   "n_right": 15
+  },
+  {
+   "name": "LB3b",
+   "cell_class": "gustatory",
+   "n_left": 13,
+   "n_right": 12
+  },
+  {
+   "name": "LB3c",
+   "cell_class": "gustatory",
+   "n_left": 20,
+   "n_right": 12
+  },
+  {
+   "name": "LB3d",
+   "cell_class": "gustatory",
+   "n_left": 15,
+   "n_right": 14
+  },
+  {
+   "name": "claw_tpGRN",
+   "cell_class": "gustatory",
+   "n_left": 31,
+   "n_right": 29
+  },
+  {
+   "name": "dorsal_tpGRN",
+   "cell_class": "gustatory",
+   "n_left": 5,
+   "n_right": 6
+  },
+  {
+   "name": "BM_Ant",
+   "cell_class": "mechanosensory",
+   "n_left": 20,
+   "n_right": 21
+  },
+  {
+   "name": "BM_Fr",
+   "cell_class": "mechanosensory",
+   "n_left": 6,
+   "n_right": 7
+  },
+  {
+   "name": "BM_FrOr",
+   "cell_class": "mechanosensory",
+   "n_left": 6,
+   "n_right": 7
+  },
+  {
+   "name": "BM_Hau",
+   "cell_class": "mechanosensory",
+   "n_left": 5,
+   "n_right": 5
+  },
+  {
+   "name": "BM_InOm",
+   "cell_class": "mechanosensory",
+   "n_left": 555,
+   "n_right": 558
+  },
+  {
+   "name": "BM_MaPa",
+   "cell_class": "mechanosensory",
+   "n_left": 14,
+   "n_right": 10
+  },
+  {
+   "name": "BM_Taste",
+   "cell_class": "mechanosensory",
+   "n_left": 35,
+   "n_right": 37
+  },
+  {
+   "name": "BM_Vib",
+   "cell_class": "mechanosensory",
+   "n_left": 18,
+   "n_right": 19
+  },
+  {
+   "name": "BM_Vt_PoOc",
+   "cell_class": "mechanosensory",
+   "n_left": 5,
+   "n_right": 5
+  },
+  {
+   "name": "BM_vOcci_vPoOr",
+   "cell_class": "mechanosensory",
+   "n_left": 27,
+   "n_right": 25
+  },
+  {
+   "name": "JO-A1",
+   "cell_class": "mechanosensory",
+   "n_left": 11,
+   "n_right": 10
+  },
+  {
+   "name": "JO-A2",
+   "cell_class": "mechanosensory",
+   "n_left": 16,
+   "n_right": 17
+  },
+  {
+   "name": "JO-A5",
+   "cell_class": "mechanosensory",
+   "n_left": 17,
+   "n_right": 20
+  },
+  {
+   "name": "JO-B1_a",
+   "cell_class": "mechanosensory",
+   "n_left": 77,
+   "n_right": 28
+  },
+  {
+   "name": "JO-B1_b",
+   "cell_class": "mechanosensory",
+   "n_left": 14,
+   "n_right": 13
+  },
+  {
+   "name": "JO-B1_c",
+   "cell_class": "mechanosensory",
+   "n_left": 11,
+   "n_right": 11
+  },
+  {
+   "name": "JO-B2",
+   "cell_class": "mechanosensory",
+   "n_left": 18,
+   "n_right": 18
+  },
+  {
+   "name": "JO-B3",
+   "cell_class": "mechanosensory",
+   "n_left": 14,
+   "n_right": 15
+  },
+  {
+   "name": "JO-B4_a",
+   "cell_class": "mechanosensory",
+   "n_left": 7,
+   "n_right": 8
+  },
+  {
+   "name": "JO-B4_b",
+   "cell_class": "mechanosensory",
+   "n_left": 15,
+   "n_right": 10
+  },
+  {
+   "name": "JO-CA1",
+   "cell_class": "mechanosensory",
+   "n_left": 12,
+   "n_right": 8
+  },
+  {
+   "name": "JO-CL",
+   "cell_class": "mechanosensory",
+   "n_left": 14,
+   "n_right": 11
+  },
+  {
+   "name": "JO-CM",
+   "cell_class": "mechanosensory",
+   "n_left": 18,
+   "n_right": 17
+  },
+  {
+   "name": "JO-DA",
+   "cell_class": "mechanosensory",
+   "n_left": 17,
+   "n_right": 15
+  },
+  {
+   "name": "JO-DP",
+   "cell_class": "mechanosensory",
+   "n_left": 11,
+   "n_right": 10
+  },
+  {
+   "name": "JO-ED1",
+   "cell_class": "mechanosensory",
+   "n_left": 13,
+   "n_right": 14
+  },
+  {
+   "name": "JO-ED2_a",
+   "cell_class": "mechanosensory",
+   "n_left": 21,
+   "n_right": 24
+  },
+  {
+   "name": "JO-ED2_b",
+   "cell_class": "mechanosensory",
+   "n_left": 11,
+   "n_right": 10
+  },
+  {
+   "name": "JO-ED2_c",
+   "cell_class": "mechanosensory",
+   "n_left": 8,
+   "n_right": 9
+  },
+  {
+   "name": "JO-EV1",
+   "cell_class": "mechanosensory",
+   "n_left": 37,
+   "n_right": 33
+  },
+  {
+   "name": "JO-EV2",
+   "cell_class": "mechanosensory",
+   "n_left": 23,
+   "n_right": 17
+  },
+  {
+   "name": "JO-EV3",
+   "cell_class": "mechanosensory",
+   "n_left": 25,
+   "n_right": 21
+  },
+  {
+   "name": "JO-EV4",
+   "cell_class": "mechanosensory",
+   "n_left": 7,
+   "n_right": 7
+  },
+  {
+   "name": "JO-EV5",
+   "cell_class": "mechanosensory",
+   "n_left": 14,
+   "n_right": 15
+  },
+  {
+   "name": "JO-EV6",
+   "cell_class": "mechanosensory",
+   "n_left": 14,
+   "n_right": 14
+  },
+  {
+   "name": "JO-FD1",
+   "cell_class": "mechanosensory",
+   "n_left": 8,
+   "n_right": 7
+  },
+  {
+   "name": "JO-FD2",
+   "cell_class": "mechanosensory",
+   "n_left": 10,
+   "n_right": 7
+  },
+  {
+   "name": "JO-FV",
+   "cell_class": "mechanosensory",
+   "n_left": 86,
+   "n_right": 80
+  },
+  {
+   "name": "JO-mz",
+   "cell_class": "mechanosensory",
+   "n_left": 11,
+   "n_right": 10
+  },
+  {
+   "name": "JO-unclear",
+   "cell_class": "mechanosensory",
+   "n_left": 6,
+   "n_right": 22
+  },
+  {
+   "name": "TPMN1",
+   "cell_class": "mechanosensory",
+   "n_left": 33,
+   "n_right": 30
+  },
+  {
+   "name": "TPMN2",
+   "cell_class": "mechanosensory",
+   "n_left": 6,
+   "n_right": 6
+  },
+  {
+   "name": "aPhM1",
+   "cell_class": "mechanosensory",
+   "n_left": 13,
+   "n_right": 12
+  },
+  {
+   "name": "ORN_DA3",
+   "cell_class": "olfactory",
+   "n_left": 14,
+   "n_right": 16
+  },
+  {
+   "name": "ORN_DA4l",
+   "cell_class": "olfactory",
+   "n_left": 19,
+   "n_right": 18
+  },
+  {
+   "name": "ORN_VA7m",
+   "cell_class": "olfactory",
+   "n_left": 10,
+   "n_right": 12
+  }
+ ],
+ "instances": [
+  {
+   "stim": 0,
+   "name": "LB1a",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3847977643,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 0,
+   "name": "LB1a",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 2455521853,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 0,
+   "name": "LB1a",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 190126983,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 0,
+   "name": "LB1a",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 2085759761,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 0,
+   "name": "LB1a",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2154383861,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 0,
+   "name": "LB1a",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 4151212387,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 0,
+   "name": "LB1a",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1852254425,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 0,
+   "name": "LB1a",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 425728079,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 1,
+   "name": "LB1c",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2810084822,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 1,
+   "name": "LB1c",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 3497610560,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 1,
+   "name": "LB1c",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1232084218,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 1,
+   "name": "LB1c",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 1047997548,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 1,
+   "name": "LB1c",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2929680755,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 1,
+   "name": "LB1c",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 3650638309,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 1,
+   "name": "LB1c",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1083244639,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 1,
+   "name": "LB1c",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 932589769,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 2,
+   "name": "LB1e",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 1628533841,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 2,
+   "name": "LB1e",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 370558151,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 2,
+   "name": "LB1e",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 2401179005,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 2,
+   "name": "LB1e",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 4162332139,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 2,
+   "name": "LB1e",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3716487417,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 2,
+   "name": "LB1e",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 2860656751,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 2,
+   "name": "LB1e",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 864778709,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 2,
+   "name": "LB1e",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 1150044483,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 3,
+   "name": "LB3a",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3417133613,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 3,
+   "name": "LB3a",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 3165283003,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 3,
+   "name": "LB3a",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 631452417,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 3,
+   "name": "LB3a",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 1386480535,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 3,
+   "name": "LB3a",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2224855496,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 3,
+   "name": "LB3a",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 4087064926,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 3,
+   "name": "LB3a",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1788016868,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 3,
+   "name": "LB3a",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 496355442,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 4,
+   "name": "LB3b",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 1159878094,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 4,
+   "name": "LB3b",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 841311576,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 4,
+   "name": "LB3b",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 2871801058,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 4,
+   "name": "LB3b",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 3693806708,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 4,
+   "name": "LB3b",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3172050189,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 4,
+   "name": "LB3b",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 3390477723,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 4,
+   "name": "LB3b",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1394590753,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 4,
+   "name": "LB3b",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 605615287,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 5,
+   "name": "LB3c",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2307413328,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 5,
+   "name": "LB3c",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 4270810566,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 5,
+   "name": "LB3c",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1736848508,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 5,
+   "name": "LB3c",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 276890858,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 5,
+   "name": "LB3c",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2859118926,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 5,
+   "name": "LB3c",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 3714941400,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 5,
+   "name": "LB3c",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1147457634,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 5,
+   "name": "LB3c",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 862183668,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 6,
+   "name": "LB3d",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2202885193,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 6,
+   "name": "LB3d",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 4098518239,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 6,
+   "name": "LB3d",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1833123173,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 6,
+   "name": "LB3d",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 440667635,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 6,
+   "name": "LB3d",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3456883847,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 6,
+   "name": "LB3d",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 3104631825,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 6,
+   "name": "LB3d",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 537247147,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 6,
+   "name": "LB3d",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 1459785021,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 7,
+   "name": "claw_tpGRN",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 85944442,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 7,
+   "name": "claw_tpGRN",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 1914198252,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 7,
+   "name": "claw_tpGRN",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 3943762262,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 7,
+   "name": "claw_tpGRN",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 2618702272,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 7,
+   "name": "claw_tpGRN",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 1901981605,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 7,
+   "name": "claw_tpGRN",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 106618675,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 7,
+   "name": "claw_tpGRN",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 2673053321,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 7,
+   "name": "claw_tpGRN",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 3897867807,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 8,
+   "name": "dorsal_tpGRN",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 1410901845,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 8,
+   "name": "dorsal_tpGRN",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 589273027,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 8,
+   "name": "dorsal_tpGRN",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 3122054777,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 8,
+   "name": "dorsal_tpGRN",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 3440506607,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 8,
+   "name": "dorsal_tpGRN",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3671971123,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 8,
+   "name": "dorsal_tpGRN",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 2916804005,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 8,
+   "name": "dorsal_tpGRN",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 886289439,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 8,
+   "name": "dorsal_tpGRN",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 1138001033,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 9,
+   "name": "BM_Ant",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3072767770,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 9,
+   "name": "BM_Ant",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 3223422860,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 9,
+   "name": "BM_Ant",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1495848502,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 9,
+   "name": "BM_Ant",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 774891168,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 9,
+   "name": "BM_Ant",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 1012774690,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 9,
+   "name": "BM_Ant",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 1264224180,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 9,
+   "name": "BM_Ant",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 3528709646,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 9,
+   "name": "BM_Ant",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 2773804696,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 10,
+   "name": "BM_Fr",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 1551460619,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 10,
+   "name": "BM_Fr",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 729700765,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 10,
+   "name": "BM_Fr",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 2994145319,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 10,
+   "name": "BM_Fr",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 3312466097,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 10,
+   "name": "BM_Fr",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 1443285006,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 10,
+   "name": "BM_Fr",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 553777304,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 10,
+   "name": "BM_Fr",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 3087575330,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 10,
+   "name": "BM_Fr",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 3473906100,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 11,
+   "name": "BM_FrOr",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 200753479,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 11,
+   "name": "BM_FrOr",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 2096132561,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 11,
+   "name": "BM_FrOr",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 3858309227,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 11,
+   "name": "BM_FrOr",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 2466124029,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 11,
+   "name": "BM_FrOr",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 691751837,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 11,
+   "name": "BM_FrOr",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 1581021963,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 11,
+   "name": "BM_FrOr",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 3342150321,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 11,
+   "name": "BM_FrOr",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 2956073511,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 12,
+   "name": "BM_Hau",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 1478513567,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 12,
+   "name": "BM_Hau",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 791110409,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 12,
+   "name": "BM_Hau",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 3056480947,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 12,
+   "name": "BM_Hau",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 3240690213,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 12,
+   "name": "BM_Hau",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2707474025,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 12,
+   "name": "BM_Hau",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 3597137663,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 12,
+   "name": "BM_Hau",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1332651845,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 12,
+   "name": "BM_Hau",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 946444243,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 13,
+   "name": "BM_InOm",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 456544,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 13,
+   "name": "BM_InOm",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 1996605430,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 13,
+   "name": "BM_InOm",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 3993540172,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 13,
+   "name": "BM_InOm",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 2567939802,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 13,
+   "name": "BM_InOm",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2352615232,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 13,
+   "name": "BM_InOm",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 4215095254,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 13,
+   "name": "BM_InOm",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1647603308,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 13,
+   "name": "BM_InOm",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 355688186,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 14,
+   "name": "BM_MaPa",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 1694648192,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 14,
+   "name": "BM_MaPa",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 302348054,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 14,
+   "name": "BM_MaPa",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 2332829356,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 14,
+   "name": "BM_MaPa",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 4228585018,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 14,
+   "name": "BM_MaPa",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 743827848,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 14,
+   "name": "BM_MaPa",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 1532156190,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 14,
+   "name": "BM_MaPa",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 3260778660,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 14,
+   "name": "BM_MaPa",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 3042752562,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 15,
+   "name": "BM_Taste",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 113272245,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 15,
+   "name": "BM_Taste",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 1908888867,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 15,
+   "name": "BM_Taste",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 3905815705,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 15,
+   "name": "BM_Taste",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 2680763407,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 15,
+   "name": "BM_Taste",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2055597961,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 15,
+   "name": "BM_Taste",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 226680607,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 15,
+   "name": "BM_Taste",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 2492173989,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 15,
+   "name": "BM_Taste",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 3817651763,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 16,
+   "name": "BM_Vib",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2900457710,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 16,
+   "name": "BM_Vib",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 3689302136,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 16,
+   "name": "BM_Vib",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1122965954,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 16,
+   "name": "BM_Vib",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 904407380,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 16,
+   "name": "BM_Vib",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2257995496,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 16,
+   "name": "BM_Vib",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 4052842110,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 16,
+   "name": "BM_Vib",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1754802116,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 16,
+   "name": "BM_Vib",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 530519890,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 17,
+   "name": "BM_Vt_PoOc",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3154955991,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 17,
+   "name": "BM_Vt_PoOc",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 3406560833,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 17,
+   "name": "BM_Vt_PoOc",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1375907835,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 17,
+   "name": "BM_Vt_PoOc",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 621125485,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 17,
+   "name": "BM_Vt_PoOc",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3649250134,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 17,
+   "name": "BM_Vt_PoOc",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 2927891392,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 17,
+   "name": "BM_Vt_PoOc",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 932004474,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 17,
+   "name": "BM_Vt_PoOc",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 1082815212,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 18,
+   "name": "BM_vOcci_vPoOr",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 1300728782,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 18,
+   "name": "BM_vOcci_vPoOr",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 981515096,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 18,
+   "name": "BM_vOcci_vPoOr",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 2743724770,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 18,
+   "name": "BM_vOcci_vPoOr",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 3566131828,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 18,
+   "name": "BM_vOcci_vPoOr",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3172532435,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 18,
+   "name": "BM_vOcci_vPoOr",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 3390976069,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 18,
+   "name": "BM_vOcci_vPoOr",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1394041343,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 18,
+   "name": "BM_vOcci_vPoOr",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 605049193,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 19,
+   "name": "JO-A1",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 869686102,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 19,
+   "name": "JO-A1",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 1154575296,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 19,
+   "name": "JO-A1",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 3721935482,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 19,
+   "name": "JO-A1",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 2866744044,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 19,
+   "name": "JO-A1",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 1135823477,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 19,
+   "name": "JO-A1",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 884243171,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 19,
+   "name": "JO-A1",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 2914855769,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 19,
+   "name": "JO-A1",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 3669629903,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 20,
+   "name": "JO-A2",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3176750261,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 20,
+   "name": "JO-A2",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 3395185699,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 20,
+   "name": "JO-A2",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1398226329,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 20,
+   "name": "JO-A2",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 609225999,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 20,
+   "name": "JO-A2",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2050913968,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 20,
+   "name": "JO-A2",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 221857318,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 20,
+   "name": "JO-A2",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 2486179740,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 20,
+   "name": "JO-A2",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 3812042506,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 21,
+   "name": "JO-A5",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3080476076,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 21,
+   "name": "JO-A5",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 3231409466,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 21,
+   "name": "JO-A5",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1502753920,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 21,
+   "name": "JO-A5",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 781517846,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 21,
+   "name": "JO-A5",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 509549433,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 21,
+   "name": "JO-A5",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 1767386095,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 21,
+   "name": "JO-A5",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 4031871573,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 21,
+   "name": "JO-A5",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 2270579395,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 22,
+   "name": "JO-B1_a",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 186863305,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 22,
+   "name": "JO-B1_a",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 2082766431,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 22,
+   "name": "JO-B1_a",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 3844943845,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 22,
+   "name": "JO-B1_a",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 2452234099,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 22,
+   "name": "JO-B1_a",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 591081909,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 22,
+   "name": "JO-B1_a",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 1413218595,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 22,
+   "name": "JO-B1_a",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 3442823321,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 22,
+   "name": "JO-B1_a",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 3123863567,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 23,
+   "name": "JO-B1_b",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2242660650,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 23,
+   "name": "JO-B1_b",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 4071324092,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 23,
+   "name": "JO-B1_b",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1805789190,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 23,
+   "name": "JO-B1_b",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 480581776,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 23,
+   "name": "JO-B1_b",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 448138608,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 23,
+   "name": "JO-B1_b",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 1840332262,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 23,
+   "name": "JO-B1_b",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 4105727068,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 23,
+   "name": "JO-B1_b",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 2210356426,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 24,
+   "name": "JO-B1_c",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 1225148852,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 24,
+   "name": "JO-B1_c",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 1040283938,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 24,
+   "name": "JO-B1_c",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 2802329752,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 24,
+   "name": "JO-B1_c",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 3490650126,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 24,
+   "name": "JO-B1_c",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 231545139,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 24,
+   "name": "JO-B1_c",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 2060069285,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 24,
+   "name": "JO-B1_c",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 3821238303,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 24,
+   "name": "JO-B1_c",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 2495891593,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 25,
+   "name": "JO-B2",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2228510832,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 25,
+   "name": "JO-B2",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 4090712294,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 25,
+   "name": "JO-B2",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1792672092,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 25,
+   "name": "JO-B2",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 501035466,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 25,
+   "name": "JO-B2",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2433338803,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 25,
+   "name": "JO-B2",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 3859741989,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 25,
+   "name": "JO-B2",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 2131209375,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 25,
+   "name": "JO-B2",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 134257673,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 26,
+   "name": "JO-B3",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 1216241902,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 26,
+   "name": "JO-B3",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 1064915064,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 26,
+   "name": "JO-B3",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 2792358338,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 26,
+   "name": "JO-B3",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 3514249556,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 26,
+   "name": "JO-B3",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2255673840,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 26,
+   "name": "JO-B3",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 4051036518,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 26,
+   "name": "JO-B3",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1753004252,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 26,
+   "name": "JO-B3",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 528189514,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 27,
+   "name": "JO-B4_a",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3976889741,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 27,
+   "name": "JO-B4_a",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 2584589595,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 27,
+   "name": "JO-B4_a",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 50652321,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 27,
+   "name": "JO-B4_a",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 1946407991,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 27,
+   "name": "JO-B4_a",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 1382850039,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 27,
+   "name": "JO-B4_a",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 627813729,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 27,
+   "name": "JO-B4_a",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 3160603867,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 27,
+   "name": "JO-B4_a",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 3412446285,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 28,
+   "name": "JO-B4_b",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 1669694062,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 28,
+   "name": "JO-B4_b",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 344109816,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 28,
+   "name": "JO-B4_b",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 2374755138,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 28,
+   "name": "JO-B4_b",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 4203533268,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 28,
+   "name": "JO-B4_b",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 1809948978,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 28,
+   "name": "JO-B4_b",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 484872612,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 28,
+   "name": "JO-B4_b",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 2247082014,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 28,
+   "name": "JO-B4_b",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 4075352200,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 29,
+   "name": "JO-CA1",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2677030940,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 29,
+   "name": "JO-CA1",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 3902238858,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 29,
+   "name": "JO-CA1",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1906188592,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 29,
+   "name": "JO-CA1",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 110694822,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 29,
+   "name": "JO-CA1",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3575031008,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 29,
+   "name": "JO-CA1",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 2719061110,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 29,
+   "name": "JO-CA1",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 991479244,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 29,
+   "name": "JO-CA1",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 1277162842,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 30,
+   "name": "JO-CL",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 712374161,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 30,
+   "name": "JO-CL",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 1567803143,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 30,
+   "name": "JO-CL",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 3296433853,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 30,
+   "name": "JO-CL",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 3011290667,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 30,
+   "name": "JO-CL",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 1185595082,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 30,
+   "name": "JO-CL",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 833457756,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 30,
+   "name": "JO-CL",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 2829377510,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 30,
+   "name": "JO-CL",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 3752062832,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 31,
+   "name": "JO-CM",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3873437455,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 31,
+   "name": "JO-CM",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 2446903193,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 31,
+   "name": "JO-CM",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 147953187,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 31,
+   "name": "JO-CM",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 2144773813,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 31,
+   "name": "JO-CM",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 1372695177,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 31,
+   "name": "JO-CM",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 651598367,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 31,
+   "name": "JO-CM",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 3219114917,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 31,
+   "name": "JO-CM",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 3369663283,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 32,
+   "name": "JO-DA",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3574697865,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 32,
+   "name": "JO-DA",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 2719399711,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 32,
+   "name": "JO-DA",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 991948453,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 32,
+   "name": "JO-DA",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 1276698163,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 32,
+   "name": "JO-DA",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 1429816036,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 32,
+   "name": "JO-DA",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 574517874,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 32,
+   "name": "JO-DA",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 3140953032,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 32,
+   "name": "JO-DA",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 3425702750,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 33,
+   "name": "JO-DP",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 1694547516,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 33,
+   "name": "JO-DP",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 302485162,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 33,
+   "name": "JO-DP",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 2333007632,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 33,
+   "name": "JO-DP",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 4228509574,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 33,
+   "name": "JO-DP",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 4001502422,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 33,
+   "name": "JO-DP",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 2575639616,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 33,
+   "name": "JO-DP",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 9205242,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 33,
+   "name": "JO-DP",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 2005615980,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 34,
+   "name": "JO-ED1",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3625547028,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 34,
+   "name": "JO-ED1",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 2937996674,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 34,
+   "name": "JO-ED1",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 907482168,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 34,
+   "name": "JO-ED1",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 1091577006,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 34,
+   "name": "JO-ED1",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3683296743,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 34,
+   "name": "JO-ED1",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 2894959985,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 34,
+   "name": "JO-ED1",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 897893579,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 34,
+   "name": "JO-ED1",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 1115944029,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 35,
+   "name": "JO-ED2_a",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 1735350348,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 35,
+   "name": "JO-ED2_a",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 275278042,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 35,
+   "name": "JO-ED2_a",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 2304850272,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 35,
+   "name": "JO-ED2_a",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 4268100086,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 35,
+   "name": "JO-ED2_a",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3196389900,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 35,
+   "name": "JO-ED2_a",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 3380755098,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 35,
+   "name": "JO-ED2_a",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1351314208,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 35,
+   "name": "JO-ED2_a",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 663509942,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 36,
+   "name": "JO-ED2_b",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3923795887,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 36,
+   "name": "JO-ED2_b",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 2665967417,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 36,
+   "name": "JO-ED2_b",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 133054083,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 36,
+   "name": "JO-ED2_b",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 1894321685,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 36,
+   "name": "JO-ED2_b",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2265462473,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 36,
+   "name": "JO-ED2_b",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 4027516511,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 36,
+   "name": "JO-ED2_b",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1762023397,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 36,
+   "name": "JO-ED2_b",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 503408499,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 37,
+   "name": "JO-ED2_c",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 625631025,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 37,
+   "name": "JO-ED2_c",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 1380806567,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 37,
+   "name": "JO-ED2_c",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 3410247197,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 37,
+   "name": "JO-ED2_c",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 3158511243,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 37,
+   "name": "JO-ED2_c",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2423464586,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 37,
+   "name": "JO-ED2_c",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 3883143708,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 37,
+   "name": "JO-ED2_c",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 2122138534,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 37,
+   "name": "JO-ED2_c",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 159019824,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 38,
+   "name": "JO-EV1",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 1513037795,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 38,
+   "name": "JO-EV1",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 757608309,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 38,
+   "name": "JO-EV1",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 3022094031,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 38,
+   "name": "JO-EV1",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 3274067545,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 38,
+   "name": "JO-EV1",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 4174509106,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 38,
+   "name": "JO-EV1",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 2413216932,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 38,
+   "name": "JO-EV1",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 383751454,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 38,
+   "name": "JO-EV1",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 1641588104,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 39,
+   "name": "JO-EV2",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3567261696,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 39,
+   "name": "JO-EV2",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 2745641110,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 39,
+   "name": "JO-EV2",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 984512812,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 39,
+   "name": "JO-EV2",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 1302940090,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 39,
+   "name": "JO-EV2",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3244083447,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 39,
+   "name": "JO-EV2",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 3059480673,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 39,
+   "name": "JO-EV2",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 793946587,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 39,
+   "name": "JO-EV2",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 1482004813,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 40,
+   "name": "JO-EV3",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 403314846,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 40,
+   "name": "JO-EV3",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 1863133192,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 40,
+   "name": "JO-EV3",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 4127488434,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 40,
+   "name": "JO-EV3",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 2164476196,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 40,
+   "name": "JO-EV3",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3592936628,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 40,
+   "name": "JO-EV3",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 2703289378,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 40,
+   "name": "JO-EV3",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 942259608,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 40,
+   "name": "JO-EV3",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 1328450830,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 41,
+   "name": "JO-EV4",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 315560327,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 41,
+   "name": "JO-EV4",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 1707614481,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 41,
+   "name": "JO-EV4",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 4240535723,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 41,
+   "name": "JO-EV4",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 2345025597,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 41,
+   "name": "JO-EV4",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2990977405,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 41,
+   "name": "JO-EV4",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 3309404651,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 41,
+   "name": "JO-EV4",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1548275793,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 41,
+   "name": "JO-EV4",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 726655175,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 42,
+   "name": "JO-EV5",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3731165465,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 42,
+   "name": "JO-EV5",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 2841780623,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 42,
+   "name": "JO-EV5",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 812347445,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 42,
+   "name": "JO-EV5",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 1198276771,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 42,
+   "name": "JO-EV5",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2772280638,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 42,
+   "name": "JO-EV5",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 3527054760,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 42,
+   "name": "JO-EV5",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1261683730,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 42,
+   "name": "JO-EV5",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 1010103428,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 43,
+   "name": "JO-EV6",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 1357518586,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 43,
+   "name": "JO-EV6",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 669853292,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 43,
+   "name": "JO-EV6",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 3202643926,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 43,
+   "name": "JO-EV6",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 3387115328,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 43,
+   "name": "JO-EV6",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2628819451,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 43,
+   "name": "JO-EV6",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 3954682221,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 43,
+   "name": "JO-EV6",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1925118167,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 43,
+   "name": "JO-EV6",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 96061505,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 44,
+   "name": "JO-FD1",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 858705431,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 44,
+   "name": "JO-FD1",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 1143602817,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 44,
+   "name": "JO-FD1",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 3709906747,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 44,
+   "name": "JO-FD1",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 2854723501,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 44,
+   "name": "JO-FD1",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 1114162150,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 44,
+   "name": "JO-FD1",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 896529264,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 44,
+   "name": "JO-FD1",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 2892407498,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 44,
+   "name": "JO-FD1",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 3680604764,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 45,
+   "name": "JO-FD2",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3181496820,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 45,
+   "name": "JO-FD2",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 3399940450,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 45,
+   "name": "JO-FD2",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1404020952,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 45,
+   "name": "JO-FD2",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 615028814,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 45,
+   "name": "JO-FD2",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2078670627,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 45,
+   "name": "JO-FD2",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 216190901,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 45,
+   "name": "JO-FD2",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 2515246607,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 45,
+   "name": "JO-FD2",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 3807162009,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 46,
+   "name": "JO-FV",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2375655229,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 46,
+   "name": "JO-FV",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 4204703659,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 46,
+   "name": "JO-FV",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1670905361,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 46,
+   "name": "JO-FV",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 345034375,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 46,
+   "name": "JO-FV",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2574105953,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 46,
+   "name": "JO-FV",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 3999960567,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 46,
+   "name": "JO-FV",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 2003033165,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 46,
+   "name": "JO-FV",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 6614235,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 47,
+   "name": "JO-mz",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 602207322,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 47,
+   "name": "JO-mz",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 1424213196,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 47,
+   "name": "JO-mz",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 3454702966,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 47,
+   "name": "JO-mz",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 3136136672,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 47,
+   "name": "JO-mz",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 1242903793,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 47,
+   "name": "JO-mz",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 1024590951,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 47,
+   "name": "JO-mz",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 2753254877,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 47,
+   "name": "JO-mz",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 3541853515,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 48,
+   "name": "JO-unclear",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2456291579,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 48,
+   "name": "JO-unclear",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 3849271405,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 48,
+   "name": "JO-unclear",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 2087086551,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 48,
+   "name": "JO-unclear",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 190929217,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 48,
+   "name": "JO-unclear",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3950324595,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 48,
+   "name": "JO-unclear",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 2624723941,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 48,
+   "name": "JO-unclear",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 91966047,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 48,
+   "name": "JO-unclear",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 1920760521,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 49,
+   "name": "TPMN1",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3853491736,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 49,
+   "name": "TPMN1",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 2460528270,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 49,
+   "name": "TPMN1",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 195166004,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 49,
+   "name": "TPMN1",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 2091306914,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 49,
+   "name": "TPMN1",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3523305255,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 49,
+   "name": "TPMN1",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 2768662449,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 49,
+   "name": "TPMN1",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1007631883,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 49,
+   "name": "TPMN1",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 1258819229,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 50,
+   "name": "TPMN2",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 1797298683,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 50,
+   "name": "TPMN2",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 472361325,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 50,
+   "name": "TPMN2",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 2234448087,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 50,
+   "name": "TPMN2",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 4062824513,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 50,
+   "name": "TPMN2",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3951846370,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 50,
+   "name": "TPMN2",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 2626376564,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 50,
+   "name": "TPMN2",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 92406478,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 50,
+   "name": "TPMN2",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 1921331800,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 51,
+   "name": "aPhM1",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 4191955805,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 51,
+   "name": "aPhM1",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 2396724171,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 51,
+   "name": "aPhM1",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 399657585,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 51,
+   "name": "aPhM1",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 1624603367,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 51,
+   "name": "aPhM1",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3568015757,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 51,
+   "name": "aPhM1",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 2746001691,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 51,
+   "name": "aPhM1",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 983955617,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 51,
+   "name": "aPhM1",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 1302513719,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 52,
+   "name": "ORN_DA3",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 627372720,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 52,
+   "name": "ORN_DA3",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 1382269478,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 52,
+   "name": "ORN_DA3",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 3412759452,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 52,
+   "name": "ORN_DA3",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 3161301770,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 52,
+   "name": "ORN_DA3",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 181190545,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 52,
+   "name": "ORN_DA3",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 2110492423,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 52,
+   "name": "ORN_DA3",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 3837976253,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 52,
+   "name": "ORN_DA3",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 2479222315,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 53,
+   "name": "ORN_DA4l",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2298162638,
+   "ignited_at_step": 7700
+  },
+  {
+   "stim": 53,
+   "name": "ORN_DA4l",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 4294712664,
+   "ignited_at_step": 7700
+  },
+  {
+   "stim": 53,
+   "name": "ORN_DA4l",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1727352034,
+   "ignited_at_step": 7700
+  },
+  {
+   "stim": 53,
+   "name": "ORN_DA4l",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 301104244,
+   "ignited_at_step": 7700
+  },
+  {
+   "stim": 53,
+   "name": "ORN_DA4l",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 3185343605,
+   "ignited_at_step": 4400
+  },
+  {
+   "stim": 53,
+   "name": "ORN_DA4l",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 3403369699,
+   "ignited_at_step": 4400
+  },
+  {
+   "stim": 53,
+   "name": "ORN_DA4l",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1406279001,
+   "ignited_at_step": 4400
+  },
+  {
+   "stim": 53,
+   "name": "ORN_DA4l",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 617950671,
+   "ignited_at_step": 4400
+  },
+  {
+   "stim": 54,
+   "name": "ORN_VA7m",
+   "side": "left",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2336648351,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 54,
+   "name": "ORN_VA7m",
+   "side": "left",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 4232141833,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 54,
+   "name": "ORN_VA7m",
+   "side": "left",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1699220915,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 54,
+   "name": "ORN_VA7m",
+   "side": "left",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 307182885,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 54,
+   "name": "ORN_VA7m",
+   "side": "right",
+   "trial": 0,
+   "rate_hz": 100.0,
+   "key": 2712903766,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 54,
+   "name": "ORN_VA7m",
+   "side": "right",
+   "trial": 1,
+   "rate_hz": 100.0,
+   "key": 3602157760,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 54,
+   "name": "ORN_VA7m",
+   "side": "right",
+   "trial": 2,
+   "rate_hz": 100.0,
+   "key": 1337835898,
+   "ignited_at_step": null
+  },
+  {
+   "stim": 54,
+   "name": "ORN_VA7m",
+   "side": "right",
+   "trial": 3,
+   "rate_hz": 100.0,
+   "key": 951775724,
+   "ignited_at_step": null
+  }
+ ]
+}

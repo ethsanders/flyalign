@@ -65,6 +65,17 @@ class Connectome:
             c.data[c.indptr[i]:c.indptr[i + 1]] = 0
         return Connectome(self.ids, c, {**self.provenance, "silenced": [int(i) for i in np.atleast_1d(neuron_idx)]})
 
+    def with_signs(self, sign, note: str) -> "Connectome":
+        """Copy in which every outgoing connection of neuron i takes sign[i] (+1 / -1); 0 keeps the sign on file."""
+        sign = np.asarray(sign); c = self.counts.copy()
+        per_edge = np.repeat(sign, np.diff(c.indptr))
+        c.data = np.where(per_edge != 0, np.abs(c.data) * per_edge, c.data).astype(c.data.dtype)
+        file_sign = np.zeros(self.n, dtype=np.int8)
+        nz = np.diff(self.counts.indptr) > 0
+        file_sign[nz] = np.sign(self.counts.data[self.counts.indptr[:-1][nz]])
+        flipped = np.flatnonzero((sign != 0) & nz & (sign != file_sign))
+        return Connectome(self.ids, c, {**self.provenance, "sign_correction": note, "n_neurons_flipped": int(len(flipped))})
+
     def individual(self, seed: int, p_drop: float = 0.0, sigma_w: float = 0.0, w_syn: float = 0.275e-3,
                    dtype=np.float64) -> sp.csr_matrix:
         """Weights for one synthetic 'individual'.

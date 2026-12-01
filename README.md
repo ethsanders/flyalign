@@ -63,6 +63,11 @@ python scripts/twin_pilot.py               # 0.2 s pilot of 110 bilateral stimul
 python scripts/twin_run.py --pilot results/twins/pilot.json --trials 4          # -> twin_counts.npz, twin_meta.json
 python scripts/twin_analyze.py             # -> results/twins/twin_results.json
 python scripts/ignition_sweep.py           # olfactory drive-rate sweep          -> results/twins/ignition_sweep.json
+python scripts/sign_probe.py               # transmitter-sign variants vs ignition -> results/twins/sign_probe.json
+# correction ladder (plan frozen in docs/analysis_plan.md; results in docs/ladder_results.md)
+python scripts/mixture_run.py --side left & python scripts/mixture_run.py --side right; wait
+python scripts/mixture_analyze.py          # -> results/mixtures/ladder_results.json
+python scripts/mixture_exploratory.py      # exploratory stimulus-lookup baseline
 ```
 
 ## Layout

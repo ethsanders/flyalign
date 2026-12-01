@@ -77,15 +77,17 @@ class Stimulus:
 class MultiStimulus:
     """A different stimulus in every instance of one batched run.
 
-    instances : list of dicts {'targets': index array, 'rate_hz': float, 'key': hashable/int}
+    instances : list of dicts {'targets': index array, 'rate_hz': float or array per target, 'key': int}
     Instance b receives independent Bernoulli(rate*dt) input events on its own targets.  Its raster
     depends only on (seed, key), so the same (stimulus, trial) gives the same input whatever else is
     in the batch.
     """
 
     def __init__(self, instances, n_steps: int, dt: float = 1e-4, seed: int = 0, chunk: int = 2000):
-        self.inst = [dict(targets=np.asarray(i['targets'], dtype=np.int64), rate_hz=float(i['rate_hz']), key=int(i['key']))
-                     for i in instances]
+        # rate_hz may be one number per instance or one number per target neuron
+        self.inst = [dict(targets=np.asarray(i['targets'], dtype=np.int64),
+                          rate_hz=np.broadcast_to(np.asarray(i['rate_hz'], dtype=float), (len(i['targets']),)).copy(),
+                          key=int(i['key'])) for i in instances]
         self.B, self.n_steps, self.dt, self.seed, self.chunk = len(self.inst), n_steps, dt, seed, chunk
 
     @property
@@ -100,10 +102,10 @@ class MultiStimulus:
             hi = min(lo + self.chunk, self.n_steps)
             steps, bs, ns = [], [], []
             for b, i in enumerate(self.inst):
-                if i['rate_hz'] <= 0 or len(i['targets']) == 0:
+                if len(i['targets']) == 0 or not (i['rate_hz'] > 0).any():
                     continue
                 rng = np.random.default_rng(np.random.SeedSequence([0x4D57, int(self.seed), i['key'], ci]))
-                s, j = np.nonzero(rng.random((hi - lo, len(i['targets']))) < i['rate_hz'] * self.dt)
+                s, j = np.nonzero(rng.random((hi - lo, len(i['targets']))) < i['rate_hz'][None, :] * self.dt)
                 steps.append(s); bs.append(np.full(len(s), b, dtype=np.int64)); ns.append(i['targets'][j])
             if steps:
                 steps = np.concatenate(steps); bs = np.concatenate(bs); ns = np.concatenate(ns)

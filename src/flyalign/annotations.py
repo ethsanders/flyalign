@@ -14,7 +14,7 @@ class Annotations:
     @classmethod
     def load(cls, path_tsv, connectome) -> "Annotations":
         a = pd.read_csv(path_tsv, sep="\t", low_memory=False,
-                        usecols=["root_id", "flow", "super_class", "cell_class", "cell_sub_class", "cell_type", "side", "top_nt"])
+                        usecols=["root_id", "flow", "super_class", "cell_class", "cell_sub_class", "cell_type", "side", "top_nt", "top_nt_conf", "known_nt", "known_nt_source"])
         a = a.drop_duplicates("root_id").set_index("root_id")
         t = a.reindex(connectome.ids)
         cov = float(t["side"].notna().mean())
@@ -53,4 +53,21 @@ class Annotations:
             l = g.index.values[side[g.index.values] == 0]; r = g.index.values[side[g.index.values] == 1]
             if len(l) >= min_per_side and len(r) >= min_per_side:
                 out.append(dict(name=str(ct), cell_class=str(cc), left=l, right=r))
+        return out
+
+    def literature_sign(self) -> np.ndarray:
+        """Sign implied by literature transmitter labels (`known_nt`), using the Shiu et al. rule
+        (GABA and glutamate inhibitory, acetylcholine excitatory).  +1 / -1, or 0 where the label is
+        missing, lists both an excitatory and an inhibitory fast transmitter, or names none of the three.
+        '-negative' entries, peptides, nitric oxide, histamine and monoamines are ignored."""
+        out = np.zeros(len(self.table), dtype=np.int8)
+        for i, v in enumerate(self.table["known_nt"].values):
+            if not isinstance(v, str):
+                continue
+            tok = {t.strip().lower() for t in v.replace(";", ",").split(",")}
+            fast = tok & {"acetylcholine", "gaba", "glutamate"}
+            if fast and fast <= {"gaba", "glutamate"}:
+                out[i] = -1
+            elif fast == {"acetylcholine"}:
+                out[i] = 1
         return out

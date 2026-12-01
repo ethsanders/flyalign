@@ -22,6 +22,7 @@ ap.add_argument('--guard', type=int, default=2000, help='spikes per 10 ms in one
 ap.add_argument('--min-per-side', type=int, default=5)
 ap.add_argument('--seed', type=int, default=0)
 ap.add_argument('--limit', type=int, default=0)
+ap.add_argument('--signs', default='file', choices=['file', 'il3LN6', 'literature'], help='transmitter-sign variant of the connectome')
 ap.add_argument('--pilot', default=None, help='pilot.json; stimuli that ignite brain-wide activity on either side are skipped')
 ap.add_argument('--ignition-threshold', type=int, default=2000, help='active neurons in the pilot above which a stimulus counts as ignited')
 a = ap.parse_args()
@@ -29,6 +30,10 @@ out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
 p = LIFParams(); T = int(round(a.seconds / p.dt))
 con = Connectome.from_shiu_files(f'{a.data}/Completeness_783.csv', f'{a.data}/Connectivity_783.parquet')
 ann = Annotations.load(a.annot, con)
+if a.signs == 'il3LN6':
+    sg = np.zeros(con.n, dtype=np.int8); sg[(ann.table['cell_type'] == 'il3LN6').values] = -1; con = con.with_signs(sg, 'il3LN6 -> inhibitory')
+elif a.signs == 'literature':
+    con = con.with_signs(ann.literature_sign(), 'known_nt, Shiu rule')
 lib = ann.sensory_library(a.min_per_side)
 if a.limit: lib = lib[:a.limit]
 skipped = []

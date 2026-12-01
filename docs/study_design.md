@@ -38,8 +38,15 @@ Ignition (`twin_pilot.py`, `ignition_sweep.py`): 58 of 110 stimuli (50 of 53 olf
 thermosensory, one gustatory) trigger one stereotyped brain-wide state within 1 s at 100 Hz: about 8,000
 active neurons including about 3,300 of 5,177 Kenyon cells. Two different triggers give active sets with
 Jaccard 0.96. It is all-or-none (thresholds as low as 5-10 Hz for some glomeruli) and six stimuli ignite on
-one side only. Removing all synapses onto sensory neurons does not prevent it. Whether this has been
-reported before was not checked.
+one side only. Removing all synapses onto sensory neurons does not prevent it. It was reported before us
+(philshiu/Drosophila_brain_model issue #11; see `docs/ladder_results.md` for the sign-correction tests).
+
+## Correction ladder (done; see `docs/ladder_results.md`)
+
+On held-out mixtures a linear map brings one hemisphere's response to 96-98% of the noise ceiling for
+mixtures of channels seen in training, and gives little (0.75 to 0.84) or negative (0.77 to 0.70) benefit
+for channels never seen. A stimulus-only lookup scores 0.96 on known channels, so the known-channel result
+is not evidence of a general translation.
 
 ## Planned design
 
