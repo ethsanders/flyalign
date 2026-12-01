@@ -19,11 +19,14 @@ ap.add_argument('--trials', type=int, default=2)
 ap.add_argument('--guard', type=int, default=2000)
 ap.add_argument('--lib-seed', type=int, default=20261201)
 ap.add_argument('--limit', type=int, default=0)
+ap.add_argument('--signs', default='file', choices=['file', 'literature'], help='transmitter-sign variant of the connectome')
 a = ap.parse_args()
 out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
 p = LIFParams(); T = int(round(a.seconds / p.dt))
 con = Connectome.from_shiu_files(f'{a.data}/Completeness_783.csv', f'{a.data}/Connectivity_783.parquet')
 ann = Annotations.load(a.annot, con)
+if a.signs == 'literature':
+    con = con.with_signs(ann.literature_sign(), 'known_nt, Shiu rule')
 lib = {s['name']: s for s in ann.sensory_library(5)}
 
 # ---- the library is a pure function of the seed and of the single-channel twin run ----------------
@@ -72,6 +75,6 @@ for mi, m in enumerate(mixtures):
         print(f"{mi + 1}/{len(mixtures)} {m['id']} {a.side}: {time.time() - t0:.0f} s, tracked {sim.n_tracked}, spikes {int(c.data.sum())}" + (f', IGNITED at step {ignited}' if ignited else ''), flush=True)
 M = sp.csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(len(inst), con.n), dtype=np.int32)
 sp.save_npz(out / f'counts_{a.side}.npz', M)
-json.dump(dict(side=a.side, seconds=a.seconds, trials=a.trials, guard=a.guard, params=p.to_dict(), connectome=con.provenance,
+json.dump(dict(signs=a.signs, side=a.side, seconds=a.seconds, trials=a.trials, guard=a.guard, params=p.to_dict(), connectome=con.provenance,
                env=environment(), wall_s=round(time.time() - t0, 1), instances=inst), open(out / f'meta_{a.side}.json', 'w'), indent=1)
 print('done', round(time.time() - t0, 1), 's')

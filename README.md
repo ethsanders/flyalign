@@ -11,7 +11,7 @@ step for step, when given the same input**, and adds what the reference does not
 in one run, time-varying shared stimuli, per-brain wiring perturbations, a stepping API with
 stimulation hooks, and checksummed outputs.
 
-Status: Phase 0 (reproduction, backend decision) is complete; the Phase 1 core exists and is tested.
+Status (2026-12-01): Phase 0 (reproduction, backend decision) is complete; the Phase 1 core exists and is tested.
 The study now uses real wiring instances as individuals (left vs right hemisphere of FlyWire v783 first);
 see `docs/study_design.md` for the design and the first results. Phases 2–4 are interface stubs.
 
@@ -71,6 +71,11 @@ python scripts/mixture_exploratory.py      # exploratory stimulus-lookup baselin
 # wiring-informed translation and synthetic individuals (docs/analysis_plan_wiring.md, docs/wiring_results.md)
 python scripts/wiring_translation.py       # -> results/mixtures/wiring_results.json  (--control same|permuted)
 python scripts/synthetic_run.py && python scripts/synthetic_analyze.py   # -> results/synthetic/
+# stress tests and stimulation rung (docs/analysis_plan_stress.md, docs/analysis_plan_stim.md, docs/stress_stim_results.md)
+python scripts/wiring_translation.py --variant size_only; python scripts/wiring_translation.py --variant pattern_only
+python scripts/mixture_run.py --side left --signs literature --out results/mixtures_litsigns   # and --side right
+python scripts/mixture_analyze.py --res results/mixtures_litsigns && python scripts/wiring_translation.py --res results/mixtures_litsigns --signs literature
+for c in wiring shuffled oracle; do python scripts/stim_run.py --cond $c; done; python scripts/stim_analyze.py
 ```
 
 ## Layout

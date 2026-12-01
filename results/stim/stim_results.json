@@ -1,0 +1,115 @@
+{
+ "plan": "docs/analysis_plan_stim.md",
+ "n_mixtures": 60,
+ "ceiling_median": 0.9872,
+ "conditions": {
+  "wiring": {
+   "n": 51,
+   "ignited": 0,
+   "median": 0.9609,
+   "median_no_stim_same_mixtures": 0.7558,
+   "median_change": 0.1529,
+   "n_improved": 48,
+   "n_worsened": 0,
+   "wilcoxon_p_vs_none": 8.031090907046913e-10,
+   "median_neurons_stimulated": 23.0,
+   "median_abs_drive_mV_per_s": 10332.574499999999
+  },
+  "shuffled": {
+   "n": 51,
+   "ignited": 0,
+   "median": 0.7378,
+   "median_no_stim_same_mixtures": 0.7558,
+   "median_change": 0.0,
+   "n_improved": 4,
+   "n_worsened": 18,
+   "wilcoxon_p_vs_none": 0.00020134977414522506,
+   "median_neurons_stimulated": 24.0,
+   "median_abs_drive_mV_per_s": 11554.002499999999
+  },
+  "oracle": {
+   "n": 51,
+   "ignited": 0,
+   "median": 0.9133,
+   "median_no_stim_same_mixtures": 0.7558,
+   "median_change": 0.0859,
+   "n_improved": 45,
+   "n_worsened": 4,
+   "wilcoxon_p_vs_none": 1.8737206286873327e-09,
+   "median_neurons_stimulated": 21.0,
+   "median_abs_drive_mV_per_s": 14561.33
+  }
+ },
+ "exploratory_doses": {
+  "oracle_dose0.25": {
+   "n": 51,
+   "ignited": 0,
+   "median": 0.8745,
+   "median_no_stim_same_mixtures": 0.7558,
+   "median_change": 0.1185,
+   "n_improved": 44,
+   "n_worsened": 4,
+   "wilcoxon_p_vs_none": 3.281330561639642e-08,
+   "median_neurons_stimulated": 21.0,
+   "median_abs_drive_mV_per_s": 3640.3325
+  },
+  "oracle_dose0.5": {
+   "n": 51,
+   "ignited": 0,
+   "median": 0.9432,
+   "median_no_stim_same_mixtures": 0.7558,
+   "median_change": 0.1444,
+   "n_improved": 45,
+   "n_worsened": 3,
+   "wilcoxon_p_vs_none": 2.3242989444907054e-09,
+   "median_neurons_stimulated": 21.0,
+   "median_abs_drive_mV_per_s": 7280.665
+  },
+  "wiring_dose0.5": {
+   "n": 51,
+   "ignited": 0,
+   "median": 0.8892,
+   "median_no_stim_same_mixtures": 0.7558,
+   "median_change": 0.1056,
+   "n_improved": 46,
+   "n_worsened": 1,
+   "wilcoxon_p_vs_none": 1.098843115881768e-08,
+   "median_neurons_stimulated": 23.0,
+   "median_abs_drive_mV_per_s": 5166.287
+  },
+  "wiring_dose2": {
+   "n": 51,
+   "ignited": 0,
+   "median": 0.8843,
+   "median_no_stim_same_mixtures": 0.7558,
+   "median_change": 0.0862,
+   "n_improved": 41,
+   "n_worsened": 7,
+   "wilcoxon_p_vs_none": 2.0893271788382714e-06,
+   "median_neurons_stimulated": 23.0,
+   "median_abs_drive_mV_per_s": 20665.148999999998
+  }
+ },
+ "wiring_vs_shuffled": {
+  "n": 51,
+  "n_better": 48,
+  "n_worse": 0,
+  "wilcoxon_p": 8.031090907046913e-10
+ },
+ "exploratory_unstimulated_units_only": {
+  "n": 36,
+  "median_no_stim": 0.6084,
+  "median_wiring_stim": 0.757,
+  "n_improved": 26,
+  "n_worsened": 8,
+  "wilcoxon_p": 0.0008306664172321409,
+  "stimulated_units_mean_abs_error_hz": {
+   "no_stim": 7.812,
+   "wiring_stim": 1.79
+  }
+ },
+ "no_stimulation": {
+  "median": 0.7558,
+  "n": 51
+ }
+}

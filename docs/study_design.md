@@ -55,6 +55,14 @@ difference gives 0.905 and 0.895 on unknown channels (anatomical matching 0.750 
 map 0.842 and 0.701). Synthetic individuals from the measured left-right distribution give 0.83-0.87
 against the original; 5% synapse loss gives 0.992, i.e. the same brain.
 
+## Stress tests and first stimulation rung (done; see `docs/stress_stim_results.md`)
+
+The wiring result is not an input-size correction (size-only recovers 16% and 0% of the gain, pattern-only
+83% and 70%), holds in size for single-channel stimuli, and is unchanged under literature-corrected signs
+(a weak test for these stimuli). Open-loop stimulation chosen from the wiring raises the right
+hemisphere's agreement with the left's response from 0.756 to 0.961 on unknown-channel mixtures (shuffled
+control 0.738), with a dose dependence that was not tuned.
+
 ## Planned design
 
 - Stimuli: random mixtures of sensory channels at random rates (a few hundred), whole channels held out.

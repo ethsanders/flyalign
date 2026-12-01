@@ -1,5 +1,8 @@
 {
  "plan": "docs/analysis_plan_wiring.md",
+ "signs": "file",
+ "variant": null,
+ "n_ignited_excluded": 0,
  "A_to_B": {
   "label": "left stimulation -> right stimulation",
   "n_units": 1411,
@@ -23,6 +26,24 @@
   },
   "sets": {
    "testB": {
+    "by_k": {
+     "k1": {
+      "n": 14,
+      "r0_median": 0.7937,
+      "W_diff_median": 0.9197,
+      "n_better": 9,
+      "n_worse": 5,
+      "wilcoxon_p": 0.1937255859375
+     },
+     "k2plus": {
+      "n": 35,
+      "r0_median": 0.7364,
+      "W_diff_median": 0.9053,
+      "n_better": 32,
+      "n_worse": 3,
+      "wilcoxon_p": 9.837094694375992e-09
+     }
+    },
     "n_mixtures": 60,
     "noise_ceiling": 0.9899,
     "predictors": {
@@ -104,6 +125,7 @@
     }
    },
    "testA": {
+    "by_k": {},
     "n_mixtures": 60,
     "noise_ceiling": 0.9914,
     "predictors": {
@@ -185,6 +207,7 @@
     }
    },
    "train": {
+    "by_k": {},
     "n_mixtures": 240,
     "noise_ceiling": 0.9904,
     "predictors": {
@@ -290,6 +313,24 @@
   },
   "sets": {
    "testB": {
+    "by_k": {
+     "k1": {
+      "n": 15,
+      "r0_median": 0.812,
+      "W_diff_median": 0.9029,
+      "n_better": 11,
+      "n_worse": 4,
+      "wilcoxon_p": 0.01025390625
+     },
+     "k2plus": {
+      "n": 35,
+      "r0_median": 0.7414,
+      "W_diff_median": 0.889,
+      "n_better": 31,
+      "n_worse": 4,
+      "wilcoxon_p": 3.119930624961853e-08
+     }
+    },
     "n_mixtures": 60,
     "noise_ceiling": 0.9872,
     "predictors": {
@@ -371,6 +412,7 @@
     }
    },
    "testA": {
+    "by_k": {},
     "n_mixtures": 60,
     "noise_ceiling": 0.9922,
     "predictors": {
@@ -452,6 +494,7 @@
     }
    },
    "train": {
+    "by_k": {},
     "n_mixtures": 240,
     "noise_ceiling": 0.9924,
     "predictors": {
