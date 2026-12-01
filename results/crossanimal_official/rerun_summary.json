@@ -1,0 +1,361 @@
+{
+ "plan": "docs/analysis_plan_official_rerun.md",
+ "R1": true,
+ "R1_largest": {
+  "pair": "FlyWire left -> male left",
+  "predictor": "r0",
+  "before": 0.6767,
+  "now": 0.6767,
+  "diff": 0.0
+ },
+ "R1_all": [
+  {
+   "pair": "FlyWire left -> male left",
+   "predictor": "r0",
+   "before": 0.6767,
+   "now": 0.6767,
+   "diff": 0.0
+  },
+  {
+   "pair": "FlyWire left -> male left",
+   "predictor": "r2 gain/unit",
+   "before": 0.6265,
+   "now": 0.6265,
+   "diff": 0.0
+  },
+  {
+   "pair": "FlyWire left -> male left",
+   "predictor": "r3 ridge",
+   "before": 0.5936,
+   "now": 0.5936,
+   "diff": 0.0
+  },
+  {
+   "pair": "FlyWire left -> male left",
+   "predictor": "W-diff",
+   "before": 0.8735,
+   "now": 0.8735,
+   "diff": 0.0
+  },
+  {
+   "pair": "FlyWire right -> male right",
+   "predictor": "r0",
+   "before": 0.5911,
+   "now": 0.5911,
+   "diff": 0.0
+  },
+  {
+   "pair": "FlyWire right -> male right",
+   "predictor": "r2 gain/unit",
+   "before": 0.5983,
+   "now": 0.5983,
+   "diff": 0.0
+  },
+  {
+   "pair": "FlyWire right -> male right",
+   "predictor": "r3 ridge",
+   "before": 0.4178,
+   "now": 0.4178,
+   "diff": 0.0
+  },
+  {
+   "pair": "FlyWire right -> male right",
+   "predictor": "W-diff",
+   "before": 0.841,
+   "now": 0.841,
+   "diff": 0.0
+  },
+  {
+   "pair": "male left -> FlyWire left",
+   "predictor": "r0",
+   "before": 0.683,
+   "now": 0.683,
+   "diff": 0.0
+  },
+  {
+   "pair": "male left -> FlyWire left",
+   "predictor": "r2 gain/unit",
+   "before": 0.5548,
+   "now": 0.5548,
+   "diff": 0.0
+  },
+  {
+   "pair": "male left -> FlyWire left",
+   "predictor": "r3 ridge",
+   "before": 0.585,
+   "now": 0.585,
+   "diff": 0.0
+  },
+  {
+   "pair": "male left -> FlyWire left",
+   "predictor": "W-diff",
+   "before": 0.9081,
+   "now": 0.9081,
+   "diff": 0.0
+  },
+  {
+   "pair": "male right -> FlyWire right",
+   "predictor": "r0",
+   "before": 0.5914,
+   "now": 0.5914,
+   "diff": 0.0
+  },
+  {
+   "pair": "male right -> FlyWire right",
+   "predictor": "r2 gain/unit",
+   "before": 0.5584,
+   "now": 0.5584,
+   "diff": 0.0
+  },
+  {
+   "pair": "male right -> FlyWire right",
+   "predictor": "r3 ridge",
+   "before": 0.5109,
+   "now": 0.5109,
+   "diff": 0.0
+  },
+  {
+   "pair": "male right -> FlyWire right",
+   "predictor": "W-diff",
+   "before": 0.8679,
+   "now": 0.8679,
+   "diff": 0.0
+  }
+ ],
+ "R2": true,
+ "verdicts": {
+  "before": {
+   "P1": true,
+   "P2": true,
+   "P3": true,
+   "P4": true,
+   "P5": true
+  },
+  "now": {
+   "P1": true,
+   "P2": true,
+   "P3": true,
+   "P4": true,
+   "P5": true
+  },
+  "mismatch_before": {
+   "A": {
+    "M1": true,
+    "M2": false,
+    "M3": true
+   },
+   "B": {
+    "M1": true,
+    "M2": true,
+    "M3": false
+   }
+  },
+  "mismatch_now": {
+   "A": {
+    "M1": true,
+    "M2": false,
+    "M3": true
+   },
+   "B": {
+    "M1": true,
+    "M2": true,
+    "M3": false
+   }
+  },
+  "documented": {
+   "P1": true,
+   "P2": true,
+   "P3": true,
+   "P4": true,
+   "P5": true,
+   "A": {
+    "M1": true,
+    "M2": false,
+    "M3": true
+   },
+   "B": {
+    "M1": true,
+    "M2": true,
+    "M3": false
+   }
+  },
+  "coded_rules_reproduce_documented_verdicts": true
+ },
+ "calibration": {
+  "before": 0.5583333333333333,
+  "now": 0.5583333333333333
+ },
+ "same_library": true,
+ "dropped": {
+  "before": {
+   "LB1e": [
+    "male_left"
+   ]
+  },
+  "now": {
+   "LB1e": [
+    "male_left"
+   ]
+  }
+ },
+ "largest_median_change_anywhere": {
+  "abs_diff": 0.0,
+  "pair": "male right -> male left",
+  "set": "new_channels",
+  "predictor": "r3_ridge_identity",
+  "before": 0.6037,
+  "now": 0.6037
+ },
+ "spike_changes": {
+  "pilot": {
+   "left": {
+    "stimuli": 26,
+    "ignited_before": 1,
+    "ignited_now": 1,
+    "ignition_status_changed": 0,
+    "compared": 25,
+    "changed_at_all": 0,
+    "spikes_before": 151496,
+    "spikes_now": 151496,
+    "spikes_moved": 0,
+    "neurons_with_a_changed_count": 0,
+    "largest_count_change": 0
+   },
+   "right": {
+    "stimuli": 26,
+    "ignited_before": 0,
+    "ignited_now": 0,
+    "ignition_status_changed": 0,
+    "compared": 26,
+    "changed_at_all": 0,
+    "spikes_before": 132735,
+    "spikes_now": 132735,
+    "spikes_moved": 0,
+    "neurons_with_a_changed_count": 0,
+    "largest_count_change": 0
+   }
+  },
+  "mixtures": {
+   "left": {
+    "stimuli": 180,
+    "ignited_before": 2,
+    "ignited_now": 2,
+    "ignition_status_changed": 0,
+    "compared": 178,
+    "changed_at_all": 0,
+    "spikes_before": 1247113,
+    "spikes_now": 1247113,
+    "spikes_moved": 0,
+    "neurons_with_a_changed_count": 0,
+    "largest_count_change": 0
+   },
+   "right": {
+    "stimuli": 180,
+    "ignited_before": 1,
+    "ignited_now": 1,
+    "ignition_status_changed": 0,
+    "compared": 179,
+    "changed_at_all": 0,
+    "spikes_before": 1098046,
+    "spikes_now": 1098046,
+    "spikes_moved": 0,
+    "neurons_with_a_changed_count": 0,
+    "largest_count_change": 0
+   }
+  },
+  "mismatch": {
+   "A": {
+    "left": {
+     "stimuli": 180,
+     "ignited_before": 0,
+     "ignited_now": 0,
+     "ignition_status_changed": 0,
+     "compared": 180,
+     "changed_at_all": 0,
+     "spikes_before": 979870,
+     "spikes_now": 979870,
+     "spikes_moved": 0,
+     "neurons_with_a_changed_count": 0,
+     "largest_count_change": 0
+    },
+    "right": {
+     "stimuli": 180,
+     "ignited_before": 0,
+     "ignited_now": 0,
+     "ignition_status_changed": 0,
+     "compared": 180,
+     "changed_at_all": 0,
+     "spikes_before": 906399,
+     "spikes_now": 906399,
+     "spikes_moved": 0,
+     "neurons_with_a_changed_count": 0,
+     "largest_count_change": 0
+    }
+   },
+   "B": {
+    "left": {
+     "stimuli": 180,
+     "ignited_before": 41,
+     "ignited_now": 41,
+     "ignition_status_changed": 0,
+     "compared": 139,
+     "changed_at_all": 0,
+     "spikes_before": 4147063,
+     "spikes_now": 4147063,
+     "spikes_moved": 0,
+     "neurons_with_a_changed_count": 0,
+     "largest_count_change": 0
+    },
+    "right": {
+     "stimuli": 180,
+     "ignited_before": 26,
+     "ignited_now": 26,
+     "ignition_status_changed": 0,
+     "compared": 154,
+     "changed_at_all": 0,
+     "spikes_before": 3464730,
+     "spikes_now": 3464730,
+     "spikes_moved": 0,
+     "neurons_with_a_changed_count": 0,
+     "largest_count_change": 0
+    }
+   }
+  }
+ },
+ "gpu_runner_vs_numpy_on_prebuilt": {
+  "main": {
+   "left": {
+    "compared": 178,
+    "differing": 0
+   },
+   "right": {
+    "compared": 179,
+    "differing": 0
+   }
+  },
+  "mismatch_A": {
+   "left": {
+    "compared": 180,
+    "differing": 0
+   },
+   "right": {
+    "compared": 180,
+    "differing": 0
+   }
+  },
+  "mismatch_B": {
+   "left": {
+    "compared": 139,
+    "differing": 0
+   },
+   "right": {
+    "compared": 154,
+    "differing": 0
+   }
+  }
+ },
+ "reanalysis_of_prebuilt_study": {
+  "largest_abs_difference": 0.0,
+  "non_numeric_differences": []
+ }
+}
