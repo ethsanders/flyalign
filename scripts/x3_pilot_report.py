@@ -34,5 +34,6 @@ w('- The female-to-female pair therefore remains open, and with it the "several 
 w('## Deviations from the plan\n')
 w('- The analysis job chained after the simulations was cancelled, since there was nothing to analyse.')
 w('- No other deviations.')
-Path('docs/threeanimal_results.md').write_text('\n'.join(L) + '\n', encoding='utf-8', newline='\n')
+with open('docs/threeanimal_results.md', 'w', encoding='utf-8', newline='\n') as f:      # (write_text has no newline argument before Python 3.10)
+    f.write('\n'.join(L) + '\n')
 print('written; channels kept:', kept)
