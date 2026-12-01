@@ -55,6 +55,7 @@ model-class test, that is said plainly and the claim stays model-specific.
 | Metric check: W-diff better than r0 and than every learned map under log-rate correlation (0.71-0.77 against 0.51-0.57 and 0.54-0.60) and with the 20 or 100 loudest units removed; under rank correlation better than r0 in 3 of 4 directions | `docs/metrics_results.md` | planned; Q1 failed in one direction under the rank metric; the planned log-error metric was ill-defined (a corrected one, post hoc, favours W-diff 4 of 4) |
 | Stimulation across animals: no improvement on cells that receive no drive; on all cells the gain is the driven cells themselves and a wrong-wiring control gains almost as much | `docs/xstim_results.md` | planned; **negative**: X1 held in 1 of 4 directions, X2 in 0 |
 | Three animals (FlyWire, male, BANC): not testable, BANC ignites under the calibrated weights and 4 of 14 channels survive the pilot | `docs/threeanimal_results.md` | planned; no translation analysed; the female-to-female pair is open |
+| Model-class test: under heterogeneous cell-type parameters (matched and unmatched between the animals), conductance-based synapses and a rate network, W-diff beats no correction and the main study's learned maps on new channels in 4 of 4 directions in every class (W-diff 0.802-0.832, 0.699-0.787, 0.869-0.925, 0.851-0.923; rate network on 15 of 26 channels) | `docs/modelclass_results.md` | planned, MC1 to MC3 held in all four classes; one deviation (analyses run twice after my own error, results identical byte for byte); the learners tuned by channel folds (`docs/baselines_results.md`) were not run in these classes |
 | GPU simulator equals the NumPy reference on an H200 | `results/validate_gpu/` (pilot, four instances), `results/gpu_check_prebuilt/` (whole library, main study and both mismatch variants: 1,010 stimuli, 0 differ) | validated |
 | Rerun from the official male files: no spike count changed, calibration scalar unchanged, all verdicts unchanged | `docs/official_rerun_results.md` | planned, both predictions (R1, R2) held |
 
@@ -123,8 +124,9 @@ statements as leads until the papers are read. What it changes here:
 
 1. ~~Rerun from the official male files.~~ Done 2026-12-01, `docs/official_rerun_results.md`. Condition (a) of the
    decision is met.
-2. Model-class test: does the wiring correction still beat learned maps on new channels under a rate model, a
-   conductance-based model and randomised per-cell-type parameters? Needed for the target claim.
+2. ~~Model-class test.~~ Done 2026-12-01, `docs/modelclass_results.md`: held in all four classes. The model-class
+   half of the target claim is met for point-neuron models on the same wiring and sign rule; the "several fly
+   brains" half is not (item 4).
 3. ~~Stronger learned baselines and a learning curve.~~ Done 2026-12-01, `docs/baselines_results.md`. Condition (b)
    was not met as defined; Ethan decided to keep the medium claim with the wording corrected (decision 3 above).
 4. More animals: which other public connectomes (hemibrain, BANC) load as a `Brain` with matched cell types, for a

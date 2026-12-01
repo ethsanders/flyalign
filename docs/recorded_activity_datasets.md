@@ -1,7 +1,8 @@
 # Recorded activity across individual flies: what exists (queue item 6)
 
-Status 2026-12-01: a first pass, eight web searches, not a systematic review. Everything below comes from search
-summaries of the papers and repository pages; **no dataset has been opened**, and no file content, fly count or
+Status 2026-12-01, evening: the two olfactory datasets have now been downloaded and opened; what they hold is in the
+section "Opened" at the end, which supersedes the table rows for them. The rest is as first written: a first pass, eight web searches, not a systematic review. For every other entry below everything comes from search
+summaries of the papers and repository pages; **no other dataset has been opened**, and no file content, fly count or
 licence has been checked at the source. The task as Ethan set it: find public fly calcium-imaging datasets recorded
 across individuals, say whether any can test the model's predicted between-brain variability, report what exists
 before proposing an analysis, and do not assume a dataset is suitable. No analysis is proposed here.
@@ -63,3 +64,57 @@ between-individual functional variability to connectome differences and must be 
   per fly, and the licence; read Okuno et al. and the Pacheco variability analysis in full; search DANDI and
   figshare, which these searches did not cover; ask whether a region-level projection of the model is meaningful
   at all (a methods question for the fly-neuroscientist reader Ethan deferred).
+
+## Opened 2026-12-01: what the two olfactory datasets hold
+
+Both archives are on the cluster under `$DATA/recorded/` and were read in place (file names, array shapes, label
+strings, the authors' scripts and readme files). **No response value has been analysed**: nothing below says how much
+any glomerulus varies between flies, and nothing about that has been looked at. Licences were not checked.
+
+### Honegger, Smith et al. (`honegger2019/2p-imaging-master.zip`, 2,679,730 bytes, md5 383304041a557176274b8b8fddf08f52)
+
+- 18 control flies (`controlVol_partI` 10, `controlVol_partII` 8) and 7 flies fed alpha-MW.
+- Per fly: up to 15 glomeruli (named in `qwkGlomeruliViewer.m`: DA1, DL3, DL1, DL5, DM3, DM6, DA2, DA4l, D, DM5, DM2,
+  DM1, DM4, DP1m, DL4), 12 odours, 20 time points of dF/F, the odour panel presented twice. A glomerulus that was not
+  found in a fly is stored as NaN. The three-dimensional mask of every identified glomerulus is included.
+- Not settled from the files: which lobe was imaged; which cells carry the indicator (to be taken from the paper);
+  why the authors' analysis script indexes 16 glomerulus positions and drops two of them when the viewer names 15.
+
+### Churgin et al. (`churgin2025/odor-loci-of-individuality.zip`, 5,739,652,303 bytes, md5 b424b5d350690c89ca739035026b28df, as published by Zenodo)
+
+- 8,468 entries, 7.8 GB unpacked: two repositories. `OLOI_experiments` holds the recordings; `OLOI_AL_model` holds the
+  authors' antennal-lobe model, including a table of antennal-lobe connectivity from the hemibrain v1.2 and the DoOR
+  odour-response tables. (The archive also contains a file with an access token for the hemibrain server. It was not
+  opened and will not be used.)
+- One folder per recording, named date, fly number, lobe (l or r) and repeat (1 or 2). Each has the responses
+  (13 odours x segmented clusters x 20 time points), the cluster masks, and a file of manual glomerulus labels; clusters
+  that could not be named carry a number.
+- 13 odours: air, 3-octanol, 1-hexanol, ethyl lactate, citronella, 2-heptanone, 1-pentanol, ethanol, geranyl acetate,
+  hexyl acetate, 4-methylcyclohexanol, pentyl acetate, 1-butanol.
+- Counted from the label files (script kept outside the repository; flies identified by date and fly number):
+
+| folder | flies | both lobes recorded | a lobe recorded twice | glomeruli labelled, as number of flies |
+|---|---|---|---|---|
+| `PN_analysis` (projection neurons, odour against odour) | 69 (74 of 570 label files have folder names my pattern did not parse and are not counted) | 55 | 68 | DM3 69, DC2 68, DM2 66, DL5 62, D 62, DM1 50, DL1 40, DP1m 25, VM2 25, VL2p 22, DM4 19, VL2a 18, DM6 18, VL1 14, VA5 14, DC3 13, DL3 11, DA1 10, VC1 10, DM5 10; thirteen more in fewer than 10 flies |
+| `PN_analysis_oct_vs_air_choice` | 53 | 40 | 49 | DM3 52, DC2 51, DM2 49, D 41, DL5 39, DM1 26 |
+| `ORN_analysis` (receptor neurons) | 35 | 29 | 32 | DM2 35, DM3 33, DM1 28, DL5 25, DC2 16, D 5, DM4 3 |
+| `ORN_analysis_oct_vs_air_choice` | 23 (15 of 92 label files not parsed) | 17 | 21 | DM2 23, DM3 20, DM1 20, DL5 20, DC2 16 |
+| `ORNvsPN_analysis_ALLDATA` (the pooled set) | 178 (15 of 617 not parsed) | 140 | 168 | DM3 172, DM2 171, DC2 150, DL5 145, DM1 123, D 108, DL1 40, then as in the first row |
+
+- The summary tables the authors' model uses keep five glomeruli (DC2, DL5, DM1, DM2, DM3) x 13 odours, with missing
+  values replaced by the mean; the per-recording files are the better source.
+
+### What this allows and what it does not
+
+- The unit the model speaks about (a cell type on one side) exists here: a named glomerulus in one lobe, with the
+  response to each odour, in many flies. No other dataset found has that.
+- Three levels of variation can be separated in the Churgin recordings, and they are the same three as in the
+  simulated study: repeat in the same lobe (noise ceiling), left against right lobe in one fly (within one animal),
+  and fly against fly (across animals).
+- The number of glomeruli is small: 6 in at least 50 flies, 7 in at least 40, 20 in at least 10 (projection neurons).
+  Any statement of the form "glomeruli whose wiring differs more between connectomes vary more between flies" is a
+  comparison over at most some 15 to 20 points, and over 6 or 7 if only well-sampled glomeruli count. A rank
+  correlation over 7 points is significant at 0.05 only above about 0.79. This has to be faced in the plan, not after.
+- No fly here has a connectome, so nothing can be predicted for a particular fly. Churgin et al. themselves compared
+  the variation between flies with a model whose wiring was resampled from the hemibrain; a test here would differ in
+  using the measured differences between several connectomes, and has to be described as that step and no more.
