@@ -106,3 +106,10 @@ results/        raw spike records, reference re-runs, generated tables
 
 Shiu, P. K., Sterne, G. R., Spiller, N., et al. A *Drosophila* computational brain model reveals
 sensorimotor processing. *Nature* 634, 210–219 (2024).
+
+## Two animals (added 2026-12-01)
+
+`docs/analysis_plan_crossanimal.md` and `docs/crossanimal_results.md`: translation between FlyWire (female) and the
+male CNS connectome. `src/flyalign/brains.py` holds the `Brain` abstraction both load into; `src/flyalign/translate.py`
+the predictors; `scripts/xa_*.py` the study. `src/flyalign/sim_torch.py` is a PyTorch backend, checked on CPU against
+the NumPy reference and not yet run on a GPU; `cluster/README.md` says how to validate and use it under Slurm.
