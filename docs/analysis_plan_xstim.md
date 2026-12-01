@@ -1,7 +1,11 @@
 # Analysis plan: stimulation across animals
 
-DRAFT, not frozen. Written 2026-12-01 while the cluster was unreachable; to be frozen (this line replaced by the
-freeze statement) before any stimulation is simulated across animals.
+Frozen 2026-12-01, before any stimulation was simulated across animals, with one exception stated here: a smoke test
+of the runner (four stimuli, one pair, the five conditions at dose 1) was run to see that the code executes. Its
+outputs were deleted unread; only the exit code and the run time were looked at (exit 0, 39 s). The preparation
+step (`scripts/xs_prepare.py`: units, target patterns, predictions; no simulation) had been run and reproduces the
+medians of the main analysis without its ceiling filter. Code: `scripts/xs_prepare.py`, `xs_run.py`,
+`xs_analyze.py` (which applies X1 to X3), `xs_report.py`. Deviations go at the end of `docs/xstim_results.md`.
 
 ## Question
 
