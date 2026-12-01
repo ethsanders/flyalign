@@ -14,7 +14,7 @@ case "${1:-}" in
   mix)       sbatch "${opts[@]}" --job-name=mix --time=04:00:00 --array=0-3 --export=ALL,VENV="$VENV",DATA="$DATA",LIB="$2",OUT="$3" cluster/job_mix.sbatch ;;
   official)  case "${2:-}" in
                check|sim) sbatch "${opts[@]}" --job-name=official-$2 --time=01:00:00 cluster/job_official_rerun.sbatch "$2" ;;
-               analyze)   sbatch "${cpu[@]}" --cpus-per-task=10 --job-name=official-$2 --time=01:30:00 cluster/job_official_rerun.sbatch "$2" ;;
+               analyze)   sbatch "${cpu[@]}" --mem=200G --cpus-per-task=20 --job-name=official-$2 --time=01:30:00 cluster/job_official_rerun.sbatch "$2" ;;
                report)    sbatch "${cpu[@]}" --cpus-per-task=2 --job-name=official-$2 --time=00:15:00 cluster/job_official_rerun.sbatch "$2" ;;
                *) echo "usage: bash cluster/submit.sh official check|sim|analyze|report"; exit 2 ;;
              esac ;;
