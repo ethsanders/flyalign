@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# bash cluster/submit.sh bootstrap | malecns | validate | benchmark | mix <library.json> <out dir> | official check|sim|analyze|report
+# bash cluster/submit.sh bootstrap | malecns | validate | benchmark | mix <library.json> <out dir> | official <stage> | modelclass <stage>
 set -euo pipefail
 cd "$(dirname "$0")/.."; source cluster/site.env; mkdir -p logs
 common=(--output=logs/%x-%A_%a.out --export=ALL,VENV="$VENV",DATA="$DATA")
@@ -18,5 +18,11 @@ case "${1:-}" in
                report)    sbatch "${cpu[@]}" --cpus-per-task=2 --job-name=official-$2 --time=00:15:00 cluster/job_official_rerun.sbatch "$2" ;;
                *) echo "usage: bash cluster/submit.sh official check|sim|analyze|report"; exit 2 ;;
              esac ;;
-  *) echo "usage: bash cluster/submit.sh bootstrap | malecns | validate | benchmark | mix <library.json> <out dir> | official check|sim|analyze|report"; exit 2 ;;
+  modelclass) case "${2:-}" in
+               anchor|sim) sbatch "${opts[@]}" --job-name=modelclass-$2 --time=01:30:00 cluster/job_modelclass.sbatch "$2" ;;
+               analyze)    sbatch "${cpu[@]}" --mem=200G --cpus-per-task=20 --job-name=modelclass-$2 --time=02:00:00 cluster/job_modelclass.sbatch "$2" ;;
+               report)     sbatch "${cpu[@]}" --cpus-per-task=2 --job-name=modelclass-$2 --time=00:15:00 cluster/job_modelclass.sbatch "$2" ;;
+               *) echo "usage: bash cluster/submit.sh modelclass anchor|sim|analyze|report"; exit 2 ;;
+             esac ;;
+  *) echo "usage: bash cluster/submit.sh bootstrap | malecns | validate | benchmark | mix <library.json> <out dir> | official check|sim|analyze|report | modelclass anchor|sim|analyze|report"; exit 2 ;;
 esac

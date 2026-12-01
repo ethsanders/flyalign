@@ -23,5 +23,15 @@ for name, folder, stem in (('pilot', NEW, 'pilot'), ('main study', NEW, 'counts'
         out['runs'][f'{name}, male {s}'] = dict(presynaptic_neurons_that_fire=int((tot[upre] > 0).sum()), their_spikes=int(tot[upre].sum()),
                                               connections_with_a_firing_presynaptic_neuron=int((tot[pre] > 0).sum()),
                                               postsynaptic_neurons_that_fire=int((tot[upost] > 0).sum()), their_spikes_post=int(tot[upost].sum()), all_spikes=int(tot.sum()))
+# the corrected connections whose presynaptic neuron fires in the main study: where do they end?
+lib = json.load(open(NEW / 'library.json')); driven_types = set(lib['channels']); rows = {}
+for s in X.SIDES:
+    tot = np.asarray(sp.load_npz(NEW / f'counts_male_{s}.npz').sum(0)).ravel()
+    for k in np.flatnonzero(tot[pre] > 0):
+        i, j = int(pre[k]), int(post[k]); r = rows.setdefault((i, j), dict(pre_id=int(d[k, 0]), post_id=int(d[k, 1]), pre_type=str(ma.cell_type[i]), post_type=str(ma.cell_type[j]),
+                                                                          post_superclass=str(ma.info['superclass'][j]), post_is_a_stimulated_sensory_type=bool(ma.sensory[j] and ma.cell_type[j] in driven_types),
+                                                                          official=int(d[k, 2]), used_so_far=int(d[k, 3])))
+        r[f'pre_spikes_{s}'] = int(tot[i]); r[f'post_spikes_{s}'] = int(tot[j])
+out['main_study_connections_with_a_firing_presynaptic_neuron'] = list(rows.values())
 json.dump(out, open(NEW / 'corrected_connections_activity.json', 'w'), indent=1)
-print(json.dumps(out, indent=1))
+for r in rows.values(): print(r)
