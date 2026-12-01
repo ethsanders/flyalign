@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# bash cluster/submit.sh bootstrap | malecns | validate | benchmark | mix <library.json> <out dir> | official <stage> | modelclass <stage> | baselines <stage>
+# bash cluster/submit.sh bootstrap | malecns | validate | benchmark | mix <library.json> <out dir> | official <stage> | modelclass <stage> | baselines <stage> | xstim <stage>
 set -euo pipefail
 cd "$(dirname "$0")/.."; source cluster/site.env; mkdir -p logs
 common=(--output=logs/%x-%A_%a.out --export=ALL,VENV="$VENV",DATA="$DATA")
@@ -30,6 +30,12 @@ case "${1:-}" in
                analyze) sbatch "${opts[@]}" --mem=160G --cpus-per-task=32 --job-name=baselines-$2 --time=06:00:00 cluster/job_baselines.sbatch "$2" ;;
                report)  sbatch "${cpu[@]}" --cpus-per-task=2 --job-name=baselines-$2 --time=00:15:00 cluster/job_baselines.sbatch "$2" ;;
                *) echo "usage: bash cluster/submit.sh baselines sim|analyze|report"; exit 2 ;;
+             esac ;;
+  xstim)     case "${2:-}" in
+               prep)    sbatch "${cpu[@]}" --mem=160G --cpus-per-task=16 --job-name=xstim-$2 --time=02:00:00 cluster/job_xstim.sbatch "$2" ;;
+               sim)     sbatch "${opts[@]}" --job-name=xstim-$2 --time=03:00:00 cluster/job_xstim.sbatch "$2" "${3:?pairs, e.g. \"0 1\"}" ;;
+               analyze) sbatch "${cpu[@]}" --cpus-per-task=4 --job-name=xstim-$2 --time=00:30:00 cluster/job_xstim.sbatch "$2" ;;
+               *) echo "usage: bash cluster/submit.sh xstim prep | sim \"<pairs>\" | analyze"; exit 2 ;;
              esac ;;
   *) echo "usage: bash cluster/submit.sh bootstrap | malecns | validate | benchmark | mix <library.json> <out dir> | official check|sim|analyze|report | modelclass anchor|sim|analyze|report | baselines sim|analyze|report"; exit 2 ;;
 esac
