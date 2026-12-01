@@ -84,7 +84,31 @@ model-class test, that is said plainly and the claim stays model-specific.
     silent presynaptic neurons or end on stimulated sensory neurons (`docs/official_rerun_results.md`). This is a
     statement about these 25 channels: most corrected connections are in the optic lobe and would matter for vision.
 
-## Prior work found so far (two searches, not a review)
+## Prior work
+
+`docs/related_work.md` (2026-12-01) is a one-session review, about 60 searches and 55 page reads, every entry tagged
+read, summary or unverified. It was written by a parallel agent and has not been checked line by line; treat its
+statements as leads until the papers are read. What it changes here:
+
+- **Novelty, as far as the search reached:** nothing was found that translates activity between connectome models on
+  held-out stimuli, or that tests learned paired-activity maps against a wiring-derived correction.
+- **Do not claim to be first to simulate two connectomes in one model.** Several public repositories run male and
+  female Shiu-type models side by side.
+- **Closest work to read in full before any submission:** Yad and Nabila (arXiv 2610.29205; trained compass-circuit
+  models moved between four connectomes fail without retraining), Munoz Arias (arXiv 2611.31644; the same LIF model on
+  BANC and the male CNS, compared at outcome level), and an unreviewed repository by Peng and Li on cross-connectome
+  transfer of a feeding model with wiring-only baselines, whose manuscript could not be found. The last one is the
+  overlap risk.
+- **Framing:** the learned-map result has a known human analogue (hyperalignment fitted on a narrow stimulus set does
+  not carry to other stimuli; Haxby et al. 2011), so it should be presented as a narrow-training-set effect, not as a
+  surprise. The wiring result has analogues to cite (Tobin et al. 2017; Churgin et al. 2025).
+- **Wording:** say "connectome datasets" or "reconstructed brains" where the text now says "individuals" or "brains";
+  the pairs differ by animal, sex, imaging and reconstruction at once. The claim sentence should say that both brains
+  share one known neuron model.
+- **Corrections to earlier notes:** Berg et al. 2026 (male CNS) is in Cell, not Nature. Okuno et al. (eLife 107990)
+  was retitled and no longer claims inter-individual variability.
+
+### Earlier notes (two searches, kept for the record)
 
 - Shiu et al. 2024 (the model). philshiu/Drosophila_brain_model issue 11 reports the brain-wide "ignition" state first.
 - arXiv 2610.29205, Yad and Nabila: networks trained on one compass-circuit connectome fail on every other; synapse
@@ -111,4 +135,5 @@ model-class test, that is said plainly and the claim stays model-specific.
 7. Reconstruction-only pair (FlyWire v630 against v783).
 8. Robustness: calibration sensitivity, log-rate metric, size versus pattern as a planned analysis, more mismatch
    variants chosen before running, smell and vision stimuli.
-9. Literature review; then a fly neuroscientist reader (Ethan said to leave this for later).
+9. ~~Literature review~~ first pass done (`docs/related_work.md`); the three closest works still have to be read in
+   full. Then a fly neuroscientist reader (Ethan said to leave this for later).
