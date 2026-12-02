@@ -87,6 +87,30 @@ def describe(f, name, ds):
     return d
 
 
+def coverage(f):
+    """Counts only, from the label fields: flies per sex, and for each neuropil in how many flies (sexes pooled) it
+    has at least one and at least five regions of interest. Counts are not split by sex per neuropil on purpose:
+    the file holds responsive regions only, so that split would already be a result."""
+    g = f['dataset']
+    fly = np.asarray(g['fly_index_per_roi'][()]).ravel().astype(int)
+    sex = np.asarray(g['sex_index_per_roi'][()]).ravel().astype(int)
+    npl = np.asarray(g['neuropil_index_per_roi'][()]).ravel().astype(int)
+    names = [v.decode() for v in g['neuropil_full_names'][()]]
+    sex_names = [v.decode() for v in g['sex_full_name_string'][()]]
+    per_fly_sex = {int(k): sorted(set(sex[fly == k].tolist())) for k in np.unique(fly)}
+    flies_per_sex = {sex_names[s - 1]: int(sum(1 for v in per_fly_sex.values() if v == [s])) for s in (1, 2)}
+    rows = {}
+    for i, nm in enumerate(names, start=1):
+        m = npl == i
+        per = np.array([int((m & (fly == k)).sum()) for k in np.unique(fly)])
+        rows[nm] = dict(rois=int(m.sum()), flies_with_1=int((per >= 1).sum()), flies_with_5=int((per >= 5).sum()))
+    return dict(flies=len(per_fly_sex), flies_with_mixed_sex_labels=int(sum(len(v) != 1 for v in per_fly_sex.values())),
+                flies_per_sex=flies_per_sex, rois_without_neuropil=int((npl == 0).sum()),
+                timestamps=[float(x) for x in np.asarray(g['timestamps'][()]).ravel()[[0, 1, -1]]],
+                stimulus_blocks=np.asarray(g['stimuli_index_vector'][()]).ravel().astype(int).tolist(),
+                neuropils=rows)
+
+
 def main():
     path = sys.argv[1]
     out = []
@@ -103,6 +127,10 @@ def main():
         f.visititems(visit)
         top = dict(file_attrs={k: str(v)[:200] for k, v in f.attrs.items()}, top_level=list(f.keys()),
                    has_refs_group='#refs#' in f, groups=groups, datasets=out)
+        top['coverage'] = coverage(f)
+    if '--coverage-only' in sys.argv:
+        print(json.dumps(top['coverage'], indent=1))
+        return
     text = json.dumps(top, indent=1)
     if len(sys.argv) > 2:
         with open(sys.argv[2], 'w') as fh:
