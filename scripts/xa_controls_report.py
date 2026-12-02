@@ -1,9 +1,12 @@
 """Results document of the controls study (docs/analysis_plan_controls.md).  Reads results/controls/results.json only,
-applies the plan's rules, writes docs/controls_results.md and results/controls/summary.json."""
-import json
+applies the plan's rules, writes docs/controls_results.md and results/controls/summary.json.
+--res, --out, --plan and --title let the same rules be applied to another stimulus library (docs/analysis_plan_modalities.md)."""
+import argparse, json
 from pathlib import Path
 
-RES = Path('results/controls'); R = json.load(open(RES / 'results.json')); AP = R['across_primary']
+_ap = argparse.ArgumentParser(); _ap.add_argument('--res', default='results/controls'); _ap.add_argument('--out', default='docs/controls_results.md')
+_ap.add_argument('--plan', default='docs/analysis_plan_controls.md'); _ap.add_argument('--title', default=''); _a = _ap.parse_args()
+RES = Path(_a.res); R = json.load(open(RES / 'results.json')); AP = R['across_primary']
 nm = lambda s: s.replace('flywire', 'FlyWire').replace('_', ' ')
 lab = lambda r: f"{nm(r['source'])} -> {nm(r['target'])}"
 f3 = lambda x: 'n/a' if x is None else f'{x:.3f}'; fp = lambda p: f'{p:.1g}' if p >= 1e-3 else f'{p:.0e}'
@@ -18,8 +21,8 @@ V = dict(reproduces=R['reproduction']['holds'], K0=allh('K0_W_diff_vs_r0') and a
          K3_W_diff_beats_S_forward=allh('K3_W_diff_vs_S_forward'), K4_testable=k4t, K4=k4)
 json.dump(V, open(RES / 'summary.json', 'w'), indent=1)
 yn = lambda b: 'held' if b else 'DID NOT HOLD'
-L = ['# Controls for the two-animal result (FlyWire and male CNS): results\n',
-     f"Plan: `docs/analysis_plan_controls.md` (frozen before any of this was computed). Written by `scripts/xa_controls_report.py` from `results/controls/results.json`. Analysis only, on the simulations in `{R['simulations']}/`.\n",
+L = [f"# {_a.title or 'Controls for the two-animal result (FlyWire and male CNS)'}: results\n",
+     f"Plan: `{_a.plan}` (frozen before any of this was computed). Written by `scripts/xa_controls_report.py` from `{RES.as_posix()}/results.json`. Analysis only, on the simulations in `{R['simulations']}/`.\n",
      f"Reproduction check (r0, W-diff and W-forward medians equal the official analysis to four decimals): **{'holds' if V['reproduces'] else 'DOES NOT HOLD; nothing below is to be relied on'}**.\n",
      'Every test is over distinct channel sets (stimuli that differ only in rates are averaged first). A comparison holds in a direction when the median over channel sets is positive and p < 0.01; a prediction holds when that is so in all four primary directions. '
      'Cells show: median difference (p; channel sets better / worse of all); **no** marks a direction where the comparison does not hold.\n',
@@ -64,7 +67,7 @@ L.append(('By the plan, a simulation with equalised numbers of stimulated neuron
 L += ['## Limits\n', '- One pair of animals, four simulated instances; the four directions are not independent.',
       '- The controls use the same group-level forward model as the predictor they test. They show what the predictor depends on, not that the model is right about real brains.',
       '- K4 excludes direct targets of the stimulated groups only; units two synapses away remain.', '\n## Deviations from the plan\n', '- None.']
-Path('docs/controls_results.md').write_text('\n'.join(L) + '\n', encoding='utf-8', newline='\n')
+Path(_a.out).write_text('\n'.join(L) + '\n', encoding='utf-8', newline='\n')
 print(json.dumps(V))
 for r in AP:
     print(lab(r), '|', {k: r['medians'][k] for k in ('r0_anatomical', 'W_diff', 'W_forward', 'K1a_source_other_side', 'K1b_restricted_permutation', 'K2_forward_source_wiring', 'S_forward', 'S_diff')})

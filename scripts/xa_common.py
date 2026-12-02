@@ -14,7 +14,7 @@ MALE_RAW = os.environ.get('FLYALIGN_MALE_RAW', '/home/claude/data/malecns_raw')
 MALE_SOURCE = os.environ.get('FLYALIGN_MALE_SOURCE', 'prebuilt')
 MALE_SOURCES = ('prebuilt', 'official')
 RES = Path(os.environ.get('FLYALIGN_XA_RES', 'results/crossanimal'))
-CLASSES = ('gustatory', 'mechanosensory')
+CLASSES = tuple(os.environ.get('FLYALIGN_XA_CLASSES', 'gustatory,mechanosensory').split(','))   # FlyWire sensory classes that may supply channels
 BRAINS = ('flywire', 'male'); SIDES = ('left', 'right')
 
 
@@ -33,6 +33,11 @@ def load(which, fw_data=FW_DATA, fw_annot=FW_ANNOT, male=MALE, calibrate=True, m
     ma.info['male_source'] = male_source
     if calibrate:
         ma.calibrate_to(fw, shared_types(fw, ma))
+        # Calibration-sensitivity study only (docs/analysis_plan_calib.md): the analysis is told that the male brain
+        # was simulated with its weight scale multiplied by this factor.  Never set while simulating (gpu_run.py has --w-mult).
+        wm = float(os.environ.get('FLYALIGN_MALE_WMULT', '1'))
+        if wm != 1.0:
+            ma.w_scale *= wm; ma.info['w_mult_analysis'] = wm
     return dict(flywire=fw, male=ma)
 
 

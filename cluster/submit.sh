@@ -53,6 +53,17 @@ case "${1:-}" in
                analyze) sbatch "${cpu[@]}" --mem=160G --cpus-per-task=16 --job-name=syndet-$2 --time=03:00:00 cluster/job_syndet.sbatch "$2" ;;
                *) echo "usage: bash cluster/submit.sh syndet sim|analyze|all"; exit 2 ;;
              esac ;;
+  modalities) : "${MOD_NAME:?set MOD_NAME}" "${MOD_CLASSES:?set MOD_CLASSES}"; export MOD_NAME MOD_CLASSES     # other sensory classes (docs/analysis_plan_modalities.md)
+             case "${2:-}" in                         # the GPU is held for the simulations only: submit sim, then AFTER=<its job id> ... analyze
+               sim)     sbatch "${opts[@]}" --mem=96G --cpus-per-task=8 --job-name=modalities-$MOD_NAME-sim --time=02:00:00 cluster/job_modalities.sbatch sim ;;
+               analyze) sbatch "${cpu[@]}" --mem=200G --cpus-per-task=16 --job-name=modalities-$MOD_NAME-analyze --time=06:00:00 cluster/job_modalities.sbatch analyze ;;
+               *) echo "usage: MOD_NAME=<name> MOD_CLASSES=<classes> bash cluster/submit.sh modalities sim|analyze"; exit 2 ;;
+             esac ;;
+  calib)     case "${2:-}" in                          # weight-scale sensitivity (docs/analysis_plan_calib.md); GPU for the simulations only
+               sim)     sbatch "${opts[@]}" --mem=96G --cpus-per-task=8 --job-name=calib-sim --time=02:00:00 cluster/job_calib.sbatch sim ;;
+               analyze) sbatch "${cpu[@]}" --mem=300G --cpus-per-task=24 --job-name=calib-analyze --time=08:00:00 --wrap "bash cluster/job_calib.sbatch analyze && bash cluster/job_calib.sbatch report" ;;
+               *) echo "usage: bash cluster/submit.sh calib sim|analyze"; exit 2 ;;
+             esac ;;
   metrics)   sbatch "${cpu[@]}" --mem=160G --cpus-per-task=32 --job-name=metrics --time=02:00:00 --wrap 'source "$VENV/bin/activate"; export FLYALIGN_FW_DATA="$DATA/Drosophila_brain_model" FLYALIGN_FW_ANNOT="$DATA/flywire_annotations/supplemental_files/Supplemental_file1_neuron_annotations.tsv" FLYALIGN_MALE_RAW="$DATA/malecns_raw" FLYALIGN_MALE_SOURCE=official OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4; mkdir -p results/metrics; ok=1; pids=""; for i in 0 1 2 3 4 5 6 7; do ( python scripts/xa_metrics.py --pair $i > results/metrics/pair_$i.log 2>&1 ) & pids="$pids $!"; done; for p in $pids; do wait $p || ok=0; done; [ $ok = 1 ] || { echo METRICS FAILED; tail -n 6 results/metrics/pair_*.log; exit 1; }; python scripts/xa_metrics_report.py' ;;
   *) echo "usage: bash cluster/submit.sh bootstrap | malecns | validate | benchmark | mix <library.json> <out dir> | official check|sim|analyze|report | modelclass anchor|sim|analyze|report | baselines sim|analyze|report"; exit 2 ;;
 esac
