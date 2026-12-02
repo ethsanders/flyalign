@@ -1,0 +1,215 @@
+{
+ "plan": "docs/analysis_plan_threeanimal2.md",
+ "rule": "sign",
+ "channels": [
+  "BM_InOm",
+  "BM_MaPa",
+  "BM_Taste",
+  "BM_Vib",
+  "BM_vOcci_vPoOr",
+  "JO-A",
+  "JO-B",
+  "JO-C",
+  "JO-E",
+  "LB1e",
+  "TPMN2",
+  "aPhM1",
+  "claw_tpGRN"
+ ],
+ "dropped": {
+  "JO-F": [
+   "banc_left"
+  ]
+ },
+ "candidates": [
+  "BM_InOm",
+  "BM_MaPa",
+  "BM_Taste",
+  "BM_Vib",
+  "BM_vOcci_vPoOr",
+  "JO-A",
+  "JO-B",
+  "JO-C",
+  "JO-E",
+  "JO-F",
+  "LB1e",
+  "TPMN2",
+  "aPhM1",
+  "claw_tpGRN"
+ ],
+ "pairs": {
+  "flywire__male": {
+   "testable": true,
+   "not_testable_because": [],
+   "T1": {
+    "FlyWire left -> male left": true,
+    "FlyWire right -> male right": true,
+    "male left -> FlyWire left": true,
+    "male right -> FlyWire right": true
+   },
+   "T2": {
+    "FlyWire left -> male left": true,
+    "FlyWire right -> male right": true,
+    "male left -> FlyWire left": true,
+    "male right -> FlyWire right": true
+   },
+   "T3": {
+    "FlyWire left -> male left": true,
+    "FlyWire right -> male right": true,
+    "male left -> FlyWire left": true,
+    "male right -> FlyWire right": true
+   },
+   "r0": {
+    "FlyWire left -> male left": 0.4998,
+    "FlyWire right -> male right": 0.5753,
+    "male left -> FlyWire left": 0.5017,
+    "male right -> FlyWire right": 0.5706
+   },
+   "W_diff": {
+    "FlyWire left -> male left": 0.763,
+    "FlyWire right -> male right": 0.8769,
+    "male left -> FlyWire left": 0.8996,
+    "male right -> FlyWire right": 0.8865
+   },
+   "w_scale": {
+    "flywire": 1.0,
+    "male": 0.5583333333333333
+   },
+   "instances": {
+    "flywire_left": {
+     "n_ignited": 0,
+     "total_spikes": 2166510
+    },
+    "flywire_right": {
+     "n_ignited": 0,
+     "total_spikes": 1872037
+    },
+    "male_left": {
+     "n_ignited": 0,
+     "total_spikes": 2410803
+    },
+    "male_right": {
+     "n_ignited": 0,
+     "total_spikes": 1518329
+    }
+   },
+   "n_types_eligible": 6949
+  },
+  "flywire__banc": {
+   "testable": true,
+   "not_testable_because": [],
+   "T1": {
+    "FlyWire left -> BANC left": true,
+    "FlyWire right -> BANC right": true,
+    "BANC left -> FlyWire left": true,
+    "BANC right -> FlyWire right": true
+   },
+   "T2": {
+    "FlyWire left -> BANC left": true,
+    "FlyWire right -> BANC right": false,
+    "BANC left -> FlyWire left": true,
+    "BANC right -> FlyWire right": false
+   },
+   "T3": {
+    "FlyWire left -> BANC left": true,
+    "FlyWire right -> BANC right": true,
+    "BANC left -> FlyWire left": true,
+    "BANC right -> FlyWire right": true
+   },
+   "r0": {
+    "FlyWire left -> BANC left": 0.3525,
+    "FlyWire right -> BANC right": 0.354,
+    "BANC left -> FlyWire left": 0.3496,
+    "BANC right -> FlyWire right": 0.3474
+   },
+   "W_diff": {
+    "FlyWire left -> BANC left": 0.371,
+    "FlyWire right -> BANC right": 0.4598,
+    "BANC left -> FlyWire left": 0.7841,
+    "BANC right -> FlyWire right": 0.3947
+   },
+   "w_scale": {
+    "flywire": 1.0,
+    "banc": 2.0857343640196766
+   },
+   "instances": {
+    "flywire_left": {
+     "n_ignited": 0,
+     "total_spikes": 2166510
+    },
+    "flywire_right": {
+     "n_ignited": 0,
+     "total_spikes": 1872037
+    },
+    "banc_left": {
+     "n_ignited": 0,
+     "total_spikes": 3963368
+    },
+    "banc_right": {
+     "n_ignited": 0,
+     "total_spikes": 6584691
+    }
+   },
+   "n_types_eligible": 5965
+  },
+  "male__banc": {
+   "testable": true,
+   "not_testable_because": [],
+   "T1": {
+    "male left -> BANC left": true,
+    "male right -> BANC right": true,
+    "BANC left -> male left": true,
+    "BANC right -> male right": false
+   },
+   "T2": {
+    "male left -> BANC left": true,
+    "male right -> BANC right": false,
+    "BANC left -> male left": true,
+    "BANC right -> male right": false
+   },
+   "T3": {
+    "male left -> BANC left": true,
+    "male right -> BANC right": true,
+    "BANC left -> male left": true,
+    "BANC right -> male right": true
+   },
+   "r0": {
+    "male left -> BANC left": 0.3689,
+    "male right -> BANC right": 0.3072,
+    "BANC left -> male left": 0.3139,
+    "BANC right -> male right": 0.3062
+   },
+   "W_diff": {
+    "male left -> BANC left": 0.5006,
+    "male right -> BANC right": 0.5275,
+    "BANC left -> male left": 0.6007,
+    "BANC right -> male right": 0.2826
+   },
+   "w_scale": {
+    "male": 0.5583333333333333,
+    "banc": 2.0857343640196766
+   },
+   "instances": {
+    "male_left": {
+     "n_ignited": 0,
+     "total_spikes": 2410803
+    },
+    "male_right": {
+     "n_ignited": 0,
+     "total_spikes": 1518329
+    },
+    "banc_left": {
+     "n_ignited": 0,
+     "total_spikes": 3963368
+    },
+    "banc_right": {
+     "n_ignited": 0,
+     "total_spikes": 6584691
+    }
+   },
+   "n_types_eligible": 5217
+  }
+ },
+ "all_three_pairs_pass_T1_T2": false,
+ "a_pair_with_banc_passes_T1_T2": false
+}
