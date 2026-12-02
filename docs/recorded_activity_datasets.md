@@ -135,3 +135,51 @@ any glomerulus varies between flies, and nothing about that has been looked at. 
 
 Run 2026-12-01 under `docs/analysis_plan_recorded_al.md`; results in `docs/recorded_al_results.md`. No relation
 detected (P1 did not hold), uninformative at the stated power.
+
+### Pacheco et al. 2021: the file opened, and judged as a test (2026-12-02)
+
+Ethan supplied `median_auditory_responses_wildtype.h5`. It was read for its structure only
+(`scripts/pacheco_inspect.py`, output `results/pacheco/structure.json`): names, shapes, label values and counts. No
+response value was read out, no statistic was computed from the response arrays, and no count was split by sex within
+a neuropil. The paper's full text (PMC7783861) was read for methods and for what the authors report on the sexes.
+
+What the file holds:
+- 19,036 regions of interest from 33 flies: 17 female, 16 male. Each region carries its fly, sex, neuropil and one of
+  18 response-type labels. 4,720 regions have no neuropil.
+- Two response arrays (z-scored and dF/F), 183 time points: three stimuli (pulse, sine, white noise), each 61 samples
+  at 0.5 s from -10 s to 20 s, stimulus on for 21 samples.
+- 41 neuropil or tract names. With sexes pooled, 24 of them (22 neuropils and the tracts mALT and GC) have at least
+  five regions in at least ten flies; AMMC and PLP in 31 flies, GNG in 14, LH in 19.
+
+What the paper adds (each from its text):
+- The regions are auditory regions only, chosen by a significance criterion; they were 1.2 % to 25.4 % of all
+  segmented regions per fly. The total number of segmented regions per neuropil is not in the file.
+- Each fly was imaged over one quarter of the central brain (a dorsal or a ventral quadrant), mirrored onto one
+  hemisphere. No fly covers all neuropils, and left and right cannot be told apart.
+- Pan-neuronal GCaMP6s. Pulse and sine at 5 mm/s, white noise at 2 mm/s, 10 s each.
+- On the sexes the authors report that auditory maps are "largely similar between male and female brains" and that
+  the response types show "only minor differences between the sexes"; they pooled the sexes for their analyses.
+- On individuals: responses are most alike across flies, and across trials, in the early mechanosensory neuropils
+  (AMMC, SAD, WED, GNG), and more variable further along the pathway.
+
+Judgement:
+1. **It cannot test the claim.** No fly has wiring. The only handle that ties a recorded difference to a wiring
+   difference is sex, and the authors found the sexes largely alike. A comparison of the model's FlyWire-minus-male
+   difference with the recorded female-minus-male difference would most likely be a comparison against noise, and
+   even a match could not separate sex from individual or from dataset, because the model has one brain of each sex.
+   Not proposed as a primary test.
+2. **It can check the model in the regime the study relies on.** The study's best-behaved channels are Johnston's
+   organ types. Whether the model, driven through those neurons, puts activity in the neuropils where auditory
+   activity was recorded can be asked across about 22 neuropils. It must be compared against wiring alone (synaptic
+   distance from Johnston's organ), because the answer is expected from anatomy. The recorded measure is limited to
+   regions that passed the authors' selection.
+3. **It allows one comparison that involves the study's own quantity.** The model's between-connectome difference in
+   driven activity, by neuropil, against the recorded between-fly variability, by neuropil. Both are expected to grow
+   with distance from the periphery for uninteresting reasons, so the comparison only means something beyond that
+   baseline, and with about 22 units the power to show that is low. At best suggestive.
+4. Either analysis needs the model's cell types placed in neuropils. No file on the cluster has that. The FlyWire
+   release on Zenodo (record 10676866, CC-BY 4.0) has per-neuron synapse counts by neuropil in two files of 234 MB and
+   17 MB. Not downloaded.
+
+So: worth one small planned analysis (points 2 and 3) as the paper's contact with recorded data, with these limits
+stated. It will not carry the claim to real brains.
