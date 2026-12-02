@@ -5,7 +5,28 @@ on; if the two disagree, this file wins.
 
 ## The claim
 
-**Working claim (medium, wording corrected 2026-12-01; Ethan's decision).** When two fly brains are run through the
+**Current claim (2026-12-02).** When two fly connectomes (FlyWire, female; male CNS) are run through the same
+whole-brain model, the difference between their wiring at the level of cell types predicts how their responses to
+unseen stimuli differ. A two-parameter group-level forward model, fitted on one animal and given the other's wiring,
+predicts the other's activity on stimulus channels neither was fitted on (0.84 to 0.91 in median pattern
+correlation, against 0.59 to 0.68 for assuming that matched cell types respond alike). The gain needs that animal's
+wiring: with another real brain's wiring it falls back to the uncorrected level. It holds for units with no direct
+input from the stimulated neurons, in four classes of neuron model, and between the two halves of each brain. Maps
+learned from the two animals' paired activity gain little on stimuli they have not seen (at most 0.02). The first
+animal's activity is not needed: the stimulus and the second animal's wiring predict as well.
+
+Limits that belong next to it wherever it is stated: both brains are simulated; one pair of animals (with a third
+connectome, BANC, the result is mixed); touch and taste stimuli only; nothing yet separates differences between
+animals from differences between reconstructions.
+
+Why this wording: Ethan handed the choice to this session on 2026-12-02 (to choose the wording the evidence best supports). The controls study (`docs/controls_results.md`) showed that a predictor which never sees the first
+animal's activity does as well as the wiring correction, so "translating activity between brains" is not what the
+evidence shows; and the full read of prior work (`docs/related_work_closest.md`) showed that a wiring-derived
+correction between connectomes is not new in itself. What the evidence supports, with controls that could have
+failed, is the statement above. It is the old "safe" version, now with its evidence. The word "translation" in older
+documents is to be read with this limit; new text does not use it for this result.
+
+**Earlier working claim (medium, wording corrected 2026-12-01; Ethan's decision; superseded 2026-12-02).** When two fly brains are run through the
 same whole-brain model, a map learned from their paired activity translates the stimuli it was trained on and any
 difference that is the same for every stimulus; on stimuli it has not seen it gains little (at most 0.02 in median
 pattern correlation over no correction, with up to four times the paired data). A correction computed from the two
