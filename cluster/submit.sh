@@ -43,7 +43,7 @@ case "${1:-}" in
                *) echo "usage: bash cluster/submit.sh threeanimal sim|analyze"; exit 2 ;;
              esac ;;
   threeanimal2) case "${2:-}" in                       # second attempt; the simulation stage uses two GPUs
-               sim)     sbatch "${opts[@]}" --gres="${GPU_REQUEST%:*}:2" --job-name=threeanimal2-$2 --time=03:00:00 cluster/job_threeanimal2.sbatch "$2" ;;
+               sim)     sbatch "${opts[@]}" --gres="${GPU_REQUEST%:*}:2" --mem=96G --cpus-per-task=8 --job-name=threeanimal2-$2 --time=03:00:00 cluster/job_threeanimal2.sbatch "$2" ;;
                analyze) sbatch "${cpu[@]}" --mem=200G --cpus-per-task=18 --job-name=threeanimal2-$2 --time=03:00:00 cluster/job_threeanimal2.sbatch "$2" ;;
                *) echo "usage: bash cluster/submit.sh threeanimal2 sim|analyze"; exit 2 ;;
              esac ;;
