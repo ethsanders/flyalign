@@ -1,0 +1,815 @@
+{
+ "plan": "docs/analysis_plan_recorded_al.md",
+ "dry_run": false,
+ "notes": {
+  "cluster amplitudes with a missing odour": 0,
+  "recordings read": 238,
+  "recordings with a repeated label": 3,
+  "recordings with unexpected array shape": 1,
+  "recordings unusable for S3 (fewer than 3 named glomeruli or non-positive median)": 7
+ },
+ "flies": 69,
+ "glomeruli_analysed": [
+  "DA1",
+  "DC2",
+  "DC3",
+  "DL1",
+  "DL5",
+  "DM1",
+  "DM2",
+  "DM3",
+  "DM4",
+  "DM5",
+  "DM6",
+  "DP1m",
+  "VC1",
+  "VL1",
+  "VL2a",
+  "VL2p",
+  "VM2"
+ ],
+ "excluded": {
+  "D": "wiring: BANC: receptor neurons 17 / 2",
+  "DA2": "labelled in 5 flies",
+  "DA3": "labelled in 3 flies",
+  "DA4l": "labelled in 3 flies",
+  "DC4": "labelled in 1 flies",
+  "DL3": "wiring: BANC: receptor neurons 89 / 3",
+  "DL4": "labelled in 6 flies",
+  "VA1d": "labelled in 4 flies",
+  "VA1v": "labelled in 4 flies",
+  "VA2": "labelled in 8 flies",
+  "VA3": "labelled in 5 flies",
+  "VA5": "wiring: male CNS: receptor neurons 3 / 7; BANC: receptor neurons 12 / 1",
+  "VA6": "labelled in 5 flies",
+  "VA7l": "labelled in 3 flies",
+  "VA7m": "labelled in 4 flies",
+  "VC2": "labelled in 4 flies"
+ },
+ "testable": true,
+ "P1": {
+  "n": 17,
+  "rho": 0.3524,
+  "p_one_sided": 0.08344958275208623,
+  "leave_one_out": [
+   0.245,
+   0.484
+  ],
+  "holds": false
+ },
+ "S1_left_right": {
+  "n": 17,
+  "rho": -0.4865,
+  "p_one_sided": 0.9757901210493948,
+  "leave_one_out": [
+   -0.661,
+   -0.41
+  ],
+  "glomeruli": [
+   "DA1",
+   "DC2",
+   "DC3",
+   "DL1",
+   "DL5",
+   "DM1",
+   "DM2",
+   "DM3",
+   "DM4",
+   "DM5",
+   "DM6",
+   "DP1m",
+   "VC1",
+   "VL1",
+   "VL2a",
+   "VL2p",
+   "VM2"
+  ]
+ },
+ "S2_flywire_male_only": {
+  "n": 17,
+  "rho": 0.2407,
+  "p_one_sided": 0.1745841270793646,
+  "leave_one_out": [
+   0.087,
+   0.387
+  ]
+ },
+ "S3_recording_normalised": {
+  "n": 17,
+  "rho": 0.1892,
+  "p_one_sided": 0.23349883250583747,
+  "leave_one_out": [
+   0.086,
+   0.341
+  ],
+  "glomeruli": [
+   "DA1",
+   "DC2",
+   "DC3",
+   "DL1",
+   "DL5",
+   "DM1",
+   "DM2",
+   "DM3",
+   "DM4",
+   "DM5",
+   "DM6",
+   "DP1m",
+   "VC1",
+   "VL1",
+   "VL2a",
+   "VL2p",
+   "VM2"
+  ]
+ },
+ "S4_total_synapses": {
+  "n": 17,
+  "rho": 0.4938,
+  "p_one_sided": 0.022529887350563247,
+  "leave_one_out": [
+   0.406,
+   0.615
+  ],
+  "glomeruli": [
+   "DA1",
+   "DC2",
+   "DC3",
+   "DL1",
+   "DL5",
+   "DM1",
+   "DM2",
+   "DM3",
+   "DM4",
+   "DM5",
+   "DM6",
+   "DP1m",
+   "VC1",
+   "VL1",
+   "VL2a",
+   "VL2p",
+   "VM2"
+  ]
+ },
+ "described": {
+  "recorded_spread_vs_mean_amplitude": 0.072,
+  "recorded_spread_vs_number_of_flies": 0.1357,
+  "wiring_spread_vs_mean_amplitude": -0.1078,
+  "P1_with_mean_amplitude_partialled_out": 0.3632
+ },
+ "per_glomerulus": {
+  "D": {
+   "flies": 61,
+   "recordings": 152,
+   "mean_amplitude": 0.2635233692265277,
+   "var_between_flies": 0.041791566781050754,
+   "var_within_fly": 0.06288369864560375,
+   "spread": 0.7757560874058296,
+   "flies_with_both_lobes": 36,
+   "repeat_pairs": 55,
+   "var_repeat": 0.05573763212288308,
+   "var_between_lobes": 0.010249636044753728,
+   "spread_left_right": 0.3841802967643311,
+   "wiring_animal_values": {
+    "flywire": -0.0818,
+    "male": 0.0036
+   },
+   "wiring_spread": null,
+   "wiring_left_right": null,
+   "wiring_flywire_male": null,
+   "spread_recording_normalised": 0.4914936804344569
+  },
+  "DA1": {
+   "flies": 10,
+   "recordings": 15,
+   "mean_amplitude": 0.8024554894004341,
+   "var_between_flies": 0.21907767016544252,
+   "var_within_fly": 0.11673995256149508,
+   "spread": 0.5832813689863504,
+   "flies_with_both_lobes": 1,
+   "repeat_pairs": 4,
+   "var_repeat": 0.10738945273555905,
+   "var_between_lobes": 0.046752499129680075,
+   "spread_left_right": 0.26945203202764606,
+   "wiring_animal_values": {
+    "flywire": -0.4207,
+    "male": 0.2621,
+    "banc": -0.9248
+   },
+   "wiring_spread": 0.5956732629327071,
+   "wiring_left_right": 0.5723706200003583,
+   "wiring_flywire_male": 0.6827841098154912,
+   "spread_recording_normalised": 0.5973722525136569
+  },
+  "DA2": {
+   "flies": 5,
+   "recordings": 6,
+   "mean_amplitude": 0.3552458888897827,
+   "var_between_flies": 0.0022289217477510087,
+   "var_within_fly": 0.0013285242434651356,
+   "spread": 0.13289797089315347,
+   "flies_with_both_lobes": 0,
+   "repeat_pairs": 1,
+   "wiring_animal_values": {
+    "flywire": -1.7521,
+    "male": -1.206,
+    "banc": -2.9071
+   },
+   "wiring_spread": 0.8684835432881598,
+   "wiring_left_right": 0.9899752150418794,
+   "wiring_flywire_male": 0.5460767615691213,
+   "spread_recording_normalised": 0.0
+  },
+  "DA3": {
+   "flies": 3,
+   "recordings": 3,
+   "wiring_animal_values": {
+    "flywire": -2.2109,
+    "male": -1.8463,
+    "banc": -3.1519
+   },
+   "wiring_spread": 0.6736705046538605,
+   "wiring_left_right": 0.31509359186370256,
+   "wiring_flywire_male": 0.36461291819046915,
+   "spread_recording_normalised": null
+  },
+  "DA4l": {
+   "flies": 3,
+   "recordings": 4,
+   "mean_amplitude": 0.11362363652192436,
+   "var_between_flies": -0.0009442523459085164,
+   "var_within_fly": 0.005076325096035211,
+   "spread": 0.0,
+   "flies_with_both_lobes": 1,
+   "repeat_pairs": 0,
+   "wiring_animal_values": {
+    "flywire": -0.1773,
+    "male": -0.1074
+   },
+   "wiring_spread": null,
+   "wiring_left_right": null,
+   "wiring_flywire_male": null,
+   "spread_recording_normalised": 0.4268544512778005
+  },
+  "DC2": {
+   "flies": 68,
+   "recordings": 201,
+   "mean_amplitude": 0.7204046151475313,
+   "var_between_flies": 0.063255086563701,
+   "var_within_fly": 0.16745086075995744,
+   "spread": 0.34911719600369845,
+   "flies_with_both_lobes": 48,
+   "repeat_pairs": 85,
+   "var_repeat": 0.1236877143595069,
+   "var_between_lobes": 0.06537689003946116,
+   "spread_left_right": 0.3549242247121077,
+   "wiring_animal_values": {
+    "flywire": 0.0534,
+    "male": 0.0609,
+    "banc": -0.6412
+   },
+   "wiring_spread": 0.403199599064843,
+   "wiring_left_right": 0.23501105260207003,
+   "wiring_flywire_male": 0.007564340764190547,
+   "spread_recording_normalised": 0.2953237583008709
+  },
+  "DC3": {
+   "flies": 13,
+   "recordings": 15,
+   "mean_amplitude": 0.3185422854034116,
+   "var_between_flies": -0.0036993694124643215,
+   "var_within_fly": 0.03713183965705098,
+   "spread": 0.0,
+   "flies_with_both_lobes": 1,
+   "repeat_pairs": 1,
+   "var_repeat": 0.02096798021206434,
+   "var_between_lobes": 0.032327718889973295,
+   "spread_left_right": 0.5644434515361135,
+   "wiring_animal_values": {
+    "flywire": -0.2381,
+    "male": -0.0694,
+    "banc": -0.9378
+   },
+   "wiring_spread": 0.46046845041152173,
+   "wiring_left_right": 0.3521405739860229,
+   "wiring_flywire_male": 0.16872508635644845,
+   "spread_recording_normalised": 0.5546220800563525
+  },
+  "DC4": {
+   "flies": 1,
+   "recordings": 1,
+   "wiring_animal_values": {
+    "flywire": 0.09,
+    "male": -0.0362,
+    "banc": 0.2692
+   },
+   "wiring_spread": 0.1534620238222736,
+   "wiring_left_right": 0.09144058182700358,
+   "wiring_flywire_male": 0.1262436438629826,
+   "spread_recording_normalised": null
+  },
+  "DL1": {
+   "flies": 40,
+   "recordings": 95,
+   "mean_amplitude": 0.4329427655085585,
+   "var_between_flies": 0.03598456297921417,
+   "var_within_fly": 0.09702272430583057,
+   "spread": 0.43815485611297045,
+   "flies_with_both_lobes": 20,
+   "repeat_pairs": 35,
+   "var_repeat": 0.10448180210462456,
+   "var_between_lobes": -0.01973329316259788,
+   "spread_left_right": 0.0,
+   "wiring_animal_values": {
+    "flywire": 0.7292,
+    "male": 0.7096,
+    "banc": -1.2885
+   },
+   "wiring_spread": 1.159302347554571,
+   "wiring_left_right": 0.48534406108083655,
+   "wiring_flywire_male": 0.019610440749109337,
+   "spread_recording_normalised": 0.31129262057810364
+  },
+  "DL3": {
+   "flies": 11,
+   "recordings": 23,
+   "mean_amplitude": 0.5803569137367514,
+   "var_between_flies": 0.1669410312126507,
+   "var_within_fly": 0.039935129243089014,
+   "spread": 0.7040222476660707,
+   "flies_with_both_lobes": 5,
+   "repeat_pairs": 7,
+   "var_repeat": 0.037683048630794816,
+   "var_between_lobes": -0.001514893469471465,
+   "spread_left_right": 0.0,
+   "wiring_animal_values": {
+    "flywire": -1.0137,
+    "male": -0.832
+   },
+   "wiring_spread": null,
+   "wiring_left_right": null,
+   "wiring_flywire_male": null,
+   "spread_recording_normalised": 0.4656410259322509
+  },
+  "DL4": {
+   "flies": 6,
+   "recordings": 7,
+   "mean_amplitude": 0.11468974821275497,
+   "var_between_flies": 0.0039829533183105194,
+   "var_within_fly": 0.0008060018434794419,
+   "spread": 0.5502727527651374,
+   "flies_with_both_lobes": 0,
+   "repeat_pairs": 1,
+   "wiring_animal_values": {
+    "flywire": 0.0518,
+    "male": -0.2125
+   },
+   "wiring_spread": null,
+   "wiring_left_right": null,
+   "wiring_flywire_male": null,
+   "spread_recording_normalised": 0.41096001014945166
+  },
+  "DL5": {
+   "flies": 62,
+   "recordings": 188,
+   "mean_amplitude": 0.5232993967255058,
+   "var_between_flies": 0.03592896923951427,
+   "var_within_fly": 0.04050496106575982,
+   "spread": 0.36221976536646755,
+   "flies_with_both_lobes": 41,
+   "repeat_pairs": 85,
+   "var_repeat": 0.020397659122138742,
+   "var_between_lobes": 0.037674874686907826,
+   "spread_left_right": 0.37091609095564104,
+   "wiring_animal_values": {
+    "flywire": 1.1028,
+    "male": 0.8166,
+    "banc": -0.2458
+   },
+   "wiring_spread": 0.7105718079464105,
+   "wiring_left_right": 0.1685456219829624,
+   "wiring_flywire_male": 0.2862587854711438,
+   "spread_recording_normalised": 0.28006855650969786
+  },
+  "DM1": {
+   "flies": 50,
+   "recordings": 135,
+   "mean_amplitude": 0.6007941357113153,
+   "var_between_flies": 0.05943640276483327,
+   "var_within_fly": 0.06372811840794035,
+   "spread": 0.4057892835266547,
+   "flies_with_both_lobes": 30,
+   "repeat_pairs": 55,
+   "var_repeat": 0.04332818154816058,
+   "var_between_lobes": 0.03548840646801728,
+   "spread_left_right": 0.3135577680687791,
+   "wiring_animal_values": {
+    "flywire": 1.6931,
+    "male": 1.4729,
+    "banc": 1.5653
+   },
+   "wiring_spread": 0.11058919902385647,
+   "wiring_left_right": 0.24881317627933056,
+   "wiring_flywire_male": 0.2202291985803786,
+   "spread_recording_normalised": 0.4180733569684638
+  },
+  "DM2": {
+   "flies": 66,
+   "recordings": 209,
+   "mean_amplitude": 0.8434444703690444,
+   "var_between_flies": 0.09420418535149963,
+   "var_within_fly": 0.1205323085705792,
+   "spread": 0.3638971077259687,
+   "flies_with_both_lobes": 48,
+   "repeat_pairs": 95,
+   "var_repeat": 0.06590052134556074,
+   "var_between_lobes": 0.09095255718090015,
+   "spread_left_right": 0.35756167384583964,
+   "wiring_animal_values": {
+    "flywire": 0.6215,
+    "male": 0.4851,
+    "banc": 0.5326
+   },
+   "wiring_spread": 0.06924206736823676,
+   "wiring_left_right": 0.18725396699986815,
+   "wiring_flywire_male": 0.13640866755929792,
+   "spread_recording_normalised": 0.25677600726753114
+  },
+  "DM3": {
+   "flies": 69,
+   "recordings": 226,
+   "mean_amplitude": 0.41413762811218335,
+   "var_between_flies": 0.03718509303583633,
+   "var_within_fly": 0.03237077531947517,
+   "spread": 0.4656287034874604,
+   "flies_with_both_lobes": 51,
+   "repeat_pairs": 106,
+   "var_repeat": 0.027131507990499036,
+   "var_between_lobes": 0.008889791895105229,
+   "spread_left_right": 0.22766753501734557,
+   "wiring_animal_values": {
+    "flywire": 0.0483,
+    "male": -0.3884,
+    "banc": -1.7295
+   },
+   "wiring_spread": 0.9264399051423885,
+   "wiring_left_right": 0.3684439173402015,
+   "wiring_flywire_male": 0.4367503076103363,
+   "spread_recording_normalised": 0.3257154617119445
+  },
+  "DM4": {
+   "flies": 19,
+   "recordings": 35,
+   "mean_amplitude": 0.2819995012583662,
+   "var_between_flies": -0.007290828888428481,
+   "var_within_fly": 0.04698017748099205,
+   "spread": 0.0,
+   "flies_with_both_lobes": 5,
+   "repeat_pairs": 11,
+   "var_repeat": 0.05568743724692498,
+   "var_between_lobes": -0.02067921316578332,
+   "spread_left_right": 0.0,
+   "wiring_animal_values": {
+    "flywire": 0.7181,
+    "male": -0.2396,
+    "banc": 0.0709
+   },
+   "wiring_spread": 0.4886308527793329,
+   "wiring_left_right": 0.28581866361778135,
+   "wiring_flywire_male": 0.9577305394642575,
+   "spread_recording_normalised": 0.2761786465714596
+  },
+  "DM5": {
+   "flies": 10,
+   "recordings": 14,
+   "mean_amplitude": 0.46686566837488047,
+   "var_between_flies": -0.14995305605154238,
+   "var_within_fly": 0.35577268113996613,
+   "spread": 0.0,
+   "flies_with_both_lobes": 1,
+   "repeat_pairs": 3,
+   "var_repeat": 0.010194532451576322,
+   "var_between_lobes": 1.3823125947535588,
+   "spread_left_right": 2.518321619589362,
+   "wiring_animal_values": {
+    "flywire": -0.9227,
+    "male": -0.9352,
+    "banc": -0.1973
+   },
+   "wiring_spread": 0.42247629278724247,
+   "wiring_left_right": 0.13785702771077238,
+   "wiring_flywire_male": 0.012480732596833466,
+   "spread_recording_normalised": 0.2770881718335484
+  },
+  "DM6": {
+   "flies": 18,
+   "recordings": 27,
+   "mean_amplitude": 0.30353258963308716,
+   "var_between_flies": 0.02554020190659376,
+   "var_within_fly": 0.017017105123293415,
+   "spread": 0.5265102567685748,
+   "flies_with_both_lobes": 2,
+   "repeat_pairs": 7,
+   "var_repeat": 0.016551236110191787,
+   "var_between_lobes": 0.0010130675598313942,
+   "spread_left_right": 0.10486097155090843,
+   "wiring_animal_values": {
+    "flywire": -0.0159,
+    "male": -0.0731,
+    "banc": -0.2791
+   },
+   "wiring_spread": 0.13844870057275588,
+   "wiring_left_right": 0.3511903978944308,
+   "wiring_flywire_male": 0.05725223525554224,
+   "spread_recording_normalised": 0.5190767897244063
+  },
+  "DP1m": {
+   "flies": 25,
+   "recordings": 57,
+   "mean_amplitude": 0.42235507711640546,
+   "var_between_flies": 0.019211168162121803,
+   "var_within_fly": 0.03654078198988849,
+   "spread": 0.32817021953896336,
+   "flies_with_both_lobes": 10,
+   "repeat_pairs": 22,
+   "var_repeat": 0.03587092384739801,
+   "var_between_lobes": 0.001089038514516246,
+   "spread_left_right": 0.07813469124942383,
+   "wiring_animal_values": {
+    "flywire": 1.0133,
+    "male": 0.5516,
+    "banc": 0.505
+   },
+   "wiring_spread": 0.28099062314403056,
+   "wiring_left_right": 0.10646883940812184,
+   "wiring_flywire_male": 0.4617586807498397,
+   "spread_recording_normalised": 0.3233628457289822
+  },
+  "VA1d": {
+   "flies": 4,
+   "recordings": 5,
+   "mean_amplitude": 0.34641621548071444,
+   "var_between_flies": 0.1005754003752679,
+   "var_within_fly": 0.0063819053511805016,
+   "spread": 0.9154774942447675,
+   "flies_with_both_lobes": 0,
+   "repeat_pairs": 1,
+   "wiring_animal_values": {
+    "flywire": -0.8469,
+    "male": -0.2022,
+    "banc": -4.5225
+   },
+   "wiring_spread": 2.3305733987328456,
+   "wiring_left_right": 0.42725150761159014,
+   "wiring_flywire_male": 0.644695058032279,
+   "spread_recording_normalised": 0.45655855178498805
+  },
+  "VA1v": {
+   "flies": 4,
+   "recordings": 6,
+   "mean_amplitude": 0.23041804862310045,
+   "var_between_flies": 0.006116095330126997,
+   "var_within_fly": 0.013851907513936852,
+   "spread": 0.33940686998616887,
+   "flies_with_both_lobes": 0,
+   "repeat_pairs": 2,
+   "wiring_animal_values": {
+    "flywire": -1.0865,
+    "male": -0.3887,
+    "banc": -0.1578
+   },
+   "wiring_spread": 0.48352688407904065,
+   "wiring_left_right": 0.7004711572563215,
+   "wiring_flywire_male": 0.6978313483993599,
+   "spread_recording_normalised": 0.4535262452689123
+  },
+  "VA2": {
+   "flies": 8,
+   "recordings": 12,
+   "mean_amplitude": 0.4665820360917172,
+   "var_between_flies": 0.18911685860285773,
+   "var_within_fly": 0.04030142610511754,
+   "spread": 0.9320454885529266,
+   "flies_with_both_lobes": 3,
+   "repeat_pairs": 1,
+   "var_repeat": 0.030259583661175874,
+   "var_between_lobes": 0.015891854340762148,
+   "spread_left_right": 0.27018378034306967,
+   "wiring_animal_values": {
+    "flywire": 1.1047,
+    "male": 1.4464,
+    "banc": 1.5951
+   },
+   "wiring_spread": 0.2514473550437049,
+   "wiring_left_right": 0.18104866369996517,
+   "wiring_flywire_male": 0.3416765012241596,
+   "spread_recording_normalised": 0.0
+  },
+  "VA3": {
+   "flies": 5,
+   "recordings": 6,
+   "mean_amplitude": 0.35145856050458113,
+   "var_between_flies": 0.15422031952678508,
+   "var_within_fly": 0.001239901640465838,
+   "spread": 1.1173691418548968,
+   "flies_with_both_lobes": 1,
+   "repeat_pairs": 0,
+   "wiring_animal_values": {
+    "flywire": -0.275,
+    "male": -0.3051,
+    "banc": 0.0287
+   },
+   "wiring_spread": 0.18462617016491215,
+   "wiring_left_right": 0.5454731800107062,
+   "wiring_flywire_male": 0.03014305492697744,
+   "spread_recording_normalised": 0.815493512124425
+  },
+  "VA5": {
+   "flies": 14,
+   "recordings": 23,
+   "mean_amplitude": 0.410207702278692,
+   "var_between_flies": -0.04576896455432043,
+   "var_within_fly": 0.1855088266375781,
+   "spread": 0.0,
+   "flies_with_both_lobes": 4,
+   "repeat_pairs": 5,
+   "var_repeat": 0.10770765373516308,
+   "var_between_lobes": 0.1561003038251726,
+   "spread_left_right": 0.9631591693775201,
+   "wiring_animal_values": {
+    "flywire": -1.7543
+   },
+   "wiring_spread": null,
+   "wiring_left_right": null,
+   "wiring_flywire_male": null,
+   "spread_recording_normalised": 0.4471045575978337
+  },
+  "VA6": {
+   "flies": 5,
+   "recordings": 5,
+   "wiring_animal_values": {
+    "flywire": 0.939,
+    "male": 0.9847,
+    "banc": 0.2714
+   },
+   "wiring_spread": 0.39932138506177395,
+   "wiring_left_right": 0.19662714768915782,
+   "wiring_flywire_male": 0.04577858383253153,
+   "spread_recording_normalised": null
+  },
+  "VA7l": {
+   "flies": 3,
+   "recordings": 5,
+   "mean_amplitude": 0.7678229376689849,
+   "var_between_flies": 0.6952456265669027,
+   "var_within_fly": 0.0014683154559383895,
+   "spread": 1.0859455521988475,
+   "flies_with_both_lobes": 0,
+   "repeat_pairs": 2,
+   "wiring_animal_values": {
+    "flywire": -0.3323,
+    "male": 0.3368,
+    "banc": 0.6071
+   },
+   "wiring_spread": 0.4835846951212038,
+   "wiring_left_right": 0.06003148466993169,
+   "wiring_flywire_male": 0.6690840632920083,
+   "spread_recording_normalised": 0.9598212235427545
+  },
+  "VA7m": {
+   "flies": 4,
+   "recordings": 4,
+   "wiring_animal_values": {
+    "flywire": -1.071,
+    "male": -1.255,
+    "banc": -1.0218
+   },
+   "wiring_spread": 0.12295470358553505,
+   "wiring_left_right": 0.2953571316453865,
+   "wiring_flywire_male": 0.184067381904494,
+   "spread_recording_normalised": null
+  },
+  "VC1": {
+   "flies": 10,
+   "recordings": 15,
+   "mean_amplitude": 0.3056395292482932,
+   "var_between_flies": -0.11246137116267567,
+   "var_within_fly": 0.24978734431083566,
+   "spread": 0.0,
+   "flies_with_both_lobes": 1,
+   "repeat_pairs": 4,
+   "var_repeat": 0.011448790096096357,
+   "var_between_lobes": 1.1916927710736962,
+   "spread_left_right": 3.5716807272024944,
+   "wiring_animal_values": {
+    "flywire": 0.8798,
+    "male": 0.8447,
+    "banc": 1.0651
+   },
+   "wiring_spread": 0.11839127075054998,
+   "wiring_left_right": 0.11607400743484526,
+   "wiring_flywire_male": 0.035043196894422035,
+   "spread_recording_normalised": 0.0
+  },
+  "VC2": {
+   "flies": 4,
+   "recordings": 4,
+   "wiring_animal_values": {
+    "flywire": 0.4232,
+    "male": 0.4748,
+    "banc": 0.26
+   },
+   "wiring_spread": 0.11210820848625139,
+   "wiring_left_right": 0.2783617932875722,
+   "wiring_flywire_male": 0.05155522309032845,
+   "spread_recording_normalised": null
+  },
+  "VL1": {
+   "flies": 14,
+   "recordings": 21,
+   "mean_amplitude": 0.1551048467684892,
+   "var_between_flies": 0.01142285115846393,
+   "var_within_fly": 0.027027226300512852,
+   "spread": 0.6890676953652142,
+   "flies_with_both_lobes": 4,
+   "repeat_pairs": 3,
+   "var_repeat": 0.006714180579520862,
+   "var_between_lobes": 0.03441327236785547,
+   "spread_left_right": 1.1960177275575348,
+   "wiring_animal_values": {
+    "flywire": -1.0392,
+    "male": 0.0532,
+    "banc": 0.7669
+   },
+   "wiring_spread": 0.9096001434463331,
+   "wiring_left_right": 0.04289005029938053,
+   "wiring_flywire_male": 1.0923179591426941,
+   "spread_recording_normalised": 0.0
+  },
+  "VL2a": {
+   "flies": 18,
+   "recordings": 33,
+   "mean_amplitude": 0.4247649965840653,
+   "var_between_flies": 0.031553980999545234,
+   "var_within_fly": 0.05988266907460309,
+   "spread": 0.4181945406605333,
+   "flies_with_both_lobes": 6,
+   "repeat_pairs": 9,
+   "var_repeat": 0.0513605143700934,
+   "var_between_lobes": 0.03203134722031471,
+   "spread_left_right": 0.4213460062304837,
+   "wiring_animal_values": {
+    "flywire": -0.4194,
+    "male": -0.0851,
+    "banc": -1.5416
+   },
+   "wiring_spread": 0.7629360400855304,
+   "wiring_left_right": 0.33693040426698256,
+   "wiring_flywire_male": 0.3342178490047689,
+   "spread_recording_normalised": 0.6307005682154161
+  },
+  "VL2p": {
+   "flies": 22,
+   "recordings": 47,
+   "mean_amplitude": 0.3329765398083324,
+   "var_between_flies": -0.02876366829700522,
+   "var_within_fly": 0.12475526122352061,
+   "spread": 0.0,
+   "flies_with_both_lobes": 9,
+   "repeat_pairs": 16,
+   "var_repeat": 0.041050138248468995,
+   "var_between_lobes": 0.16479731702975678,
+   "spread_left_right": 1.2191620416035815,
+   "wiring_animal_values": {
+    "flywire": 0.1583,
+    "male": -0.3237,
+    "banc": -0.1202
+   },
+   "wiring_spread": 0.24200649700565793,
+   "wiring_left_right": 0.13838835182323125,
+   "wiring_flywire_male": 0.4820744661911496,
+   "spread_recording_normalised": 0.0
+  },
+  "VM2": {
+   "flies": 25,
+   "recordings": 44,
+   "mean_amplitude": 0.35691786108884394,
+   "var_between_flies": 0.025176622827780198,
+   "var_within_fly": 0.08135196943333634,
+   "spread": 0.44456007307712386,
+   "flies_with_both_lobes": 7,
+   "repeat_pairs": 12,
+   "var_repeat": 0.09350924844706376,
+   "var_between_lobes": -0.022608600309083363,
+   "spread_left_right": 0.0,
+   "wiring_animal_values": {
+    "flywire": -0.3168,
+    "male": -0.0372,
+    "banc": 0.3129
+   },
+   "wiring_spread": 0.3155115439506751,
+   "wiring_left_right": 0.22058213325398532,
+   "wiring_flywire_male": 0.27960864606332336,
+   "spread_recording_normalised": 0.48928905699195574
+  }
+ }
+}
