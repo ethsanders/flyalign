@@ -2,7 +2,8 @@
 # bash cluster/submit.sh bootstrap | malecns | validate | benchmark | mix <library.json> <out dir> | official <stage> | modelclass <stage> | baselines <stage> | xstim <stage> | threeanimal <stage> | metrics
 set -euo pipefail
 cd "$(dirname "$0")/.."; source cluster/site.env; mkdir -p logs
-common=(--output=logs/%x-%A_%a.out --export=ALL,VENV="$VENV",DATA="$DATA")
+export VENV DATA                                  # passed through the environment: on nvidia-l40s a job submitted with --export=ALL,VAR=... is held ("user env retrieval failed")
+common=(--output=logs/%x-%A_%a.out)
 [ -n "$PARTITION" ] && common+=(--partition="$PARTITION"); [ -n "$ACCOUNT" ] && common+=(--account="$ACCOUNT")
 [ -n "${AFTER:-}" ] && common+=(--dependency=afterok:"$AFTER")     # AFTER=<job id> bash cluster/submit.sh ... : start only when that job has succeeded
 opts=(--gres="$GPU_REQUEST" --cpus-per-task="$CPUS" --mem="$MEM" "${common[@]}")          # one GPU
@@ -12,7 +13,7 @@ case "${1:-}" in
   malecns)   sbatch "${cpu[@]}" --cpus-per-task="$CPUS" --job-name=malecns --time=00:30:00 cluster/job_malecns.sbatch ;;
   validate)  sbatch "${opts[@]}" --job-name=validate  --time=00:40:00 cluster/job_validate.sbatch ;;
   benchmark) sbatch "${opts[@]}" --job-name=benchmark --time=01:00:00 cluster/job_benchmark.sbatch ;;
-  mix)       sbatch "${opts[@]}" --job-name=mix --time=04:00:00 --array=0-3 --export=ALL,VENV="$VENV",DATA="$DATA",LIB="$2",OUT="$3" cluster/job_mix.sbatch ;;
+  mix)       export LIB="$2" OUT="$3"; sbatch "${opts[@]}" --job-name=mix --time=04:00:00 --array=0-3 cluster/job_mix.sbatch ;;
   official)  case "${2:-}" in
                check|sim) sbatch "${opts[@]}" --job-name=official-$2 --time=01:00:00 cluster/job_official_rerun.sbatch "$2" ;;
                analyze)   sbatch "${cpu[@]}" --mem=200G --cpus-per-task=20 --job-name=official-$2 --time=01:30:00 cluster/job_official_rerun.sbatch "$2" ;;
