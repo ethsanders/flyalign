@@ -1,0 +1,84 @@
+# Paper skeleton (draft of 2026-12-02)
+
+Built around the claim at the top of `docs/claim.md`. Every number below is copied from the results document named
+next to it; when a results document changes, this file is corrected from it. Nothing here is for circulation yet.
+
+## Working title
+
+Cell-type wiring differences predict simulated activity differences between fly connectomes
+
+## One-paragraph summary (draft)
+
+Whole-brain connectomes now exist for more than one fly. Run through the same spiking model, two of them (FlyWire,
+female; the male CNS) respond differently to the same stimuli: assuming that matched cell types respond alike
+predicts one from the other at a median pattern correlation of 0.59 to 0.68. We ask whether that difference can be
+predicted from the wiring. A two-parameter forward model at the level of cell types, fitted on one connectome and
+given the other's wiring, predicts the other's response to stimulus channels it was never fitted on at 0.84 to 0.91.
+The gain needs the right wiring (another real brain's wiring gives 0.66 to 0.69), holds for cells with no direct
+input from the stimulated neurons, and holds in four classes of neuron model. Maps learned from the two connectomes'
+paired activity gain at most 0.02 on unseen channels. The result is about simulations: with a third connectome it is
+mixed, a comparison with recorded auditory activity did not pass, and nothing yet separates differences between
+animals from differences between reconstructions.
+
+## What is and is not new (from `docs/related_work_closest.md`)
+
+- Not new: rescaling one connectome's inputs by a matched connectome's synapse counts (Peng and Li, unreviewed
+  repository; read out at one motor neuron against behavioural labels). Not new: that reconstruction choices change
+  model behaviour (Yad and Nabila). Not new: running two connectomes through the Shiu et al. model (Muñoz Arias).
+- Ours: whole-population activity patterns, stimulus channels held out from fitting, a comparison against maps
+  learned from activity, controls on which wiring is needed, and the negative results listed below.
+
+## Results, in the order of the argument
+
+| # | Statement | Evidence | Status |
+|---|---|---|---|
+| 1 | Two connectomes in one model respond differently to the same stimuli | `official_rerun_results.md`: r0 0.591 to 0.683 across the four primary directions | done |
+| 2 | A cell-type-level forward model fitted on one predicts the other on unseen channels | `controls_results.md` K0: W-diff 0.841 to 0.908; over channel sets +0.168 to +0.223 above r0, 4 of 4 directions | done |
+| 3 | Maps learned from paired activity gain little on unseen channels | `baselines_results.md` (at most 0.019); `controls_results.md` K0: W-diff +0.157 to +0.201 above the best learned map | done |
+| 4 | The gain needs the right connectome's wiring | `controls_results.md` K1, K2: source's other side 0.657 to 0.688; restricted permutation 0.256 to 0.352; forward model with the source's wiring 0.576 to 0.695 | done |
+| 5 | The first connectome's activity is not needed | `controls_results.md` K3: stimulus-only predictor 0.890 to 0.905 | done; shapes the framing |
+| 6 | It holds beyond the cells next to the stimulated neurons | `controls_results.md` K4: 0.608 to 0.842 against 0.156 to 0.313 | done |
+| 7 | It holds across neuron-model classes and data sources | `modelclass_results.md` (four classes, 4 of 4 directions each); `official_rerun_results.md`; `metrics_results.md` | done |
+| 8 | It is not carried by unequal numbers of stimulated neurons | `controls_results.md` K5 | done |
+| 9 | How much of the difference is reconstruction? Proofreading stage | `recon_results.md` (v630 against v783) | simulated; analysis pending |
+| 10 | How much of the difference is reconstruction? Synapse detection | no plan yet; needs a second synapse table on the same neurons | open, and the most important open item |
+
+## Limits and negative results (a section of the paper, not a footnote)
+
+- **A third connectome (BANC).** `threeanimal2_results.md` and `threeanimal2_sensory_results.md`: with signs
+  harmonised by cell type the pairs with BANC can be tested; the wiring correction beats no correction in all
+  directions after a correction of my analysis, but beats the best learned map in only 2 of 4 directions per pair.
+  BANC's two sides agree with each other far less than the other brains' do. Reported as it is.
+- **Stimulation across connectomes.** `xstim_results.md`: negative.
+- **Recorded activity.** `pacheco_results.md`: the model's placement of sound-driven activity is not supported beyond
+  neuropil size at the threshold fixed in advance (partial Spearman +0.366, one-sided p = 0.015, 36 neuropils); the
+  model's response stays within a few hundred neurons near the periphery while recorded auditory activity is
+  widespread. `recorded_al_results.md`: no relation detected, uninformative at its power.
+- **Scope.** Touch and taste channels; one pair of connectomes for the main result; simulated activity only.
+
+## Figures (planned)
+
+1. The question: two connectomes, one model, same stimulus, different responses; the three predictors (matched cell
+   types, learned map, wiring forward model).
+2. Main result: per-direction scores on unseen channels for r0, learned maps, W-diff, stimulus-only predictor, with
+   the trial-to-trial ceiling.
+3. Controls: right wiring against other real wiring and permuted wiring; units with and without direct input.
+4. Robustness: model classes, metrics, calibration.
+5. Reconstruction: v630 against v783 next to the between-connectome difference (and the synapse-detection pair when
+   it exists).
+6. Limits: BANC pairs; model against recorded auditory activity by neuropil.
+
+## Methods that must be stated exactly
+
+Stimulus library and folds; units and eligibility; the transfer function and how it is fitted; channel-set
+statistics as the primary test (stimulus-level p-values are descriptive only); calibration rule and sign rule as
+conditions of the result; every plan frozen before its run, with post hoc analyses labelled; the independent audit
+(`audit_2026-12-02.md`) and what it changed.
+
+## Before a first full draft
+
+1. Run the v630 against v783 analysis (cluster).
+2. Decide and run the synapse-detection pair, if a second table exists.
+3. Extend the learned-map grids (audit finding 7) and lead with channel-set statistics throughout.
+4. Smell and vision stimuli on the main pair.
+5. A fly neuroscientist reads it (Ethan's call on when).
