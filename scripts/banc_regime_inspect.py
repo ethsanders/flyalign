@@ -62,7 +62,28 @@ R['banc_transmitter'] = dict(neurons=int(b.n), without_prediction=int((ntv == ''
                              share_of_output_synapses_without_prediction=round(float(out[ntv == ''].sum() / out.sum()), 4),
                              share_of_output_synapses_without_prediction_non_sensory=round(float(out[(ntv == '') & nos].sum() / out.sum()), 4),
                              output_synapse_share_by_transmitter={k or 'none': round(float(out[ntv == k].sum() / out.sum()), 4) for k in sorted(set(ntv))})
+
+# Transmitter sign by cell type: does a neuron carry the sign that its cell type has in FlyWire?
+def signs(b):
+    """Sign of each neuron from its outgoing connections (every row has one sign), 0 if it has none; output synapses."""
+    C = b.con.counts.tocsr(); out = np.asarray(abs(C).sum(1)).ravel().astype(float); return np.sign(np.asarray(C.sum(1)).ravel()).astype(int), out
+
+
+sg_fw, out_fw = signs(fw); ct_fw = np.asarray(fw.cell_type, dtype=str); R['sign_by_type'] = {}
+for name, b in B.items():
+    ct = np.asarray(b.cell_type, dtype=str); types = np.array(sorted((set(ct_fw) & set(ct)) - {''})); lut = {t: j for j, t in enumerate(types)}
+    cf = np.array([lut.get(t, -1) for t in ct_fw]); kf = cf >= 0; net = np.bincount(cf[kf], weights=(sg_fw * out_fw)[kf], minlength=len(types)); tot = np.bincount(cf[kf], weights=out_fw[kf], minlength=len(types))
+    tsign = np.sign(net).astype(int); pure = np.abs(net) == tot                       # the type's sign in FlyWire; pure = all its FlyWire neurons agree
+    sg, out = signs(b); c = np.array([lut.get(t, -1) for t in ct]); k = (c >= 0) & (sg != 0); k[k] &= tsign[c[k]] != 0
+    ref = tsign[c[k]]; o = out[k]; s = sg[k]; ns = ~np.asarray(b.sensory, bool)[k]
+    R['sign_by_type'][name] = dict(types_shared_by_name=int(len(types)), flywire_types_with_one_sign=int(pure.sum()), neurons_compared=int(k.sum()),
+                                   share_of_all_output_synapses_compared=round(float(o.sum() / out.sum()), 4),
+                                   neurons_with_other_sign=int((s != ref).sum()), share_of_output_synapses_with_other_sign=round(float(o[s != ref].sum() / o.sum()), 4),
+                                   excitatory_here_inhibitory_in_flywire=round(float(o[(s > 0) & (ref < 0)].sum() / o.sum()), 4),
+                                   inhibitory_here_excitatory_in_flywire=round(float(o[(s < 0) & (ref > 0)].sum() / o.sum()), 4),
+                                   same_restricted_to_non_sensory=round(float(o[(s != ref) & ns].sum() / o[ns].sum()), 4))
 json.dump(R, open(OUT / 'regime_inspect.json', 'w'), indent=1)
+print('sign by type against FlyWire:'); [print(' ', k, json.dumps(v)) for k, v in R['sign_by_type'].items()]
 for name, a in R['animals'].items():
     print(f"== {name}: {a['neurons']} neurons, {a['shared_types_with_flywire']} types shared with FlyWire")
     print('| at least | connections | synapses | inhibitory share | scalar all (IQR) | scalar exc | scalar inh | inh. fraction of input: own, FlyWire, share of types lower | net input own, FlyWire, share higher |')
