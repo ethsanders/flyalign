@@ -39,7 +39,10 @@ class Brain:
     def flywire(cls, data_dir, annot_tsv, version: str = "783") -> "Brain":
         from .annotations import Annotations
         d = Path(data_dir)
-        con = Connectome.from_shiu_files(d / f"Completeness_{version}.csv", d / f"Connectivity_{version}.parquet")
+        # the Shiu et al. repository names its v630 files differently from its v783 files
+        files = {"630": ("2023_03_23_completeness_630_final.csv", "2023_03_23_connectivity_630_final.parquet")}.get(
+            str(version), (f"Completeness_{version}.csv", f"Connectivity_{version}.parquet"))
+        con = Connectome.from_shiu_files(d / files[0], d / files[1])
         ann = Annotations.load(annot_tsv, con); t = ann.table
         ct = t["cell_type"].fillna("").astype(str).values
         info = dict(dataset=f"FlyWire v{version} (Shiu et al. files), annotations Schlegel et al.", cell_class=t["cell_class"].fillna("").astype(str).values)
