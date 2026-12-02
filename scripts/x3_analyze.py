@@ -12,10 +12,18 @@ from flyalign import translate as tr_
 from flyalign import learners as L
 import x3_common as C3
 
-ap = argparse.ArgumentParser(); ap.add_argument('--pair', type=int, required=True); ap.add_argument('--res', default=str(C3.RES)); a = ap.parse_args(); res = Path(a.res)
+ap = argparse.ArgumentParser(); ap.add_argument('--pair', type=int, required=True); ap.add_argument('--res', default=str(C3.RES))
+ap.add_argument('--out', default=None, help='folder for the result file (default: --res)')
+ap.add_argument('--sensory-groups', choices=('type', 'channel'), default='type',
+                help='channel: a sensory neuron is grouped under the name it is stimulated by (docs/analysis_plan_threeanimal2_sensory.md)')
+a = ap.parse_args(); res = Path(a.res); out = Path(a.out) if a.out else res; out.mkdir(parents=True, exist_ok=True)
 na, nb = C3.PAIRS[a.pair]; lib = json.load(open(res / 'library.json')); mixtures = lib['mixtures']; nm = len(mixtures)
 fold = np.array([m['fold'] for m in mixtures]); kind = np.array([m['kind'] for m in mixtures]); nfold = len(lib['folds'])
 B3 = C3.load3((na, nb)); B = {na: B3[na], nb: B3[nb]}
+if a.sensory_groups == 'channel':
+    for b in B.values():
+        ct0 = np.asarray(b.cell_type, dtype=str); sens = np.asarray(b.sensory, bool)
+        b.cell_type = np.array([C3.channel_name(t) if s and t else t for t, s in zip(ct0, sens)], dtype=object).astype(str)
 types = np.array(sorted((set(B[na].cell_type) | set(B[nb].cell_type)) - {''})); T = len(types)
 elig_t = np.ones(T, bool)
 for b in B.values():
@@ -65,13 +73,13 @@ def run_pair(src, tgt):
                 channel_level=dict(n_channels=len(cd), median_gain=round(float(np.median(cd)), 4), n_better=int((cd > 0).sum()), n_worse=int((cd < 0).sum()), wilcoxon_p=tr_.wilcoxon_p(cd)))
 
 keys = list(inst)
-result = dict(plan=C3.PLAN, rule=C3.RULE, regime={k: b.info.get('regime') for k, b in B.items()}, animals=[na, nb], n_types_universe=T, n_types_eligible=int(elig_t.sum()), n_channels=len(lib['channels']), n_stimuli=nm,
+result = dict(plan=C3.PLAN, rule=C3.RULE, sensory_groups=a.sensory_groups, regime={k: b.info.get('regime') for k, b in B.items()}, animals=[na, nb], n_types_universe=T, n_types_eligible=int(elig_t.sum()), n_channels=len(lib['channels']), n_stimuli=nm,
               w_scale={k: b.w_scale for k, b in B.items()}, calibration={k: b.info.get('calibration') for k, b in B.items()},
               instances={'_'.join(k): dict(n_ignited=int(v['ign'].sum()), total_spikes=v['spikes']) for k, v in inst.items()},
               across_primary=[run_pair(k1, k2) for k1 in keys for k2 in keys if k1[0] != k2[0] and k1[1] == k2[1]],
               across_secondary=[run_pair(k1, k2) for k1 in keys for k2 in keys if k1[0] != k2[0] and k1[1] != k2[1]],
               within_animal=[run_pair(k1, k2) for k1 in keys for k2 in keys if k1[0] == k2[0] and k1 != k2])
-json.dump(result, open(res / f'results_{na}__{nb}.json', 'w'), indent=1)
+json.dump(result, open(out / f'results_{na}__{nb}.json', 'w'), indent=1)
 for sec in ('across_primary', 'within_animal'):
     for r in result[sec]:
         print(sec, r['source'], '->', r['target'], '| units', r['n_units'], '|', {k: v['median'] for k, v in r['new_channels'].items() if 'median' in v}, '| vs best learned', r['new_channels']['W_diff_vs_best_learned'])
