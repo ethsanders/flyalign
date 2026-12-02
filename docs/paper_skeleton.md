@@ -40,8 +40,10 @@ animals from differences between reconstructions.
 | 6 | It holds beyond the cells next to the stimulated neurons | `controls_results.md` K4: 0.608 to 0.842 against 0.156 to 0.313 | done |
 | 7 | It holds across neuron-model classes and data sources | `modelclass_results.md` (four classes, 4 of 4 directions each); `official_rerun_results.md`; `metrics_results.md` | done |
 | 8 | It is not carried by unequal numbers of stimulated neurons | `controls_results.md` K5 | done |
-| 9 | How much of the difference is reconstruction? Proofreading stage | `recon_results.md` (v630 against v783) | simulated; analysis pending |
-| 10 | How much of the difference is reconstruction? Synapse detection | no plan yet; needs a second synapse table on the same neurons | open, and the most important open item |
+| 9 | Proofreading stage does not produce the difference | `recon_results.md`: FlyWire v630 against v783 agree at 0.993 and 0.992 (the trial-to-trial ceiling); the male brain against v783 gives 0.704 and 0.626 on the same units and stimuli | done (R1 held) |
+| 10 | How much of the difference is synapse detection? | `analysis_plan_syndet.md` (frozen): Buhmann against Princeton synapses on the same v783 neurons; `syndet_results.md` when read | run submitted 2026-12-02; result not yet read |
+| 11 | Dependence on the weight-scale calibration | `analysis_plan_calib.md` (frozen) | not yet run |
+| 12 | Senses other than touch and taste | `draft_plan_modalities.md` (not frozen) | not yet run |
 
 ## Limits and negative results (a section of the paper, not a footnote)
 
@@ -77,8 +79,8 @@ conditions of the result; every plan frozen before its run, with post hoc analys
 
 ## Before a first full draft
 
-1. Run the v630 against v783 analysis (cluster).
-2. Decide and run the synapse-detection pair, if a second table exists.
-3. Extend the learned-map grids (audit finding 7) and lead with channel-set statistics throughout.
-4. Smell and vision stimuli on the main pair.
+1. ~~Run the v630 against v783 analysis.~~ Done.
+2. Read the synapse-detection pair (submitted; needs the cluster connection).
+3. Weight-scale study and other senses (plans and code ready; need the cluster connection).
+4. Extend the learned-map grids (audit finding 7) and lead with channel-set statistics throughout.
 5. A fly neuroscientist reads it (Ethan's call on when).
