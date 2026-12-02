@@ -136,11 +136,35 @@ statements as leads until the papers are read. What it changes here:
    (`docs/threeanimal2_results.md`). The "several fly brains" half of the target claim is not met; the claim stays
    with one pair of animals. Whether to try BANC a third time (new plan, for example treating its two sides
    separately) or to stop here is Ethan's decision.
+   Correction, 2026-12-02 (post hoc, `docs/threeanimal2_sensory_results.md`): an audit found that my analysis grouped
+   sensory neurons by exact cell type while stimulating them by channel name, which handicapped the wiring correction
+   in pairs with BANC. With that corrected the wiring correction rises in the affected directions (for example
+   FlyWire left to BANC left 0.371 to 0.526) and beats no correction in 4 of 4 directions in both pairs with BANC,
+   but still beats the best learned map in only 2 of 4 in each. The negative result stands.
 5. Stimulation across animals, both directions, dose rule fixed beforehand, read out from unstimulated cells only.
 6. Literature task: public fly calcium-imaging datasets recorded across individuals, and whether any can test the
    model's predicted between-brain variability. Report what exists before proposing an analysis.
-7. Reconstruction-only pair (FlyWire v630 against v783).
+7. Reconstruction-only pair (FlyWire v630 against v783). Note 2026-12-02 from the full read of prior work
+   (`docs/related_work_closest.md`): these two differ in proofreading only; the large reconstruction effect reported
+   elsewhere comes from the synapse detector, so a pair of synapse tables on the same neurons is the stronger test.
 8. Robustness: calibration sensitivity, log-rate metric, size versus pattern as a planned analysis, more mismatch
    variants chosen before running, smell and vision stimuli.
-9. ~~Literature review~~ first pass done (`docs/related_work.md`); the three closest works still have to be read in
-   full. Then a fly neuroscientist reader (Ethan said to leave this for later).
+9. ~~Literature review~~ first pass done (`docs/related_work.md`); the three closest works read in full 2026-12-02
+   (`docs/related_work_closest.md`, by a parallel agent, not checked line by line): none pre-empts the result, but a
+   wiring-derived correction between connectomes is not new in itself (Peng and Li). Then a fly neuroscientist
+   reader (Ethan said to leave this for later).
+
+## Audit of 2026-12-02: what the evidence above does not yet show
+
+An independent read of the analysis code (`docs/audit_2026-12-02.md`) found no leakage, and these gaps. They come
+before the remaining queue items, as one planned controls study on the FlyWire and male pair:
+
+- The "same wiring" and "permuted types" controls cannot fail (the first returns r0 by construction). Predictions P4
+  and T3 "held" say little. Whether the gain needs the right animal's wiring is untested.
+- A predictor that uses only the stimulus and the target's wiring has not been run. If it matches the wiring
+  correction, the result is "wiring predicts activity in this model" and not "activity translates between brains".
+  Which of the two the claim may say is Ethan's decision once the number exists.
+- The same channel stimulates different numbers of neurons in the two animals, and only the wiring correction is
+  told. How much of the gain that is has not been measured as a planned analysis.
+- The stimulus-level p-values count rate variants of the same channel set as independent. The channel-level test in
+  the result files is the one to lead with.
