@@ -15,6 +15,9 @@ ODOURS = (2, 3, 4, 6, 7, 12)            # 0-based: odours 3, 4, 5, 7, 8, 13 of t
 MIN_FLIES, MIN_GLOM, NPERM, SEED = 10, 7, 200_000, 20261201
 DEVIATIONS = ['Two details the plan did not fix: where a response to one of the six odours is missing, the amplitude is the mean over the odours present (count given above); '
               'S1 is computed for every analysed glomerulus that has at least one fly with both lobes and one pair of repeats in a lobe.',
+              'One described quantity is post hoc: P1 with the number of flies partialled out. In the dry run (every amplitude a random number, as the plan provides) the estimated spread came out larger for glomeruli labelled in few flies, '
+              'so the number of flies is a possible confound, and I meant to add this quantity before the real run. Through my error (an edit that failed without my noticing before I launched the run) the real run was made with the script as committed at `9ad91e0`, '
+              'which implements the plan without the addition; the quantity was computed afterwards, with the planned results already seen. The planned tests were not changed: rerunning reproduces them exactly (fixed seed).',
               'No other deviations.']
 
 # ---- wiring ---------------------------------------------------------------------------------------------------------
@@ -127,6 +130,7 @@ if testable:
     g4 = [g for g in GL if g in W4['spread']]; S['S4_total_synapses'] = dict(test([W4['spread'][g] for g in g4], [REC[g]['spread'] for g in g4]), glomeruli=g4)
     S['described'] = dict(recorded_spread_vs_mean_amplitude=test(amp, rs).get('rho'), recorded_spread_vs_number_of_flies=test([REC[g]['flies'] for g in GL], rs).get('rho'),
                           wiring_spread_vs_mean_amplitude=test(amp, ws).get('rho'), P1_with_mean_amplitude_partialled_out=partial(ws, rs, amp))
+    nfl = [REC[g]['flies'] for g in GL]; S['post_hoc'] = dict(wiring_spread_vs_number_of_flies=test(nfl, ws).get('rho'), P1_with_number_of_flies_partialled_out=partial(ws, rs, nfl))
 S['per_glomerulus'] = {g: dict(REC[g], wiring_animal_values={an: round(W['v'][g][an], 4) for an in ANIMALS if an in W['v'].get(g, {})}, wiring_spread=W['spread'].get(g), wiring_left_right=W['lr'].get(g),
                                wiring_flywire_male=W['two'].get(g), spread_recording_normalised=REC3[g].get('spread')) for g in labels_all}
 json.dump(S, open(OUT / 'recorded.json', 'w'), indent=1)
@@ -141,7 +145,7 @@ w('# Connectome variation against recorded variation between flies, antennal lob
 if a.dry: w('**DRY RUN: every amplitude is a random number. Nothing here is a result.**\n')
 w('Plan: `docs/analysis_plan_recorded_al.md` (frozen before any recorded response value was analysed). Written by `scripts/al_recorded.py` from `results/antennal_lobe/inspect.json` (wiring of FlyWire, male CNS, BANC) and the projection-neuron recordings of Churgin et al. 2025 (`PN_analysis/allData`). '
   'A secondary analysis with low power, as the plan states.\n')
-w(f"Recordings read: {notes['recordings read']} of {len(folders)} folders, {S['flies']} flies; {notes['recordings with a repeated label']} recordings had a label on two clusters (averaged); {notes['cluster amplitudes with a missing odour']} cluster amplitudes were taken over fewer than six odours because a response was missing.\n")
+w(f"Recordings read: {notes['recordings read']} of {len(folders)} folders, {S['flies']} flies; {notes['recordings with a repeated label']} recordings had a label on two clusters (averaged); {notes['cluster amplitudes with a missing odour']} cluster amplitudes were taken over fewer than six odours because a response was missing. Skipped: {notes['recordings with unexpected array shape']} whose response array does not match its label file, {notes['folders not parsed']} with an unparsed folder name, {notes['folders without exactly one response and one label file']} without exactly one response and one label file.\n")
 if not testable:
     w(f'**Outcome: not testable.** {len(GL)} glomeruli meet the inclusion rule; the plan requires {MIN_GLOM}. Nothing was computed.\n')
 else:
@@ -155,7 +159,8 @@ else:
              line('S2 as P1, wiring spread from FlyWire and male only', S['S2_flywire_male_only']), line('S3 as P1, amplitudes divided by the recording median', S['S3_recording_normalised']), line('S4 as P1, total synapses instead of per projection neuron', S['S4_total_synapses'])]) + '\n')
     D = S['described']
     w(f"The secondary tests are reported as planned and none is a substitute for P1. Described, not tested: rank correlation of recorded spread with mean amplitude {f3(D['recorded_spread_vs_mean_amplitude'])}, with the number of flies {f3(D['recorded_spread_vs_number_of_flies'])}; "
-      f"of wiring spread with mean amplitude {f3(D['wiring_spread_vs_mean_amplitude'])}; P1 with mean amplitude partialled out {f3(D['P1_with_mean_amplitude_partialled_out'])}.\n")
+      f"of wiring spread with mean amplitude {f3(D['wiring_spread_vs_mean_amplitude'])}; P1 with mean amplitude partialled out {f3(D['P1_with_mean_amplitude_partialled_out'])}. "
+      f"Post hoc (see deviations): rank correlation of wiring spread with the number of flies {f3(S['post_hoc']['wiring_spread_vs_number_of_flies'])}; P1 with the number of flies partialled out {f3(S['post_hoc']['P1_with_number_of_flies_partialled_out'])}.\n")
 w('## Glomeruli analysed\n')
 w(table(['glomerulus', 'flies', 'recordings', 'mean amplitude (dF/F)', 'recorded spread between flies (CV)', 'between-lobe spread within a fly', 'wiring value: ' + ', '.join(NM[an] for an in ANIMALS), 'wiring spread', 'wiring left-right'],
         [[g, REC[g]['flies'], REC[g]['recordings'], f3(REC[g]['mean_amplitude']), f3(REC[g]['spread']), f3(REC[g].get('spread_left_right')), ', '.join(f"{W['v'][g][an]:+.2f}" for an in ANIMALS), f3(W['spread'][g]), f3(W['lr'].get(g))] for g in GL]) + '\n')
