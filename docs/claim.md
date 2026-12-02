@@ -156,8 +156,24 @@ statements as leads until the papers are read. What it changes here:
 
 ## Audit of 2026-12-02: what the evidence above does not yet show
 
-An independent read of the analysis code (`docs/audit_2026-12-02.md`) found no leakage, and these gaps. They come
-before the remaining queue items, as one planned controls study on the FlyWire and male pair:
+**Controls study, run 2026-12-02 under `docs/analysis_plan_controls.md` (frozen first); `docs/controls_results.md`.**
+All tests over distinct channel sets, four primary directions, official-rerun simulations.
+- Held: the headline at channel-set level (W-diff minus r0 +0.168 to +0.223; minus the best learned map +0.157 to
+  +0.201). Held: the gain needs the target animal's wiring (given the source's other side instead, W-diff scores
+  0.657 to 0.688, about r0; given a permuted target, 0.256 to 0.352). Held: the forward prediction needs the target's
+  wiring. Held: units with no direct input from stimulated groups (W-diff 0.608 to 0.842 against r0 0.156 to 0.313).
+  The gain is not tied to unequal numbers of stimulated neurons.
+- **Did not hold in the result's favour: W-diff does not beat a predictor that sees only the stimulus and the
+  target's wiring** (S-forward 0.890 to 0.905; W-diff 0.841 to 0.908; difference -0.025 to -0.001 over channel
+  sets). The source animal's activity adds nothing measurable beyond the stimulus.
+- By the plan: the documents may not say that the source's activity is what is translated. Supported: the wiring
+  difference between the two connectomes predicts the difference in simulated activity on unseen stimuli, through a
+  two-parameter group-level forward model fitted on the other animal, and no map learned from activity does.
+  **Which wording the claim takes is Ethan's decision (pending).** Until then, "translation" in the text above and
+  in the other documents is to be read with this limit.
+
+What prompted it: an independent read of the analysis code (`docs/audit_2026-12-02.md`) found no leakage, and these
+gaps:
 
 - The "same wiring" and "permuted types" controls cannot fail (the first returns r0 by construction). Predictions P4
   and T3 "held" say little. Whether the gain needs the right animal's wiring is untested.
