@@ -65,7 +65,7 @@ def run_pair(src, tgt):
                 channel_level=dict(n_channels=len(cd), median_gain=round(float(np.median(cd)), 4), n_better=int((cd > 0).sum()), n_worse=int((cd < 0).sum()), wilcoxon_p=tr_.wilcoxon_p(cd)))
 
 keys = list(inst)
-result = dict(plan='docs/analysis_plan_threeanimal.md', animals=[na, nb], n_types_universe=T, n_types_eligible=int(elig_t.sum()), n_channels=len(lib['channels']), n_stimuli=nm,
+result = dict(plan=C3.PLAN, rule=C3.RULE, regime={k: b.info.get('regime') for k, b in B.items()}, animals=[na, nb], n_types_universe=T, n_types_eligible=int(elig_t.sum()), n_channels=len(lib['channels']), n_stimuli=nm,
               w_scale={k: b.w_scale for k, b in B.items()}, calibration={k: b.info.get('calibration') for k, b in B.items()},
               instances={'_'.join(k): dict(n_ignited=int(v['ign'].sum()), total_spikes=v['spikes']) for k, v in inst.items()},
               across_primary=[run_pair(k1, k2) for k1 in keys for k2 in keys if k1[0] != k2[0] and k1[1] == k2[1]],

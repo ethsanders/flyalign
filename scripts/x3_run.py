@@ -40,6 +40,7 @@ ign_item = {m['id']: (None if (per(k) < 0).all() else int(per(k)[per(k) > 0].min
 name, mname = ('pilot', 'pilot') if a.stage == 'pilot' else ('counts', 'meta')
 sp.save_npz(out / f'{name}_{tag}.npz', M)
 meta = dict(brain=a.brain, side=a.side, stage=a.stage, seconds=a.seconds, trials=a.trials, guard=a.guard, params=p.to_dict(), w_scale=brain.w_scale, calibration=brain.info.get('calibration'),
+            regime=brain.info.get('regime'), counts_in_model=dict(connections=int(brain.con.counts.nnz), sum_abs=int(abs(brain.con.counts).sum())),
             backend='torch', device=a.device, device_name=torch.cuda.get_device_name(0) if a.device.startswith('cuda') else 'cpu', batch=a.batch, torch=torch.__version__,
             connectome=brain.con.provenance, env=environment(), wall_s=round(time.time() - t0, 1), step_loop_s=round(sim_s, 1),
             items=[dict(id=m['id'], n_driven=int(len(inst[k * tr]['targets'])), ignited_at_step=ign_item[m['id']], spikes=int(M[k * tr:(k + 1) * tr].sum()),
