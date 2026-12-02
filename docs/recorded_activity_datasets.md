@@ -118,3 +118,20 @@ any glomerulus varies between flies, and nothing about that has been looked at. 
 - No fly here has a connectome, so nothing can be predicted for a particular fly. Churgin et al. themselves compared
   the variation between flies with a model whose wiring was resampled from the hemibrain; a test here would differ in
   using the measured differences between several connectomes, and has to be described as that step and no more.
+
+### Pacheco et al. 2021, from the dataset's readme (file supplied by Ethan 2026-12-01; the data files themselves not opened)
+
+- `median_auditory_responses_wildtype`: 33 wild-type flies; stimuli pulse, sine and white noise; across-trial median
+  responses per region of interest (z-scored and dF/F), with for every region of interest its neuropil, fly, sex and a
+  response-type label. `auditory_responses_wildtype_per_trial`: the same flies with every trial.
+- Smaller sets: 5 flies with natural song added, 2 with a fast-pulse stimulus, 4 flies carrying the iav mutation.
+- Licence: the readme states no restrictions. Formats MATLAB and HDF5.
+- What this means for a test: the unit is a region of interest inside a neuropil, not a cell type, and there are
+  three stimuli, all acting through Johnston's organ. A comparison would be by neuropil (how many neuropils is not in
+  the readme), with the model's cell-type activity projected onto neuropils. More units than the antennal lobe
+  offers, at the price of a much looser link between unit and wiring. Not judged further yet.
+
+### Outcome of the antennal-lobe analysis
+
+Run 2026-12-01 under `docs/analysis_plan_recorded_al.md`; results in `docs/recorded_al_results.md`. No relation
+detected (P1 did not hold), uninformative at the stated power.
