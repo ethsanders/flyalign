@@ -87,7 +87,11 @@ model-class test, that is said plainly and the claim stays model-specific.
 1. One brain, left against right: answered by the two-animal study.
 2. Circularity (same model generates and corrects): open, the most serious. Bounded by the mismatch test, not removed.
    A full answer needs recorded activity from two animals.
-3. Reconstruction differences, not individuality (arXiv 2610.29205): open. FlyWire v630 against v783 would bound it.
+3. Reconstruction differences, not individuality (arXiv 2610.29205): partly answered. Proofreading stage is ruled
+   out (`docs/recon_results.md`, 2026-12-02: FlyWire v630 against v783 agree at 0.993 and 0.992, the trial-to-trial
+   ceiling, where the male brain against v783 gives 0.704 and 0.626 on the same units and stimuli; R1 held). Synapse
+   detection is the open part: plan frozen (`docs/analysis_plan_syndet.md`), results in `docs/syndet_results.md`
+   when run.
 4. Ridge is a weak learned baseline: answered, and the answer changes the wording (`docs/baselines_results.md`).
    Five learners tuned by leaving channel folds out, at a quarter to four times the paired data: three of them
    beat no correction on new channels by at most 0.019; the wiring correction is 0.147 to 0.23 ahead of the best
@@ -185,6 +189,9 @@ al. 2021 in 33 flies.
 7. Reconstruction-only pair (FlyWire v630 against v783). Note 2026-12-02 from the full read of prior work
    (`docs/related_work_closest.md`): these two differ in proofreading only; the large reconstruction effect reported
    elsewhere comes from the synapse detector, so a pair of synapse tables on the same neurons is the stronger test.
+   Done 2026-12-02 (`docs/recon_results.md`): R1 held, the two proofreading states are at the ceiling. The
+   synapse-detection pair (Buhmann against Princeton synapses on the v783 neurons) has a frozen plan,
+   `docs/analysis_plan_syndet.md`.
 8. Robustness: calibration sensitivity, log-rate metric, size versus pattern as a planned analysis, more mismatch
    variants chosen before running, smell and vision stimuli.
 9. ~~Literature review~~ first pass done (`docs/related_work.md`); the three closest works read in full 2026-12-02

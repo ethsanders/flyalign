@@ -130,6 +130,7 @@ if result['check']['holds']:
     p4 = four('fwP', 'maleB'); s4 = four('fwP1', 'maleP')
     result.update(primary=dict(sides=prim, D1_holds=d1(prim), D3=d3(prim), D4=p4, D4_holds=d4_holds(p4)), secondary=dict(sides=sec, D1_holds=d1(sec), D3=d3(sec), D4=s4, D4_holds=d4_holds(s4)))
 if DRY:
+    if '--dry-out' in sys.argv: json.dump(result, open(sys.argv[sys.argv.index('--dry-out') + 1], 'w'))      # outside the repository, for testing sd_report.py only
     json.dumps(result); print('DRY RUN OK | reproduces the controls study:', reproduces, '| sections:', sorted(result)); sys.exit(0)
 json.dump(result, open(RES / 'results.json', 'w'), indent=1)
 print('written results/syndet/results.json | check holds:', result['check']['holds'], '| D1:', result.get('primary', {}).get('D1_holds'), '| D3:', result.get('primary', {}).get('D3'), '| D4:', result.get('primary', {}).get('D4_holds'))
