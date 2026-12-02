@@ -143,6 +143,23 @@ statements as leads until the papers are read. What it changes here:
   activity between them on held-out stimuli.
 - Berg et al. 2026 (male CNS), Schlegel et al. 2024 (FlyWire annotations and cell typing).
 
+## Contact with recorded activity, 2026-12-02 (`docs/pacheco_results.md`; plan frozen first)
+
+A check of the model, not of the claim (no recorded fly has wiring). The model, driven through the sound-receptor
+neurons of Johnston's organ on both sides, was compared by neuropil with the auditory regions recorded by Pacheco et
+al. 2021 in 33 flies.
+- **P1 did not hold**: recorded and model "where" correlate across 36 neuropils (Spearman +0.514), but controlling
+  for neuropil size the partial correlation is +0.366 with one-sided p = 0.015, short of the 0.01 fixed in the plan.
+- P2 did not hold: the simulation is not shown to add to counting synaptic steps (+0.212, p = 0.11).
+- The variability comparison did not hold (V1 -0.580, V2 -0.641, 12 neuropils): no sign that the model's difference
+  between the two connectomes follows the recorded variability between flies.
+- Descriptive: the model's response is confined to a few hundred neurons (491 of 138,639 in FlyWire fire at 1 Hz or
+  more) in AMMC, WED and SAD, while the recordings show auditory regions across most of the brain, including
+  neuropils where the model is silent (antennal lobe, lateral horn, mushroom body).
+- Meaning: at neuropil level these recordings do not support the model's placement of sound-driven activity beyond
+  what size and the first synaptic steps explain. The claim is about simulations and stays so; this is a stated limit
+  on reading it as being about brains.
+
 ## Still missing, in priority order (Ethan's order of 2026-12-01; the full list is in the project's internal notes)
 
 1. ~~Rerun from the official male files.~~ Done 2026-12-01, `docs/official_rerun_results.md`. Condition (a) of the
