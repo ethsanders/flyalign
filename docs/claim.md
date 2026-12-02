@@ -7,17 +7,20 @@ on; if the two disagree, this file wins.
 
 **Current claim (2026-12-02).** When two fly connectomes (FlyWire, female; male CNS) are run through the same
 whole-brain model, the difference between their wiring at the level of cell types predicts how their responses to
-unseen stimuli differ. A two-parameter group-level forward model, fitted on one animal and given the other's wiring,
-predicts the other's activity on stimulus channels neither was fitted on (0.84 to 0.91 in median pattern
-correlation, against 0.59 to 0.68 for assuming that matched cell types respond alike). The gain needs that animal's
-wiring: with another real brain's wiring it falls back to the uncorrected level. It holds for units with no direct
-input from the stimulated neurons, in four classes of neuron model, and between the two halves of each brain. Maps
-learned from the two animals' paired activity gain little on stimuli they have not seen (at most 0.02). The first
-animal's activity is not needed: the stimulus and the second animal's wiring predict as well.
+unseen stimuli differ. A two-parameter group-level forward model, fitted on one connectome and given the other's
+wiring, predicts the other's activity on stimulus channels neither was fitted on (0.84 to 0.91 in median pattern
+correlation, against 0.59 to 0.68 for assuming that matched cell types respond alike). The gain needs that
+connectome's wiring: with another real brain's wiring it falls back to the uncorrected level. It holds for units
+with no direct input from the stimulated neurons, in four classes of neuron model, and between the two halves of
+each brain. Maps learned from the two connectomes' paired activity gain little on stimuli they have not seen (at
+most 0.02). The first connectome's activity is not needed: the stimulus and the second connectome's wiring predict
+as well.
 
-Limits that belong next to it wherever it is stated: both brains are simulated; one pair of animals (with a third
-connectome, BANC, the result is mixed); touch and taste stimuli only; nothing yet separates differences between
-animals from differences between reconstructions.
+Limits that belong next to it wherever it is stated: both brains are simulated; one pair of connectomes (with a
+third, BANC, the result is mixed); touch and taste stimuli only. The two connectomes differ in animal, sex, imaging
+and reconstruction at once: proofreading stage is ruled out as the source of the difference
+(`docs/recon_results.md`), synapse detection is under test (`docs/analysis_plan_syndet.md`), the rest cannot be
+separated with the data that exist. (Wording changed 2026-12-02 from "animal" to "connectome" for that reason.)
 
 Why this wording: Ethan handed the choice to this session on 2026-12-02 (to choose the wording the evidence best supports). The controls study (`docs/controls_results.md`) showed that a predictor which never sees the first
 animal's activity does as well as the wiring correction, so "translating activity between brains" is not what the
