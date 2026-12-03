@@ -30,7 +30,20 @@ analyze() {
   python scripts/xa_controls_report.py --res $NEW/controls --out docs/modalities_${MOD_NAME}_results.md --plan docs/analysis_plan_modalities.md \
     --title "The two-connectome result on $MOD_CLASSES channels (FlyWire and male CNS)"
 }
+dose() {   # EXPLORATORY (docs/exploratory_olfactory_dose.md): single channels only, no library, no comparison between connectomes
+  nvidia-smi --query-gpu=name,driver_version --format=csv,noheader; D=${NEW}_dose; mkdir -p $D
+  for r in 50 25 12.5 6.25; do for b in flywire male; do for s in left right; do
+    [ -e $D/r$r/pilot_${b}_$s.json ] || $G --brain $b --side $s --stage pilot --pilot-rate $r --out $D/r$r | tail -n 1 || { echo "DOSE PILOT FAILED ($r $b $s)"; return 1; }
+  done; done; done
+  python scripts/mod_pilot_look.py --dirs $NEW $D/r50 $D/r25 $D/r12.5 $D/r6.25 > $D/look.log 2>&1 || { echo "LOOK FAILED"; tail -n 15 $D/look.log; return 1; }
+  echo "DOSE SCAN DONE"
+  # the same 100 Hz pilot with the guard ten times higher: does the activity level off or keep growing?  Left side only.
+  for b in flywire male; do $G --brain $b --side left --stage pilot --guard 20000 --out $D/r100_guard20000 | tail -n 1 || { echo "HIGH-GUARD PILOT FAILED ($b)"; return 1; }; done
+  python scripts/mod_pilot_look.py --dirs $D/r100_guard20000 > $D/look_guard20000.log 2>&1 || { echo "LOOK (high guard) FAILED"; tail -n 15 $D/look_guard20000.log; return 1; }
+  echo "DOSE DONE"
+}
 case "${1:-}" in
+dose)    dose ;;
 sim)     sim ;;
 analyze) analyze ;;
 all)     sim && analyze ;;

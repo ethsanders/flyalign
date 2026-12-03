@@ -57,7 +57,8 @@ case "${1:-}" in
              case "${2:-}" in                         # the GPU is held for the simulations only: submit sim, then AFTER=<its job id> ... analyze
                sim)     sbatch "${opts[@]}" --mem=96G --cpus-per-task=8 --job-name=modalities-$MOD_NAME-sim --time=02:00:00 cluster/job_modalities.sbatch sim ;;
                analyze) sbatch "${cpu[@]}" --mem=200G --cpus-per-task=16 --job-name=modalities-$MOD_NAME-analyze --time=06:00:00 cluster/job_modalities.sbatch analyze ;;
-               *) echo "usage: MOD_NAME=<name> MOD_CLASSES=<classes> bash cluster/submit.sh modalities sim|analyze"; exit 2 ;;
+               dose)    sbatch "${opts[@]}" --mem=48G --cpus-per-task=4 --job-name=modalities-$MOD_NAME-dose --time=02:00:00 cluster/job_modalities.sbatch dose ;;   # exploratory
+               *) echo "usage: MOD_NAME=<name> MOD_CLASSES=<classes> bash cluster/submit.sh modalities sim|analyze|dose"; exit 2 ;;
              esac ;;
   calib)     case "${2:-}" in                          # weight-scale sensitivity (docs/analysis_plan_calib.md); GPU for the simulations only
                sim)     sbatch "${opts[@]}" --mem=96G --cpus-per-task=8 --job-name=calib-sim --time=02:00:00 cluster/job_calib.sbatch sim ;;

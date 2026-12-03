@@ -22,12 +22,13 @@ ap.add_argument('--fw-data', default=X.FW_DATA); ap.add_argument('--fw-annot', d
 ap.add_argument('--male-source', default=None, choices=X.MALE_SOURCES, help='male connectome: prebuilt (default, superseded) or official flat files'); ap.add_argument('--male-raw', default=X.MALE_RAW)
 ap.add_argument('--set', action='append', default=[], metavar='KEY=VALUE', help='override a neuron parameter of this brain (model-mismatch test), as in xa_run.py')
 ap.add_argument('--w-mult', type=float, default=1.0, help='extra multiplier on this brain\'s recurrent synapse weight (model-mismatch test), as in xa_run.py')
+ap.add_argument('--pilot-rate', type=float, default=100.0, help='rate (Hz) of the single-channel pilot stimuli; 100 in every frozen plan, any other value is exploratory')
 a = ap.parse_args()
 if a.threads: torch.set_num_threads(a.threads)
 out = Path(a.out); out.mkdir(parents=True, exist_ok=True); tag = f'{a.brain}_{a.side}'
 p = LIFParams(**{k: float(v) for k, v in (kv.split('=') for kv in a.set)}); T = int(round(a.seconds / p.dt)); si = X.SIDES.index(a.side)
 B = X.load('both', a.fw_data, a.fw_annot, a.male, male_source=a.male_source, male_raw=a.male_raw); brain = B[a.brain]; chan = brain.sensory_channels(5)
-items = [dict(id=c, channels=[c], rates=[100.0]) for c in X.candidate_channels(B['flywire'], B['male'])] if a.stage == 'pilot' else json.load(open(a.lib))['mixtures']
+items = [dict(id=c, channels=[c], rates=[a.pilot_rate]) for c in X.candidate_channels(B['flywire'], B['male'])] if a.stage == 'pilot' else json.load(open(a.lib))['mixtures']
 if a.limit: items = items[:a.limit]
 del B
 inst = []
@@ -50,7 +51,7 @@ M = sp.vstack(rows).tocsr().astype(np.int32)
 ign_item = {m['id']: (None if (ign[k * a.trials:(k + 1) * a.trials] < 0).all() else int(ign[k * a.trials:(k + 1) * a.trials][ign[k * a.trials:(k + 1) * a.trials] > 0].min())) for k, m in enumerate(items)}
 name = 'pilot' if a.stage == 'pilot' else 'counts'
 sp.save_npz(out / f'{name}_{tag}.npz', M)
-meta = dict(brain=a.brain, side=a.side, stage=a.stage, seconds=a.seconds, trials=a.trials, guard=a.guard, params=p.to_dict(), w_mult=a.w_mult, w_scale=brain.w_scale,
+meta = dict(brain=a.brain, side=a.side, stage=a.stage, seconds=a.seconds, trials=a.trials, guard=a.guard, params=p.to_dict(), w_mult=a.w_mult, w_scale=brain.w_scale, pilot_rate=a.pilot_rate if a.stage == 'pilot' else None,
             calibration=brain.info.get('calibration'), male_source=brain.info.get('male_source'), backend='torch', device=a.device,
             device_name=torch.cuda.get_device_name(0) if a.device.startswith('cuda') else 'cpu', delivery=a.delivery, batch=a.batch, torch=torch.__version__,
             connectome=brain.con.provenance, env=environment(), wall_s=round(time.time() - t0, 1), step_loop_s=round(sim_s, 1), instances_per_s=round(len(inst) / max(sim_s, 1e-9), 3),
