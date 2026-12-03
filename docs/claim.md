@@ -19,8 +19,23 @@ as well.
 Limits that belong next to it wherever it is stated: both brains are simulated; one pair of connectomes (with a
 third, BANC, the result is mixed); touch and taste stimuli only. The two connectomes differ in animal, sex, imaging
 and reconstruction at once: proofreading stage is ruled out as the source of the difference
-(`docs/recon_results.md`), synapse detection is under test (`docs/analysis_plan_syndet.md`), the rest cannot be
+(`docs/recon_results.md`); synapse detection is part of it but not all of it (next paragraph); the rest cannot be
 separated with the data that exist. (Wording changed 2026-12-02 from "animal" to "connectome" for that reason.)
+
+Synapse detection (`docs/syndet_results.md`, plan frozen first, 2026-12-02). On the same FlyWire neurons, the
+Buhmann synapses were replaced by the Princeton ones (76.9 million synapses against 54.5 million) and the build was
+given the same weight calibration the male brain gets. Against the Buhmann build it scores 0.925 and 0.848 (left,
+right) where the male brain scores 0.678 and 0.592: a detector change alone moves activity less than a change of
+connectome (D1 held), but its shortfall is 0.28 and 0.36 of the between-connectome one, so it is not small. The
+wiring correction also predicts what the detector change does (D3 held; gains +0.018 to +0.078). The main result
+holds with the Princeton build on the FlyWire side (D4 held; W-diff 0.744 to 0.923 against 0.603 to 0.732
+uncorrected, ahead of the best learned map in all four directions). **Without the weight calibration none of the
+three holds:** the uncalibrated Princeton build against the Buhmann one scores 0.737 and 0.640, not distinguishable
+from what the male brain scores (0.684 and 0.592), and W-diff then still beats no correction in all four directions
+but beats the best learned map in two of four only. So the weight
+calibration is a necessary condition of the result, not a detail, and a difference in how many synapses a detector
+finds is by itself enough to produce a between-connectome-sized difference in this model. How sharp that condition
+is, is the subject of `docs/analysis_plan_calib.md` (frozen, running).
 
 Why this wording: Ethan handed the choice to this session on 2026-12-02 (to choose the wording the evidence best supports). The controls study (`docs/controls_results.md`) showed that a predictor which never sees the first
 animal's activity does as well as the wiring correction, so "translating activity between brains" is not what the
@@ -93,8 +108,11 @@ model-class test, that is said plainly and the claim stays model-specific.
 3. Reconstruction differences, not individuality (arXiv 2610.29205): partly answered. Proofreading stage is ruled
    out (`docs/recon_results.md`, 2026-12-02: FlyWire v630 against v783 agree at 0.993 and 0.992, the trial-to-trial
    ceiling, where the male brain against v783 gives 0.704 and 0.626 on the same units and stimuli; R1 held). Synapse
-   detection is the open part: plan frozen (`docs/analysis_plan_syndet.md`), results in `docs/syndet_results.md`
-   when run.
+   detection (`docs/syndet_results.md`, 2026-12-02): with the weight calibration, a change of detector on the same
+   neurons gives 0.925 and 0.848 where the male brain gives 0.678 and 0.592, and the main result holds with either
+   detector (D1, D3, D4 held); without the calibration a change of detector is as large as the between-connectome
+   difference. So the objection is answered only under the calibration rule, and the paper says so. Imaging,
+   segmentation, animal and sex remain inseparable.
 4. Ridge is a weak learned baseline: answered, and the answer changes the wording (`docs/baselines_results.md`).
    Five learners tuned by leaving channel folds out, at a quarter to four times the paired data: three of them
    beat no correction on new channels by at most 0.019; the wiring correction is 0.147 to 0.23 ahead of the best
@@ -193,8 +211,8 @@ al. 2021 in 33 flies.
    (`docs/related_work_closest.md`): these two differ in proofreading only; the large reconstruction effect reported
    elsewhere comes from the synapse detector, so a pair of synapse tables on the same neurons is the stronger test.
    Done 2026-12-02 (`docs/recon_results.md`): R1 held, the two proofreading states are at the ceiling. The
-   synapse-detection pair (Buhmann against Princeton synapses on the v783 neurons) has a frozen plan,
-   `docs/analysis_plan_syndet.md`.
+   synapse-detection pair (Buhmann against Princeton synapses on the v783 neurons) is done too
+   (`docs/syndet_results.md`): primary D1, D3 and D4 held; the uncalibrated secondary analysis did not.
 8. Robustness: calibration sensitivity, log-rate metric, size versus pattern as a planned analysis, more mismatch
    variants chosen before running, smell and vision stimuli.
 9. ~~Literature review~~ first pass done (`docs/related_work.md`); the three closest works read in full 2026-12-02

@@ -41,9 +41,9 @@ animals from differences between reconstructions.
 | 7 | It holds across neuron-model classes and data sources | `modelclass_results.md` (four classes, 4 of 4 directions each); `official_rerun_results.md`; `metrics_results.md` | done |
 | 8 | It is not carried by unequal numbers of stimulated neurons | `controls_results.md` K5 | done |
 | 9 | Proofreading stage does not produce the difference | `recon_results.md`: FlyWire v630 against v783 agree at 0.993 and 0.992 (the trial-to-trial ceiling); the male brain against v783 gives 0.704 and 0.626 on the same units and stimuli | done (R1 held) |
-| 10 | How much of the difference is synapse detection? | `analysis_plan_syndet.md` (frozen): Buhmann against Princeton synapses on the same v783 neurons; `syndet_results.md` when read | run submitted 2026-12-02; result not yet read |
-| 11 | Dependence on the weight-scale calibration | `analysis_plan_calib.md` (frozen) | not yet run |
-| 12 | Senses other than touch and taste | `draft_plan_modalities.md` (not frozen) | not yet run |
+| 10 | Synapse detection is part of the difference, not all of it, and the result survives a change of detector, given the weight calibration | `syndet_results.md`: Princeton against Buhmann synapses on the same neurons 0.925 and 0.848, male against Buhmann 0.678 and 0.592 (D1 held; detector shortfall 0.28 and 0.36 of the between-connectome one); main result with the Princeton build W-diff 0.744 to 0.923 against r0 0.603 to 0.732 (D4 held). Without calibration: 0.737 and 0.640, none of D1, D3, D4 holds | done; the calibration rule becomes a headline condition |
+| 11 | Dependence on the weight-scale calibration | `analysis_plan_calib.md` (frozen) | submitted 2026-12-02; not yet read |
+| 12 | Smell | `analysis_plan_modalities.md` (frozen; 51 olfactory channels; vision and the other senses have too few channels to test) | submitted 2026-12-02; not yet read |
 
 ## Limits and negative results (a section of the paper, not a footnote)
 
