@@ -1,0 +1,362 @@
+{
+ "brain": "flywire",
+ "side": "left",
+ "stage": "pilot",
+ "seconds": 0.5,
+ "trials": 2,
+ "guard": 2000,
+ "params": {
+  "dt": 0.0001,
+  "v_0": -0.052,
+  "v_rst": -0.052,
+  "v_th": -0.045,
+  "t_mbr": 0.02,
+  "tau": 0.005,
+  "t_rfc": 0.0022,
+  "t_dly": 0.0018,
+  "w_syn": 0.000275,
+  "f_poi": 250.0
+ },
+ "w_mult": 1.0,
+ "w_scale": 1.0,
+ "pilot_rate": 6.25,
+ "calibration": null,
+ "male_source": null,
+ "backend": "torch",
+ "device": "cuda",
+ "device_name": "NVIDIA L40S",
+ "delivery": "integer",
+ "batch": 128,
+ "torch": "2.15.0+cu132",
+ "connectome": {
+  "path_comp": "Completeness_783.csv",
+  "path_con": "Connectivity_783.parquet",
+  "sha256_comp": "bbb847a4cc2caaa7a16349722d220c087317b946d148d4d592d94d250617a311",
+  "sha256_con": "efeb23fb99098e9c390f6869969b2a121a2ee92c833cfc45ecb2c1d8e1af0347",
+  "n_neurons": 138639,
+  "n_connections": 15091983,
+  "n_synapses": 54492922
+ },
+ "env": {
+  "python": "3.13.18",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pandas": "3.0.5",
+  "pyarrow": "26.0.1",
+  "brian2": null,
+  "flyalign": "0.1.0"
+ },
+ "wall_s": 72.3,
+ "step_loop_s": 71.8,
+ "instances_per_s": 1.421,
+ "items": [
+  {
+   "id": "ORN_D",
+   "n_driven": 16,
+   "ignited_at_step": null,
+   "spikes": 105
+  },
+  {
+   "id": "ORN_DA1",
+   "n_driven": 60,
+   "ignited_at_step": null,
+   "spikes": 357
+  },
+  {
+   "id": "ORN_DA2",
+   "n_driven": 16,
+   "ignited_at_step": null,
+   "spikes": 110
+  },
+  {
+   "id": "ORN_DA3",
+   "n_driven": 14,
+   "ignited_at_step": null,
+   "spikes": 89
+  },
+  {
+   "id": "ORN_DA4l",
+   "n_driven": 19,
+   "ignited_at_step": null,
+   "spikes": 111
+  },
+  {
+   "id": "ORN_DA4m",
+   "n_driven": 20,
+   "ignited_at_step": null,
+   "spikes": 126
+  },
+  {
+   "id": "ORN_DC1",
+   "n_driven": 21,
+   "ignited_at_step": 800,
+   "spikes": 2359
+  },
+  {
+   "id": "ORN_DC2",
+   "n_driven": 8,
+   "ignited_at_step": null,
+   "spikes": 63
+  },
+  {
+   "id": "ORN_DC3",
+   "n_driven": 15,
+   "ignited_at_step": null,
+   "spikes": 98
+  },
+  {
+   "id": "ORN_DC4",
+   "n_driven": 11,
+   "ignited_at_step": null,
+   "spikes": 119
+  },
+  {
+   "id": "ORN_DL1",
+   "n_driven": 34,
+   "ignited_at_step": null,
+   "spikes": 214
+  },
+  {
+   "id": "ORN_DL2d",
+   "n_driven": 7,
+   "ignited_at_step": null,
+   "spikes": 46
+  },
+  {
+   "id": "ORN_DL2v",
+   "n_driven": 8,
+   "ignited_at_step": null,
+   "spikes": 51
+  },
+  {
+   "id": "ORN_DL3",
+   "n_driven": 36,
+   "ignited_at_step": null,
+   "spikes": 244
+  },
+  {
+   "id": "ORN_DL4",
+   "n_driven": 27,
+   "ignited_at_step": null,
+   "spikes": 185
+  },
+  {
+   "id": "ORN_DL5",
+   "n_driven": 18,
+   "ignited_at_step": 5000,
+   "spikes": 5953
+  },
+  {
+   "id": "ORN_DM1",
+   "n_driven": 35,
+   "ignited_at_step": 600,
+   "spikes": 9169
+  },
+  {
+   "id": "ORN_DM2",
+   "n_driven": 29,
+   "ignited_at_step": 700,
+   "spikes": 7236
+  },
+  {
+   "id": "ORN_DM3",
+   "n_driven": 32,
+   "ignited_at_step": null,
+   "spikes": 204
+  },
+  {
+   "id": "ORN_DM4",
+   "n_driven": 20,
+   "ignited_at_step": 400,
+   "spikes": 5064
+  },
+  {
+   "id": "ORN_DM5",
+   "n_driven": 21,
+   "ignited_at_step": null,
+   "spikes": 148
+  },
+  {
+   "id": "ORN_DM6",
+   "n_driven": 27,
+   "ignited_at_step": null,
+   "spikes": 156
+  },
+  {
+   "id": "ORN_DP1l",
+   "n_driven": 12,
+   "ignited_at_step": 600,
+   "spikes": 10481
+  },
+  {
+   "id": "ORN_DP1m",
+   "n_driven": 16,
+   "ignited_at_step": 400,
+   "spikes": 5978
+  },
+  {
+   "id": "ORN_V",
+   "n_driven": 34,
+   "ignited_at_step": null,
+   "spikes": 340
+  },
+  {
+   "id": "ORN_VA1d",
+   "n_driven": 48,
+   "ignited_at_step": null,
+   "spikes": 288
+  },
+  {
+   "id": "ORN_VA1v",
+   "n_driven": 46,
+   "ignited_at_step": null,
+   "spikes": 299
+  },
+  {
+   "id": "ORN_VA2",
+   "n_driven": 34,
+   "ignited_at_step": 500,
+   "spikes": 6655
+  },
+  {
+   "id": "ORN_VA3",
+   "n_driven": 13,
+   "ignited_at_step": null,
+   "spikes": 86
+  },
+  {
+   "id": "ORN_VA4",
+   "n_driven": 15,
+   "ignited_at_step": null,
+   "spikes": 112
+  },
+  {
+   "id": "ORN_VA6",
+   "n_driven": 32,
+   "ignited_at_step": 1400,
+   "spikes": 4620
+  },
+  {
+   "id": "ORN_VA7l",
+   "n_driven": 8,
+   "ignited_at_step": null,
+   "spikes": 51
+  },
+  {
+   "id": "ORN_VA7m",
+   "n_driven": 10,
+   "ignited_at_step": null,
+   "spikes": 76
+  },
+  {
+   "id": "ORN_VC1",
+   "n_driven": 13,
+   "ignited_at_step": null,
+   "spikes": 106
+  },
+  {
+   "id": "ORN_VC2",
+   "n_driven": 14,
+   "ignited_at_step": null,
+   "spikes": 99
+  },
+  {
+   "id": "ORN_VC3",
+   "n_driven": 14,
+   "ignited_at_step": null,
+   "spikes": 84
+  },
+  {
+   "id": "ORN_VC4",
+   "n_driven": 9,
+   "ignited_at_step": null,
+   "spikes": 52
+  },
+  {
+   "id": "ORN_VC5",
+   "n_driven": 13,
+   "ignited_at_step": null,
+   "spikes": 65
+  },
+  {
+   "id": "ORN_VL1",
+   "n_driven": 39,
+   "ignited_at_step": null,
+   "spikes": 239
+  },
+  {
+   "id": "ORN_VL2a",
+   "n_driven": 33,
+   "ignited_at_step": 2600,
+   "spikes": 9434
+  },
+  {
+   "id": "ORN_VL2p",
+   "n_driven": 13,
+   "ignited_at_step": 700,
+   "spikes": 8746
+  },
+  {
+   "id": "ORN_VM1",
+   "n_driven": 12,
+   "ignited_at_step": null,
+   "spikes": 85
+  },
+  {
+   "id": "ORN_VM2",
+   "n_driven": 19,
+   "ignited_at_step": null,
+   "spikes": 117
+  },
+  {
+   "id": "ORN_VM3",
+   "n_driven": 18,
+   "ignited_at_step": null,
+   "spikes": 130
+  },
+  {
+   "id": "ORN_VM4",
+   "n_driven": 35,
+   "ignited_at_step": null,
+   "spikes": 217
+  },
+  {
+   "id": "ORN_VM5d",
+   "n_driven": 36,
+   "ignited_at_step": null,
+   "spikes": 227
+  },
+  {
+   "id": "ORN_VM5v",
+   "n_driven": 9,
+   "ignited_at_step": null,
+   "spikes": 61
+  },
+  {
+   "id": "ORN_VM6m",
+   "n_driven": 17,
+   "ignited_at_step": null,
+   "spikes": 95
+  },
+  {
+   "id": "ORN_VM6v",
+   "n_driven": 13,
+   "ignited_at_step": null,
+   "spikes": 190
+  },
+  {
+   "id": "ORN_VM7d",
+   "n_driven": 16,
+   "ignited_at_step": null,
+   "spikes": 183
+  },
+  {
+   "id": "ORN_VM7v",
+   "n_driven": 13,
+   "ignited_at_step": null,
+   "spikes": 91
+  }
+ ]
+}
