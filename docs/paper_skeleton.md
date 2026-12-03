@@ -16,7 +16,8 @@ predicted from the wiring. A two-parameter forward model at the level of cell ty
 given the other's wiring, predicts the other's response to stimulus channels it was never fitted on at 0.84 to 0.91.
 The gain needs the right wiring (another real brain's wiring gives 0.66 to 0.69), holds for cells with no direct
 input from the stimulated neurons, and holds in four classes of neuron model. Maps learned from the two connectomes'
-paired activity gain at most 0.02 on unseen channels. The result is about simulations: with a third connectome it is
+paired activity gain at most 0.02 on unseen channels as a median of per-stimulus gains (their median score is up to
+0.07 above no correction in one direction; to be restated from the widened-grid study). The result is about simulations: with a third connectome it is
 mixed, a comparison with recorded auditory activity did not pass, and nothing yet separates differences between
 animals from differences between reconstructions.
 

@@ -17,8 +17,9 @@ trial-to-trial ceiling of 0.99. A two-parameter forward model at the level of ce
 and given the other's wiring, reaches 0.84 to 0.91 on stimulus channels it was never fitted on. The gain needs the
 right wiring (another real brain's wiring gives 0.66 to 0.69). It holds for cells with no direct input from the
 stimulated neurons, in four classes of neuron model, and after a change of synapse detector, and it does not need
-the first connectome's activity. Maps learned from the two connectomes' paired activity gain at most 0.02 on unseen
-channels. The result depends on a weight calibration computed from wiring alone, and it concerns simulated activity
+the first connectome's activity. Maps learned from the two connectomes' paired activity gain little on unseen
+channels: at most 0.02 as the median per-stimulus gain, and the best of them reaches a median score of 0.64 to 0.70
+where the wiring model reaches 0.84 to 0.91 [to be restated from the widened-grid study]. The result depends on a weight calibration computed from wiring alone, and it concerns simulated activity
 only: with a third connectome it is mixed, stimulation chosen from wiring did not help, and a comparison with
 recorded auditory activity did not pass the threshold fixed in advance.
 

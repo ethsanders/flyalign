@@ -13,7 +13,10 @@ correlation, against 0.59 to 0.68 for assuming that matched cell types respond a
 connectome's wiring: with another real brain's wiring it falls back to the uncorrected level. It holds for units
 with no direct input from the stimulated neurons, in four classes of neuron model, and between the two halves of
 each brain. Maps learned from the two connectomes' paired activity gain little on stimuli they have not seen (at
-most 0.02). The first connectome's activity is not needed: the stimulus and the second connectome's wiring predict
+most 0.02 as the median of the per-stimulus gains; stated the other way, the best learned map's median score is up
+to 0.068 above no correction, 0.659 against 0.591 in one direction, where the wiring correction scores 0.841;
+qualifier added 2026-12-03, the widened-grid study `docs/analysis_plan_learners.md` will replace both figures). The
+first connectome's activity is not needed: the stimulus and the second connectome's wiring predict
 as well.
 
 Limits that belong next to it wherever it is stated: both brains are simulated; one pair of connectomes (with a
