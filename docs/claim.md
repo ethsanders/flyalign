@@ -35,7 +35,21 @@ from what the male brain scores (0.684 and 0.592), and W-diff then still beats n
 but beats the best learned map in two of four only. So the weight
 calibration is a necessary condition of the result, not a detail, and a difference in how many synapses a detector
 finds is by itself enough to produce a between-connectome-sized difference in this model. How sharp that condition
-is, is the subject of `docs/analysis_plan_calib.md` (frozen, running).
+is: next paragraph.
+
+Weight scale (`docs/calib_results.md`, plan frozen first; read 2026-12-03). The male brain was simulated again with
+its calibrated weight scale multiplied by 0.5, 0.7, 0.85, 1.2, 1.4 and 2.0. When the wiring model is given the scale
+in use, the correction beats no correction in all four directions at every multiplier from 0.5 to 1.4 (C1 held;
+gains over channel sets +0.098 to +0.341) and beats the best learned map in all four from 0.5 to 1.2. When it is not
+given the scale, it still beats no correction in all four directions from 0.5 to 1.4 (C2, which asked this of 0.85
+and 1.2 only, held; +0.102 to +0.262) and the best learned map from 0.5 to 1.2. At 1.4 the male brain trips the
+ignition guard on 45 and 23 of 180 stimuli and the advantage over the best learned map is gone (two of four
+directions when given the scale, none when not). At 2.0, 168 and 143 of 180 stimuli trip the guard and nothing can
+be analysed. This is in line with the synapse-detection pair: the uncalibrated Princeton build runs at about 1.37
+times the calibrated scale (1 / 0.7284), and the outcome there was the same in kind, ahead of no correction in four
+directions and ahead of the best learned map in two. So the condition is wider than "exactly calibrated" and
+narrower than "any scale": the gain over no correction holds from half to 1.4 times the calibrated scale; the
+advantage over learned maps holds up to 1.2 times and is lost at 1.4; nothing holds once the model ignites.
 
 Why this wording: Ethan handed the choice to this session on 2026-12-02 (to choose the wording the evidence best supports). The controls study (`docs/controls_results.md`) showed that a predictor which never sees the first
 animal's activity does as well as the wiring correction, so "translating activity between brains" is not what the
@@ -118,7 +132,9 @@ model-class test, that is said plainly and the claim stays model-specific.
    beat no correction on new channels by at most 0.019; the wiring correction is 0.147 to 0.23 ahead of the best
    of them everywhere. A wiring-masked learned map does not close the gap either.
 5. "The other animal just has fewer sensory neurons": answered only by an exploratory analysis; make it planned.
-6. Calibration scalar: rule-based, one number; sensitivity curve missing.
+6. Calibration scalar: rule-based, one number. Sensitivity curve done (`docs/calib_results.md`, read 2026-12-03):
+   C1 and C2 held; the weight-scale paragraph at the top says where the result stops holding (the advantage over
+   learned maps at 1.4 times the calibrated scale, everything at 2.0 times).
 7. Narrow stimulus set (25 touch and taste channels): true. Smell is blocked in FlyWire by a known transmitter error
    (philshiu/Drosophila_brain_model issue 11); vision untested.
 8. Correlation rewards a few loud units: largely answered (`docs/metrics_results.md`). The agreement between two animals
