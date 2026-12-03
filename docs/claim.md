@@ -76,8 +76,9 @@ brains are simulated; nothing here touches recorded activity.
 2. Condition (a) is met (`docs/official_rerun_results.md`: R1 and R2 held).
 3. Condition (b) was not met as the frozen plan defined it (`docs/baselines_results.md`): learned maps tuned by
    leaving channel folds out do beat no correction on new channels, by at most 0.019, and one planned comparison
-   failed through a numerically defective MLP. The wiring correction is 0.147 to 0.23 ahead of every learned map at
-   every training size. He was told, and decided: **"Keep medium, corrected"**. The medium claim stays, with the
+   failed through a numerically defective MLP. The wiring correction is at least 0.147 ahead of every learned map at
+   every training size (corrected 2026-12-03: this line used to give "0.147 to 0.23"; 0.23 is the gain over no
+   correction, not the lead over learned maps, which against the best learner is +0.150 to +0.216). He was told, and decided: **"Keep medium, corrected"**. The medium claim stays, with the
    statement about learned maps replaced by what was measured (the wording above). "Learned translation does not
    generalise" is not to be written anywhere.
 
@@ -129,8 +130,9 @@ model-class test, that is said plainly and the claim stays model-specific.
    segmentation, animal and sex remain inseparable.
 4. Ridge is a weak learned baseline: answered, and the answer changes the wording (`docs/baselines_results.md`).
    Five learners tuned by leaving channel folds out, at a quarter to four times the paired data: three of them
-   beat no correction on new channels by at most 0.019; the wiring correction is 0.147 to 0.23 ahead of the best
-   of them everywhere. A wiring-masked learned map does not close the gap either.
+   beat no correction on new channels by at most 0.019; the wiring correction is at least 0.147 ahead of every one
+   of them, and +0.150 to +0.216 ahead of the best at the current and fourfold data size (corrected 2026-12-03 from
+   "0.147 to 0.23"). A wiring-masked learned map does not close the gap either.
 5. "The other animal just has fewer sensory neurons": answered only by an exploratory analysis; make it planned.
 6. Calibration scalar: rule-based, one number. Sensitivity curve done (`docs/calib_results.md`, read 2026-12-03):
    C1 and C2 held; the weight-scale paragraph at the top says where the result stops holding (the advantage over
