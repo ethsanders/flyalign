@@ -361,9 +361,32 @@ connectome was varied.
 
 <!-- sources: calib_results.md (both tables, C1 and C2 statements, limits); official_rerun_results.md (calibration scalar); analysis_plan_calib.md (testability rule) -->
 
-### 12. Smell
+### 12. Smell could not be tested in this model
 
-[SMELL: main session will fill this in]
+We planned to repeat the main study on 51 olfactory channels (olfactory receptor neuron types with at least five
+neurons per side in both connectomes; the other senses together have 7 such channels and were left out). The plan
+fixed in advance that a study in which fewer than ten channels survive the pilot is not testable. In the pilot,
+each channel alone at 100 Hz, 46 to 49 of the 51 channels tripped the ignition guard in each of the four instances,
+and one channel tripped it in none. No library was simulated and no prediction was tested.
+
+Two exploratory checks, run after that outcome and written down before they were run, say why. First, lowering the
+rate does not open a usable range. At 50, 25, 12.5 and 6.25 Hz fewer channels trip the guard (11 to 22 of 51 at
+6.25 Hz), but a channel that does not trip it evokes almost nothing downstream (a median of 0 to 49 other neurons
+firing, over all rates and instances), and at no rate does any channel stay under the guard in all four instances
+with at least ten other neurons firing. Second, the guard is not what stands in the way. With the guard ten times
+higher no channel is stopped, and the activity stays bounded, averaging 4,399 (FlyWire left) and 3,770 (male left)
+spikes per 10 ms with a median of 8,375 and 7,875 other neurons firing, about the same number for every channel
+that responds. In this model, in both connectomes, input to an olfactory channel gives either next to no downstream
+response or one state of several thousand neurons. That state was reported for FlyWire before (issue 11 of the
+model's repository, and our own first study); the male CNS, which carries its own transmitter predictions, shows it
+too. The cell-type forward model is not built to predict an all-or-none state, and we did not ask it to.
+
+<!-- sources: modalities_olfactory_results.md (outcome; pilot table; lower-rate table; guard table; Reading); analysis_plan_modalities.md (channel counts, testability rule); exploratory_olfactory_dose.md (what was run and why, written before the run); study_design.md (earlier observation in FlyWire) -->
+
+### 13. [PENDING] The main result on five further stimulus libraries
+
+[To be written from `docs/replib_results.md` when the analysis of `docs/analysis_plan_replib.md` has run. No number
+exists yet.]
 
 ## Limits and negative results
 
@@ -425,7 +448,10 @@ p = 0.023) and one negative (-0.486); none replaces the primary test.
 the 763 connections corrected in the official male files are mostly in the optic lobe, so the agreement between
 the two builds of the male connectome is not known to hold there.
 
-[SMELL: main session will fill this in]
+**Smell.** Not testable in this model (Results 12). In both connectomes, input to an olfactory channel gives either
+almost no downstream response or one all-or-none state of about 8,000 neurons (medians of 8,375 and 7,875), at every
+rate from 6.25 to 100 Hz. The claim is therefore about touch and taste stimuli, and the reason is a property of the
+model, not a choice of ours.
 
 <!-- sources: official_rerun_results.md ("Why none") -->
 

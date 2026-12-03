@@ -42,3 +42,13 @@ not compute. If none does, smell is reported as not testable in this model, with
 
 Whatever the scan shows, the outcome of the frozen olfactory study stays as it is: not testable at the rate fixed in
 advance.
+
+## Added after the run (2026-12-03)
+
+- Missing from "What had been seen" above: the project's first study had already recorded that 50 of 53 olfactory
+  stimuli at 100 Hz put the FlyWire model into one state of about 8,000 active neurons, all or none, with thresholds
+  as low as 5 to 10 Hz for some glomeruli (`docs/study_design.md`). That was on file and was not recalled when this
+  note and the plan `docs/analysis_plan_modalities.md` were written.
+- Outcome: the exploratory sections of `docs/modalities_olfactory_results.md`. No rate gives a graded downstream
+  response in both connectomes, and with the guard ten times higher the activity stays bounded in one state of about
+  8,000 neurons. No further olfactory study is proposed.

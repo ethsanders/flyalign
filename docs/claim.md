@@ -20,7 +20,8 @@ first connectome's activity is not needed: the stimulus and the second connectom
 as well.
 
 Limits that belong next to it wherever it is stated: both brains are simulated; one pair of connectomes (with a
-third, BANC, the result is mixed); touch and taste stimuli only. The two connectomes differ in animal, sex, imaging
+third, BANC, the result is mixed); touch and taste stimuli only (smell was tried and cannot be tested in this
+model: `docs/modalities_olfactory_results.md`). The two connectomes differ in animal, sex, imaging
 and reconstruction at once: proofreading stage is ruled out as the source of the difference
 (`docs/recon_results.md`); synapse detection is part of it but not all of it (next paragraph); the rest cannot be
 separated with the data that exist. (Wording changed 2026-12-02 from "animal" to "connectome" for that reason.)
@@ -140,8 +141,14 @@ model-class test, that is said plainly and the claim stays model-specific.
 6. Calibration scalar: rule-based, one number. Sensitivity curve done (`docs/calib_results.md`, read 2026-12-03):
    C1 and C2 held; the weight-scale paragraph at the top says where the result stops holding (the advantage over
    learned maps at 1.4 times the calibrated scale, everything at 2.0 times).
-7. Narrow stimulus set (25 touch and taste channels): true. Smell is blocked in FlyWire by a known transmitter error
-   (philshiu/Drosophila_brain_model issue 11); vision untested.
+7. Narrow stimulus set (25 touch and taste channels): true, and it stays. Smell was tried under a frozen plan and
+   is not testable in this model (`docs/modalities_olfactory_results.md`, 2026-12-03): 50 of 51 odour channels trip
+   the ignition guard at the pilot rate in at least one of the four instances, in both connectomes. This is the
+   runaway state of philshiu/Drosophila_brain_model issue 11, already seen in this project's first study; the male
+   CNS shows it too. Exploratory checks: at no rate from 6.25 to 100 Hz is there a graded downstream response
+   (a channel either does next to nothing or trips the guard), and with the guard ten times higher the activity
+   stays bounded in one state of about 8,000 neurons (medians 8,375 and 7,875) whichever channel is driven. Vision
+   has 3 shared channels and is untested.
 8. Correlation rewards a few loud units: largely answered (`docs/metrics_results.md`). The agreement between two animals
    is indeed carried by few units (about 50 of some 2,000 analysed units are active per stimulus; without the 100
    loudest, r0 is 0.13 in one direction), but the wiring correction stays ahead of no correction and of every learned
