@@ -1,8 +1,10 @@
-# DRAFT, NOT FROZEN. Plan: the two-connectome result on other senses
+# Plan: the two-connectome result on other senses (smell)
 
-Drafted 2026-12-02 with the cluster out of reach. It becomes `analysis_plan_modalities.md` and is frozen after an
-annotations-only look at which sensory cell types exist in both brains (`scripts/mod_inspect.py`, written, not yet
-run) and before any pilot or simulation. Items marked **to fix** are settled by that look and by nothing else.
+Written 2026-12-02, after an annotations-only look at which sensory cell types exist in both brains
+(`results/modalities/inspect.json`, from `scripts/mod_inspect.py`) and before any pilot or simulation with these
+channels. Scripts: `scripts/gpu_run.py`, `xa_library.py`, `xa_analyze.py`, `xa_controls.py` (unchanged apart from the
+class list being read from the environment), `xa_controls_report.py`, `cluster/job_modalities.sbatch`. Output
+`results/modalities_olfactory/` and `docs/modalities_olfactory_results.md`.
 
 ## Question
 
@@ -15,9 +17,11 @@ belong to other senses, smell above all?
 Channels: sensory cell types of the chosen FlyWire sensory classes with at least five neurons on each side in both
 brains, exactly the rule of the main study (`xa_common.candidate_channels`), with the class list changed.
 
-- **To fix: the classes.** One study per class that has at least ten such channels (expected: olfactory). Classes
-  with fewer are pooled into one further study if together they reach ten; otherwise they are left out and that is
-  reported.
+- **The classes, from the annotations-only look.** Sensory cell types with at least five neurons per side in both
+  brains: 85 in all, of which mechanosensory 23 and gustatory 4 (the senses already studied), olfactory 51,
+  visual 3, hygrosensory 2, thermosensory 1, unknown 1. One study per class with at least ten such channels:
+  **olfactory**, 51 candidate channels (olfactory receptor neuron types, one per glomerulus). The other classes
+  together have 7 candidate channels, fewer than ten, so they are left out. Vision in particular is not tested.
 - Pilot, library and simulations as in the main study and by the same code: every candidate channel alone at 100 Hz
   in both brains and sides; channels tripping the guard anywhere are dropped; the library is a function of the
   surviving channels and the fixed seed (five folds, each channel alone twice, 26 mixtures of two or three channels
