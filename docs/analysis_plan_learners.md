@@ -1,7 +1,9 @@
 # Plan: learned maps with widened grids and clipped predictions (audit finding 7)
 
-**DRAFT of 2026-12-03, not frozen.** It becomes the plan when it is committed as frozen; until then nothing below has
-been run on brain data except the dry run described in its own section.
+Written 2026-12-03 and frozen by the commit that carries this sentence. Before freezing, nothing below had been run
+on brain data except the dry run described in its own section (job 23642, from the draft commit 9fec13b): the seven
+unit tests passed, and the settings the frozen grids select for `ridge_cf` and `kernel_ridge` in fold 0 equal those
+stored in `results/baselines`. Every score that run printed was computed on shuffled targets.
 
 Scripts: `src/flyalign/learners_ext.py` (new; `src/flyalign/learners.py` is not changed), `scripts/xa_learners.py`,
 `scripts/xa_learners_report.py`, `cluster/job_learners.sbatch`, `tests/test_learners_ext.py`. Output
