@@ -60,7 +60,12 @@ case "${1:-}" in
                dose)    sbatch "${opts[@]}" --mem=48G --cpus-per-task=4 --job-name=modalities-$MOD_NAME-dose --time=02:00:00 cluster/job_modalities.sbatch dose ;;   # exploratory
                *) echo "usage: MOD_NAME=<name> MOD_CLASSES=<classes> bash cluster/submit.sh modalities sim|analyze|dose"; exit 2 ;;
              esac ;;
-  calib)     case "${2:-}" in                          # weight-scale sensitivity (docs/analysis_plan_calib.md); GPU for the simulations only
+  replib)    case "${2:-}" in                          # further stimulus libraries (docs/analysis_plan_replib.md): GPU array, at most ${ARRAY_MAX:-3} tasks at once
+               sim)     sbatch --gres="$GPU_REQUEST" --cpus-per-task=4 --mem=24G "${common[@]}" --job-name=replib-sim --time=00:40:00 --array=0-19%"${ARRAY_MAX:-3}" cluster/job_replib.sbatch sim ;;
+               analyze) sbatch --nodelist="$CPU_NODE" --mem=96G --cpus-per-task=20 "${common[@]}" --job-name=replib-analyze --time=01:00:00 cluster/job_replib.sbatch analyze ;;
+               *) echo "usage: bash cluster/submit.sh replib sim|analyze"; exit 2 ;;
+             esac ;;
+  calib)     case "${2:-}" in                         # weight-scale sensitivity (docs/analysis_plan_calib.md); GPU for the simulations only
                sim)     sbatch "${opts[@]}" --mem=96G --cpus-per-task=8 --job-name=calib-sim --time=02:00:00 cluster/job_calib.sbatch sim ;;
                analyze) sbatch "${cpu[@]}" --mem=300G --cpus-per-task=24 --job-name=calib-analyze --time=08:00:00 --wrap "bash cluster/job_calib.sbatch analyze && bash cluster/job_calib.sbatch report" ;;
                *) echo "usage: bash cluster/submit.sh calib sim|analyze"; exit 2 ;;
