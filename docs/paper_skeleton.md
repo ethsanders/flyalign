@@ -87,6 +87,7 @@ conditions of the result; every plan frozen before its run, with post hoc analys
 2. ~~Read the synapse-detection pair.~~ Done (row 10).
 3. ~~Weight-scale study and other senses.~~ Done (rows 11, 12).
 4. ~~Extend the learned-map grids (audit finding 7).~~ Done (row 14). Lead with channel-set statistics throughout.
-5. Figures 2 to 6 from `scripts/make_figures.py`; a six-library panel; figure 1 (schematic).
+5. ~~Figures 2 to 6 from `scripts/make_figures.py`, with a six-library panel.~~ Done 2026-12-04 (`docs/figures/`,
+   captions in `docs/figures/captions.md`). Figure 1 (schematic) is not drawn.
 6. A full referee-style read of `docs/paper_draft.md`.
 7. A fly neuroscientist reads it (Ethan's call on when).

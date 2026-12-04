@@ -736,7 +736,13 @@ are the responses.
 
 <!-- sources: audit_2026-12-02.md (sound; findings 1 to 7; what changes now); analysis_plan_controls.md (why); analysis_plan_learners.md (why) -->
 
-## Figures (planned; no image files yet)
+## Figures
+
+Figures 2 to 6 exist as files: `docs/figures/fig2_main`, `fig3_controls`, `fig4_robustness`, `fig5_reconstruction`
+and `fig6_limits` (.png and .pdf), written by `scripts/make_figures.py` from the result files, with full captions
+in `docs/figures/captions.md` (every number in a caption is read from a result file by the script). Figure 2 has a
+row for the best learned map of the widened-grid study; Figure 4 has a panel for the five further libraries.
+Figure 1 is a schematic and has not been drawn. The list below is the plan the figures were made to.
 
 1. **The question.** Two connectomes, one model, the same stimulus, different responses; the three kinds of
    predictor (matched cell types, a learned map, the wiring forward model). *Caption stub:* scatter of unit
