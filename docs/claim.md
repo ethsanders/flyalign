@@ -88,6 +88,20 @@ learners were not held back by their grids, not that no learned map could do bet
 score, which favours the learned maps. The five further libraries above were analysed with the main study's
 learners, not the widened ones.
 
+Shuffled cell-type matches (`docs/shuffle_results.md`, plan frozen first after a dry run; 2026-12-04). The target
+wiring given to the correction had its eligible cell types relabelled by a permutation, 20 seeds at each of three
+levels: all 6,949 eligible types among themselves; only within FlyWire cell class; only within cell class and size
+bin. The check that seed 11 reproduces the controls study's permutation passed. H1 held: the true target beats the
+shuffled one in all four directions in 20 of 20 seeds at every level. H2 held: even the strictest shuffle keeps none
+of the gain; it scores 0.299 to 0.328 (median over seeds) against 0.591 to 0.683 for no correction and 0.841 to
+0.908 for the true wiring, and beats no correction in 0 of 20 seeds in every direction. Breaking a fraction of the
+matches lowers the score gradually: 0.806 to 0.871 with 10 % of types shuffled, 0.735 to 0.783 with 25 %, 0.626 to
+0.644 with 50 %. So, unlike the normalisation of Peng and Li, where shuffled matches kept much of the effect, this
+correction depends on which cell type is which, beyond class and size. Two cautions: the dry run showed that the
+true wiring can beat a shuffled one for reasons unrelated to the stimulus, so H1 alone is weak; and a relabelled
+wiring is wrong wiring, so that it does worse than no correction is expected. The informative facts are that class
+and size carry none of the gain and that the loss is graded.
+
 Why this wording: Ethan handed the choice to this session on 2026-12-02 (to choose the wording the evidence best supports). The controls study (`docs/controls_results.md`) showed that a predictor which never sees the first
 animal's activity does as well as the wiring correction, so "translating activity between brains" is not what the
 evidence shows; and the full read of prior work (`docs/related_work_closest.md`) showed that a wiring-derived

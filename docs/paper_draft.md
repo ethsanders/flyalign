@@ -573,8 +573,11 @@ individual fly.
 
 What would change the picture: recorded activity from flies that also have connectomes; a second pair of
 connectomes in which the result passes or clearly fails; stimuli beyond touch and taste; learned maps of other
-kinds or trained on richer stimulus sets than the six tried here; and the control that shuffles cell-type matches between the two datasets, which a related
-analysis found to recover much of a similar correction's effect (Peng and Li) and which we have not run.
+kinds or trained on richer stimulus sets than the six tried here. The control that shuffles cell-type matches, which a related
+analysis found to recover much of a similar correction's effect (Peng and Li), has now been run on ours
+(`docs/shuffle_results.md`; to be written into Results as section 14): with the target's cell types relabelled
+within cell class and size bin the correction scores 0.299 to 0.328, below no correction, in every one of 20
+seeds, and with 10, 25 and 50 % of types shuffled it falls to 0.806 to 0.871, 0.735 to 0.783 and 0.626 to 0.644.
 
 <!-- sources: Table 1 and Results sections 3, 5, 9, 10 above with their sources; related_work_closest.md (Peng and Li, caution 5; Yad and Nabila headline numbers); related_work.md (sections B, C, D) -->
 
