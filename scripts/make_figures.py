@@ -193,7 +193,8 @@ METRICS = [('M0_pearson_rate', 'Pearson, rates (main metric)'), ('M1_pearson_log
 MULTS = ('0.5', '0.7', '0.85', '1', '1.2', '1.4', '2.0')
 def fig4_robustness(out):
     C, AP = primary(); O = J('results/crossanimal_official/results.json'); S = J('results/modelclass_summary.json'); rl = Path('results/replib/summary.json'); has_rl = rl.exists()
-    fig = plt.figure(figsize=(W2, 6.6), layout='constrained'); gs = fig.add_gridspec(2, 2, height_ratios=[1, 1.45], width_ratios=[1, 1])
+    fig = plt.figure(figsize=(W2, 8.9 if has_rl else 6.6), layout='constrained')
+    gs = fig.add_gridspec(3 if has_rl else 2, 2, height_ratios=[1, 1.45, 0.95] if has_rl else [1, 1.45], width_ratios=[1, 1])
     # a: neuron-model classes
     ax = fig.add_subplot(gs[0, 0]); per = [('Leaky integrate-and-fire\n(main study)', need(O, 'across_primary'))]
     for c, t in CLASSES:
@@ -223,7 +224,7 @@ def fig4_robustness(out):
     ax.legend(handles=hb, loc='upper left', bbox_to_anchor=(0.0, -0.2), ncol=1, handletextpad=0.3, borderaxespad=0)
     # c: weight scale
     K = J('results/calib/summary.json'); SM, REF, GT = need(K, 'summary', 'reference', 'guard_trips', where='calib summary'); n_lib = len(need(J('results/crossanimal_official/library.json'), 'mixtures'))
-    sub = gs[1, 0].subgridspec(3, 1, height_ratios=[1, 1, 0.62], hspace=0.08) if has_rl else gs[1, :].subgridspec(3, 1, height_ratios=[1, 1, 0.62], hspace=0.08)
+    sub = gs[1, :].subgridspec(3, 1, height_ratios=[1, 1, 0.62], hspace=0.08)
     a1 = fig.add_subplot(sub[0]); a2 = fig.add_subplot(sub[1], sharex=a1); a3 = fig.add_subplot(sub[2], sharex=a1); xs = {m: i for i, m in enumerate(MULTS)}; dx = 0.16
     for ax, key, k_in, k_no, yl in ((a1, 'gain_vs_r0', 'd_r0', 'd_r0_open', 'W-diff minus\nno correction'), (a2, 'gain_vs_learned', 'd_learned', 'd_learned_open', 'W-diff minus\nbest learned map')):
         ys = [0.0]
@@ -255,15 +256,21 @@ def fig4_robustness(out):
     cap_d = ''
     if has_rl:
         R = J(rl); SR, ORI = need(R, 'summary', 'original', where='replib summary'); libs = [('original', ORI)] + [(s, SR[s]) for s in SR]
-        ax = fig.add_subplot(gs[1, 1]); allv = [v for _, x in libs if x for k in ('gain_vs_r0', 'gain_vs_learned') for v in x[k]]
-        xlim = (floor_to(min(allv + [0]) - 0.03, 0.1), math.ceil((max(allv) + 0.03) * 10) / 10); rows_axis(ax, [('Original library' if s == 'original' else f'Library, seed {s}') for s, _ in libs], xlim); ax.axvline(0, color=INK2, lw=0.8, zorder=1)
-        for i, (s, x) in enumerate(libs):
-            if x is None: ax.annotate('not analysed', (0.5, i), xycoords=('axes fraction', 'data'), ha='center', va='center', fontsize=6, color=INK2); continue
-            for a, b, dy in zip(need(x, 'gain_vs_r0'), need(x, 'gain_vs_learned'), OFF4): dot(ax, a, i + dy, 'd_r0'); dot(ax, b, i + dy, 'd_learned')
-        ttl(ax, 'd', 'Further stimulus libraries'); ax.set_xlabel('Median difference over channel sets, unseen channels')
-        ax.legend(handles=hb, loc='upper left', bbox_to_anchor=(0.0, -0.14), ncol=1, handletextpad=0.3, borderaxespad=0)
+        subd = gs[2, :].subgridspec(2, 1, hspace=0.08); e1 = fig.add_subplot(subd[0]); e2 = fig.add_subplot(subd[1], sharex=e1); offs = (-0.18, -0.06, 0.06, 0.18)   # laid out like panel c: one column per library
+        for ax, key, kind, yl in ((e1, 'gain_vs_r0', 'd_r0', 'W-diff minus\nno correction'), (e2, 'gain_vs_learned', 'd_learned', 'W-diff minus\nbest learned map')):
+            yv = [0.0]
+            for i, (s, x) in enumerate(libs):
+                if x is None: ax.annotate('not analysed', (i, 0.5), xycoords=('data', 'axes fraction'), ha='center', va='center', fontsize=6, color=INK2); continue
+                vs = need(x, key, where=f'replib {s}'); assert len(vs) == 4
+                for v, off in zip(vs, offs): ax.plot([i + off], [v], linestyle='none', zorder=3, **MK[kind]); yv.append(v)
+            ax.axhline(0, color=INK2, lw=0.8, zorder=1); ax.set_ylabel(yl); ax.yaxis.grid(True, color=GRID, lw=0.6); ax.set_axisbelow(True)
+            ytop = math.ceil((max(yv) + 0.02) * 10) / 10; ax.set_ylim(min(-0.05, floor_to(min(yv) - 0.02, 0.05)), ytop); ax.set_yticks([t / 10 for t in range(0, int(round(ytop * 10)) + 1)])
+        e1.tick_params(labelbottom=False, bottom=False); e1.spines['bottom'].set_visible(False); ttl(e1, 'd', 'Further stimulus libraries')
+        e2.set_xticks(range(len(libs))); e2.set_xticklabels([('original\n(main study)' if s == 'original' else f'seed\n{s}') for s, _ in libs]); e2.set_xlim(-0.6, len(libs) - 0.4)
+        e2.set_xlabel('Stimulus library (same channels; other folds, mixtures and rates)')
         done = [(s, x) for s, x in libs[1:] if x is not None]
-        cap_d = (f" **d** The main analysis repeated on {len(libs) - 1} further stimulus libraries drawn with other seeds (same channels, other folds, mixtures and rates; {len(done)} analysed). "
+        cap_d = (f" **d** The main analysis repeated on {len(libs) - 1} further stimulus libraries drawn with other seeds (same channels, other folds, mixtures and rates; {len(done)} analysed), next to the original library. "
+                 'Top: W-diff minus no correction; bottom: W-diff minus the best learned map of the main study\'s set; medians over channel sets. '
                  f"W-diff minus no correction {srng([v for _, x in done for v in x['gain_vs_r0']])}, holding in all four directions in {sum(x['holds_vs_r0'] == 4 for _, x in done)} of {len(done)} libraries; "
                  f"W-diff minus the best learned map {srng([v for _, x in done for v in x['gain_vs_learned']])}, holding in all four in {sum(x['holds_vs_learned'] == 4 for _, x in done)} of {len(done)}. Source: `results/replib/summary.json`.") if done else ''
     save(fig, out, 'fig4_robustness')
