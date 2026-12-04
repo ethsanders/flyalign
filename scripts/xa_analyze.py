@@ -123,5 +123,6 @@ for sec_ in ('within_animal', 'across_primary', 'across_secondary'):
         for st_ in ('new_channels', 'known_channels'):
             print('  ', st_)
             for k, e in r[st_].items():
-                if 'median' in e: print(f"     {k:22s} med {e['median']:.3f} ci {e['ci95']}" + (f" gain {e['median_gain']:+.3f} p {e['wilcoxon_p']:.2g} +{e['n_better']}/-{e['n_worse']}" if 'n_better' in e else ''))
+                nf = lambda v, f: 'n/a' if v is None else format(v, f)      # a table with no defined score has None here (results.json is already written)
+                if 'median' in e: print(f"     {k:22s} med {nf(e['median'], '.3f')} ci {e['ci95']}" + (f" gain {nf(e['median_gain'], '+.3f')} p {nf(e['wilcoxon_p'], '.2g')} +{e['n_better']}/-{e['n_worse']}" if 'n_better' in e else ''))
                 else: print('    ', k, e)
