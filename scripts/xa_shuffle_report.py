@@ -49,4 +49,4 @@ else: L.append('- H1 did not hold: at one or more of the levels A, B, C the true
 L += ['', '## Limits', '', '- One pair of connectomes, four simulated instances, 25 touch and taste channels; the four directions are not independent, and channel sets share channels.',
       '- The strata use FlyWire\'s class annotation and FlyWire neuron counts; other definitions of "coarse properties kept" (input counts, neuropil) are not tried.',
       '- Only the wiring given to the predictor is shuffled. Level D is descriptive.', '', '## Deviations from the plan', '', '- None.' if not R.get('dry') else '- This is a dry run.', '']
-Path(a.out).write_text('\n'.join(L), encoding='utf-8', newline='\n'); print('wrote', a.out, '| H1', R['H1'], '| H2', R['H2'])
+open(a.out, 'w', encoding='utf-8', newline='\n').write('\n'.join(L)); print('wrote', a.out, '| H1', R['H1'], '| H2', R['H2'])
