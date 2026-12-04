@@ -140,7 +140,7 @@ def fig2_main(out):
         'The learned maps are fitted on the paired activity of the two connectomes; a global gain cannot change a correlation and sits on the no-correction value. '
         f"Planned test (differences averaged within each distinct channel set, Wilcoxon signed-rank over sets): W-diff minus no correction {srng([c['median'] for c in c0])} over {rng([c['n_sets'] for c in c0], '{}')} channel sets, "
         f"holding in {sum(c['holds'] for c in c0)} of 4 directions; W-diff minus the best learned map {srng([c['median'] for c in c1])}, holding in {sum(c['holds'] for c in c1)} of 4. "
-        + ((f"The row \"best of the widened-grid study\" is, per direction, the learned map with the highest median on these test stimuli among those of a later planned study (six learners, each with its original tuning grid, "
+        + ((f"The row \"best of the widened-grid study\" is, per direction, the learned map with the highest median on these test stimuli among those of a later planned study that use activity alone (five learners, each with its original tuning grid, "
             f"with predictions clipped to possible rates, and with a grid widened until its edge stopped helping), a choice that favours the learned maps: {rng([b['test_median'] for b in LB])}; "
             f"W-diff minus it {srng([need(b, 'median') for b in LB])} over channel sets, holding in {sum(bool(need(b, 'holds')) for b in LB)} of 4 directions. ") if has_l else '') +
         f"The stimulus-only predictor sees the stimulus and the target\'s wiring but not the source\'s activity; it was reported without a prediction, and W-diff beats it in {sum(c['holds'] for c in c3)} of 4 directions. "

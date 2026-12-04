@@ -75,7 +75,7 @@ unit, ridge, reduced-rank ridge, kernel ridge, a multilayer perceptron) and the 
 on the main study's simulations at the current and at four times the paired data, with predictions clipped to 0 to
 454.5 Hz and each grid widened while its edge still gained more than 0.001 in the inner cross-validation. The
 analysis first reproduced the earlier numbers to four decimals. All four predictions held: the wiring correction
-beats the best learned map of any variant in all four directions at the current size (L1; +0.135 to +0.204 over
+beats the best activity-only learned map of any variant in all four directions at the current size (L1; +0.135 to +0.204 over
 channel sets) and at four times the data (L2; +0.142 to +0.203); no activity-only learned map gains a quarter of
 what the wiring correction gains (L3; the largest is 0.16 of it, +0.033 against +0.207, ridge with the widened
 grid at four times the data, FlyWire right to male right); and the wiring correction beats the hybrid (L4). Every

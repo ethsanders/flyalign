@@ -96,9 +96,12 @@ Table 1. The main study on stimulus channels not used in fitting (25 touch and t
 | male right -> FlyWire right | 1631 | 0.991 | 0.591 | 0.658 (gain per unit) | 0.868 | 0.886 | 0.891 | 0.677 | +0.223 | +0.204 |
 
 The last two columns are medians over channel sets; all eight have p of 9e-13 or smaller. "Best learned map" is
-the best, by its median on the test stimuli, of every learned map computed in the widened-grid study of section 3
-(six learners, each with its original grid, with clipped predictions, and with a widened grid). Against the best
-of the main study's own learned maps the last column reads +0.157, +0.185, +0.166 and +0.201.
+the best, by its median on the test stimuli, of the learned maps that use activity alone in the widened-grid study
+of section 3 (five learners, each with its original grid, with clipped predictions, and with a widened grid, and
+the main study's three). The hybrid that takes its inputs from the target's wiring is not among them, as that
+study's plan fixed; in the fourth direction it scores higher than they do, 0.678, and W-diff is ahead of it by
++0.164. Against the best of the main study's own learned maps the last column reads +0.157, +0.185, +0.166 and
++0.201.
 
 <!-- sources: controls_results.md (medians table; K0 and K1 table); learners_results.md (x1: "W-diff against the best learned map" table, medians, differences and p-values); official_rerun_results.md (new-channel table, ceiling column) -->
 
