@@ -15,9 +15,10 @@ predicts one from the other at a median pattern correlation of 0.59 to 0.68. We 
 predicted from the wiring. A two-parameter forward model at the level of cell types, fitted on one connectome and
 given the other's wiring, predicts the other's response to stimulus channels it was never fitted on at 0.84 to 0.91.
 The gain needs the right wiring (another real brain's wiring gives 0.66 to 0.69), holds for cells with no direct
-input from the stimulated neurons, and holds in four classes of neuron model. Maps learned from the two connectomes'
-paired activity gain at most 0.02 on unseen channels as a median of per-stimulus gains (their median score is up to
-0.07 above no correction in one direction; to be restated from the widened-grid study). The result is about simulations: with a third connectome it is
+input from the stimulated neurons, holds in four classes of neuron model, and holds on five further stimulus
+libraries. Maps learned from the two connectomes' paired activity, with tuning grids widened until they stop
+helping, gain at most 0.033 on unseen channels (median over channel sets), at most 0.16 of what the wiring model
+gains; the best of them scores 0.66 to 0.72. The result is about simulations: with a third connectome it is
 mixed, a comparison with recorded auditory activity did not pass, and nothing yet separates differences between
 animals from differences between reconstructions.
 
@@ -35,7 +36,7 @@ animals from differences between reconstructions.
 |---|---|---|---|
 | 1 | Two connectomes in one model respond differently to the same stimuli | `official_rerun_results.md`: r0 0.591 to 0.683 across the four primary directions | done |
 | 2 | A cell-type-level forward model fitted on one predicts the other on unseen channels | `controls_results.md` K0: W-diff 0.841 to 0.908; over channel sets +0.168 to +0.223 above r0, 4 of 4 directions | done |
-| 3 | Maps learned from paired activity gain little on unseen channels | `baselines_results.md` (at most 0.019); `controls_results.md` K0: W-diff +0.157 to +0.201 above the best learned map | done |
+| 3 | Maps learned from paired activity gain little on unseen channels | `learners_results.md` (row 14; widened grids, clipped): largest learned gain +0.033 over channel sets, 0.16 of W-diff's gain; W-diff +0.135 to +0.204 above the best learned map at the current size, +0.142 to +0.203 at four times the data. Earlier, with the frozen grids: `baselines_results.md` (at most 0.019); `controls_results.md` K0 (+0.157 to +0.201) | done |
 | 4 | The gain needs the right connectome's wiring | `controls_results.md` K1, K2: source's other side 0.657 to 0.688; restricted permutation 0.256 to 0.352; forward model with the source's wiring 0.576 to 0.695 | done |
 | 5 | The first connectome's activity is not needed | `controls_results.md` K3: stimulus-only predictor 0.890 to 0.905 | done; shapes the framing |
 | 6 | It holds beyond the cells next to the stimulated neurons | `controls_results.md` K4: 0.608 to 0.842 against 0.156 to 0.313 | done |
@@ -45,8 +46,8 @@ animals from differences between reconstructions.
 | 10 | Synapse detection is part of the difference, not all of it, and the result survives a change of detector, given the weight calibration | `syndet_results.md`: Princeton against Buhmann synapses on the same neurons 0.925 and 0.848, male against Buhmann 0.678 and 0.592 (D1 held; detector shortfall 0.28 and 0.36 of the between-connectome one); main result with the Princeton build W-diff 0.744 to 0.923 against r0 0.603 to 0.732 (D4 held). Without calibration: 0.737 and 0.640, none of D1, D3, D4 holds | done; the calibration rule becomes a headline condition |
 | 11 | The result does not need the exact calibrated weight scale, but it has a range | `calib_results.md`: male weight scale times 0.5 to 1.4, W-diff beats no correction in 4 of 4 directions whether or not the wiring model is told the scale (C1, C2 held; gains +0.098 to +0.341 told, +0.102 to +0.262 not told); beats the best learned map in 4 of 4 from 0.5 to 1.2; at 1.4 in 2 of 4 (told) and 0 of 4 (not told), with 45 and 23 of 180 male stimuli tripping the guard; at 2.0, 168 and 143 trip it and nothing can be analysed | done (C1, C2 held); the advantage over learned maps is the fragile part |
 | 12 | Smell cannot be tested in this model (a limit, reported as a result) | `modalities_olfactory_results.md`: 50 of 51 odour channels trip the ignition guard in the pilot (46 to 49 of 51 per instance), in both connectomes; one channel survives where the plan needs ten. Exploratory: no rate from 6.25 to 100 Hz gives a graded downstream response; with the guard ten times higher the activity stays bounded in one state of about 8,000 neurons (medians 8,375 and 7,875) | done: not testable; "touch and taste only" stays as a limit |
-| 13 | The main result on five further stimulus libraries | `analysis_plan_replib.md` (frozen) | running 2026-12-03 |
-| 14 | Learned maps with widened grids and clipped predictions (audit finding 7) | `analysis_plan_learners.md` (frozen) | running 2026-12-03 |
+| 13 | The main result does not depend on the stimulus library | `replib_results.md`: five new libraries (new folds, mixtures, rates; same 25 channels). W-diff beats no correction and the best learned map in 4 of 4 directions in 5 of 5 libraries (N1 held); the gain needs the target's wiring in 5 of 5 (N2 held). Over six libraries, the original included: r0 0.591 to 0.707, W-diff 0.841 to 0.911, gain over channel sets +0.150 to +0.241, lead over the best learned map +0.140 to +0.216 | done (N1, N2 held); the libraries share channels, connectomes, model and calibration, so they are not independent confirmations |
+| 14 | Learned maps are not held back by their tuning grids or by unclipped predictions (audit finding 7) | `learners_results.md`: six learners, grids widened until the edge stops gaining, predictions clipped to 0 to 454.5 Hz, current and four times the paired data; earlier numbers reproduced first. L1 to L4 held: W-diff beats the best learned map of any variant 4 of 4 at both sizes (+0.135 to +0.204; +0.142 to +0.203); largest learned gain +0.033 (0.16 of W-diff's); W-diff beats the wiring-masked hybrid | done (L1 to L4 held); six learners on 25 channels, not "no learned map can" |
 
 ## Limits and negative results (a section of the paper, not a footnote)
 
@@ -83,7 +84,9 @@ conditions of the result; every plan frozen before its run, with post hoc analys
 ## Before a first full draft
 
 1. ~~Run the v630 against v783 analysis.~~ Done.
-2. Read the synapse-detection pair (submitted; needs the cluster connection).
-3. Weight-scale study and other senses (plans and code ready; need the cluster connection).
-4. Extend the learned-map grids (audit finding 7) and lead with channel-set statistics throughout.
-5. A fly neuroscientist reads it (Ethan's call on when).
+2. ~~Read the synapse-detection pair.~~ Done (row 10).
+3. ~~Weight-scale study and other senses.~~ Done (rows 11, 12).
+4. ~~Extend the learned-map grids (audit finding 7).~~ Done (row 14). Lead with channel-set statistics throughout.
+5. Figures 2 to 6 from `scripts/make_figures.py`; a six-library panel; figure 1 (schematic).
+6. A full referee-style read of `docs/paper_draft.md`.
+7. A fly neuroscientist reads it (Ethan's call on when).

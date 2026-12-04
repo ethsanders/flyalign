@@ -2,7 +2,8 @@
 
 Authors: [to be set by Ethan]
 
-First full draft, 2026-12-03. Not for circulation. Built from `docs/claim.md` and `docs/paper_skeleton.md`; every
+First full draft, 2026-12-03; sections 3 and 13, Table 1 and the abstract updated 2026-12-04 from the widened-grid
+and five-library studies. Not for circulation. Built from `docs/claim.md` and `docs/paper_skeleton.md`; every
 number is copied from the results document named in the comment under its paragraph. `[CHECK: ...]` marks a number
 or statement that no results document supplies or on which two documents differ. `[SMELL: ...]` marks the place the
 olfactory study will be written into.
@@ -16,14 +17,15 @@ predicts one connectome's response from the other's at a median pattern correlat
 trial-to-trial ceiling of 0.99. A two-parameter forward model at the level of cell types, fitted on one connectome
 and given the other's wiring, reaches 0.84 to 0.91 on stimulus channels it was never fitted on. The gain needs the
 right wiring (another real brain's wiring gives 0.66 to 0.69). It holds for cells with no direct input from the
-stimulated neurons, in four classes of neuron model, and after a change of synapse detector, and it does not need
-the first connectome's activity. Maps learned from the two connectomes' paired activity gain little on unseen
-channels: at most 0.02 as the median per-stimulus gain, and the best of them reaches a median score of 0.64 to 0.70
-where the wiring model reaches 0.84 to 0.91 [to be restated from the widened-grid study]. The result depends on a weight calibration computed from wiring alone, and it concerns simulated activity
+stimulated neurons, in four classes of neuron model, after a change of synapse detector, and on five further
+stimulus libraries, and it does not need the first connectome's activity. Maps learned from the two connectomes'
+paired activity gain little on unseen channels: with tuning grids widened until they stop helping, the largest
+gain of any of them is 0.033, at most 0.16 of the wiring model's gain, and the best of them reaches a median score
+of 0.66 to 0.72 where the wiring model reaches 0.84 to 0.91. The result depends on a weight calibration computed from wiring alone, and it concerns simulated activity
 only: with a third connectome it is mixed, stimulation chosen from wiring did not help, and a comparison with
 recorded auditory activity did not pass the threshold fixed in advance.
 
-<!-- sources: official_rerun_results.md (new-channel table: r0, ceiling, W-diff); controls_results.md (medians table: source's other side; K3, K4); modelclass_results.md (summary table); syndet_results.md (D4); results/baselines/pair_flywire_right__male_right.json (largest gain 0.019); calib_results.md; threeanimal2_results.md; xstim_results.md; pacheco_results.md -->
+<!-- sources: official_rerun_results.md (new-channel table: r0, ceiling, W-diff); controls_results.md (medians table: source's other side; K3, K4); modelclass_results.md (summary table); syndet_results.md (D4); learners_results.md (verdict table: largest gain +0.033, fraction 0.16; x1 "best learned map" table: medians 0.658 to 0.716); replib_results.md (N1, N2); calib_results.md; threeanimal2_results.md; xstim_results.md; pacheco_results.md -->
 
 ## Introduction
 
@@ -88,14 +90,17 @@ Table 1. The main study on stimulus channels not used in fitting (25 touch and t
 
 | source -> target | units | ceiling | r0 | best learned map | W-diff | W-forward | S-forward | W-diff, source's other side | W-diff minus r0 | W-diff minus best learned |
 |---|---|---|---|---|---|---|---|---|---|---|
-| FlyWire left -> male left | 2273 | 0.993 | 0.677 | 0.689 (kernel ridge) | 0.874 | 0.880 | 0.898 | 0.670 | +0.168 | +0.157 |
+| FlyWire left -> male left | 2273 | 0.993 | 0.677 | 0.700 (ridge, widened grid, clipped) | 0.874 | 0.880 | 0.898 | 0.670 | +0.168 | +0.135 |
 | FlyWire right -> male right | 1631 | 0.989 | 0.591 | 0.659 (kernel ridge) | 0.841 | 0.860 | 0.890 | 0.657 | +0.206 | +0.185 |
-| male left -> FlyWire left | 2273 | 0.993 | 0.683 | 0.702 (ridge, channel folds) | 0.908 | 0.899 | 0.905 | 0.688 | +0.171 | +0.166 |
-| male right -> FlyWire right | 1631 | 0.991 | 0.591 | 0.638 (ridge, channel folds) | 0.868 | 0.886 | 0.891 | 0.677 | +0.223 | +0.201 |
+| male left -> FlyWire left | 2273 | 0.993 | 0.683 | 0.716 (ridge, clipped) | 0.908 | 0.899 | 0.905 | 0.688 | +0.171 | +0.150 |
+| male right -> FlyWire right | 1631 | 0.991 | 0.591 | 0.658 (gain per unit) | 0.868 | 0.886 | 0.891 | 0.677 | +0.223 | +0.204 |
 
-The last two columns are medians over channel sets; all eight have p of 5e-13 or smaller.
+The last two columns are medians over channel sets; all eight have p of 9e-13 or smaller. "Best learned map" is
+the best, by its median on the test stimuli, of every learned map computed in the widened-grid study of section 3
+(six learners, each with its original grid, with clipped predictions, and with a widened grid). Against the best
+of the main study's own learned maps the last column reads +0.157, +0.185, +0.166 and +0.201.
 
-<!-- sources: controls_results.md (medians table; K0 and K1 table; best learned map per direction); official_rerun_results.md (new-channel table, ceiling column) -->
+<!-- sources: controls_results.md (medians table; K0 and K1 table); learners_results.md (x1: "W-diff against the best learned map" table, medians, differences and p-values); official_rerun_results.md (new-channel table, ceiling column) -->
 
 ### 1. Two connectomes in one model respond differently to the same stimuli
 
@@ -159,15 +164,37 @@ for 9 to 28 of the test stimuli). With a corrected version, written after the re
 hoc, the wiring correction is ahead by 0.222 to 0.256 at four times the data, and that network beats no correction
 in at most one direction at one size.
 
-What this does not show: that learned maps cannot generalise across stimuli. Five learners, five sizes and 25
-channels of two senses are a narrow test, the independent audit found that the channel-fold learners mostly sit at
-the most regularised end of their grids and that ridge predictions are not clipped at zero as the wiring
-correction's are, and the extended grids have not been run. Elsewhere, learned alignment reaches new stimuli when
-the training stimuli are rich (Feilong et al. 2023; Wang et al. 2025). The supported statement is the measured
-one: on these channels, with up to four times the paired data, these maps gain at most 0.02 where the wiring
-correction gains 0.16 to 0.23 (medians over stimuli in that study, at four times the data).
+The independent audit then found two ways in which that comparison could have been unfair to the learned maps:
+the channel-fold learners mostly sat at the most regularised end of their tuning grids, and ridge predictions were
+not clipped at zero as the wiring correction's are. A further planned study removed both. Six learners (gain per
+unit tuned by channel folds, which is new in this study, ridge, reduced-rank ridge, kernel ridge, the corrected
+perceptron and the wiring-masked hybrid) were fitted on the same simulations at the main study's size and at four times the paired data, with predictions clipped to
+the range of rates the model can produce (0 to 454.5 Hz) and each grid widened, by a rule fixed in advance, for as
+long as its edge still gained more than 0.001 in the inner cross-validation. The analysis first reproduced the
+earlier numbers to four decimals. Every search ended inside its grid, on a plateau or at a bound set in the plan.
 
-<!-- sources: official_rerun_results.md (known-channel table; new-channel table r3 column); baselines_results.md (outcome, verdict table, learning curves incl. "W-diff minus it at x4", B3 in detail, defined scores, corrected MLP table; fitting stimuli per size); results/baselines/pair_flywire_right__male_right.json (ridge_cf at x2: median gain 0.019, the largest over activity-only learners, sizes and directions); controls_results.md (K0 table); audit_2026-12-02.md (finding 7); related_work.md (section D) -->
+All four predictions of that study held. The wiring correction beats the best learned map of any variant in all
+four directions, by +0.135 to +0.204 over channel sets at the main study's size (prediction L1) and by +0.142 to
++0.203 at four times the data (L2). No learned map that uses activity alone gains a quarter of what the wiring
+correction gains over no correction (L3): the largest gain is +0.033 over channel sets (+0.032 as the paired
+median over stimuli), 0.16 of the wiring correction's +0.207 in the same direction, for ridge with the widened
+grid at four times the data, FlyWire right to male right. The wiring correction also beats the hybrid in all four
+directions at both sizes (L4). As scores, the best learned map reaches a median of 0.658 to 0.716 at the main
+study's size where no correction gives 0.591 to 0.683 and the wiring correction 0.841 to 0.908. Two things the
+audit suspected were right in kind: widening did move the selected setting in many searches (11 of 40 for ridge,
+34 of 40 for the perceptron's width), and clipping lifts the main study's own ridge map from 0.418 to 0.594 to
+0.547 to 0.635. Neither changes the comparison. With widened grids the learners that use activity alone do beat
+no correction, in 30 of 40 learner, direction and size cases, by these small amounts.
+
+What this does not show: that learned maps cannot generalise across stimuli. Six learners, two sizes and 25
+channels of two senses are a narrow test, and widening a grid shows that these learners were not held back by
+their grids, not that no learned map could do better. The widened learners were run on the main study's
+simulations only; in the later sections, "the best learned map" means the best of the main study's set. Elsewhere,
+learned alignment reaches new stimuli when the training stimuli are rich (Feilong et al. 2023; Wang et al. 2025).
+The supported statement is the measured one: on these channels, with up to four times the paired data, these maps
+gain at most 0.033 where the wiring correction gains +0.166 to +0.223 (medians over channel sets).
+
+<!-- sources: official_rerun_results.md (known-channel table; new-channel table r3 column); baselines_results.md (outcome, verdict table, learning curves incl. "W-diff minus it at x4", B3 in detail, defined scores, corrected MLP table; fitting stimuli per size); results/baselines/pair_flywire_right__male_right.json (ridge_cf at x2: median gain 0.019, the largest over activity-only learners, sizes and directions); controls_results.md (K0 table); audit_2026-12-02.md (finding 7); learners_results.md (header; verdict table; "Size of the learned gain"; x1 and x4 median tables, "W-diff against the best learned map" tables and "Gain over no correction" tables; "Where the searches ended"; Limits); results/learners/pair_*.json (gain_over_r0, widened activity-only learners holding: 30 of 40); related_work.md (section D) -->
 
 ### 4. The gain needs the right connectome's wiring
 
@@ -383,10 +410,29 @@ too. The cell-type forward model is not built to predict an all-or-none state, a
 
 <!-- sources: modalities_olfactory_results.md (outcome; pilot table; lower-rate table; guard table; Reading); analysis_plan_modalities.md (channel counts, testability rule); exploratory_olfactory_dose.md (what was run and why, written before the run); study_design.md (earlier observation in FlyWire) -->
 
-### 13. [PENDING] The main result on five further stimulus libraries
+### 13. The main result does not depend on the stimulus library
 
-[To be written from `docs/replib_results.md` when the analysis of `docs/analysis_plan_replib.md` has run. No number
-exists yet.]
+Everything above rests on one library of 180 stimuli. To see whether the result depends on that draw, we built
+five further libraries from the same 25 channels with new seeds, which changes the assignment of channels to
+folds, the mixtures and the rates, and repeated the main study and its controls on each. The plan was frozen
+before the libraries were built and asked two things of every library: that the wiring correction beat no
+correction and the best learned map in all four directions (N1), and that the gain need the target's wiring, in
+the sense of section 4 (N2).
+
+Both held in five of five libraries. Across the five, no correction scores 0.597 to 0.707 and the wiring
+correction 0.843 to 0.911; over channel sets the wiring correction is ahead of no correction by +0.150 to +0.241
+and of the best learned map by +0.140 to +0.216, in 4 of 4 directions in every library. Given the source
+connectome's other side instead of the target's wiring it scores 0.619 to 0.710, and with the restricted
+permutation 0.211 to 0.404; the true target is better in 4 of 4 directions in every library. The forward model
+needs the target's wiring (K2) and the result holds for units with no direct input (K4) in 4 of 4 directions in
+every library. The stimulus-only predictor scores 0.888 to 0.919, as in section 5. Between 0 and 2 of 180 stimuli
+per instance tripped the guard. The original library gave 0.591 to 0.683 and 0.841 to 0.908 (Table 1).
+
+These libraries share the channels, the connectomes, the model and the calibration with the original. They show
+that the result is not a property of one draw of folds, mixtures and rates; they are not independent
+confirmations of it. The learned maps here are the main study's set, not the widened ones of section 3.
+
+<!-- sources: replib_results.md (N1, N2 statements; table rows of the five new libraries; "Over the 6 libraries" line; limits; deviations: none); analysis_plan_replib.md (seeds, what changes between libraries, N1, N2) -->
 
 ## Limits and negative results
 
@@ -494,7 +540,8 @@ with the second framing and changed it when a control planned for that purpose c
 
 The learned maps tell a narrower story than "learning fails". Fitted on a channel, they reproduce the other
 connectome's response to mixtures of that channel almost to the ceiling, better than the wiring model. On channels
-they were not fitted on they add at most 0.02. With 25 channels of two senses this is the narrow-training-set
+they were not fitted on they add at most 0.033, with tuning grids widened until they stop helping and up to four
+times the paired data. With 25 channels of two senses this is the narrow-training-set
 effect known from hyperalignment (Haxby et al. 2011), and richer training sets are known to behave differently
 (Feilong et al. 2023; Wang et al. 2025). What the comparison shows is that the wiring carries information about
 unseen channels that paired activity on other channels does not.
@@ -518,8 +565,8 @@ propagation fail in measured data from another species (Randi et al. 2023). Noth
 individual fly.
 
 What would change the picture: recorded activity from flies that also have connectomes; a second pair of
-connectomes in which the result passes or clearly fails; stimuli beyond touch and taste; stronger learned maps
-with wider tuning grids; and the control that shuffles cell-type matches between the two datasets, which a related
+connectomes in which the result passes or clearly fails; stimuli beyond touch and taste; learned maps of other
+kinds or trained on richer stimulus sets than the six tried here; and the control that shuffles cell-type matches between the two datasets, which a related
 analysis found to recover much of a similar correction's effect (Peng and Li) and which we have not run.
 
 <!-- sources: Table 1 and Results sections 3, 5, 9, 10 above with their sources; related_work_closest.md (Peng and Li, caution 5; Yad and Nabila headline numbers); related_work.md (sections B, C, D) -->
@@ -621,12 +668,16 @@ connectome's own drive and response, on fitting stimuli only.
 - **Learned maps**: a global gain, a gain per unit and a ridge map anchored at the identity, tuned by
   cross-validation inside the fitting stimuli (the main study); and, tuned by leaving whole channel folds out,
   ridge, reduced-rank ridge, Gaussian-kernel ridge on log(1 + rate) and a one-hidden-layer perceptron, plus a
-  hybrid ridge whose inputs are chosen from the target's wiring. Grids were fixed before fitting.
+  hybrid ridge whose inputs are chosen from the target's wiring. Grids were fixed before fitting. In the
+  widened-grid study the same learners, and a gain per unit tuned by channel folds, were refitted with predictions
+  clipped to 0 to 454.5 Hz (the highest rate the refractory period allows) and each grid extended, at most six
+  steps per side, while its edge still gained more than 0.001 in the inner cross-validation; the rule, the step
+  sizes and the bounds were fixed before fitting.
 - **Wiring controls**: the target's wiring replaced by the source connectome's other side mirrored into the frame,
   by a permutation of the target's eligible non-sensory types with sensory types in place, or by the target's
   other side.
 
-<!-- sources: analysis_plan_wiring.md (group-level anatomy; predictors; fitting); analysis_plan_crossanimal.md (predictors); analysis_plan_controls.md (K1, K3); analysis_plan_baselines.md (learners) -->
+<!-- sources: analysis_plan_wiring.md (group-level anatomy; predictors; fitting); analysis_plan_crossanimal.md (predictors); analysis_plan_controls.md (K1, K3); analysis_plan_baselines.md (learners); analysis_plan_learners.md (clipping, widening rule); learners_results.md (header) -->
 
 ### Statistics
 
@@ -680,10 +731,10 @@ original controls could not fail; that nothing showed what the source's activity
 the same channel stimulates different numbers of neurons in the two connectomes; that the score may rest on few
 units near the periphery; that the stimulus-level p-values were pseudoreplicated; that the learned-map grids sit
 at their regularised edge; and an error in the three-connectome analysis. Results sections 4, 5, 6 and 8, the
-change of primary statistic and the post hoc three-connectome correction are the responses. The extension of the
-learned-map grids has not been run.
+change of primary statistic, the post hoc three-connectome correction and the widened-grid study of section 3
+are the responses.
 
-<!-- sources: audit_2026-12-02.md (sound; findings 1 to 7; what changes now); analysis_plan_controls.md (why) -->
+<!-- sources: audit_2026-12-02.md (sound; findings 1 to 7; what changes now); analysis_plan_controls.md (why); analysis_plan_learners.md (why) -->
 
 ## Figures (planned; no image files yet)
 
@@ -742,9 +793,10 @@ read in full are to be read before submission.
 2. Methods, connectomes: the male CNS sign rule is documented for the third-party build only; confirm for the
    official-file loader and name the transmitter column.
 3. References: full reference for Buhmann et al. 2021.
-4. Results section 3: the largest learned-map gain (0.019) is stated in `claim.md` and `paper_skeleton.md` and was
-   confirmed here in a result file, but `baselines_results.md` does not print it. `claim.md` also says the wiring
-   correction is "0.147 to 0.23" ahead of the best learned map; `baselines_results.md` supports 0.147 as the
-   smallest lead and +0.150 to +0.216 in its B3 table, and the result files give 0.217 as the largest lead over
-   the best non-MLP learner. The draft uses the numbers of the results document; the 0.23 in `claim.md` should be
-   checked.
+4. Results section 3: resolved 2026-12-04. The 0.23 in `claim.md` was wrong and is corrected there; the headline
+   figures for learned maps now come from `learners_results.md` (largest gain +0.033; smallest lead +0.135, the
+   latter also checked over every learned variant in `results/learners/pair_*.json`). The 0.019 of the earlier
+   study is in a result file but not printed by `baselines_results.md`.
+5. Sections 6 to 13 compare against the best of the main study's learned maps; the widened learners were run on
+   the main study's simulations only.
+6. The whole draft has been spot-checked against its sources, not read line by line.
