@@ -1,0 +1,399 @@
+"""Data figures 2 to 6 of the paper (docs/paper_skeleton.md) and their captions.
+
+Reads result files under results/ only (json) and never contains a result number: every value drawn or written into a
+caption is taken from a file, and a missing key stops the script.  matplotlib and the standard library only.
+
+    python scripts/make_figures.py [--out docs/figures] [--only fig2 fig4 ...]
+
+Writes <out>/fig2_main, fig3_controls, fig4_robustness, fig5_reconstruction, fig6_limits (.png at 300 dpi and .pdf)
+and <out>/captions.md.  Colours are three validated categorical hues (blue, orange, aqua) on white plus neutral grey;
+every series also differs by marker shape or fill, or is named on its own row, so no figure depends on colour alone.
+"""
+import argparse, json, math
+from pathlib import Path
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
+
+# ---------------------------------------------------------------------------------------------------------------- style
+INK, INK2, GRID, AXIS = '#191919', '#666666', '#e7e7e7', '#c2c2c2'
+BLUE, ORANGE, AQUA, GREY = '#257de0', '#f47230', '#00b894', '#8c8c8c'
+plt.rcParams.update({
+    'font.family': 'DejaVu Sans', 'mathtext.fontset': 'dejavusans', 'font.size': 7, 'axes.titlesize': 7.5, 'axes.labelsize': 7,
+    'xtick.labelsize': 6.5, 'ytick.labelsize': 7, 'legend.fontsize': 6.5, 'axes.edgecolor': AXIS, 'axes.linewidth': 0.6,
+    'xtick.color': INK2, 'ytick.color': INK2, 'axes.labelcolor': INK2, 'text.color': INK, 'xtick.major.width': 0.6,
+    'ytick.major.width': 0.6, 'xtick.major.size': 2.5, 'ytick.major.size': 2.5, 'axes.spines.top': False, 'axes.spines.right': False,
+    'pdf.fonttype': 42, 'ps.fonttype': 42, 'savefig.dpi': 300, 'figure.dpi': 150, 'legend.frameon': False,
+    'figure.constrained_layout.h_pad': 0.06, 'figure.constrained_layout.w_pad': 0.06})
+W2 = 7.2                                                   # double-column width, inches
+MK = dict(                                                 # one marker per kind of score, the same in every figure
+    r0=dict(marker='o', ms=5.2, mfc=GREY, mec='white', mew=0.7),
+    learned=dict(marker='^', ms=6.0, mfc=ORANGE, mec='white', mew=0.7),
+    wdiff=dict(marker='o', ms=6.2, mfc=BLUE, mec='white', mew=0.7),
+    wdiff_open=dict(marker='o', ms=5.0, mfc='white', mec=BLUE, mew=1.2),
+    wfwd=dict(marker='D', ms=5.0, mfc=BLUE, mec='white', mew=0.7),
+    wfwd_open=dict(marker='D', ms=4.2, mfc='white', mec=BLUE, mew=1.2),
+    sfwd=dict(marker='s', ms=5.2, mfc=AQUA, mec='white', mew=0.7),
+    same=dict(marker='o', ms=5.6, mfc=INK, mec='white', mew=0.7),
+    other=dict(marker='s', ms=5.0, mfc='white', mec=INK2, mew=1.2),
+    d_r0=dict(marker='o', ms=5.0, mfc=GREY, mec='white', mew=0.7),
+    d_r0_open=dict(marker='o', ms=4.2, mfc='white', mec=GREY, mew=1.2),
+    d_learned=dict(marker='^', ms=5.6, mfc=ORANGE, mec='white', mew=0.7),
+    d_learned_open=dict(marker='^', ms=4.8, mfc='white', mec=ORANGE, mew=1.2))
+OFF4 = (-0.24, -0.08, 0.08, 0.24)                          # vertical offsets of the four primary directions within one row
+CAP = {}                                                   # figure name -> caption text
+
+
+def J(path):
+    p = Path(path); assert p.exists(), f'result file missing: {p}'
+    return json.load(open(p, encoding='utf-8'))
+def need(d, *keys, where=''):
+    for k in keys: assert isinstance(d, dict) and k in d, f'{where}: key {k!r} missing; present: {sorted(d)[:20] if isinstance(d, dict) else type(d)}'
+    return d[keys[0]] if len(keys) == 1 else [d[k] for k in keys]
+NAME = dict(flywire='FlyWire', male='male', banc='BANC', fwB='FlyWire', fwP='FlyWire', fwP1='FlyWire', maleB='male', maleP='male')
+def lab(s):
+    b, side = s.rsplit('_', 1); assert b in NAME and side in ('left', 'right'), s
+    return f'{NAME[b]} {side}'
+dirlab = lambda r: f"{lab(r['source'])} → {lab(r['target'])}"
+rng = lambda v, f='{:.3f}': f.format(min(v)) + ' to ' + f.format(max(v))
+srng = lambda v: rng(v, '{:+.3f}')
+dir2 = lambda r: f"{lab(r['source'])}\n→ {lab(r['target'])}"       # the same on two lines, for narrow panels
+def ttl(ax, letter, text, sub=None):
+    """Panel title at the left, with a bold panel letter and an optional small second line (kept out of the layout so that it cannot squeeze the panel)."""
+    ax.set_title((rf'$\bf{{{letter}}}$  ' if letter else '') + text, loc='left', color=INK, pad=5 + 8.2 * (sub.count('\n') + 1) if sub else 5)
+    if sub: ax.annotate(sub, (0, 1), xycoords='axes fraction', xytext=(0, 3), textcoords='offset points', ha='left', va='bottom', fontsize=6, color=INK2, linespacing=1.15).set_in_layout(False)
+def rows_axis(ax, labels, xlim, show=True, top_room=0.0, guides=None):
+    """A dot plot: one labelled row per entry, hairline guides, values along x."""
+    n = len(labels); ax.set_ylim(n - 0.45, -0.55 - top_room); ax.set_xlim(*xlim)
+    ax.set_yticks(range(n)); ax.set_yticklabels(labels if show else [''] * n, color=INK); ax.tick_params(axis='y', length=0, labelleft=show)
+    ax.hlines(range(n) if guides is None else guides, *xlim, color=GRID, lw=0.6, zorder=0); ax.spines['left'].set_visible(False)
+def dot(ax, x, y, kind, z=3):
+    if x is not None: ax.plot([x], [y], linestyle='none', zorder=z, clip_on=False, **MK[kind])
+def swarm(ax, y, items, thr, step=0.3):
+    """The markers of one row, first item first.  A marker that would cover one already drawn (closer than thr along x) is moved up or down within the row; that offset carries no meaning."""
+    placed = []
+    for x, kind in items:
+        if x is None: continue
+        lev = next(l for l in (0, -1, 1, -2, 2, -3, 3) if all(pl != l or abs(x - px) >= thr for px, pl in placed))
+        placed.append((x, lev)); dot(ax, x, y + lev * step, kind)
+def name_points(fig, ax, pts, keep_clear=(), fs=6):
+    """Write a name next to each point (x, y, name), most important first, at the first of eight places where it covers no point and no other text; a name that fits nowhere is left out."""
+    fig.canvas.draw(); rend = fig.canvas.get_renderer(); s = fig.dpi / 72; box = ax.get_window_extent(rend); P = [tuple(ax.transData.transform((x, y))) for x, y, _ in pts]
+    taken = [(px - 3.4 * s, py - 3.4 * s, px + 3.4 * s, py + 3.4 * s) for px, py in P] + [tuple(a.get_window_extent(rend).extents) for a in keep_clear]
+    hit = lambda a, b: a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]; n = 0
+    for (x, y, name), (px, py) in zip(pts, P):
+        t = ax.annotate(name, (x, y), fontsize=fs, color=INK2, zorder=4); t.set_in_layout(False); e = t.get_window_extent(rend); w, h = e.width, e.height; t.remove()
+        for dx, dy, ha, va in ((5, 0, 'left', 'center'), (-5, 0, 'right', 'center'), (0, 5, 'center', 'bottom'), (0, -5, 'center', 'top'), (4, 4, 'left', 'bottom'), (4, -4, 'left', 'top'), (-4, 4, 'right', 'bottom'), (-4, -4, 'right', 'top')):
+            x0 = px + dx * s - (w if ha == 'right' else w / 2 if ha == 'center' else 0); y0 = py + dy * s - (h if va == 'top' else h / 2 if va == 'center' else 0); b = (x0, y0, x0 + w, y0 + h)
+            if b[0] < box.x0 + s or b[2] > box.x1 - s or b[1] < box.y0 + s or b[3] > box.y1 - s or any(hit(b, o) for o in taken): continue
+            ax.annotate(name, (x, y), xytext=(dx, dy), textcoords='offset points', ha=ha, va=va, fontsize=fs, color=INK2, zorder=4).set_in_layout(False); taken.append(b); n += 1; break
+    return n
+def val(ax, x, y, side='left', fmt='{:.2f}', dx=5):
+    if x is not None: ax.annotate(fmt.format(x), (x, y), xytext=(-dx if side == 'left' else dx, 0), textcoords='offset points', ha='right' if side == 'left' else 'left', va='center', fontsize=6, color=INK2, zorder=4)
+def handle(kind, label):
+    return Line2D([], [], linestyle='none', label=label, **MK[kind])
+def floor_to(x, step):
+    return math.floor(x / step + 1e-9) * step
+def save(fig, out, name):
+    out.mkdir(parents=True, exist_ok=True)
+    for ext in ('png', 'pdf'): fig.savefig(out / f'{name}.{ext}', facecolor='white')
+    plt.close(fig); print('wrote', (out / name).as_posix() + '.png/.pdf')
+def primary():
+    C = J('results/controls/results.json'); AP = need(C, 'across_primary', where='controls'); assert len(AP) == 4, 'expected four primary directions'
+    return C, AP
+
+
+# ---------------------------------------------------------------------------------------------------------------- figure 2
+def fig2_main(out):
+    C, AP = primary(); O = J('results/crossanimal_official/results.json'); OP = {(r['source'], r['target']): r for r in need(O, 'across_primary', where='official')}
+    rows = [('r0_anatomical', 'No correction (matched cell types)', 'r0'), ('r1_global_gain', 'Learned map: global gain', 'learned'),
+            ('r2_gain_per_unit', 'Learned map: gain per unit', 'learned'), ('r3_ridge_identity', 'Learned map: ridge', 'learned'),
+            ('ridge_cf', 'Learned map: ridge, tuned on channel folds', 'learned'), ('kernel_ridge', 'Learned map: kernel ridge', 'learned'),
+            ('W_diff', 'Wiring model (W-diff)', 'wdiff'), ('S_forward', 'Stimulus and target wiring only', 'sfwd')]
+    # the best learned map of the widened-grid study (results/learners), when that study has been run: its own row, under the learned maps of the main study
+    LP = [Path(f"results/learners/pair_{r['source']}__{r['target']}.json") for r in AP]; has_l = all(p.exists() for p in LP); BEST = '__best_widened'
+    LB = [need(need(need(J(p), 'sizes', where='learners'), 'x1', where='learners sizes'), 'best_learned', where='learners x1') for p in LP] if has_l else []
+    if has_l: rows.insert(6, (BEST, 'Learned map: best of the widened-grid study', 'learned'))
+    med = lambda j, r, k: need(LB[j], 'test_median', where='learners best_learned') if k == BEST else need(need(r, 'medians'), k, where='controls medians')
+    allv = [med(j, r, k) for j, r in enumerate(AP) for k, _, _ in rows]; xlim = (floor_to(min(allv) - 0.03, 0.1), 1.0)
+    fig, axes = plt.subplots(1, 4, figsize=(W2, 2.8 if has_l else 2.55), sharex=True, layout='constrained'); ceil = []
+    for j, (ax, r) in enumerate(zip(axes, AP)):
+        o = OP[(r['source'], r['target'])]; c = need(need(o, 'noise_ceiling'), 'new'); ceil.append(c)
+        rows_axis(ax, [t for _, t, _ in rows], xlim, show=j == 0, top_room=0.75)
+        ax.plot([c, c], [len(rows) - 0.45, -0.85], color=INK2, lw=0.8, zorder=1)
+        if j == 0: ax.annotate('trial-to-trial ceiling', (c, -0.9), xytext=(2, 0), textcoords='offset points', ha='right', va='bottom', fontsize=6, color=INK2)
+        for i, (k, _, kind) in enumerate(rows):
+            v = med(j, r, k); dot(ax, v, i, kind)
+            if k in ('r0_anatomical', 'W_diff', 'S_forward', BEST): val(ax, v, i)
+        ttl(ax, 'abcd'[j], dir2(r), f"{need(r, 'n_units'):,} units, {need(r, 'n_mixtures_analysed')} stimuli")
+        ax.set_xticks([x / 10 for x in range(int(round(xlim[0] * 10)), 11, 2)])
+    fig.supxlabel('Median pattern correlation with the simulated target response, stimulus channels not used for fitting', fontsize=7, color=INK2)
+    save(fig, out, 'fig2_main')
+    c0 = [r['comparisons']['K0_W_diff_vs_r0'] for r in AP]; c1 = [r['comparisons']['K0_W_diff_vs_best_learned'] for r in AP]; c3 = [r['comparisons']['K3_W_diff_vs_S_forward'] for r in AP]
+    m = lambda k: [r['medians'][k] for r in AP]
+    CAP['fig2_main'] = (
+        '**Figure 2. Predicting one connectome\'s simulated response from the other\'s, on stimulus channels not used for fitting.** '
+        'Panels a to d: the four primary directions (source → target). Each row is one predictor; the marker is the median, over the stimuli analysed, of the pattern correlation between the predicted and the simulated response of the target '
+        f"({rng([r['n_units'] for r in AP], '{:,}')} units; {rng([r['n_mixtures_analysed'] for r in AP], '{}')} stimuli). Vertical line: trial-to-trial ceiling of the target ({rng(ceil)}). "
+        f"No correction {rng(m('r0_anatomical'))}; W-diff {rng(m('W_diff'))}; stimulus-only predictor {rng(m('S_forward'))}. "
+        'The learned maps are fitted on the paired activity of the two connectomes; a global gain cannot change a correlation and sits on the no-correction value. '
+        f"Planned test (differences averaged within each distinct channel set, Wilcoxon signed-rank over sets): W-diff minus no correction {srng([c['median'] for c in c0])} over {rng([c['n_sets'] for c in c0], '{}')} channel sets, "
+        f"holding in {sum(c['holds'] for c in c0)} of 4 directions; W-diff minus the best learned map {srng([c['median'] for c in c1])}, holding in {sum(c['holds'] for c in c1)} of 4. "
+        + ((f"The row \"best of the widened-grid study\" is, per direction, the learned map with the highest median on these test stimuli among those of a later planned study (six learners, each with its original tuning grid, "
+            f"with predictions clipped to possible rates, and with a grid widened until its edge stopped helping), a choice that favours the learned maps: {rng([b['test_median'] for b in LB])}; "
+            f"W-diff minus it {srng([need(b, 'median') for b in LB])} over channel sets, holding in {sum(bool(need(b, 'holds')) for b in LB)} of 4 directions. ") if has_l else '') +
+        f"The stimulus-only predictor sees the stimulus and the target\'s wiring but not the source\'s activity; it was reported without a prediction, and W-diff beats it in {sum(c['holds'] for c in c3)} of 4 directions. "
+        'Sources: `results/controls/results.json` (medians, tests), `results/crossanimal_official/results.json` (ceilings)' + (', `results/learners/pair_*.json` (the widened-grid row)' if has_l else '') + '.')
+
+
+# ---------------------------------------------------------------------------------------------------------------- figure 3
+def fig3_controls(out):
+    C, AP = primary()
+    top = [('r0_anatomical', 'No correction', 'r0'), ('W_diff', 'W-diff, wiring of the target', 'wdiff'), ('K1c_target_other_side', 'W-diff, target\'s other side', 'wdiff_open'),
+           ('K1a_source_other_side', 'W-diff, source\'s other side', 'wdiff_open'), ('K1b_restricted_permutation', 'W-diff, permuted wiring', 'wdiff_open'),
+           ('W_forward', 'Forward model, wiring of the target', 'wfwd'), ('K2_forward_source_wiring', 'Forward model, wiring of the source', 'wfwd_open')]
+    bot = ['All units: no correction', 'All units: best learned map', 'All units: W-diff', 'No direct input: no correction', 'No direct input: best learned map', 'No direct input: W-diff']
+    K4 = [need(r, 'K4_units_without_direct_input') for r in AP]; assert all(need(k, 'testable') for k in K4), 'K4 not testable: figure 3 needs a different lower row'
+    def bvals(r, k):
+        b_all = r['comparisons']['K0_W_diff_vs_best_learned']['best_learned']; b_k4 = k['W_diff_vs_best_learned']['best_learned']
+        return [(r['medians']['r0_anatomical'], 'r0'), (r['medians'][b_all], 'learned'), (r['medians']['W_diff'], 'wdiff'),
+                (k['medians']['r0_anatomical'], 'r0'), (k['medians'][b_k4], 'learned'), (k['medians']['W_diff'], 'wdiff')]
+    allv = [r['medians'][k] for r in AP for k, _, _ in top] + [v for r, k in zip(AP, K4) for v, _ in bvals(r, k)]; xlim = (floor_to(min(allv) - 0.04, 0.1), 1.0)
+    fig, axes = plt.subplots(2, 4, figsize=(W2, 4.3), sharex=True, layout='constrained', gridspec_kw=dict(height_ratios=[7, 6.4]))
+    for j, r in enumerate(AP):
+        ax = axes[0, j]; rows_axis(ax, [t for _, t, _ in top], xlim, show=j == 0)
+        for i, (k, _, kind) in enumerate(top):
+            v = need(r['medians'], k, where='controls medians'); dot(ax, v, i, kind); val(ax, v, i, side='left' if v > xlim[0] + 0.14 else 'right')
+        ttl(ax, 'a' if j == 0 else '', dir2(r)); ax.tick_params(bottom=False)
+        ax = axes[1, j]; k = K4[j]; rows_axis(ax, bot, xlim, show=j == 0); ax.axhline(2.5, color=AXIS, lw=0.6)
+        for i, (v, kind) in enumerate(bvals(r, k)): dot(ax, v, i, kind); val(ax, v, i, side='left' if v > xlim[0] + 0.14 else 'right')
+        ttl(ax, 'b' if j == 0 else '', '', f"no direct input:\n{k['n_units']:,} of {r['n_units']:,} units")
+    fig.supxlabel('Median pattern correlation with the simulated target response, stimulus channels not used for fitting', fontsize=7, color=INK2)
+    save(fig, out, 'fig3_controls')
+    cmp_ = lambda key: [r['comparisons'][key] for r in AP]; m = lambda k: [r['medians'][k] for r in AP]; hold = lambda key: sum(c['holds'] for c in cmp_(key))
+    CAP['fig3_controls'] = (
+        '**Figure 3. What the gain depends on.** Columns: the four primary directions; markers are medians over stimuli of the pattern correlation with the simulated target response, on stimulus channels not used for fitting. '
+        '**a** The same wiring model given different wiring. Filled circle: W-diff with the wiring of the target '
+        f"({rng(m('W_diff'))}). Open circles: W-diff given the other side of the target (reported without a prediction; {rng(m('K1c_target_other_side'))}), the other side of the source ({rng(m('K1a_source_other_side'))}) "
+        f"and a restricted permutation of the wiring difference ({rng(m('K1b_restricted_permutation'))}). Diamonds: the forward model with the wiring of the target ({rng(m('W_forward'))}) and of the source ({rng(m('K2_forward_source_wiring'))}). "
+        f"Planned tests over channel sets ({rng([r['n_channel_sets'] for r in AP], '{}')} sets): the true target beats the source\'s other side in {hold('K1a_true_vs_source_other_side')} of 4 directions and the permutation in {hold('K1b_true_vs_restricted_permutation')} of 4; "
+        f"the forward model with the target\'s wiring beats the one with the source\'s in {hold('K2_forward_target_vs_source_wiring')} of 4. "
+        '**b** All analysed units against the units with no direct input from any stimulated group '
+        f"({rng([k['n_units'] for k in K4], '{:,}')} of {rng([r['n_units'] for r in AP], '{:,}')} units). On those units W-diff scores {rng([k['medians']['W_diff'] for k in K4])} against {rng([k['medians']['r0_anatomical'] for k in K4])} with no correction; "
+        f"it beats no correction in {sum(k['W_diff_vs_r0']['holds'] for k in K4)} of 4 directions and the best learned map in {sum(k['W_diff_vs_best_learned']['holds'] for k in K4)} of 4 "
+        f"({rng([k['W_diff_vs_r0']['n_sets'] for k in K4], '{}')} channel sets). The best learned map is chosen per direction and per set of units. Units two synapses from the stimulated neurons are not excluded. "
+        'Source: `results/controls/results.json`.')
+
+
+# ---------------------------------------------------------------------------------------------------------------- figure 4
+CLASSES = [('het', 'Heterogeneous cell types,\nsame draw in both'), ('het_indep', 'Heterogeneous cell types,\nindependent draws'), ('cond', 'Conductance-based synapses'), ('rate', 'Rate network')]
+METRICS = [('M0_pearson_rate', 'Pearson, rates (main metric)'), ('M1_pearson_log_rate', 'Pearson, log(1 + rate)'), ('M2_spearman', 'Spearman rank'),
+           ('M3a_pearson_without_20_loudest', 'Pearson, without the\n20 loudest units'), ('M3b_pearson_without_100_loudest', 'Pearson, without the\n100 loudest units')]
+MULTS = ('0.5', '0.7', '0.85', '1', '1.2', '1.4', '2.0')
+def fig4_robustness(out):
+    C, AP = primary(); O = J('results/crossanimal_official/results.json'); S = J('results/modelclass_summary.json'); rl = Path('results/replib/summary.json'); has_rl = rl.exists()
+    fig = plt.figure(figsize=(W2, 6.6), layout='constrained'); gs = fig.add_gridspec(2, 2, height_ratios=[1, 1.45], width_ratios=[1, 1])
+    # a: neuron-model classes
+    ax = fig.add_subplot(gs[0, 0]); per = [('Leaky integrate-and-fire\n(main study)', need(O, 'across_primary'))]
+    for c, t in CLASSES:
+        need(need(S, 'classes'), c, where='modelclass_summary'); per.append((t, need(J(f'results/modelclass_{c}/results.json'), 'across_primary')))
+    xa = [r['new_channels'][k]['median'] for _, rs in per for r in rs for k in ('r0_anatomical', 'W_diff')]; xlim = (floor_to(min(xa) - 0.04, 0.1), 1.0)
+    rows_axis(ax, [t for t, _ in per], xlim)
+    for i, (_, rs) in enumerate(per):
+        assert len(rs) == 4
+        for r, dy in zip(rs, OFF4):
+            dot(ax, r['new_channels']['r0_anatomical']['median'], i + dy, 'r0'); dot(ax, r['new_channels']['W_diff']['median'], i + dy, 'wdiff')
+    ttl(ax, 'a', 'Neuron-model classes'); ax.set_xlabel('Median pattern correlation, unseen channels')
+    ax.legend(handles=[handle('r0', 'no correction'), handle('wdiff', 'W-diff')], loc='upper left', bbox_to_anchor=(0.0, -0.2), ncol=1, handletextpad=0.3, borderaxespad=0)
+    cls_w = {c: [r['new_channels']['W_diff']['median'] for r in rs] for (c, _), (_, rs) in zip([('main', '')] + CLASSES, per)}
+    cls_r = {c: [r['new_channels']['r0_anatomical']['median'] for r in rs] for (c, _), (_, rs) in zip([('main', '')] + CLASSES, per)}
+    cls_n = {c: [r['n_mixtures_analysed'] for r in rs] for (c, _), (_, rs) in zip([('main', '')] + CLASSES, per)}
+    mc = {k: sum(bool(v) for c, _ in CLASSES for v in need(S['classes'][c], k).values()) for k in ('MC1', 'MC2')}
+    # b: metrics
+    ax = fig.add_subplot(gs[0, 1]); P = [need(J(f"results/metrics/pair_{r['source']}__{r['target']}.json"), 'metrics') for r in AP]
+    d0 = {m: [need(need(p, m, where='metrics'), 'W_diff_vs_r0')['median_difference'] for p in P] for m, _ in METRICS}; d1 = {m: [p[m]['W_diff_vs_best_learned']['median_difference'] for p in P] for m, _ in METRICS}
+    assert all(p[m]['higher_is_better'] for p in P for m, _ in METRICS)
+    allv = [v for d in (d0, d1) for vs in d.values() for v in vs]; xlim = (floor_to(min(allv + [0]) - 0.03, 0.1), math.ceil((max(allv) + 0.03) * 10) / 10)
+    rows_axis(ax, [t for _, t in METRICS], xlim, guides=[i + s for i in range(len(METRICS)) for s in (-0.2, 0.2)]); ax.axvline(0, color=INK2, lw=0.8, zorder=1); thr = 0.06 * (xlim[1] - xlim[0])
+    for i, (m, _) in enumerate(METRICS):                   # two lines per score: against no correction above, against the best learned map below
+        swarm(ax, i - 0.2, [(v, 'd_r0') for v in d0[m]], thr, step=0.12); swarm(ax, i + 0.2, [(v, 'd_learned') for v in d1[m]], thr, step=0.12)
+    ttl(ax, 'b', 'Other ways of scoring a prediction'); ax.set_xlabel('Median difference in score, unseen channels')
+    hb = [handle('d_r0', 'W-diff minus no correction'), handle('d_learned', 'W-diff minus best learned map')]
+    ax.legend(handles=hb, loc='upper left', bbox_to_anchor=(0.0, -0.2), ncol=1, handletextpad=0.3, borderaxespad=0)
+    # c: weight scale
+    K = J('results/calib/summary.json'); SM, REF, GT = need(K, 'summary', 'reference', 'guard_trips', where='calib summary'); n_lib = len(need(J('results/crossanimal_official/library.json'), 'mixtures'))
+    sub = gs[1, 0].subgridspec(3, 1, height_ratios=[1, 1, 0.62], hspace=0.08) if has_rl else gs[1, :].subgridspec(3, 1, height_ratios=[1, 1, 0.62], hspace=0.08)
+    a1 = fig.add_subplot(sub[0]); a2 = fig.add_subplot(sub[1], sharex=a1); a3 = fig.add_subplot(sub[2], sharex=a1); xs = {m: i for i, m in enumerate(MULTS)}; dx = 0.16
+    for ax, key, k_in, k_no, yl in ((a1, 'gain_vs_r0', 'd_r0', 'd_r0_open', 'W-diff minus\nno correction'), (a2, 'gain_vs_learned', 'd_learned', 'd_learned_open', 'W-diff minus\nbest learned map')):
+        ys = [0.0]
+        for m in MULTS:
+            if m == '1':
+                for v in need(REF, key): ax.plot([xs[m]], [v], linestyle='none', zorder=3, **MK[k_in]); ys.append(v)
+                continue
+            for reading, kind, off in (('informed', k_in, -dx), ('nominal', k_no, dx)):
+                row = need(need(SM, reading), m, where=f'calib {reading}')
+                if row is None: continue
+                for v in need(row, key): ax.plot([xs[m] + off], [v], linestyle='none', zorder=3, **MK[kind]); ys.append(v)
+            if SM['informed'][m] is None and SM['nominal'][m] is None:
+                ax.annotate('no stimulus set\ncould be analysed', (xs[m], 0.5), xycoords=('data', 'axes fraction'), ha='center', va='center', fontsize=6, color=INK2)
+        ax.axhline(0, color=INK2, lw=0.8, zorder=1); ax.set_ylabel(yl); ax.yaxis.grid(True, color=GRID, lw=0.6); ax.set_axisbelow(True)
+        top = math.ceil((max(ys) + 0.02) * 10) / 10; ax.set_ylim(min(-0.05, floor_to(min(ys) - 0.02, 0.05)), top); ax.set_yticks([t / 10 for t in range(0, int(round(top * 10)) + 1)])
+        ax.tick_params(labelbottom=False, bottom=False); ax.spines['bottom'].set_visible(False)
+    ttl(a1, 'c', 'Weight scale of the male connectome')
+    a1.legend(handles=[Line2D([], [], linestyle='none', marker='o', ms=5, mfc=INK2, mec='white', mew=0.7, label='wiring model told the scale in use'),
+                       Line2D([], [], linestyle='none', marker='o', ms=4.2, mfc='white', mec=INK2, mew=1.2, label='not told (uses the calibrated scale)')],
+              loc='lower right', bbox_to_anchor=(1.0, 1.0), ncol=2, columnspacing=1.2, handletextpad=0.3, borderaxespad=0.2)
+    bw = 0.2
+    for m in MULTS:
+        g = need(GT, m, where='calib guard_trips'); assert len(g) == 2
+        for v, off in zip(g, (-bw / 2 - 0.015, bw / 2 + 0.015)):
+            a3.bar(xs[m] + off, v, width=bw, color=GREY, zorder=2); a3.annotate(str(v), (xs[m] + off, v), xytext=(0, 1.5), textcoords='offset points', ha='center', va='bottom', fontsize=5.5, color=INK2)
+    a3.set_ylim(0, n_lib * 1.22); a3.set_yticks([0, n_lib]); a3.set_ylabel(f'Guard trips\n(of {n_lib})'); a3.set_xticks(range(len(MULTS)))
+    a3.set_xticklabels([m + ('\n(main study)' if m == '1' else '') for m in MULTS]); a3.set_xlabel('Multiplier of the calibrated weight scale (bars: left, right side of the male connectome)'); a3.set_xlim(-0.6, len(MULTS) - 0.4)
+    # d: further stimulus libraries, when that study has been run
+    cap_d = ''
+    if has_rl:
+        R = J(rl); SR, ORI = need(R, 'summary', 'original', where='replib summary'); libs = [('original', ORI)] + [(s, SR[s]) for s in SR]
+        ax = fig.add_subplot(gs[1, 1]); allv = [v for _, x in libs if x for k in ('gain_vs_r0', 'gain_vs_learned') for v in x[k]]
+        xlim = (floor_to(min(allv + [0]) - 0.03, 0.1), math.ceil((max(allv) + 0.03) * 10) / 10); rows_axis(ax, [('Original library' if s == 'original' else f'Library, seed {s}') for s, _ in libs], xlim); ax.axvline(0, color=INK2, lw=0.8, zorder=1)
+        for i, (s, x) in enumerate(libs):
+            if x is None: ax.annotate('not analysed', (0.5, i), xycoords=('axes fraction', 'data'), ha='center', va='center', fontsize=6, color=INK2); continue
+            for a, b, dy in zip(need(x, 'gain_vs_r0'), need(x, 'gain_vs_learned'), OFF4): dot(ax, a, i + dy, 'd_r0'); dot(ax, b, i + dy, 'd_learned')
+        ttl(ax, 'd', 'Further stimulus libraries'); ax.set_xlabel('Median difference over channel sets, unseen channels')
+        ax.legend(handles=hb, loc='upper left', bbox_to_anchor=(0.0, -0.14), ncol=1, handletextpad=0.3, borderaxespad=0)
+        done = [(s, x) for s, x in libs[1:] if x is not None]
+        cap_d = (f" **d** The main analysis repeated on {len(libs) - 1} further stimulus libraries drawn with other seeds (same channels, other folds, mixtures and rates; {len(done)} analysed). "
+                 f"W-diff minus no correction {srng([v for _, x in done for v in x['gain_vs_r0']])}, holding in all four directions in {sum(x['holds_vs_r0'] == 4 for _, x in done)} of {len(done)} libraries; "
+                 f"W-diff minus the best learned map {srng([v for _, x in done for v in x['gain_vs_learned']])}, holding in all four in {sum(x['holds_vs_learned'] == 4 for _, x in done)} of {len(done)}. Source: `results/replib/summary.json`.") if done else ''
+    save(fig, out, 'fig4_robustness')
+    an = lambda r: [m for m in MULTS if m != '1' and SM[r][m] is not None]; g_all = lambda r, key: [v for m in an(r) for v in SM[r][m][key]]; full = lambda r, key: [m for m in an(r) if SM[r][m][key] == 4]
+    CAP['fig4_robustness'] = (
+        '**Figure 4. Robustness of the main result.** In every panel one marker is one primary direction. '
+        f"**a** Four further classes of neuron model, each simulated with its own stimulus library ({rng([n for c, _ in CLASSES for n in cls_n[c]], '{}')} stimuli analysed), next to the main study. Median pattern correlation on unseen channels: "
+        f"no correction {rng([v for c, _ in CLASSES for v in cls_r[c]])} and W-diff {rng([v for c, _ in CLASSES for v in cls_w[c]])} across the four classes (main study {rng(cls_r['main'])} and {rng(cls_w['main'])}). "
+        f"The planned criteria MC1 and MC2 of the model-class study hold in {mc['MC1']} and {mc['MC2']} of {4 * len(CLASSES)} class-by-direction cases. "
+        '**b** The same predictions scored in other ways; the value is the median over stimuli of the difference in score, positive when W-diff is better (upper line of each pair: against no correction; lower line: against the best learned map; a marker that would cover another is moved up or down). '
+        + ' '.join(f"{t.replace(chr(10), ' ')}: against no correction {srng(d0[m])}, against the best learned map {srng(d1[m])}." for m, t in METRICS) +
+        ' The median absolute log error of that study is on another scale and is not drawn; see `docs/metrics_results.md`. '
+        f"**c** The male connectome simulated with its calibrated weight scale multiplied by the factor shown ({rng([s for m in an('informed') for s in SM['informed'][m]['stimuli']], '{}')} stimuli analysed per direction). "
+        'Top and middle: W-diff minus no correction and minus the best learned map, medians over channel sets; filled markers, the wiring model is given the scale in use; open markers, it uses the calibrated scale. '
+        f"Given the scale: minus no correction {srng(g_all('informed', 'gain_vs_r0'))}, holding in all four directions at {', '.join(full('informed', 'holds_vs_r0'))}; minus the best learned map {srng(g_all('informed', 'gain_vs_learned'))}, holding in all four at {', '.join(full('informed', 'holds_vs_learned'))}. "
+        f"Not given it: minus no correction {srng(g_all('nominal', 'gain_vs_r0'))}, all four at {', '.join(full('nominal', 'holds_vs_r0'))}; minus the best learned map {srng(g_all('nominal', 'gain_vs_learned'))}, all four at {', '.join(full('nominal', 'holds_vs_learned'))}. "
+        f"Bottom: stimuli of the male connectome that tripped the ignition guard, left and right side, of {n_lib}; at {', '.join(m for m in MULTS if m != '1' and SM['informed'][m] is None)} the analysis could not be run. "
+        'Planned predictions C1 and C2: ' + ('held' if K['C1_holds'] else 'did not hold') + ' and ' + ('held' if K['C2_holds'] else 'did not hold') + '.' + cap_d +
+        ' Sources: `results/crossanimal_official/results.json`, `results/modelclass_*/results.json`, `results/modelclass_summary.json`, `results/metrics/pair_*.json`, `results/calib/summary.json`.')
+
+
+# ---------------------------------------------------------------------------------------------------------------- figure 5
+def fig5_reconstruction(out):
+    RC = J('results/recon/results.json'); SD = J('results/syndet/results.json'); rs = need(RC, 'sides', where='recon'); pr, se = need(SD, 'primary', 'secondary', where='syndet')
+    fig = plt.figure(figsize=(W2, 4.5), layout='constrained'); gs = fig.add_gridspec(2, 3, height_ratios=[1, 1.75])
+    tops = [('a', 'Proofreading stage', 'FlyWire v630 against v783', [(s['side'], s['medians']['recon'], s['medians']['animal'], s['medians']['ceiling'], s['n_stimuli'], s['n_units']) for s in rs]),
+            ('b', 'Synapse detector, calibrated', 'Princeton against Buhmann synapses', [(s['side'], s['medians']['detector'], s['medians']['connectome'], s['medians']['ceiling'], s['n_stimuli'], s['n_units']) for s in need(pr, 'sides')]),
+            ('c', 'Synapse detector, uncalibrated', 'Princeton against Buhmann synapses', [(s['side'], s['medians']['detector'], s['medians']['connectome'], s['medians']['ceiling'], s['n_stimuli'], s['n_units']) for s in need(se, 'sides')])]
+    xlim = (floor_to(min(v for _, _, _, t in tops for row in t for v in row[1:3]) - 0.05, 0.1), 1.0); axs = []
+    for j, (letter, title, sub, t) in enumerate(tops):
+        ax = fig.add_subplot(gs[0, j], sharex=axs[0] if axs else None); axs.append(ax); rows_axis(ax, [f'{side} side' for side, *_ in t], xlim, show=j == 0)
+        for i, (side, same, other, c, n, u) in enumerate(t):
+            ax.plot([c, c], [i - 0.28, i + 0.28], color=INK2, lw=0.8, zorder=1); dot(ax, other, i, 'other'); dot(ax, same, i, 'same')
+            close = abs(same - other) < 0.12; val(ax, min(same, other), i, side='left'); val(ax, max(same, other), i, side='right' if close else 'left')
+        ttl(ax, letter, title, sub)
+    axs[1].set_xlabel('Median pattern correlation with FlyWire (v783, Buhmann synapses), same stimuli, matched cell types, no correction')
+    fig.legend(handles=[handle('same', 'same neurons, other reconstruction'), handle('other', 'male CNS (another connectome)'), Line2D([], [], color=INK2, lw=0.8, marker='|', ms=7, linestyle='none', label='trial-to-trial ceiling')],
+               loc='outside upper center', ncol=3, columnspacing=1.6, handletextpad=0.3)
+    order = [dirlab(r) for r in primary()[1]]; srt = lambda rr: sorted(rr, key=lambda r: order.index(dirlab(r)))        # directions in the order of figure 2
+    bots = [('d', 'Main study (Buhmann synapses)', srt(need(SD, 'D4_buhmann'))), ('e', 'Princeton synapses, calibrated', srt(need(pr, 'D4'))), ('f', 'Princeton synapses, uncalibrated', srt(need(se, 'D4')))]
+    kinds = [('W_diff', 'wdiff'), ('r0_anatomical', 'r0'), (None, 'learned'), ('S_forward', 'sfwd')]
+    getv = lambda r, k: r['medians'][k if k else r['W_diff_vs_best_learned']['best_learned']]
+    xb = (floor_to(min(getv(r, k) for _, _, rr in bots for r in rr for k, _ in kinds) - 0.04, 0.1), 1.0); bx = []
+    for j, (letter, title, rr) in enumerate(bots):
+        assert len(rr) == 4; ax = fig.add_subplot(gs[1, j], sharex=bx[0] if bx else None); bx.append(ax); rows_axis(ax, [dirlab(r) for r in rr], xb, show=j == 0)
+        for i, r in enumerate(rr): swarm(ax, i, [(getv(r, k), kind) for k, kind in kinds], 0.05 * (xb[1] - xb[0]))
+        ttl(ax, letter, title, f"W-diff beats best learned map: {sum(r['W_diff_vs_best_learned']['holds'] for r in rr)} of 4")
+    bx[1].set_xlabel('Median pattern correlation with the simulated target response, unseen channels')
+    fig.legend(handles=[handle('r0', 'no correction'), handle('learned', 'best learned map'), handle('wdiff', 'W-diff'), handle('sfwd', 'stimulus and target wiring only')], loc='outside lower center', ncol=4, columnspacing=1.6, handletextpad=0.3)
+    save(fig, out, 'fig5_reconstruction')
+    md = lambda blk, k: [s['medians'][k] for s in blk['sides']]; d4 = lambda rr, k: [getv(r, k) for r in rr]
+    hold4 = lambda rr, key: sum(r[key]['holds'] for r in rr)
+    CAP['fig5_reconstruction'] = (
+        '**Figure 5. How much of the difference between the two connectomes could be reconstruction.** '
+        'Top row: median over stimuli of the pattern correlation, with matched cell types and no correction, between the FlyWire model (v783, Buhmann synapses) and another build, on the left and the right side. '
+        'Filled circle: the same neurons reconstructed differently. Open square: the male CNS on the same units and stimuli. Tick: trial-to-trial ceiling. '
+        f"**a** FlyWire v630 against v783 (proofreading stage): {rng(md(RC, 'recon'))} against {rng(md(RC, 'animal'))} for the male CNS; ceiling {rng(md(RC, 'ceiling'))}; {rng([s['n_stimuli'] for s in rs], '{}')} stimuli, {rng([s['n_channel_sets'] for s in rs], '{}')} channel sets, {rng([s['n_units'] for s in rs], '{:,}')} units. "
+        f"Planned prediction R1 (reconstruction pair closer than connectome pair): {'held' if RC['R1_holds'] else 'did not hold'}. "
+        f"**b** Princeton against Buhmann synapses on the FlyWire neurons, the Princeton build given the weight calibration: {rng(md(pr, 'detector'))} against {rng(md(pr, 'connectome'))}; D1 {'held' if pr['D1_holds'] else 'did not hold'}; "
+        f"share of the between-connectome shortfall {rng([s['D2_share_of_shortfall']['median'] for s in pr['sides']])}. "
+        f"**c** The same without the calibration (secondary analysis): {rng(md(se, 'detector'))} against {rng(md(se, 'connectome'))}; D1 {'held' if se['D1_holds'] else 'did not hold'}. "
+        'Bottom row: the main analysis (as in Figure 2) for the four primary directions, with the best learned map of each direction; a marker that would cover another is moved up or down within its row. '
+        f"**d** Buhmann synapses on the FlyWire side (the main study): W-diff {rng(d4(SD['D4_buhmann'], 'W_diff'))}, no correction {rng(d4(SD['D4_buhmann'], 'r0_anatomical'))}, best learned map {rng(d4(SD['D4_buhmann'], None))}; "
+        f"W-diff beats the best learned map in {hold4(SD['D4_buhmann'], 'W_diff_vs_best_learned')} of 4 directions ({rng([r['n_mixtures_analysed'] for r in SD['D4_buhmann']], '{}')} stimuli). "
+        f"**e** Princeton synapses, calibrated: W-diff {rng(d4(pr['D4'], 'W_diff'))}, no correction {rng(d4(pr['D4'], 'r0_anatomical'))}, best learned map {rng(d4(pr['D4'], None))}; W-diff beats no correction in {hold4(pr['D4'], 'W_diff_vs_r0')} of 4 directions and the best learned map in {hold4(pr['D4'], 'W_diff_vs_best_learned')} of 4 (D4 {'held' if pr['D4_holds'] else 'did not hold'}; {rng([r['n_mixtures_analysed'] for r in pr['D4']], '{}')} stimuli). "
+        f"**f** Princeton synapses and the male CNS calibrated to them, no calibration of the Princeton build: W-diff {rng(d4(se['D4'], 'W_diff'))}, no correction {rng(d4(se['D4'], 'r0_anatomical'))}, best learned map {rng(d4(se['D4'], None))}; beats no correction in {hold4(se['D4'], 'W_diff_vs_r0')} of 4 and the best learned map in {hold4(se['D4'], 'W_diff_vs_best_learned')} of 4 "
+        f"(D4 {'held' if se['D4_holds'] else 'did not hold'}; {rng([r['n_mixtures_analysed'] for r in se['D4']], '{}')} stimuli analysed after guard trips). Tests are over channel sets. Sources: `results/recon/results.json`, `results/syndet/results.json`; `results/controls/results.json` for the order of the directions only.")
+
+
+# ---------------------------------------------------------------------------------------------------------------- figure 6
+PAIRS = [('flywire__male', 'FlyWire and male CNS'), ('flywire__banc', 'FlyWire and BANC'), ('male__banc', 'male CNS and BANC')]
+def fig6_limits(out):
+    fig = plt.figure(figsize=(W2, 6.0), layout='constrained'); gs = fig.add_gridspec(4, 2, width_ratios=[1.0, 1.05], height_ratios=[1, 1, 1, 0.8])
+    data = []; within = {}
+    for p, t in PAIRS:
+        C_ = J(f'results/threeanimal2_sensory/results_{p}.json'); O_ = J(f'results/threeanimal2/results_{p}.json'); rows = []
+        for r, o in zip(need(C_, 'across_primary'), need(O_, 'across_primary')):
+            assert (r['source'], r['target']) == (o['source'], o['target']); nc, no = r['new_channels'], o['new_channels']; b = nc['W_diff_vs_best_learned']['best_learned']
+            rows.append(dict(lab=dirlab(r), r0=nc['r0_anatomical']['median'], learned=nc[b]['median'], w=nc['W_diff']['median'], w_plan=no['W_diff']['median'], n=r['n_mixtures_analysed'], gain_l=nc['W_diff_vs_best_learned']['median_gain']))
+        for r in need(C_, 'within_animal'): within.setdefault(r['source'].rsplit('_', 1)[0], []).append(r['new_channels']['r0_anatomical']['median'])
+        data.append((p, t, rows, need(C_, 'n_channels'), need(C_, 'n_stimuli')))
+    xlim = (floor_to(min(v for *_, rows, _, _ in data for r in rows for v in (r['r0'], r['learned'], r['w'], r['w_plan'])) - 0.04, 0.1), 1.0); axs = []
+    for i, (p, t, rows, nch, nst) in enumerate(data):
+        ax = fig.add_subplot(gs[i, 0], sharex=axs[0] if axs else None); axs.append(ax); rows_axis(ax, [r['lab'] for r in rows], xlim)
+        for y, r in enumerate(rows): swarm(ax, y, [(r['w'], 'wdiff'), (r['w_plan'], 'wdiff_open'), (r['learned'], 'learned'), (r['r0'], 'r0')], 0.05 * (xlim[1] - xlim[0]), step=0.36)
+        ttl(ax, 'a' if i == 0 else '', t, f'{nch} channels, {nst} stimuli' if i == 0 else None); ax.tick_params(labelbottom=False, bottom=False); ax.spines['bottom'].set_visible(False)
+    ax = fig.add_subplot(gs[3, 0], sharex=axs[0]); order = [b for b in ('flywire', 'male', 'banc') if b in within]; rows_axis(ax, [f'{NAME[b]}' + (' CNS' if b == 'male' else '') for b in order], xlim)
+    for y, b in enumerate(order):
+        vs = sorted(within[b]); offs = [(k - (len(vs) - 1) / 2) * 0.16 for k in range(len(vs))]
+        for v, dy in zip(vs, offs): dot(ax, v, y + dy, 'r0')
+    ttl(ax, 'b', 'Left against right side, same connectome', 'no correction; from the same analyses'); ax.set_xlabel('Median pattern correlation, unseen channels')
+    fig.legend(handles=[handle('r0', 'no correction'), handle('learned', 'best learned map'), handle('wdiff', 'W-diff, sensory groups corrected (post hoc)'), handle('wdiff_open', 'W-diff, as planned')],
+               loc='outside lower left', ncol=2, columnspacing=1.4, handletextpad=0.3)
+    # c: the model against recorded auditory activity by neuropil
+    PA = J('results/pacheco/results.json'); T, tests, verd, model = need(PA, 'table', 'tests', 'verdicts', 'model', where='pacheco'); ax = fig.add_subplot(gs[:, 1])
+    xs = [need(t, 'model_where') for t in T]; ys = [need(t, 'regions') for t in T]; assert min(ys) > 0 and min(xs) >= 0
+    ax.set_xscale('symlog', linthresh=1.0, linscale=0.5); ax.set_yscale('log'); ax.grid(True, color=GRID, lw=0.6); ax.set_axisbelow(True)
+    ax.plot(xs, ys, linestyle='none', marker='o', ms=5.2, mfc=BLUE, mec='white', mew=0.7, zorder=3, clip_on=False)
+    pmax = math.ceil(math.log10(max(xs))); ax.set_xticks([0] + [10 ** k for k in range(1, pmax + 1, 2)]); ax.set_xlim(-0.6, 10 ** pmax * 2); ax.minorticks_off()
+    band = 0.15; ytop = 1.6 * max(ys); ax.set_ylim(10 ** ((math.log10(min(ys)) - 0.08 - band * math.log10(ytop)) / (1 - band)), ytop)    # the lowest part of the panel is kept free of points, for the statistics
+    ax.set_xlabel('Model: synaptic weight in the neuropil\non neurons firing at 1 Hz or more'); ax.set_ylabel('Recorded: auditory regions of interest in the neuropil, all flies')
+    P1, raw = need(tests, 'P1', 'raw_spearman_where'); ttl(ax, 'c', 'Model against recorded auditory activity', f"{len(T)} neuropils; {sum(x == 0 for x in xs)} with no model activity are drawn at 0")
+    st = ax.annotate(f"Spearman {raw['r']:+.3f}; controlling for neuropil size {P1['r']:+.3f}\n(one-sided p = {P1['p_one_sided']:.3f}; planned test {'held' if verd['P1'] else 'did not hold'})",
+                     (0.98, 0.02), xycoords='axes fraction', ha='right', va='bottom', fontsize=6.5, color=INK, linespacing=1.4); st.set_in_layout(False)
+    n_named = name_points(fig, ax, sorted(((t['model_where'], t['regions'], t['neuropil'].replace('_', ' ')) for t in T), key=lambda p: -p[1]), keep_clear=[st])
+    save(fig, out, 'fig6_limits')
+    cap_pairs = ' '.join(f"{t}: no correction {rng([r['r0'] for r in rows])}, best learned map {rng([r['learned'] for r in rows])}, W-diff {rng([r['w'] for r in rows])} (as planned {rng([r['w_plan'] for r in rows])}); "
+                         f"W-diff minus the best learned map {srng([r['gain_l'] for r in rows])} (median over stimuli)." for _, t, rows, _, _ in data)
+    S3 = J('results/threeanimal2_sensory/summary.json'); t12 = lambda p, k: sum(bool(v) for v in need(need(S3, 'pairs')[p], k).values())
+    CAP['fig6_limits'] = (
+        '**Figure 6. Limits: a third connectome, and the model against recorded activity.** '
+        f"**a** The analysis of Figure 2 for each pair among FlyWire, the male CNS and BANC, on the {data[0][3]} channels usable in all three ({data[0][4]} stimuli), with transmitter signs harmonised by cell type. "
+        'One row per primary direction; markers are medians over stimuli of the pattern correlation on unseen channels. Filled blue circle: W-diff after a correction of the grouping of sensory neurons, made after the planned result had been seen (post hoc); open blue circle: W-diff as planned. A marker that would cover another is moved up or down within its row. '
+        + cap_pairs + ' '
+        + ' '.join(f"{t}: W-diff beats no correction in {t12(p, 'T1_corrected')} of 4 directions and the best learned map in {t12(p, 'T2_corrected')} of 4 (as planned: {t12(p, 'T1_original')} and {t12(p, 'T2_original')})." for p, t in PAIRS)
+        + ' The planned verdict (not shown in a second pair of connectomes) stands. '
+        '**b** Agreement between the two sides of one connectome with no correction, from the same analyses (one marker per direction and pair analysis): '
+        + ', '.join(f"{NAME[b]} {rng(within[b])}" for b in order) + '. '
+        f"**c** Sound-like stimulation of Johnston\'s-organ neurons in the FlyWire model against auditory responses recorded by Pacheco et al. (2021), for {len(T)} neuropils. Each marker is a neuropil; {sum(x == 0 for x in xs)} neuropils with no model activity are drawn at zero on a symmetric-log axis; {n_named} are named, where the name fits. "
+        f"The model\'s response stays within {model['flywire_neurons_active']:,} of {model['flywire_neurons']:,} neurons. Spearman {raw['r']:+.3f}; partial Spearman controlling for log neuropil size {P1['r']:+.3f}, one-sided p = {P1['p_one_sided']:.3f}, n = {P1['n']}: "
+        f"the planned test P1 {'held' if verd['P1'] else 'did not hold'} at the threshold fixed in `docs/analysis_plan_pacheco.md`. "
+        'Sources: `results/threeanimal2_sensory/results_*.json`, `results/threeanimal2/results_*.json`, `results/threeanimal2_sensory/summary.json`, `results/pacheco/results.json`.')
+
+
+FIGS = dict(fig2=fig2_main, fig3=fig3_controls, fig4=fig4_robustness, fig5=fig5_reconstruction, fig6=fig6_limits)
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(); ap.add_argument('--out', default='docs/figures'); ap.add_argument('--only', nargs='*', default=list(FIGS), choices=list(FIGS)); a = ap.parse_args(); out = Path(a.out)
+    for f in a.only: FIGS[f](out)
+    if set(a.only) == set(FIGS):
+        head = ('# Figure captions\n\nWritten by `scripts/make_figures.py` together with the figures; every number below is read from the result file named at the end of its caption. '
+                'Ranges are over the four primary directions unless stated. "Unseen channels": stimulus channels held out from all fitting.\n')
+        (out / 'captions.md').write_text(head + '\n' + '\n\n'.join(CAP[k] for k in ('fig2_main', 'fig3_controls', 'fig4_robustness', 'fig5_reconstruction', 'fig6_limits')) + '\n', encoding='utf-8', newline='\n')
+        print('wrote', (out / 'captions.md').as_posix())
