@@ -10,6 +10,6 @@ export FLYALIGN_MALE="$DATA/malecns_prebuilt" FLYALIGN_MALE_RAW="$DATA/malecns_r
 export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8
 case "${1:-}" in
 dry)     python scripts/xa_shuffle.py --res results/crossanimal_official --out results/shuffle_dry --dry --seeds 2 && echo "DRY OK" ;;
-analyze) python scripts/xa_shuffle.py --res results/crossanimal_official --out results/shuffle && echo "ANALYZE DONE" ;;
+analyze) python scripts/xa_shuffle.py --res results/crossanimal_official --out results/shuffle && python scripts/xa_shuffle_report.py && echo "ANALYZE DONE" ;;
 *) echo "usage: job_shuffle.sbatch dry | analyze"; exit 2 ;;
 esac

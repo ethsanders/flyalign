@@ -72,3 +72,15 @@ to the predictor is shuffled; shuffling which unit is scored against which is a 
 
 A dry run with `--dry` (the target's responses reassigned to other stimuli, so no real score exists) to show that
 the code runs and the output has the planned shape. The reproduction check is skipped in the dry run.
+
+## Dry run (2026-12-04, job 24224 on <cluster-login-host>, before freezing)
+
+`--dry --seeds 2`: ran in 75 s; 6,949 eligible types; 39 strata at level B, 86 at level C; output of the planned shape.
+With the target responses reassigned to other stimuli the code still printed H1 True and H2 True. So H1 can hold
+for a reason that has nothing to do with stimulus-specific prediction: a shuffled wiring may simply give a worse
+pattern against any response of the target. This was seen before any real score and changes no prediction, but it
+is said here so that H1, above all at level A, is not read as more than it is. The comparison that carries weight
+is level C and the fraction of the gain kept there; level D shows how fast the gain falls as matches are broken.
+
+**Frozen 2026-12-04.** The analysis is run by `cluster/job_shuffle.sbatch analyze`; the results document is written
+by `scripts/xa_shuffle_report.py`.
