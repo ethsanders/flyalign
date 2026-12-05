@@ -105,3 +105,18 @@ section.
 One pair of connectomes, four simulated instances, 25 touch and taste channels; directions are not independent;
 channels of one fold share a fit. Two trials per stimulus, so the simulated change is noisy. Regressing the source out removes
 only its linear part; C2 and C3 compare predictors or targets that share whatever remains. The learned maps are the frozen-grid ones, not those of the widened-grid study.
+
+## What the dry runs showed (target responses reassigned to other stimuli; no real score)
+
+Three dry runs, each of about one minute, before this plan was frozen.
+
+1. First version of the score (plain correlation with target minus source). "Minus the source activity" scored 0.63
+   to 0.77 and W-diff 0.13 to 0.37; C1 held in 2 of 4 directions and C3 in 1 of 4 with no real target. The score was
+   replaced by the partial score given the source, and the mismatched score was changed to hold the source fixed.
+2. Partial score. W-diff scored -0.002 to +0.006; none of C1 to C3 held. The matched score minus the mean mismatched
+   score was negative (-0.022 to -0.035 over channel sets) because mismatched scores are skewed; C3 was changed to the
+   share-based specificity value.
+3. Final script. W-diff -0.002 to +0.006; specificity value -0.077 to +0.023; none of C1, C2, C3 held in any
+   direction. Over channel sets alone, C1 and C2 reached p < 0.01 with medians of +0.001 to +0.018 and +0.001 to
+   +0.007: with no real target the set-level test detects offsets of that size. The single-channel level did not.
+   Any real result of that size is to be described as indistinguishable from the dry run, whatever its p-value.
