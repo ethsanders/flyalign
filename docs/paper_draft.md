@@ -961,10 +961,9 @@ read in full are to be read before submission.
      `analysis_plan_shuffle.md`; the Discussion points to it.
    - Done. Results section 12 and the Limits paragraph on smell rewritten against
      `modalities_olfactory_results.md`.
-   - Open, found while doing the above. The guard is worded in two ways in the documents: 2,000 plus twice the
-     number of driven neurons (`analysis_plan_crossanimal.md`, followed by Methods) and 2,000 plus twice the
-     stimulated spikes (`modalities_olfactory_results.md`, `exploratory_olfactory_dose.md`). Section 12 refers to
-     Methods and does not restate it; the code decides which is right.
+   - Done. The guard is 2,000 spikes plus twice the number of driven neurons, per 10 ms (`scripts/gpu_run.py`).
+     The other wording in `modalities_olfactory_results.md` and `exploratory_olfactory_dose.md` was loose and is
+     corrected there.
    - Open. Sections 12 and 14 and the labels added for stimulus-level tests have not had the independent
      number-by-number check the rest of the draft had. Figures and captions do not yet show section 14.
 8. Referee objections the draft does not answer (both readers raised the first two):

@@ -33,7 +33,7 @@ L = ['# The two-connectome result on olfactory channels: results\n',
      f"**Outcome: not testable.** The plan says: \"If fewer than ten channels survive the pilot in a study, that study is not testable and is reported as such.\" "
      f"{len(lib['channels'])} of {n_c} candidate channels survived ({', '.join(lib['channels'])}). No library was simulated and M0, M1 and M4 were not tested.\n",
      '## The pilot fixed in advance\n',
-     f"Each of the {n_c} candidate channels (olfactory receptor neuron types) alone at {m0.get('pilot_rate') or 100:g} Hz, {m0['seconds']:g} s, {m0['trials']} trials, guard {m0['guard']:,} spikes plus twice the stimulated spikes per 10 ms.\n",
+     f"Each of the {n_c} candidate channels (olfactory receptor neuron types) alone at {m0.get('pilot_rate') or 100:g} Hz, {m0['seconds']:g} s, {m0['trials']} trials, guard {m0['guard']:,} spikes plus twice the number of stimulated neurons, per 10 ms.\n",
      table(['instance', 'weight scale', 'channels tripping the guard', 'channels not tripping it', 'median time of the stop (ms)', 'which channels do not trip it'],
            [[nm(b, s), f"{v['meta']['w_scale']:.4f}", ntrip(v), n_c - ntrip(v), g(med([i['ignited_at_step'] * dt_ms for i in v['items'].values() if i['ignited_at_step'] is not None])),
              ', '.join(sorted(c for c, i in v['items'].items() if i['ignited_at_step'] is None))] for (b, s), v in P.items()]) + '\n',

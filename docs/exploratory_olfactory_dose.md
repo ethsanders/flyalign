@@ -26,7 +26,7 @@ least one of the four instances, leaving one channel where the plan needs ten
 `MOD_NAME=olfactory MOD_CLASSES=olfactory bash cluster/submit.sh modalities dose`, one GPU, into
 `results/modalities_olfactory_dose/`:
 
-1. The same single-channel pilot (0.5 s, two trials, guard 2000 plus twice the stimulated spikes per 10 ms) at 50,
+1. The same single-channel pilot (0.5 s, two trials, guard 2000 plus twice the number of stimulated neurons, per 10 ms) at 50,
    25, 12.5 and 6.25 Hz, in both connectomes and both sides.
 2. The 100 Hz pilot with the guard at 20,000, left side of each connectome, to see whether the activity levels off
    or keeps growing.

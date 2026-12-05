@@ -6,7 +6,7 @@ Plan: `docs/analysis_plan_modalities.md` (frozen before the pilot). Written by `
 
 ## The pilot fixed in advance
 
-Each of the 51 candidate channels (olfactory receptor neuron types) alone at 100 Hz, 0.5 s, 2 trials, guard 2,000 spikes plus twice the stimulated spikes per 10 ms.
+Each of the 51 candidate channels (olfactory receptor neuron types) alone at 100 Hz, 0.5 s, 2 trials, guard 2,000 spikes plus twice the number of stimulated neurons, per 10 ms.
 
 | instance | weight scale | channels tripping the guard | channels not tripping it | median time of the stop (ms) | which channels do not trip it |
 |---|---|---|---|---|---|
