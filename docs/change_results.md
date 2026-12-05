@@ -1,6 +1,6 @@
 # Predicted change against simulated change: results
 
-Plan: `docs/analysis_plan_change.md` (frozen before any of this was computed on the real target activity). Written by `scripts/xa_change_report.py` from `results/change/results.json`. Analysis only, on the simulations of the official rerun. The change score is the correlation, over units, between a predicted change and the simulated target activity after the source activity has been regressed out of both (a partial correlation given the source), on test stimuli of channels not used in fitting. The predictor sees one source trial; the other source trial is the one regressed out of the target.
+Plan: `docs/analysis_plan_change.md` (frozen before any of this was computed on the real target activity). Written by `scripts/xa_change_report.py` from `results/change/results.json`. Analysis only. The change score is the correlation, over units, between a predicted change and the simulated target activity after the source activity has been regressed out of both (a partial correlation given the source), on test stimuli of channels not used in fitting. The predictor sees one source trial; the other source trial is the one regressed out of the target.
 
 Reproduction check (W-diff and no correction, level scores, against `results/controls/results.json`, four decimals, four directions): **holds**.
 
@@ -83,7 +83,7 @@ Per direction: median over channel sets (p), then median over single channels (p
 
 ## Limits
 
-- One pair of connectomes, four simulated instances, 25 touch and taste channels; the four directions are not independent, channel sets share channels, and channels of one fold share a fit.
+- One pair of connectomes, four simulated instances, one set of stimulus channels; the four directions are not independent, channel sets share channels, and channels of one fold share a fit.
 - Two trials per stimulus; the ceiling row shows what that allows. Scores are not divided by the ceiling.
 - The learned maps here are the two with frozen grids from `flyalign.translate`, not the widened-grid study.
 - Regressing the source out removes its linear part only. C2 and C3 compare predictors or targets that share whatever remains.
