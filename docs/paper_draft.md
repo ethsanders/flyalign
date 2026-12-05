@@ -3,10 +3,11 @@
 Authors: [to be set by Ethan]
 
 First full draft, 2026-12-03; sections 3 and 13, Table 1 and the abstract updated 2026-12-04 from the widened-grid
-and five-library studies. Not for circulation. Built from `docs/claim.md` and `docs/paper_skeleton.md`; every
-number is copied from the results document named in the comment under its paragraph. `[CHECK: ...]` marks a number
-or statement that no results document supplies or on which two documents differ. `[SMELL: ...]` marks the place the
-olfactory study will be written into.
+and five-library studies; later on 2026-12-04, section 12 rewritten, section 14 (the shuffle control) added and
+the rewrites listed under "Checks outstanding" carried out. Not for circulation. Built from `docs/claim.md` and
+`docs/paper_skeleton.md`; every number is copied from the results document named in the comment under its
+paragraph. `[CHECK: ...]` marks a number or statement that no results document supplies or on which two documents
+differ.
 
 ## Abstract
 
@@ -17,8 +18,8 @@ predicts one connectome's response from the other's at a median pattern correlat
 trial-to-trial ceiling of 0.99. A two-parameter forward model at the level of cell types, fitted on one connectome
 and given the other's wiring, reaches 0.84 to 0.91 on stimulus channels it was never fitted on. The gain needs the
 right wiring (another real brain's wiring gives 0.66 to 0.69). It holds for cells with no direct input from the
-stimulated neurons, in four classes of neuron model, after a change of synapse detector, and on five further
-stimulus libraries, and it does not need the first connectome's activity. Maps learned from the two connectomes'
+stimulated neurons, in three further classes of neuron model, after a change of synapse detector, and on five
+further stimulus libraries, and it does not need the first connectome's activity. Maps learned from the two connectomes'
 paired activity gain little on unseen channels: with tuning grids widened by a rule fixed in advance, the largest
 gain of any of them is 0.033, at most 0.16 of the wiring model's gain, and the best of them reaches a median score
 of 0.66 to 0.72 where the wiring model reaches 0.84 to 0.91. The result depends on a weight calibration computed from wiring alone, and it concerns simulated activity
@@ -45,7 +46,7 @@ The question is about connectome datasets, not about individual flies. FlyWire a
 sex, imaging method, segmentation and synapse detection at once. Earlier work states this limit in its own words
 (Muñoz Arias 2026; the protocol of Peng and Li) and shows that reconstruction choices alone change wiring by an
 amount comparable to the smallest difference between flies in one circuit (Yad and Nabila 2026). Schlegel et al.
-(2024) estimate that edge-weight differences of up to about 30 % between brains may be technical noise. We
+(2024) estimate that differences in edge weight of up to about 30 % may be technical noise. We
 therefore write "connectomes" throughout, and we test two reconstruction-only pairs directly.
 
 Four things here are not new. Running two connectomes through the Shiu et al. model has been done (Muñoz Arias
@@ -85,6 +86,13 @@ male right, and the two reverses, where left and right name the stimulated side.
 a Wilcoxon signed-rank test over distinct channel sets, a comparison "holds" in a direction when the median
 difference is positive with p < 0.01, and a prediction holds when its comparison holds in all four primary
 directions. The four directions reuse four simulations of one pair of connectomes and are not independent.
+
+Some studies were planned before the test over channel sets was adopted, and their verdicts rest on a Wilcoxon
+test over single stimuli, as their plans fixed: the secondary directions of section 2, the first learned-map study
+in section 3, the model-class, mismatched-model and metric studies in section 7, and the three-connectome and
+stimulation studies under Limits. A test over single stimuli counts rate variants of one channel set as
+independent, so its p-values are descriptive only. Each of these places says so, and the verdicts are reported as
+their plans defined them.
 
 Table 1. The main study on stimulus channels not used in fitting (25 touch and taste channels, 180 stimuli).
 
@@ -133,7 +141,8 @@ over single channels; it gives 19 to 20 channels better and 1 to 4 worse, p from
 
 The same holds in the secondary directions: across connectomes with opposite sides, W-diff 0.806 to 0.913 against
 r0 0.649 to 0.654; between the two sides of one connectome, 0.892 to 0.934 against 0.762 to 0.814 (planned
-prediction P5 for the male CNS, held).
+prediction P5 for the male CNS, held; its test is over single stimuli and descriptive, and the test over single
+channels gives p from 2e-07 to 0.004 in these eight directions).
 
 A gap to the ceiling remains: 0.84 to 0.91 against 0.99. The forward model is coarse, and section 5 shows that it
 predicts as well or slightly better without the source's activity, which changes what the result may be called.
@@ -149,7 +158,9 @@ on, the same ridge map scores 0.418 to 0.594, below no correction.
 
 Because that ridge map was tuned by a cross-validation that mixes channels, a separate planned study tuned five
 learners by leaving whole channel folds out, at a quarter to four times the paired data of the main study (about 30
-to 480 fitting stimuli). Ridge, reduced-rank ridge and kernel ridge then beat no correction on new channels, by
+to 480 fitting stimuli). The tests and differences of that study are over single test stimuli (paired medians
+over stimuli), as its plan fixed, so its p-values and verdicts are descriptive; the test over channel sets came
+with the later studies. Ridge, reduced-rank ridge and kernel ridge then beat no correction on new channels, by
 small amounts: the largest gain of any of them at any size is 0.019. More data does not close the distance to the
 wiring correction: for the best learner the wiring correction is ahead by +0.164 to +0.207 at the main study's
 size and by +0.150 to +0.216 at four times that (prediction B3, held in 4 of 4 directions); the closest any learner
@@ -210,7 +221,8 @@ correction scores 0.670, 0.657, 0.688 and 0.677 (no correction: 0.677, 0.591, 0.
 level on the left side and above it on the right, a difference we did not test); the true target's wiring is
 better by +0.159 to +0.196 over channel sets in all four directions. Given the target's wiring with eligible
 non-sensory cell types permuted among themselves and sensory types left in place, it scores 0.256 to 0.352; the
-true target is better by +0.459 to +0.549 (prediction K1, held on both counts). The forward model alone shows the
+true target is better by +0.459 to +0.549 (prediction K1, held on both counts; section 14 repeats this
+permutation with 20 seeds and with stricter shuffles). The forward model alone shows the
 same dependence: through the target's wiring it scores 0.860 to 0.899, through the source's own wiring 0.576 to
 0.695, a difference of +0.169 to +0.255 (prediction K2, held).
 
@@ -228,8 +240,11 @@ not that the model is right about brains.
 A predictor that never sees the source's response to the test stimulus, only the nominal stimulus, the target's
 wiring and the transfer function fitted on the source, scores 0.898, 0.890, 0.905 and 0.891. The wiring correction
 does not beat it: over channel sets the difference is -0.001, -0.025, -0.001 and -0.009, negative in all four
-directions (0 of 4 hold; no prediction had been made). The stimulus-only predictor is itself ahead of no
-correction by +0.189 to +0.276.
+directions (0 of 4 hold; no prediction had been made). In two directions the stimulus-only predictor is
+significantly ahead of the wiring correction: FlyWire right to male right (-0.025, p = 1e-06, the wiring
+correction better in 28 and worse in 66 of 94 channel sets) and male right to FlyWire right (-0.009, p = 0.002,
+34 and 62 of 96). On the left side the two do not differ (-0.001 in both directions, p = 0.1 and 0.4). The
+stimulus-only predictor is itself ahead of no correction by +0.189 to +0.276.
 
 The consequence was fixed in the plan before the number existed: the text may not say that one connectome's
 activity is translated into the other's. What the evidence supports is that the wiring difference between the two
@@ -252,9 +267,15 @@ The restriction removes direct targets only; units two synapses from the stimula
 
 ### 7. It holds across neuron-model classes, a rebuild of the male connectome, and metrics
 
-**Model classes (planned; Figure 4).** Both connectomes were rerun in four other classes of neuron model while the
-predictor stayed as it was and was not told the class. The wiring correction beats no correction and the main
-study's learned maps on new channels in all four primary directions in every class (predictions MC1 to MC3, held):
+The tests of the model-class, mismatched-model and metric studies below are over single stimuli, as their plans
+fixed, and their p-values are descriptive only (see the notation above); the verdicts are given as the plans
+defined them.
+
+**Model classes (planned; Figure 4).** Both connectomes were rerun in three other classes of neuron model
+(heterogeneous cell types, conductance-based synapses, a rate network), the first with two schemes for drawing
+its parameters, while the predictor stayed as it was and was not told the class. The wiring correction beats no
+correction and the main study's learned maps on new channels in all four primary directions in every class and
+under both schemes (predictions MC1 to MC3, held):
 0.802 to 0.832 with cell-type parameters drawn at random and shared between the connectomes, 0.699 to 0.787 with
 the parameters drawn independently in each connectome, 0.869 to 0.925 with conductance-based synapses, and 0.851
 to 0.923 in a rate network (on the 15 of 26 channels that survived that class's pilot). As predicted, the score is
@@ -262,7 +283,7 @@ lower with unmatched parameters than with matched ones in 4 of 4 directions. Lim
 classes are point neurons on the same wiring with the same sign rule; the rate network is the easy case, as the
 plan said in advance; and the learners tuned by channel folds (section 3) were not run in these classes.
 
-**Mismatched models (planned).** With only the male CNS changed and the predictor not told, the correction still
+**Mismatched models (planned; tests over single stimuli, descriptive).** With only the male CNS changed and the predictor not told, the correction still
 beats no correction in all four directions in both variants (prediction M1, held). With the male threshold gap
 raised by 25 % it scores 0.848 to 0.915. With male weights multiplied by 1.25 and the membrane time constant
 shortened to 16 ms it falls to 0.624 to 0.733 against r0 of 0.428 to 0.516, and 41 and 26 of 180 stimuli trip the
@@ -277,14 +298,21 @@ median was 0.0000 (predictions R1 and R2 of that plan, held). An exploratory loo
 connections either have silent presynaptic neurons or end on stimulated sensory neurons. That is a statement about
 these 25 channels; most corrected connections are in the optic lobe.
 
-**Metrics (planned).** Under Pearson correlation of log(1 + rate), the correction scores 0.709 to 0.771 against
+**Metrics (planned; tests over single stimuli, descriptive).** Under Pearson correlation of log(1 + rate), the
+correction scores 0.709 to 0.771 against
 0.513 to 0.568 for no correction and is ahead of both no correction and the best learned map in 4 of 4 directions.
 With the 20 loudest units of each stimulus removed it scores 0.504 to 0.605 against 0.185 to 0.289, and with the
 100 loudest removed 0.254 to 0.428 against 0.033 to 0.134, again ahead of both in 4 of 4. Under Spearman rank
-correlation it is ahead of the best learned map in 4 of 4 directions but ahead of no correction in only 3 of 4:
-from FlyWire left to male left it scores 0.395 against 0.448. The fourth planned metric, a median absolute log
-error, was ill-defined as we wrote it (it scores each predictor on a different set of units); its planned verdict
-is reported and is not informative, and a corrected version, post hoc, favours the correction in 4 of 4. The
+correlation it is ahead of the best learned map in 4 of 4 directions, but the prediction that it beats no
+correction failed (3 of 4). From FlyWire left to male left it is worse than no correction, not merely level with
+it: 0.395 against 0.448, a median paired difference of -0.070, better in 60 stimuli and worse in 114, p = 0.001.
+The fourth planned metric, a median absolute log error, gave a split verdict: the correction beats no correction
+in 4 of 4 directions, and the prediction that it beats the best learned map failed, holding in 0 of 4 (median
+differences of -0.411 to -0.647, the learned map better). That metric was ill-defined as we wrote it. It takes each predictor's median
+over the units active in the prediction or in the target, and the learned maps give a small non-zero value to
+almost every unit, so they are scored mostly on units that are silent in the target. We found this only after
+the run, so the failed verdict stands as the planned outcome and we do not regard it as informative. A corrected
+version on the units active in the target, post hoc, favours the correction over both in 4 of 4. The
 agreement between the two connectomes is carried by few units, and the claim names its metric for that reason.
 
 <!-- sources: modelclass_results.md (summary table; per-class notes; "What this does and does not show"); official_rerun_results.md (outcome; R1 table; spike table; "Why none"; mismatch table; guard counts; R2 table M1 to M3); metrics_results.md (outcome table; four per-direction tables; M4 paragraph) -->
@@ -396,25 +424,67 @@ connectome was varied.
 
 ### 12. Smell could not be tested in this model
 
-We planned to repeat the main study on 51 olfactory channels (olfactory receptor neuron types with at least five
-neurons per side in both connectomes; the other senses together have 7 such channels and were left out). The plan
-fixed in advance that a study in which fewer than ten channels survive the pilot is not testable. In the pilot,
-each channel alone at 100 Hz, 46 to 49 of the 51 channels tripped the ignition guard in each of the four instances,
-and one channel tripped it in none. No library was simulated and no prediction was tested.
+*What was tried.* Every result above uses touch and taste channels. We planned to repeat the main study and its
+controls on smell, with one channel per type of olfactory receptor neuron: 51 types have at least five neurons
+per side in both connectomes. (The remaining senses together have 7 such channels, too few for a study, and were
+left out; vision is among them.) As in the main study, the receptor neurons of a channel are driven directly at a
+fixed rate; there is no model of odours or receptors.
 
-Two exploratory checks, run after that outcome and written down before they were run, say why. First, lowering the
-rate does not open a usable range. At lower rates fewer channels trip the guard (11 to 22 of 51 at 6.25 Hz; at
-50 Hz still 40 to 50), but a channel that does not trip it evokes almost nothing downstream (a median of 0 to 49 other neurons
-firing, over all rates and instances), and at no rate does any channel stay under the guard in all four instances
-with at least ten other neurons firing. Second, the guard is not what stands in the way. With the guard ten times
-higher no channel is stopped, and the activity stays bounded, averaging 4,399 (FlyWire left) and 3,770 (male left)
-spikes per 10 ms with a median of 8,375 and 7,875 other neurons firing, about the same number for every channel
-that responds. In this model, in both connectomes, input to an olfactory channel gives either next to no downstream
-response or one state of several thousand neurons. That state was reported for FlyWire before (issue 11 of the
-model's repository, and our own first study); the male CNS, which carries its own transmitter predictions, shows it
-too. The cell-type forward model is not built to predict an all-or-none state, and we did not ask it to.
+*The ignition guard.* The model has a runaway state that others reported before us (issue 11 of the model's
+repository). In our first study of FlyWire, 50 of 53 olfactory stimuli at 100 Hz put the model into one state of
+about 8,000 active neurons, and two different triggers gave almost the same set of active neurons (Jaccard index
+0.96). A stimulus that ends in that state therefore has no stimulus-specific pattern left to predict. The guard
+stops a trial once the spike count in a 10 ms window passes a threshold fixed in advance (Methods), and the
+stimulus is excluded and counted. In the main study it removes 2 and 1 of 180 touch and taste stimuli. This
+study, like the main one, begins with a pilot in which each channel is stimulated alone at 100 Hz, and a channel
+that trips the guard in any of the four instances is dropped. The plan for smell fixed that with fewer than ten surviving channels the
+study is not testable.
 
-<!-- sources: modalities_olfactory_results.md (outcome; pilot table; lower-rate table; guard table; Reading); analysis_plan_modalities.md (channel counts, testability rule); exploratory_olfactory_dose.md (what was run and why, written before the run); study_design.md (earlier observation in FlyWire) -->
+*What happened.* In the pilot, 47, 47, 46 and 49 of the 51 channels tripped the guard (FlyWire left and right,
+male left and right), at a median of 40 ms after onset in FlyWire and 50 ms in the male CNS. Of the 51, 43
+tripped it in all four instances and one (ORN_DA3) in none. One channel survived where ten were needed. No
+library was simulated, none of the planned predictions was tested, and no comparison between the two connectomes
+was computed on any olfactory simulation.
+
+*What was explored afterwards.* The rest of this section is exploratory: it was not planned, it tests no
+prediction, and it was run after the outcome was known, with what would be run written down first. Three
+observations.
+
+1. At 100 Hz the response is all or none. When a channel tripped the guard, a median of 2,555 to 3,430 neurons
+   other than the stimulated ones had already fired by the stop (range over the four instances, two trials
+   summed); in FlyWire the largest annotated classes among them are Kenyon cells and antennal-lobe local and
+   projection neurons. When a channel did not trip it, a median of 12 to 49 other neurons fired.
+2. Lower rates do not open a usable range. Fewer channels trip the guard as the rate falls (at 50 Hz 40 to 50 of
+   51; at 6.25 Hz 11 to 22), but a channel that stays under the guard evokes almost nothing downstream (a median
+   of 0 to 49 other neurons, over all rates and instances). At none of the five rates from 6.25 to 100 Hz is
+   there a single channel that stays under the guard in all four instances with at least ten other neurons firing
+   in each.
+3. The guard is not the obstacle. With its threshold ten times higher (100 Hz, left side of each connectome), no
+   trial was stopped. The activity does not keep growing. It averages 4,399 (FlyWire) and 3,770 (male CNS) spikes
+   per 10 ms, and 47 and 46 of the 51 channels recruit at least 50 other neurons. The median number of other
+   neurons firing is 8,375 and 7,875, close to the largest of any channel (8,435 and 8,121), so the channels that
+   respond end with about the same number of active neurons. Whether they are the same neurons was not computed
+   here.
+
+*What can be concluded.* In this model, with these weights and transmitter signs, driving one type of olfactory
+receptor neuron gives either next to no downstream response or one large state of several thousand neurons, in
+both connectomes and at every rate tried. There is no graded, channel-specific olfactory response for the two
+connectomes to differ in, so the question of this paper cannot be put for smell. What the pilot adds to earlier
+reports is that the male CNS, which carries its own transmitter predictions and is run at its calibrated weight
+scale, behaves like FlyWire in this respect.
+
+*What cannot be concluded.* Nothing here says that the wiring model fails for smell: it was not asked, and it is
+not built to predict an all-or-none state. Nothing here is a finding about olfaction in the fly either. The
+obstacle may belong to this model and its settings and not to the olfactory system. The model has one weight per
+synapse for the whole brain, signs from predicted transmitters that are known to contain errors, no receptor
+model, and no gap junctions, neuromodulation or graded transmission; the earlier report traced one instance of
+the runaway state to a single neuron with the wrong sign. We changed only the stimulation rate and the guard. We
+did not test other weights, corrected signs or other forms of olfactory input, so we do not know whether smell
+becomes testable under them. The exploratory checks cover single channels and, for the raised guard, the left
+sides at 100 Hz only. We should have named this obstacle in the plan, since our own first study had recorded it;
+the plan did not.
+
+<!-- sources: modalities_olfactory_results.md (outcome; pilot table and the line under it; "What had fired at 100 Hz" table; lower-rate table; guard table; Reading); analysis_plan_modalities.md (channel counts by class, testability rule, pilot, limits known in advance); exploratory_olfactory_dose.md (what was run and why, written before the run; added after the run); study_design.md (50 of 53 olfactory stimuli, about 8,000 active neurons, Jaccard 0.96); related_work.md (section B: issue 11, Eckstein et al.); official_rerun_results.md (guard trips in the main study) -->
 
 ### 13. The main result does not depend on the stimulus library
 
@@ -440,13 +510,63 @@ confirmations of it. The learned maps here are the main study's set, not the wid
 
 <!-- sources: replib_results.md (N1, N2 statements; table rows of the five new libraries; "Over the 6 libraries" line; limits; deviations: none); analysis_plan_replib.md (seeds, what changes between libraries, N1, N2) -->
 
+### 14. Shuffling which cell type is which removes the gain
+
+The closest prior work rescales one connectome's inputs by the synapse counts of matched neurons in another and
+reports that much of the gain in agreement remains when the matches are shuffled (0.77 against 0.89; Peng and
+Li). Part of that correction's effect is therefore normalisation as such and not the specific matching. Section 4
+contains one such shuffle of ours, with one seed. A planned analysis on the main study's simulations repeated it
+with more seeds and with shuffles that keep coarse properties of a cell type. In each, the target's wiring is
+given to the wiring correction with its eligible cell types relabelled by a permutation; sensory types stay in
+place, and the target's activity and the scoring keep the true matching. Three levels were run with seeds 1 to
+20 each. Level A permutes all 6,949 eligible types among themselves. Level B permutes only among types of the
+same FlyWire cell class (39 strata). Level C permutes only among types of the same class and the same size bin,
+by the number of FlyWire neurons of the type (1 to 2, 3 to 6, 7 to 20, 21 or more; 86 strata). Strata with a
+single type stay in place (6 at level B, 18 at level C), so a shuffle moves a median of 0.994 and 0.988 of the
+eligible types at levels B and C. A partial level D permutes a random 10, 25 or 50 % of the eligible types and
+leaves the rest in place, with seeds 1 to 10 for each fraction; it is descriptive only. The analysis first
+reproduced the permutation of section 4 (seed 11) to four decimals.
+
+Both predictions held. H1: at levels A, B and C the true target beats the shuffled target over channel sets in
+all four directions for every seed (20 of 20 seeds in each direction at each level). H2: at level C the shuffled
+correction keeps less than half of the true gain over no correction in every direction. The fraction kept is
+-1.528, -0.979, -1.726 and -1.006, negative because the shuffled correction is worse than no correction. As
+scores (medians over seeds, four directions), the shuffled correction reaches 0.304 to 0.346 at level A, 0.303 to
+0.361 at level B and 0.299 to 0.328 at level C, where no correction gives 0.591 to 0.683 and the true target
+0.841 to 0.908. Over channel sets the level C correction is behind no correction by 0.202 to 0.295, where the
+true one is ahead by +0.168 to +0.223. In none of the 20 seeds, at any of the three levels and in any direction,
+does the shuffled correction beat no correction. Keeping class and size rescues nothing: level C scores like
+level A.
+
+The loss is graded (level D). With 10 % of the types shuffled the correction scores 0.806 to 0.871 and keeps
+0.790 to 0.907 of the true gain. With 25 % it scores 0.735 to 0.783 and keeps 0.499 to 0.665. With 50 % it
+scores 0.626 to 0.644 and keeps -0.094 to 0.219, about the level of no correction; it then beats no correction
+in 0, 2, 0 and 4 of 10 seeds. The true target beats the partly shuffled one in 10 of 10 seeds in every direction
+and fraction but one (9 of 10, male right to FlyWire right at 10 %).
+
+Four cautions. First, H1 alone is weak. In the dry run made before the plan was frozen, the target's responses
+were reassigned to other stimuli, so that no real score existed, and the code still reported the true target
+ahead of the shuffled one: a shuffled wiring can simply give a worse pattern against any response of the target.
+The comparison that carries weight is level C with the fraction of the gain kept, and level D shows how fast the
+gain falls as matches are broken. Second, a relabelled wiring is a wrong wiring, not a missing one. The
+correction is then computed from the connections of other cell types, which is why scores fall below no
+correction and not to it. The analysis shows that the gain needs the right assignment of wiring to cell types
+beyond class and size; it does not measure what a correction built only from class and size would achieve.
+Third, the strata use FlyWire's class annotation and FlyWire neuron counts only; other definitions of the coarse
+properties to keep, such as input counts or neuropil, were not tried, and shuffling which unit is scored against
+which is a different control that was not run. Fourth, this is the same pair of connectomes, the same four
+simulations and the same 25 channels as the main study, and channel sets share channels.
+
+<!-- sources: shuffle_results.md (header: eligible types, strata; reproduction check; outcome table H1, H2; scores table; gain table incl. fraction kept, seeds, share of types moved; limits; deviations: none); analysis_plan_shuffle.md (why: Peng and Li 0.77 against 0.89; levels, size bins and seeds; predictions; limits stated in advance; dry run) -->
+
 ## Limits and negative results
 
 **A third connectome (BANC).** A first planned attempt was not testable: under the wiring-only calibration (scalar
 2.0857) BANC enters the runaway state for most single-channel stimuli and 4 of 14 candidate channels survived the
 pilot where the plan required 10. A second plan fixed in advance an ordered list of rules to try and let a pilot
 choose; the first rule passed (transmitter sign by cell type taken from FlyWire in the other two connectomes; 13
-channels, 156 stimuli). Under it the FlyWire and male CNS pair passes again on this second stimulus set (W-diff
+channels, 156 stimuli). The tests of both plans are over single stimuli and their p-values are descriptive.
+Under it the FlyWire and male CNS pair passes again on this second stimulus set (W-diff
 0.763 to 0.900 against r0 0.500 to 0.575, ahead of no correction and of the best learned map in 4 of 4
 directions). The pairs with BANC do not: FlyWire with BANC, W-diff 0.371 to 0.784 against r0 0.347 to 0.354, ahead
 of no correction in 4 of 4 directions and of the best learned map in 2 of 4; male CNS with BANC, 0.283 to 0.601
@@ -464,7 +584,7 @@ in that study are the two that cannot fail (Results, section 4).
 
 **Stimulation across connectomes.** We asked whether a stimulation pattern chosen from the wiring difference could
 make one connectome respond more like the other (planned; constant drive on up to 20 cell-type groups, dose rule
-fixed in advance). On the units that receive no drive in any condition, which was the primary outcome, it does
+fixed in advance; paired tests over single stimuli, as the plan fixed, so descriptive). On the units that receive no drive in any condition, which was the primary outcome, it does
 not: agreement is 0.245 to 0.367 without stimulation and changes by -0.002 to +0.007 with it; the prediction that
 it improves held in 1 of 4 directions and the prediction that it beats all three controls in 0 of 4. On all units
 agreement rises from 0.592 to 0.681 up to 0.821 to 0.868, but that is the stimulated cells themselves, and a
@@ -500,13 +620,16 @@ p = 0.023) and one negative (-0.486); none replaces the primary test.
 the 763 connections corrected in the official male files are mostly in the optic lobe, so the agreement between
 the two builds of the male connectome is not known to hold there.
 
-**Smell.** Not testable in this model (Results 12). In both connectomes, input to an olfactory channel gives either
-almost no downstream response or a runaway response, at every rate from 6.25 to 100 Hz; at 100 Hz with the guard
-raised, the runaway settles at about 8,000 active neurons (medians of 8,375 and 7,875, left sides; whether they
-are the same neurons for every channel was not computed). The claim is therefore about touch and taste stimuli, and the reason is a property of the
-model, not a choice of ours.
+**Smell.** Not tested, because it could not be in this model (Results, section 12). Of 51 olfactory channels, one
+passed the planned pilot where ten were needed. In exploratory runs, a single olfactory channel gave either
+almost no downstream response or one large state, in both connectomes and at every rate from 6.25 to 100 Hz; with
+the guard raised at 100 Hz that state stays bounded at about 8,000 active neurons (medians of 8,375 and 7,875,
+left sides; whether they are the same neurons for every channel was not computed). The claim is therefore about
+touch and taste stimuli. The restriction follows from how this model behaves with these weights and signs, which
+we did not vary. It is not evidence about smell in the fly, and it is not evidence that the wiring model would
+fail on olfactory responses if the model produced graded ones.
 
-<!-- sources: modalities_olfactory_results.md (lower-rate table; guard table; Reading) -->
+<!-- sources: modalities_olfactory_results.md (outcome; lower-rate table; guard table; Reading) -->
 
 **The weight calibration is a condition.** Without the weight calibration of the Princeton build, a change
 of synapse detector on fixed neurons is as large as the between-connectome difference, and the correction no
@@ -528,7 +651,8 @@ between the two connectomes is taken from the male CNS annotations and was not c
 
 **One pair, four simulations.** The main result rests on one pair of connectomes and four simulated instances; the
 four directions are not independent, and the within-connectome comparisons reuse the same simulations. Under rank
-correlation the correction is behind no correction in one direction (Results, section 7).
+correlation the correction is worse than no correction in one direction (-0.070, p = 0.001 over single stimuli;
+Results, section 7).
 
 <!-- sources: controls_results.md (limits); metrics_results.md (outcome table) -->
 
@@ -542,7 +666,8 @@ trial-to-trial agreement is 0.99. The prediction loses most of its gain when giv
 the units next to the stimulated neurons, and holds in other point-neuron model classes on the same wiring.
 
 The result is a statement about wiring and a model, not about translating activity. A predictor that sees only the
-stimulus and the target's wiring does as well as one that also sees the other connectome's response. We had begun
+stimulus and the target's wiring does as well as one that also sees the other connectome's response, and
+significantly better in two of the four directions (by 0.025 and 0.009; Results, section 5). We had begun
 with the second framing and changed it when a control planned for that purpose came out this way.
 
 The learned maps tell a narrower story than "learning fails". Fitted on a channel, they reproduce the other
@@ -567,19 +692,18 @@ result that we report as not passing. Stimulation chosen from the wiring did not
 cells closer to the other's. Where the model could be set against recordings, at the level of neuropils and for
 sound, its placement of activity was not supported beyond neuropil size at the threshold we had fixed, and its
 response stayed near the periphery while recorded responses were widespread. A connectome alone does not fix
-dynamics when cell parameters are unknown (Beiran and Litwin-Kumar 2025), and anatomy-based predictions of
-propagation fail in measured data from another species (Randi et al. 2023). Nothing here predicts anything for an
-individual fly.
+dynamics when cell parameters are unknown (Beiran and Litwin-Kumar 2025), and measured signal propagation in
+*C. elegans* departs from anatomy-based predictions (Randi et al. 2023, of which we have read the abstract
+only). Nothing here predicts anything for an individual fly.
 
 What would change the picture: recorded activity from flies that also have connectomes; a second pair of
 connectomes in which the result passes or clearly fails; stimuli beyond touch and taste; learned maps of other
-kinds or trained on richer stimulus sets than the six tried here. The control that shuffles cell-type matches, which a related
-analysis found to recover much of a similar correction's effect (Peng and Li), has now been run on ours
-(`docs/shuffle_results.md`; to be written into Results as section 14): with the target's cell types relabelled
-within cell class and size bin the correction scores 0.299 to 0.328, below no correction, in every one of 20
-seeds, and with 10, 25 and 50 % of types shuffled it falls to 0.806 to 0.871, 0.735 to 0.783 and 0.626 to 0.644.
+kinds or trained on richer stimulus sets than the six tried here; and a version of the model in which olfactory
+input gives graded responses (Results, section 12). The control that shuffles cell-type matches, which a related
+analysis found to keep much of a similar correction's effect (Peng and Li), has been run on ours and removes the
+gain even when cell class and size are kept (Results, section 14).
 
-<!-- sources: Table 1 and Results sections 3, 5, 9, 10 above with their sources; related_work_closest.md (Peng and Li, caution 5; Yad and Nabila headline numbers); related_work.md (sections B, C, D) -->
+<!-- sources: Table 1 and Results sections 3, 5, 9, 10, 12, 14 above with their sources; related_work_closest.md (Peng and Li, caution 5; Yad and Nabila headline numbers); related_work.md (sections B, C, D) -->
 
 ## Methods
 
@@ -629,7 +753,7 @@ study's spike counts in all four instances.
 ### Stimulus library and folds
 
 Candidate channels are sensory cell types of the FlyWire classes gustatory or mechanosensory with at least five
-neurons on each side in both connectomes: 26 candidates. In a pilot every candidate was stimulated alone at 100 Hz
+neurons on each side in both connectomes, cell types whose name contains "unclear" excluded: 26 candidates. In a pilot every candidate was stimulated alone at 100 Hz
 for 0.5 s, twice, in all four instances, and a channel was dropped if it tripped the ignition guard in any
 instance; one was (LB1e, male left), leaving 25. The library is a fixed function of the channel list and a seed:
 channels are shuffled into five folds; per fold, every channel alone twice and 26 mixtures of two or three
@@ -816,18 +940,33 @@ read in full are to be read before submission.
    the main study's simulations only.
 6. The whole draft has been spot-checked against its sources, not read line by line.
 7. From the number-by-number check of 2026-12-04 (two independent readers, about 570 values; the mismatches they
-   found are corrected above). Still to be rewritten, not yet done:
-   - The notation says tests are over channel sets unless stated, but the model-class, metric, three-connectome and
-     stimulation verdicts (sections 7 and Limits) are tests over single stimuli, as their plans fixed. Each place
-     must say so; so must the baselines numbers in section 3 (paired medians over stimuli).
-   - Section 7: the planned verdict of M4 (failed, 0 of 4 against the best learned map) is not stated; under
-     Spearman, W-diff is significantly worse than no correction in one direction, not merely "not ahead"; "four
-     classes" are three named classes, one of them with two parameter-draw schemes.
-   - Section 5: the stimulus-only predictor is significantly ahead of W-diff in two directions; give the numbers.
-   - Methods: the candidate-channel rule also excludes names containing "unclear".
-   - Introduction: "between brains" for the 30 % figure is not what the source says; Randi et al. "fail" rests on
-     an abstract.
-   - "Every analysis followed a plan committed before" needs the commit hashes as its source.
+   found are corrected above). The rewrites that check asked for were made later on 2026-12-04, each against its
+   results document:
+   - Done. Tests over single stimuli are named in the notation and labelled descriptive where they occur: the
+     secondary directions of section 2, the first learned-map study of section 3, the model-class,
+     mismatched-model and metric studies of section 7, the three-connectome and stimulation studies under Limits.
+   - Done. Section 7: the planned verdict of M4 (failed, 0 of 4 against the best learned map) is stated with the
+     reason it is not informative; under Spearman, W-diff is stated as worse than no correction in one direction
+     (-0.070, p = 0.001 over stimuli); "four classes" now reads three classes, one with two parameter schemes
+     (also in the abstract).
+   - Done. Section 5 and the Discussion: the stimulus-only predictor is significantly ahead of W-diff in two
+     directions, with the numbers.
+   - Done. Methods: the candidate-channel rule excludes names containing "unclear".
+   - Done. Introduction: the 30 % figure no longer says "between brains". Discussion: the Randi et al. sentence
+     now says what the abstract says and that only the abstract was read.
+   - Open. "Every analysis followed a plan committed before" still has no commit hashes as its source. The
+     documents give a hash for some plans only (crossanimal 948af73, wiring 1df202a, the first ladder 3e4ccfb,
+     stress a1e4b67, stimulation 62885e6); the others must be taken from the repository history.
+   - Done. Results section 14 (the shuffle control) written from `shuffle_results.md` and
+     `analysis_plan_shuffle.md`; the Discussion points to it.
+   - Done. Results section 12 and the Limits paragraph on smell rewritten against
+     `modalities_olfactory_results.md`.
+   - Open, found while doing the above. The guard is worded in two ways in the documents: 2,000 plus twice the
+     number of driven neurons (`analysis_plan_crossanimal.md`, followed by Methods) and 2,000 plus twice the
+     stimulated spikes (`modalities_olfactory_results.md`, `exploratory_olfactory_dose.md`). Section 12 refers to
+     Methods and does not restate it; the code decides which is right.
+   - Open. Sections 12 and 14 and the labels added for stimulus-level tests have not had the independent
+     number-by-number check the rest of the draft had. Figures and captions do not yet show section 14.
 8. Referee objections the draft does not answer (both readers raised the first two):
    - Nothing scores the predicted difference against the simulated difference (target minus source); every score
      is a correlation with the target's whole response, and the stimulus-only predictor does as well. A planned
