@@ -1,0 +1,113 @@
+% template.tex -- preamble and frame of the paper. build.py fills the %%NAME%% fields
+% and writes paper.tex; edit this file, not paper.tex.
+%
+% Page geometry as build.py needs it to size tables and figures (keep in step with
+% the geometry line below):
+% build.py: textwidth_pt=455 textheight_pt=636
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.1in,footskip=0.45in]{geometry}
+
+% ---- fonts: TeX Gyre Pagella (text and math), Latin Modern Mono (code) ----
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{texgyrepagella}[
+  Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic,
+  Ligatures=TeX, Numbers=Lining]
+\setmathfont{texgyrepagella-math.otf}
+\setmonofont{lmmono10-regular.otf}[
+  ItalicFont=lmmono10-italic.otf, BoldFont=lmmonolt10-bold.otf,
+  BoldItalicFont=lmmonolt10-boldoblique.otf, Scale=MatchLowercase]
+\linespread{1.04}
+\frenchspacing
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage[font=footnotesize,labelfont=bf,labelsep=period,skip=6pt]{caption}
+\usepackage[raggedright]{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,allcolors=linkblue,pdfusetitle,bookmarksnumbered=false]{hyperref}
+\definecolor{linkblue}{RGB}{26,71,128}
+\definecolor{notegray}{gray}{0.38}
+\definecolor{markred}{RGB}{170,30,30}
+
+\hypersetup{pdftitle={%%PDFTITLE%%},pdfauthor={%%AUTHOR%%}}
+
+% ---- headings: the draft numbers its own sections, so LaTeX does not ----
+\setcounter{secnumdepth}{0}
+\titleformat*{\section}{\Large\bfseries\raggedright}
+\titleformat*{\subsection}{\large\bfseries\raggedright}
+\titleformat*{\subsubsection}{\normalsize\bfseries\raggedright}
+\titlespacing*{\section}{0pt}{2.6ex plus 1ex minus .3ex}{1.2ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{2.2ex plus .8ex minus .2ex}{0.8ex plus .2ex}
+
+% ---- lists ----
+\setlist{itemsep=0.25ex plus 0.1ex,parsep=0.2ex,topsep=0.6ex plus 0.2ex}
+\setlist[itemize,1]{leftmargin=1.5em}
+\setlist[enumerate,1]{leftmargin=1.9em}
+
+% ---- floats: allow large figures and long captions ----
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\setlength{\emergencystretch}{2em}
+\setlength{\LTcapwidth}{\linewidth}
+
+% ---- footer ----
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{notegray}%%FOOTER%% \textperiodcentered\ %%DATE%%}
+\fancyfoot[R]{\footnotesize\thepage}
+
+% ---- macros used by build.py ----
+% inline code; build.py inserts the break points
+\newcommand{\code}[1]{\texttt{#1}}
+% editorial marker such as [CHECK: ...] (only with --internal)
+\newcommand{\edmark}[1]{\textcolor{markred}{\textbf{[#1]}}}
+% source note taken from an HTML comment (only with --internal)
+\newcommand{\srcnote}[1]{\par\smallskip\noindent
+  {\footnotesize\color{notegray}\RaggedRight #1\par}\smallskip}
+% framed note for front matter of the draft (only with --internal)
+\newenvironment{internalnote}{\par\medskip\noindent\begin{minipage}{\linewidth}
+  \footnotesize\color{notegray}\hrule\smallskip\textbf{Internal note.} }{\par\smallskip\hrule\end{minipage}\par\medskip}
+% box standing in for a figure that does not exist yet
+\newcommand{\figplaceholder}[2]{%
+  \setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.8pt}%
+  \fbox{\parbox[c][0.2\textheight][c]{0.82\linewidth}{\centering
+    {\large\bfseries PLACEHOLDER: FIGURE #1}\\[1.2ex]{\small #2}}}}
+\newenvironment{reflist}{\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\itemindent}{-1.5em}%
+  \setlength{\itemsep}{0.3ex}\setlength{\parsep}{0pt}\setlength{\topsep}{0.5ex}}\small\RaggedRight}{\end{list}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries %%TITLE%%\par}
+\vspace{1.3em}
+{\large %%AUTHOR%%\par}
+\vspace{0.35em}
+{\small\itshape %%AFFILIATION%%\par}
+\vspace{0.7em}
+{\small %%FOOTER%% \textperiodcentered\ %%DATE%%\par}
+\end{center}
+\vspace{0.5em}
+
+%%FRONT%%
+
+%%ABSTRACT%%
+
+%%BODY%%
+
+\end{document}
