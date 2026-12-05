@@ -404,7 +404,7 @@ def fig7_change(out):
             ('S_change', 'Stimulus-only model, target minus source', 'sfwd'), ('r2_gain_per_unit', 'Learned map: gain per unit', 'learned'), ('r3_ridge_identity', 'Learned map: ridge', 'learned')]
     cm = lambda r, k: need(need(r, 'change_medians', where='change'), k, where='change medians')
     allv = [cm(r, k) for r in AP for k, _, _ in rows]; xlim = (min(0.0, floor_to(min(allv) - 0.03, 0.1)), 1.0)
-    fig = plt.figure(figsize=(W2, 5.0), layout='constrained'); gs = fig.add_gridspec(2, 4, height_ratios=[1.0, 1.05]); axes = [fig.add_subplot(gs[0, j]) for j in range(4)]
+    fig = plt.figure(figsize=(W2, 5.2), layout='constrained'); top, bot = fig.subfigures(2, 1, height_ratios=[1.0, 1.0]); axes = list(top.subplots(1, 4, sharex=True))
     ceil = [need(r, 'change_ceiling') for r in AP]; mism = [need(r, 'mismatched_median') for r in AP]
     for j, (ax, r) in enumerate(zip(axes, AP)):
         rows_axis(ax, [t for _, t, _ in rows], xlim, show=j == 0, top_room=0.75)
@@ -415,10 +415,9 @@ def fig7_change(out):
             if k in ('W_diff', 'other_wiring', 'raw_drive'): val(ax, v, i)
         ttl(ax, 'abcd'[j], dir2(r), f"{need(r, 'n_units'):,} units, {need(r, 'n_mixtures_analysed')} stimuli")
         ax.set_xticks([x / 10 for x in range(int(round(xlim[0] * 10)), 11, 2)])
-        if j: ax.sharex(axes[0])
-    axes[1].set_xlabel('Change score: correlation between predicted change and target response, source activity regressed out of both (median over test stimuli)', loc='left', fontsize=7, color=INK2)
+    top.supxlabel('Change score: correlation of predicted change with the target response, source activity regressed out of both', fontsize=7, color=INK2)
     # ---- panel e: shuffled cell-type matches
-    ax = fig.add_subplot(gs[1, :]); LEV = [('A', 'All eligible types shuffled'), ('B', 'Shuffled within cell class'), ('C', 'Shuffled within cell class and size bin'), ('D0.5', '50 % of types shuffled'), ('D0.25', '25 % of types shuffled'), ('D0.1', '10 % of types shuffled')]
+    ax = bot.subplots(); LEV = [('A', 'All eligible types shuffled'), ('B', 'Shuffled within cell class'), ('C', 'Shuffled within cell class and size bin'), ('D0.5', '50 % of types shuffled'), ('D0.25', '25 % of types shuffled'), ('D0.1', '10 % of types shuffled')]
     for k, _ in LEV: need(HS, k, where='shuffle summary')
     labels = ['No correction (matched cell types)'] + [t for _, t in LEV] + ['W-diff, true target wiring']; n = len(labels)
     r0 = [need(need(r, 'medians'), 'r0_anatomical') for r in HP]; tr = [need(need(r, 'medians'), 'W_diff') for r in HP]
