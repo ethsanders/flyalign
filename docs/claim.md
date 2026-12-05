@@ -110,6 +110,16 @@ So the result is not confined to sensory input, but the gain is about a third of
 the uncorrected agreement is higher, and the stimulus-only predictor again does as well as W-diff on the whole
 response (0 of 4). Forced firing of central types is not a physiological stimulus.
 
+Coarse corrections (`docs/coarse_results.md`, plan frozen first after a dry run; 2026-12-04). Two corrections that
+give W-diff the source's wiring rescaled with coarse quantities of the target. **G1 did not hold; G2 held.** Neither
+keeps half of the gain: input totals per cell type keeps 0.176 to 0.379 (scores 0.654 to 0.755), class-and-size
+blocks -0.028 to 0.104 (0.575 to 0.697). The full correction beats blocks in 4 of 4 directions and input totals in 3
+of 4; in male left to FlyWire left it is ahead by +0.122 over channel sets but +0.045 with p = 0.075 over single
+channels. On the change score it is ahead of both in 4 of 4. Consequence for the claim, decided 2026-12-04 under
+the delegated wording: the paper says that part of the gain (about a fifth to two fifths) is how much input each
+cell type receives, and that the cell-type-specific wiring beyond that is shown in 3 of 4 directions on the whole
+response and 4 of 4 on the change. The title stands: input per cell type is itself a cell-type wiring difference.
+
 Shuffled cell-type matches (`docs/shuffle_results.md`, plan frozen first after a dry run; 2026-12-04). The target
 wiring given to the correction had its eligible cell types relabelled by a permutation, 20 seeds at each of three
 levels: all 6,949 eligible types among themselves; only within FlyWire cell class; only within cell class and size

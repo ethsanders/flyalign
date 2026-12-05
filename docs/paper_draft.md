@@ -585,7 +585,8 @@ The comparison that carries weight is level C with the fraction of the gain kept
 gain falls as matches are broken. Second, a relabelled wiring is a wrong wiring, not a missing one. The
 correction is then computed from the connections of other cell types, which is why scores fall below no
 correction and not to it. The analysis shows that the gain needs the right assignment of wiring to cell types
-beyond class and size; it does not measure what a correction built only from class and size would achieve.
+beyond class and size; it does not measure what a correction built only from coarse properties would achieve,
+which section 17 does.
 Third, the strata use FlyWire's class annotation and FlyWire neuron counts only; other definitions of the coarse
 properties to keep, such as input counts or neuropil, were not tried, and shuffling which unit is scored against
 which is a different control that was not run. Fourth, this is the same pair of connectomes, the same four
@@ -683,6 +684,31 @@ direction for W-diff and for 25 to 38 for the learned maps. This is one draw of 
 same pair of connectomes.
 
 <!-- sources: central_results.md (verdicts; medians table: r0, W-diff, S-forward; K0 and K1 table; K2 and K3 table: W-diff minus S-forward; K4 table); central_change_results.md (outcome; change scores table; undefined-score line; tests table: C1 to C3 rows with channel counts, W-diff minus (stimulus-only model minus source activity)); analysis_plan_central.md (eligibility rule, seed, dry check); results/central/driven_types.json (n_eligible 241); pilot outcome (40 candidates, 3 dropped, 37 channels, 204 mixtures); controls_results.md (K0 gain +0.168 to +0.223) -->
+
+### 17. Corrections built only from coarse properties keep little of the gain
+
+The shuffle control of section 14 is a wrong-wiring control. To measure what coarse properties alone give, we built
+two corrections that hand W-diff the source's wiring rescaled with coarse quantities of the target
+(`coarse_results.md`; plan frozen first, after a dry run). "Input totals" scales every cell type's incoming weights
+by one factor so that its unsigned input per neuron equals the target's; it keeps the source's partners and their
+proportions. "Class-and-size blocks" scales every connection by the target-over-source ratio of input summed over
+blocks of cell class, size bin and frame half (116 strata per half).
+
+G2 held: neither coarse correction keeps half of the gain in any direction. Input totals scores 0.654 to 0.755 where
+no correction scores 0.591 to 0.683 and the full correction 0.841 to 0.908, and keeps 0.176 to 0.379 of the gain;
+class-and-size blocks scores 0.575 to 0.697 and keeps -0.028 to 0.104. G1 did not hold as planned. The full correction
+beats class-and-size blocks in 4 of 4 directions and input totals in 3 of 4. In male left to FlyWire left the full
+correction is ahead of input totals by +0.122 over channel sets (p = 9e-11) but by +0.045 over single channels with
+p = 0.075 (23 channels), which does not meet the rule that both levels must hold. On the change score the full
+correction is ahead of both coarse corrections in 4 of 4 directions at both levels (0.756 to 0.833 against 0.347 to
+0.480 for input totals and 0.102 to 0.216 for blocks).
+
+So how much input each cell type receives carries part of the result, roughly a fifth to two fifths of the gain, and
+in one direction the full wiring is not shown at the single-channel level to add to it on the whole response. Input
+totals alone beat no correction in 2 of 4 directions; class-and-size blocks in 0 of 4. These are two constructions
+of "coarse" among many, on the main study's library only, and both start from the source's own cell-type wiring.
+
+<!-- sources: coarse_results.md (outcome table G1, G2 with fractions kept; scores table; tests table rows G1, coarse minus no correction, change score; limits; deviations: none); analysis_plan_coarse.md (constructions; dry run) -->
 
 ## Limits and negative results
 
@@ -838,8 +864,10 @@ weights, and the two wirings differ enough for that to matter. Second, there is 
 which sex, individual and reconstruction pipeline are confounded, and the tests that reach outside that pair did
 not pass: the third connectome and the comparison with recorded activity (Limits). Third, the shuffle control is
 a wrong-wiring control. A shuffled wiring scores 0.299 to 0.328 where no correction scores 0.591 to 0.683, so it
-shows that a wrong assignment of wiring to cell types hurts, not what class and size alone would give. A
-correction built only from class and size was not built.
+shows that a wrong assignment of wiring to cell types hurts, not what class and size alone would give. Two
+corrections built only from coarse properties (section 17) keep less than half of the gain in every direction,
+but one of them, input totals per cell type, keeps 0.176 to 0.379 of it, and in one direction the full wiring is
+not shown at the single-channel level to add to it on the whole response.
 
 **What "predicts activity differences" means here.** Section 15 gives the phrase a testable content. With the
 source's activity regressed out of both sides, the change the wiring model predicts correlates with the target's
@@ -887,8 +915,9 @@ within the same cell class and size bin, the correction scores 0.299 to 0.328, b
 of 20 seeds and in all four directions, and it keeps none of the gain. The loss is graded: with 10 % of types
 shuffled 0.790 to 0.907 of the gain is kept, with 50 % -0.094 to 0.219. The caveats matter. A relabelled wiring is a
 wrong wiring, not a missing one, so the analysis shows that the gain needs the right assignment of wiring to cell
-types beyond class and size; it does not measure what a correction built only from class and size would achieve,
-and we did not build one. The comparison of true against shuffled wiring is weak taken alone, because in the dry
+types beyond class and size; it does not measure what a correction built only from coarse properties would
+achieve. Section 17 builds two: they keep -0.028 to 0.379 of the gain, and the planned prediction that the full
+correction beats both in every direction did not hold (7 of 8 comparisons). The comparison of true against shuffled wiring is weak taken alone, because in the dry
 run it favoured the true wiring even against responses reassigned to other stimuli. The strata use FlyWire's
 class annotation and neuron counts only, and the analysis was run on the main study's library alone. Coarse
 normalisation is still a condition of the result: the weight calibration is one scalar per connectome, and
