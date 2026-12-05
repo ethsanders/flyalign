@@ -1,4 +1,4 @@
-"""Data figures 2 to 6 of the paper (docs/paper_skeleton.md) and their captions.
+"""Data figures 2 to 7 of the paper (docs/paper_skeleton.md) and their captions.
 
 Reads result files under results/ only (json) and never contains a result number: every value drawn or written into a
 caption is taken from a file, and a missing key stops the script.  matplotlib and the standard library only.
@@ -395,12 +395,65 @@ def fig6_limits(out):
         'Sources: `results/threeanimal2_sensory/results_*.json`, `results/threeanimal2/results_*.json`, `results/threeanimal2_sensory/summary.json`, `results/pacheco/results.json`.')
 
 
-FIGS = dict(fig2=fig2_main, fig3=fig3_controls, fig4=fig4_robustness, fig5=fig5_reconstruction, fig6=fig6_limits)
+# ---------------------------------------------------------------------------------------------------------------- figure 7
+def fig7_change(out):
+    R = J('results/change/results.json'); AP = need(R, 'across_primary', where='change'); assert len(AP) == 4 and not R.get('dry')
+    H = J('results/shuffle/results.json'); HS = need(H, 'summary', where='shuffle'); HP = need(H, 'across_primary', where='shuffle'); assert not H.get('dry')
+    rows = [('W_diff', 'Wiring model (W-diff), target wiring', 'wdiff'), ('W_diff_0pass', 'W-diff, no extra passes', 'wdiff_open'),
+            ('other_wiring', 'W-diff, wiring of the source\'s other side', 'other'), ('raw_drive', 'Difference in summed input, no fitted parameter', 'wfwd_open'),
+            ('S_change', 'Stimulus-only model, target minus source', 'sfwd'), ('r2_gain_per_unit', 'Learned map: gain per unit', 'learned'), ('r3_ridge_identity', 'Learned map: ridge', 'learned')]
+    cm = lambda r, k: need(need(r, 'change_medians', where='change'), k, where='change medians')
+    allv = [cm(r, k) for r in AP for k, _, _ in rows]; xlim = (min(0.0, floor_to(min(allv) - 0.03, 0.1)), 1.0)
+    fig = plt.figure(figsize=(W2, 5.0), layout='constrained'); gs = fig.add_gridspec(2, 4, height_ratios=[1.0, 1.05]); axes = [fig.add_subplot(gs[0, j]) for j in range(4)]
+    ceil = [need(r, 'change_ceiling') for r in AP]; mism = [need(r, 'mismatched_median') for r in AP]
+    for j, (ax, r) in enumerate(zip(axes, AP)):
+        rows_axis(ax, [t for _, t, _ in rows], xlim, show=j == 0, top_room=0.75)
+        ax.plot([ceil[j]] * 2, [len(rows) - 0.45, -0.85], color=INK2, lw=0.8, zorder=1)
+        if j == 0: ax.annotate('ceiling', (ceil[j], -0.9), xytext=(2, 0), textcoords='offset points', ha='right', va='bottom', fontsize=6, color=INK2)
+        for i, (k, _, kind) in enumerate(rows):
+            v = cm(r, k); dot(ax, v, i, kind)
+            if k in ('W_diff', 'other_wiring', 'raw_drive'): val(ax, v, i)
+        ttl(ax, 'abcd'[j], dir2(r), f"{need(r, 'n_units'):,} units, {need(r, 'n_mixtures_analysed')} stimuli")
+        ax.set_xticks([x / 10 for x in range(int(round(xlim[0] * 10)), 11, 2)])
+        if j: ax.sharex(axes[0])
+    axes[1].set_xlabel('Change score: correlation between predicted change and target response, source activity regressed out of both (median over test stimuli)', loc='left', fontsize=7, color=INK2)
+    # ---- panel e: shuffled cell-type matches
+    ax = fig.add_subplot(gs[1, :]); LEV = [('A', 'All eligible types shuffled'), ('B', 'Shuffled within cell class'), ('C', 'Shuffled within cell class and size bin'), ('D0.5', '50 % of types shuffled'), ('D0.25', '25 % of types shuffled'), ('D0.1', '10 % of types shuffled')]
+    for k, _ in LEV: need(HS, k, where='shuffle summary')
+    labels = ['No correction (matched cell types)'] + [t for _, t in LEV] + ['W-diff, true target wiring']; n = len(labels)
+    r0 = [need(need(r, 'medians'), 'r0_anatomical') for r in HP]; tr = [need(need(r, 'medians'), 'W_diff') for r in HP]
+    sh = {k: [need(d, 'median_score_over_seeds') for d in need(HS[k], 'per_direction')] for k, _ in LEV}; rg = {k: [need(d, 'score_range') for d in HS[k]['per_direction']] for k, _ in LEV}
+    lo = floor_to(min(min(v) for v in sh.values()) - 0.05, 0.1); rows_axis(ax, labels, (lo, 1.0))
+    for j in range(4):
+        dot(ax, r0[j], 0 + OFF4[j], 'r0'); dot(ax, tr[j], n - 1 + OFF4[j], 'wdiff')
+        for i, (k, _) in enumerate(LEV):
+            a_, b_ = rg[k][j]; ax.plot([a_, b_], [i + 1 + OFF4[j]] * 2, color=BLUE, lw=0.9, zorder=2); dot(ax, sh[k][j], i + 1 + OFF4[j], 'wdiff_open')
+    ttl(ax, 'e', 'The target wiring with cell types relabelled', 'four markers per row: the four directions, in the order of panels a to d; bar: range over seeds')
+    ax.set_xlabel('Median pattern correlation with the simulated target response, stimulus channels not used for fitting'); save(fig, out, 'fig7_change')
+    T = lambda k: [need(need(r, 'tests', where='change'), k, where='change tests') for r in AP]; hold = lambda k: sum(bool(t['holds']) for t in T(k)); sm = lambda k: srng([t['sets']['median'] for t in T(k)])
+    seeds = [d['seeds'] for d in HS['C']['per_direction']]; frac = [d['fraction_of_true_gain_kept'] for d in HS['C']['per_direction']]
+    CAP['fig7_change'] = (
+        '**Figure 7. The wiring model predicts the difference between the connectomes, and the prediction needs the right cell-type matches.** '
+        'Panels a to d: the four primary directions. The change score of a predictor is the correlation, over units, between its predicted change (prediction minus the source activity it saw) and the simulated target response, '
+        'after the source activity has been regressed out of both; marker: median over test stimuli of channels not used for fitting. '
+        f"Vertical line: the same score between the two target trials ({rng(ceil)}). W-diff {rng([cm(r, 'W_diff') for r in AP])}; with the wiring of the source\'s other side given as the target\'s {rng([cm(r, 'other_wiring') for r in AP])}; "
+        f"the difference in summed synaptic input between the two wirings, with no transfer function and no fitted parameter, {rng([cm(r, 'raw_drive') for r in AP])}; W-diff with no extra passes {rng([cm(r, 'W_diff_0pass') for r in AP])}; "
+        f"the stimulus-only model, which uses no simulated activity of the test stimulus, {rng([cm(r, 'S_change') for r in AP])}; two learned maps {rng([cm(r, k) for r in AP for k in ('r2_gain_per_unit', 'r3_ridge_identity')])}. "
+        f"Planned tests, each required over distinct channel sets and over single channels (median positive, Wilcoxon p < 0.01 at both levels): W-diff above zero in {hold('C1_W_diff_above_zero')} of 4 directions; "
+        f"W-diff minus the other wiring {sm('C2_W_diff_vs_other_wiring')} over channel sets, holding in {hold('C2_W_diff_vs_other_wiring')} of 4; the same predicted change scored against the target\'s responses to other stimuli {rng(mism)}, "
+        f"specificity holding in {hold('C3_matched_vs_mismatched')} of 4. Without a prediction: W-diff minus the summed-input difference {sm('W_diff_vs_raw_drive')} ({hold('W_diff_vs_raw_drive')} of 4); W-diff minus the stimulus-only change {sm('W_diff_vs_S_change')} ({hold('W_diff_vs_S_change')} of 4). "
+        f"Panel e: W-diff given the target wiring with its {need(H, 'n_eligible_types'):,} eligible cell types relabelled by a permutation, scored as in Figure 2. Open markers: median over seeds ({rng(seeds, '{}')} seeds for the full shuffles, {rng([d['seeds'] for d in HS['D0.5']['per_direction']], '{}')} for the partial ones); bars: range over seeds. "
+        f"No correction {rng(r0)}; true wiring {rng(tr)}; shuffled within cell class and size bin {rng(sh['C'])}, which keeps {rng(frac, '{:+.2f}')} of the gain over no correction (negative: worse than no correction). "
+        f"Shuffling 10, 25 and 50 % of the types gives {rng(sh['D0.1'])}, {rng(sh['D0.25'])} and {rng(sh['D0.5'])}. "
+        'Sources: `results/change/results.json`, `results/shuffle/results.json`.')
+
+
+FIGS = dict(fig2=fig2_main, fig3=fig3_controls, fig4=fig4_robustness, fig5=fig5_reconstruction, fig6=fig6_limits, fig7=fig7_change)
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('--out', default='docs/figures'); ap.add_argument('--only', nargs='*', default=list(FIGS), choices=list(FIGS)); a = ap.parse_args(); out = Path(a.out)
     for f in a.only: FIGS[f](out)
     if set(a.only) == set(FIGS):
         head = ('# Figure captions\n\nWritten by `scripts/make_figures.py` together with the figures; every number below is read from the result file named at the end of its caption. '
                 'Ranges are over the four primary directions unless stated. "Unseen channels": stimulus channels held out from all fitting.\n')
-        (out / 'captions.md').write_text(head + '\n' + '\n\n'.join(CAP[k] for k in ('fig2_main', 'fig3_controls', 'fig4_robustness', 'fig5_reconstruction', 'fig6_limits')) + '\n', encoding='utf-8', newline='\n')
+        (out / 'captions.md').write_text(head + '\n' + '\n\n'.join(CAP[k] for k in ('fig2_main', 'fig3_controls', 'fig4_robustness', 'fig5_reconstruction', 'fig6_limits', 'fig7_change')) + '\n', encoding='utf-8', newline='\n')
         print('wrote', (out / 'captions.md').as_posix())
