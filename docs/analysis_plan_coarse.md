@@ -59,3 +59,11 @@ before freezing; what it showed is recorded below.
 Two constructions of "coarse" among many; strata from FlyWire's annotation. Same pair of connectomes, simulations
 and 25 channels as the main study. The coarse corrections use the source's wiring as their base, so they also carry
 whatever the source's own cell-type wiring predicts.
+
+## What the dry run showed (target responses reassigned to other stimuli; no real score)
+
+One dry run of about one minute (job 24684). All level and change scores lay between -0.004 and +0.007; G1 did not
+hold in any direction for either correction (full minus coarse over single channels: medians 0.000 to +0.001, p
+0.03 to 0.89). The "fraction of the gain kept" is a ratio of two numbers near zero there (-0.2 to +2.0) and means
+nothing in the dry run; G2 is read only together with a true gain that is itself established. 116 strata per frame
+half. The median scaling factors were 0.89 to 0.91 (input totals) and 0.83 to 0.89 (blocks).
