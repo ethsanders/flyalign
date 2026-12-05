@@ -412,7 +412,7 @@ def fig7_change(out):
         if j == 0: ax.annotate('ceiling', (ceil[j], -0.9), xytext=(2, 0), textcoords='offset points', ha='right', va='bottom', fontsize=6, color=INK2)
         for i, (k, _, kind) in enumerate(rows):
             v = cm(r, k); dot(ax, v, i, kind)
-            if k in ('W_diff', 'other_wiring', 'raw_drive'): val(ax, v, i)
+            if k in ('W_diff', 'other_wiring', 'raw_drive'): val(ax, v, i, side='right' if v < 0.45 else 'left')
         ttl(ax, 'abcd'[j], dir2(r), f"{need(r, 'n_units'):,} units, {need(r, 'n_mixtures_analysed')} stimuli")
         ax.set_xticks([x / 10 for x in range(int(round(xlim[0] * 10)), 11, 2)])
     top.supxlabel('Change score: correlation of predicted change with the target response, source activity regressed out of both', fontsize=7, color=INK2)
@@ -422,7 +422,7 @@ def fig7_change(out):
     labels = ['No correction (matched cell types)'] + [t for _, t in LEV] + ['W-diff, true target wiring']; n = len(labels)
     r0 = [need(need(r, 'medians'), 'r0_anatomical') for r in HP]; tr = [need(need(r, 'medians'), 'W_diff') for r in HP]
     sh = {k: [need(d, 'median_score_over_seeds') for d in need(HS[k], 'per_direction')] for k, _ in LEV}; rg = {k: [need(d, 'score_range') for d in HS[k]['per_direction']] for k, _ in LEV}
-    lo = floor_to(min(min(v) for v in sh.values()) - 0.05, 0.1); rows_axis(ax, labels, (lo, 1.0))
+    lo = floor_to(min(a_ for v in rg.values() for a_, _ in v) - 0.02, 0.1); rows_axis(ax, labels, (lo, 1.0))
     for j in range(4):
         dot(ax, r0[j], 0 + OFF4[j], 'r0'); dot(ax, tr[j], n - 1 + OFF4[j], 'wdiff')
         for i, (k, _) in enumerate(LEV):
