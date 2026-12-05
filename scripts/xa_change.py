@@ -10,6 +10,7 @@ from flyalign import translate as tr_
 import xa_common as X
 
 ap = argparse.ArgumentParser(); ap.add_argument('--res', default='results/crossanimal_official'); ap.add_argument('--out', default='results/change')
+ap.add_argument('--repro', default='results/controls/results.json', help='controls results to reproduce; empty to skip (another library)')
 ap.add_argument('--dry', action='store_true', help='reassign the target responses to other stimuli: no real score exists')
 a = ap.parse_args(); res = Path(a.res); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); t0 = time.time()
 lib = json.load(open(res / 'library.json')); mixtures = lib['mixtures']; nm = len(mixtures)
@@ -117,8 +118,8 @@ def run_pair(src, tgt):
 keys = list(inst); primary = [(k1, k2) for k1 in keys for k2 in keys if k1[0] != k2[0] and k1[1] == k2[1]]
 AP = [run_pair(*p) for p in primary]
 repro = None
-if not a.dry:
-    Cn = {(r['source'], r['target']): r['medians'] for r in json.load(open('results/controls/results.json'))['across_primary']}
+if not a.dry and a.repro:
+    Cn = {(r['source'], r['target']): r['medians'] for r in json.load(open(a.repro))['across_primary']}
     rows = [dict(direction=f"{r['source']} -> {r['target']}", W_diff_here=r['level_medians']['W_diff'], W_diff_controls=Cn[(r['source'], r['target'])]['W_diff'],
                  r0_here=r['level_medians']['r0_anatomical'], r0_controls=Cn[(r['source'], r['target'])]['r0_anatomical']) for r in AP]
     repro = dict(rows=rows, holds=bool(all(abs(x[f'{q}_here'] - x[f'{q}_controls']) < 5e-5 for x in rows for q in ('W_diff', 'r0'))))

@@ -3,7 +3,7 @@
 import argparse, json
 from pathlib import Path
 
-ap = argparse.ArgumentParser(); ap.add_argument('--res', default='results/change'); ap.add_argument('--out', default='docs/change_results.md'); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument('--res', default='results/change'); ap.add_argument('--out', default='docs/change_results.md'); ap.add_argument('--plan', default='docs/analysis_plan_change.md'); ap.add_argument('--title', default='Predicted change against simulated change: results'); a = ap.parse_args()
 R = json.load(open(Path(a.res) / 'results.json')); AP = R['across_primary']
 NAME = dict(flywire='FlyWire', male='male')
 def lab(s):
@@ -24,9 +24,9 @@ TEST = [('C1_W_diff_above_zero', 'C1: W-diff change score above zero'), ('C2_W_d
         ('raw_drive_vs_raw_drive_other', "difference in summed input: target wiring minus source's other side"), ('W_diff_vs_0pass', 'W-diff minus W-diff with no extra passes'),
         ('W_diff_vs_S_change', 'W-diff minus stimulus-only change'), ('W_diff_vs_S_forward', 'W-diff minus (stimulus-only model minus source activity)'),
         ('W_diff_vs_r2', 'W-diff minus learned gain per unit'), ('W_diff_vs_r3', 'W-diff minus learned ridge map'), ('r3_above_zero', 'learned ridge map above zero'), ('S_change_above_zero', 'stimulus-only change above zero')]
-L = ['# Predicted change against simulated change: results', '']
-L.append('Plan: `docs/analysis_plan_change.md` (frozen before any of this was computed on the real target activity). Written by `scripts/xa_change_report.py` from `results/change/results.json`. '
-         'Analysis only, on the simulations of the official rerun. The change score is the correlation, over units, between a predicted change and the simulated target activity after the source activity has been regressed out of both '
+L = ['# ' + a.title, '']
+L.append(f'Plan: `{a.plan}` (frozen before any of this was computed on the real target activity). Written by `scripts/xa_change_report.py` from `{a.res}/results.json`. '
+         'Analysis only. The change score is the correlation, over units, between a predicted change and the simulated target activity after the source activity has been regressed out of both '
          '(a partial correlation given the source), on test stimuli of channels not used in fitting. The predictor sees one source trial; the other source trial is the one regressed out of the target.')
 L.append('')
 if R.get('dry'): L += ['**DRY RUN: the target responses were reassigned to other stimuli. No number below is a result.**', '']

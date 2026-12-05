@@ -16,6 +16,18 @@ MALE_SOURCES = ('prebuilt', 'official')
 RES = Path(os.environ.get('FLYALIGN_XA_RES', 'results/crossanimal'))
 CLASSES = tuple(os.environ.get('FLYALIGN_XA_CLASSES', 'gustatory,mechanosensory').split(','))   # FlyWire sensory classes that may supply channels
 BRAINS = ('flywire', 'male'); SIDES = ('left', 'right')
+# Central-channel study only (docs/analysis_plan_central.md): a json list of non-sensory cell types that are driven as
+# stimulus channels.  Their neurons are marked as input neurons after calibration, so that they are driven, never read out,
+# and their types never units, by the same code that handles sensory neurons.  Unset in every other study.
+DRIVEN = os.environ.get('FLYALIGN_XA_DRIVEN', '')
+
+
+def _mark_driven(brains):
+    if not DRIVEN: return brains
+    types = json.load(open(DRIVEN))['types']
+    for b in brains.values():
+        m = np.isin(b.cell_type, types); assert not (m & b.sensory).any(); b.sensory = b.sensory | m; b.info['driven_central_neurons'] = int(m.sum())
+    return brains
 
 
 def load(which, fw_data=FW_DATA, fw_annot=FW_ANNOT, male=MALE, calibrate=True, male_source=None, male_raw=MALE_RAW):
@@ -28,7 +40,7 @@ def load(which, fw_data=FW_DATA, fw_annot=FW_ANNOT, male=MALE, calibrate=True, m
         raise ValueError(f'male_source must be one of {MALE_SOURCES}, got {male_source!r}')
     fw = Brain.flywire(fw_data, fw_annot)
     if which == 'flywire':
-        return dict(flywire=fw)
+        return _mark_driven(dict(flywire=fw))
     ma = Brain.malecns_official(male_raw) if male_source == 'official' else Brain.malecns_prebuilt(male)
     ma.info['male_source'] = male_source
     if calibrate:
@@ -38,12 +50,13 @@ def load(which, fw_data=FW_DATA, fw_annot=FW_ANNOT, male=MALE, calibrate=True, m
         wm = float(os.environ.get('FLYALIGN_MALE_WMULT', '1'))
         if wm != 1.0:
             ma.w_scale *= wm; ma.info['w_mult_analysis'] = wm
-    return dict(flywire=fw, male=ma)
+    return _mark_driven(dict(flywire=fw, male=ma))
 
 
 def candidate_channels(fw, ma, min_per_side=5):
     """Gustatory / mechanosensory sensory types (FlyWire class) with >= min_per_side neurons on each side in both animals."""
     cf, cm = fw.sensory_channels(min_per_side), ma.sensory_channels(min_per_side); cc = fw.info['cell_class']
+    if DRIVEN: return sorted(t for t in json.load(open(DRIVEN))['types'] if t in cf and t in cm)
     return sorted(t for t in set(cf) & set(cm) if cc[cf[t][0][0]] in CLASSES and 'unclear' not in t)
 
 
