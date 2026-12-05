@@ -84,7 +84,7 @@ Per direction: median over channel sets (p), then median over single channels (p
 ## Limits
 
 - One pair of connectomes, four simulated instances, 25 touch and taste channels; the four directions are not independent, channel sets share channels, and channels of one fold share a fit.
-- Two trials per stimulus: the simulated change is noisy, which the ceiling shows. Scores are not divided by the ceiling.
+- Two trials per stimulus; the ceiling row shows what that allows. Scores are not divided by the ceiling.
 - The learned maps here are the two with frozen grids from `flyalign.translate`, not the widened-grid study.
 - Regressing the source out removes its linear part only. C2 and C3 compare predictors or targets that share whatever remains.
 

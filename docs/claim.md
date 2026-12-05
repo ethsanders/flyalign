@@ -88,6 +88,19 @@ learners were not held back by their grids, not that no learned map could do bet
 score, which favours the learned maps. The five further libraries above were analysed with the main study's
 learners, not the widened ones.
 
+Predicted change against simulated change (`docs/change_results.md`, plan frozen first after three dry runs;
+2026-12-04). Until this analysis every score was a correlation with the target's whole response. Here the source's
+activity is regressed out of both the predicted change and the target's activity (a partial correlation given the
+source); the plain correlation with target minus source was dropped before freezing because a predictor that only
+moves every unit towards zero scored 0.63 to 0.77 on it in the dry run. A comparison had to hold over channel sets
+and over single channels. C1, C2 and C3 held in 4 of 4 directions: W-diff's predicted change scores 0.756 to 0.833
+(ceiling 0.973 to 0.978); with the wiring of the source's other side 0.150 to 0.364; scored against the target's
+responses to other stimuli 0.204 to 0.225. Descriptive rows: learned maps with frozen grids 0.105 to 0.268; the
+difference in summed input with no fitted parameter 0.520 to 0.583; W-diff with no extra passes 0.625 to 0.718; the
+stimulus-only change 0.685 to 0.754, with W-diff ahead in 2 of 4 directions. So "wiring differences predict activity
+differences" now rests on a test of the difference itself, and the same test shows that the source's simulated
+activity is not needed and that much of the predicted change is a one-step difference in summed input.
+
 Shuffled cell-type matches (`docs/shuffle_results.md`, plan frozen first after a dry run; 2026-12-04). The target
 wiring given to the correction had its eligible cell types relabelled by a permutation, 20 seeds at each of three
 levels: all 6,949 eligible types among themselves; only within FlyWire cell class; only within cell class and size

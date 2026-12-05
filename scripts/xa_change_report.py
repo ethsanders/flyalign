@@ -68,7 +68,7 @@ else:
     if R['C1'] and not R['C3']: L.append('- C1 held and C3 did not: the predicted change is not shown to be specific to the stimulus in every direction; it may be largely one pattern common to all stimuli. Stated as such.')
 L.append('- The remaining rows are descriptive: no prediction was made for them.')
 L += ['', '## Limits', '', '- One pair of connectomes, four simulated instances, 25 touch and taste channels; the four directions are not independent, channel sets share channels, and channels of one fold share a fit.',
-      '- Two trials per stimulus: the simulated change is noisy, which the ceiling shows. Scores are not divided by the ceiling.',
+      '- Two trials per stimulus; the ceiling row shows what that allows. Scores are not divided by the ceiling.',
       '- The learned maps here are the two with frozen grids from `flyalign.translate`, not the widened-grid study.',
       '- Regressing the source out removes its linear part only. C2 and C3 compare predictors or targets that share whatever remains.', '', '## Deviations from the plan', '', '- None.' if not R.get('dry') else '- This is a dry run.', '']
 open(a.out, 'w', encoding='utf-8', newline='\n').write('\n'.join(L)); print('wrote', a.out, '|', {c: R[c] for c in ('C1', 'C2', 'C3')})

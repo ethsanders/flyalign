@@ -559,6 +559,47 @@ simulations and the same 25 channels as the main study, and channel sets share c
 
 <!-- sources: shuffle_results.md (header: eligible types, strata; reproduction check; outcome table H1, H2; scores table; gain table incl. fraction kept, seeds, share of types moved; limits; deviations: none); analysis_plan_shuffle.md (why: Peng and Li 0.77 against 0.89; levels, size bins and seeds; predictions; limits stated in advance; dry run) -->
 
+### 15. The wiring model predicts the difference between the connectomes, not only the target's response
+
+Every score above is a correlation with the target's whole response, and the two connectomes' responses are already
+correlated at 0.591 to 0.683 with no correction. A predictor could therefore score well without predicting how the
+target differs from the source. This section scores the predicted change directly (`change_results.md`; plan frozen
+first, after three dry runs on target responses reassigned to other stimuli).
+
+The change score is a partial correlation given the source. For each test stimulus the source's activity is
+regressed out, over units, of both the predicted change (prediction minus the source activity the predictor saw)
+and the target's simulated activity; the score is the correlation of what remains. The predictor sees one source
+trial and the other source trial is the one regressed out of the target. The plain correlation between predicted
+change and target minus source was the first version of this score and was dropped before the plan was frozen: on
+dry-run data, "every unit moves towards zero", which knows nothing about the target, scored 0.63 to 0.77 on it. A
+comparison counts as holding in a direction only if it holds over channel sets and also over single channels (22 to
+25 channels), each with a positive median and p < 0.01.
+
+All three predictions held in 4 of 4 directions. The change predicted by W-diff scores 0.756 to 0.833 against a
+ceiling of 0.973 to 0.978 (C1). With the wiring of the source's other side given as if it were the target's, it
+scores 0.150 to 0.364; the difference is +0.395 to +0.556 over channel sets (C2). The predicted change is specific
+to the stimulus: scored against the target's responses to other stimuli of the same fold, with the source held
+fixed, it reaches 0.204 to 0.225, and the share of those other stimuli placed below the right one, minus one half,
+is +0.469 to +0.496 of a possible +0.5 (C3). On the dry-run data W-diff scored -0.002 to +0.006 and none of the
+three held.
+
+The rows for which no prediction was made say what kind of result this is. The two learned maps with frozen grids
+score 0.105 to 0.268. The difference in summed synaptic input between the two wirings, with no transfer function
+and no fitted parameter, scores 0.520 to 0.583; the fitted two-parameter transfer function adds +0.157 to +0.266
+over channel sets. W-diff with no extra passes scores 0.625 to 0.718, and the two extra passes add +0.074 to
++0.128. The stimulus-only model, target wiring minus source wiring, which uses no simulated activity of the test
+stimulus, scores 0.685 to 0.754; W-diff is ahead of it in 2 of 4 directions (+0.069 and +0.084) and not shown to be
+ahead in the other two (+0.031 and +0.032 over channel sets, p = 0.021 and 0.024 over single channels). Against the
+stimulus-only model minus the source activity W-diff is ahead in 0 of 4 directions. So, as section 5 found for the
+whole response, the source's simulated activity is not needed to predict the change, and a large part of the
+predicted change is already in a one-step difference of summed input.
+
+Limits. The same pair of connectomes, four simulations and 25 channels as the main study. Regressing the source out
+removes only its linear part; C2 and C3 compare predictors or targets that share whatever remains. The learned maps
+here are the frozen-grid ones, not those of the widened-grid study.
+
+<!-- sources: change_results.md (outcome table; change scores table; tests table; limits; deviations: none); analysis_plan_change.md (change score; why not the plain correlation; dry runs 1 to 3) -->
+
 ## Limits and negative results
 
 **A third connectome (BANC).** A first planned attempt was not testable: under the wiring-only calibration (scalar
@@ -967,11 +1008,12 @@ read in full are to be read before submission.
    - Open. Sections 12 and 14 and the labels added for stimulus-level tests have not had the independent
      number-by-number check the rest of the draft had. Figures and captions do not yet show section 14.
 8. Referee objections the draft does not answer (both readers raised the first two):
-   - Nothing scores the predicted difference against the simulated difference (target minus source); every score
-     is a correlation with the target's whole response, and the stimulus-only predictor does as well. A planned
-     analysis of predicted against actual change is the next study.
-   - Channel sets are not independent: about 95 sets are mixtures of 25 channels in 5 folds, from 4 simulations.
-     The channel-level test (p up to 0.009) should lead, not p near 1e-15.
-   - No parameter-free anatomical baseline is shown; W-diff with no extra passes already scores 0.794 to 0.862
-     (`official_rerun_results.md`), and the result weakens wherever recurrence matters. The paper may be showing
-     that a shallow feedforward cascade is predictable; it should say what it does and does not show about that.
+   - Answered in section 15 (`change_results.md`): the predicted change is now scored against the simulated
+     change, C1 to C3 held. Still open: the abstract, introduction and discussion do not yet use it.
+   - Partly answered. Section 15 requires every comparison to hold over single channels as well as channel sets.
+     The earlier sections still lead with channel sets (about 95 sets from 25 channels in 5 folds, 4 simulations);
+     the channel-level test (p up to 0.009) should lead there too.
+   - Partly answered. Section 15 shows a baseline with no fitted parameter (difference in summed input, 0.520 to
+     0.583 on the change score) and W-diff with no extra passes (0.625 to 0.718). The Discussion should say plainly
+     that much of what is predicted is a shallow feedforward difference, and that the result weakens wherever
+     recurrence matters.
