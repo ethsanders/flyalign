@@ -1,0 +1,305 @@
+{
+ "brain": "male",
+ "side": "right",
+ "stage": "pilot",
+ "seconds": 0.5,
+ "trials": 2,
+ "guard": 2000,
+ "params": {
+  "dt": 0.0001,
+  "v_0": -0.052,
+  "v_rst": -0.052,
+  "v_th": -0.045,
+  "t_mbr": 0.02,
+  "tau": 0.005,
+  "t_rfc": 0.0022,
+  "t_dly": 0.0018,
+  "w_syn": 0.000275,
+  "f_poi": 250.0
+ },
+ "w_mult": 1.0,
+ "w_scale": 0.5583333333333333,
+ "pilot_rate": 100.0,
+ "calibration": {
+  "reference": "flywire783",
+  "n_types": 6949,
+  "w_scale": 0.5583333333333333,
+  "iqr": [
+   0.42087737078326337,
+   0.7000726216412491
+  ]
+ },
+ "male_source": "official",
+ "backend": "torch",
+ "device": "cuda",
+ "device_name": "NVIDIA L40S",
+ "delivery": "integer",
+ "batch": 128,
+ "torch": "2.15.0+cu132",
+ "connectome": {
+  "source": "MaleCNS v1.0 official flat files (storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome, minconf 0.5)",
+  "sha256_annotations": "2177e246113e4cfbf1e7772ec37c6da1955ff22e8063d0b1f833101f99a9a3b2",
+  "sha256_neurotransmitters": "95c9289220663abeb3409f3ad9e5a7f8a53f8093f5139d15502cd08da8879621",
+  "sha256_weights": "e35da783d1c686b2b58b3b87cd6a403ae43bfcfba8bff28e08ef752c1a56afc1",
+  "drop_vnc": true,
+  "n_neurons": 146221,
+  "n_connections": 21884935,
+  "n_synapses": 101220515
+ },
+ "env": {
+  "python": "3.13.18",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pandas": "3.0.5",
+  "pyarrow": "26.0.1",
+  "brian2": null,
+  "flyalign": "0.1.0"
+ },
+ "wall_s": 19.0,
+ "step_loop_s": 18.6,
+ "instances_per_s": 4.293,
+ "items": [
+  {
+   "id": "AN_AVLP_51",
+   "n_driven": 11,
+   "ignited_at_step": null,
+   "spikes": 1562
+  },
+  {
+   "id": "AN_AVLP_53",
+   "n_driven": 14,
+   "ignited_at_step": null,
+   "spikes": 1991
+  },
+  {
+   "id": "AN_IPS_GNG_6",
+   "n_driven": 7,
+   "ignited_at_step": null,
+   "spikes": 805
+  },
+  {
+   "id": "CB0738",
+   "n_driven": 6,
+   "ignited_at_step": null,
+   "spikes": 724
+  },
+  {
+   "id": "CB0946",
+   "n_driven": 6,
+   "ignited_at_step": null,
+   "spikes": 658
+  },
+  {
+   "id": "CB1125",
+   "n_driven": 5,
+   "ignited_at_step": null,
+   "spikes": 1220
+  },
+  {
+   "id": "CB4242",
+   "n_driven": 7,
+   "ignited_at_step": null,
+   "spikes": 808
+  },
+  {
+   "id": "DA2_lPN",
+   "n_driven": 5,
+   "ignited_at_step": null,
+   "spikes": 709
+  },
+  {
+   "id": "DNg12_b",
+   "n_driven": 8,
+   "ignited_at_step": null,
+   "spikes": 997
+  },
+  {
+   "id": "IbSpsP",
+   "n_driven": 16,
+   "ignited_at_step": null,
+   "spikes": 26950
+  },
+  {
+   "id": "KCapbp-ap1",
+   "n_driven": 101,
+   "ignited_at_step": null,
+   "spikes": 22655
+  },
+  {
+   "id": "LC10b",
+   "n_driven": 48,
+   "ignited_at_step": null,
+   "spikes": 6375
+  },
+  {
+   "id": "LC10d",
+   "n_driven": 106,
+   "ignited_at_step": null,
+   "spikes": 23697
+  },
+  {
+   "id": "LC10e",
+   "n_driven": 48,
+   "ignited_at_step": null,
+   "spikes": 7147
+  },
+  {
+   "id": "LC41",
+   "n_driven": 6,
+   "ignited_at_step": null,
+   "spikes": 729
+  },
+  {
+   "id": "LHPV5a1",
+   "n_driven": 6,
+   "ignited_at_step": null,
+   "spikes": 725
+  },
+  {
+   "id": "LHPV5b1",
+   "n_driven": 10,
+   "ignited_at_step": null,
+   "spikes": 1074
+  },
+  {
+   "id": "LHPV5c3",
+   "n_driven": 6,
+   "ignited_at_step": null,
+   "spikes": 638
+  },
+  {
+   "id": "LPTe02",
+   "n_driven": 6,
+   "ignited_at_step": null,
+   "spikes": 615
+  },
+  {
+   "id": "MLt6",
+   "n_driven": 34,
+   "ignited_at_step": null,
+   "spikes": 3672
+  },
+  {
+   "id": "MLt7",
+   "n_driven": 30,
+   "ignited_at_step": null,
+   "spikes": 3443
+  },
+  {
+   "id": "MeTu4c",
+   "n_driven": 69,
+   "ignited_at_step": null,
+   "spikes": 8343
+  },
+  {
+   "id": "PAM12",
+   "n_driven": 11,
+   "ignited_at_step": null,
+   "spikes": 1255
+  },
+  {
+   "id": "PAM14",
+   "n_driven": 9,
+   "ignited_at_step": null,
+   "spikes": 946
+  },
+  {
+   "id": "PEN_a(PEN1)",
+   "n_driven": 10,
+   "ignited_at_step": null,
+   "spikes": 33617
+  },
+  {
+   "id": "PFL1",
+   "n_driven": 7,
+   "ignited_at_step": null,
+   "spikes": 1880
+  },
+  {
+   "id": "PFL3",
+   "n_driven": 12,
+   "ignited_at_step": null,
+   "spikes": 10410
+  },
+  {
+   "id": "PFNa",
+   "n_driven": 29,
+   "ignited_at_step": null,
+   "spikes": 3603
+  },
+  {
+   "id": "PFNd",
+   "n_driven": 20,
+   "ignited_at_step": null,
+   "spikes": 10450
+  },
+  {
+   "id": "PFNm",
+   "n_driven": 26,
+   "ignited_at_step": null,
+   "spikes": 2635
+  },
+  {
+   "id": "SLP275",
+   "n_driven": 5,
+   "ignited_at_step": null,
+   "spikes": 494
+  },
+  {
+   "id": "SMP568",
+   "n_driven": 10,
+   "ignited_at_step": null,
+   "spikes": 1894
+  },
+  {
+   "id": "Sm26",
+   "n_driven": 9,
+   "ignited_at_step": null,
+   "spikes": 1053
+  },
+  {
+   "id": "TmY31",
+   "n_driven": 200,
+   "ignited_at_step": null,
+   "spikes": 28346
+  },
+  {
+   "id": "cL01",
+   "n_driven": 11,
+   "ignited_at_step": null,
+   "spikes": 1846
+  },
+  {
+   "id": "hDeltaK",
+   "n_driven": 15,
+   "ignited_at_step": null,
+   "spikes": 1841
+  },
+  {
+   "id": "lLN2X12",
+   "n_driven": 7,
+   "ignited_at_step": 300,
+   "spikes": 8877
+  },
+  {
+   "id": "vDeltaA_b",
+   "n_driven": 13,
+   "ignited_at_step": null,
+   "spikes": 1628
+  },
+  {
+   "id": "vDeltaC",
+   "n_driven": 13,
+   "ignited_at_step": null,
+   "spikes": 1715
+  },
+  {
+   "id": "vDeltaE",
+   "n_driven": 9,
+   "ignited_at_step": null,
+   "spikes": 1250
+  }
+ ]
+}
