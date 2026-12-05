@@ -626,6 +626,39 @@ here are the frozen-grid ones, not those of the widened-grid study.
 
 <!-- sources: change_results.md (outcome table; change scores table; tests table; limits; deviations: none); analysis_plan_change.md (change score; why not the plain correlation; dry runs 1 to 3) -->
 
+### 16. The result holds, with a smaller gain, when central cell types are driven instead of sensory neurons
+
+All stimuli above drive touch and taste neurons, and section 15 shows that much of the predicted change is already
+in a one-step difference of summed input. To ask whether the result is confined to the first steps after sensory
+input, we repeated the study with central cell types as stimulus channels (`central_results.md`,
+`central_change_results.md`; plan frozen before the types were drawn). A type was eligible if in both connectomes it
+has no sensory neuron, at least five neurons per side, and only net excitatory neurons; 241 types qualified, 40 were
+drawn with a fixed seed, and 37 survived the pilot (three tripped the ignition guard in at least one instance). Their
+neurons were driven exactly as sensory channels are and were never read out. The library, model, calibration and
+analysis are those of the main study: 204 stimuli per instance, 2,119 and 2,132 units.
+
+The three planned predictions held in 4 of 4 directions. With no correction the two connectomes already agree
+better than under sensory drive, 0.772 to 0.792, and W-diff scores 0.822 to 0.876: a gain of +0.049 to +0.072 over
+channel sets, and +0.048 to +0.071 over the best learned map (Z0). The gain needs the target's wiring: +0.046 to
++0.062 over the wiring of the source's other side and +0.132 to +0.214 over the restricted permutation (Z1). On the
+change score of section 15, W-diff reaches 0.629 to 0.758 (ceiling 0.969 to 0.971) against 0.119 to 0.202 with the
+source's other side wiring, and the predicted change is specific to the stimulus (specificity +0.470 to +0.487 of a
+possible +0.5), each over channel sets and over single channels (Z2). With target responses reassigned to other
+stimuli none of the three change predictions held.
+
+The descriptive rows repeat the pattern of section 15. The two learned maps score 0.005 to 0.090 on the change. The
+difference in summed input with no fitted parameter scores 0.381 to 0.465, W-diff with no extra passes 0.601 to
+0.699, and the stimulus-only change 0.564 to 0.680. On the whole response, W-diff does not beat the stimulus-only
+predictor in any direction (0.834 to 0.859 against 0.822 to 0.876). On units with no direct input from any driven
+type (782 and 794 units) W-diff beats no correction by +0.021 to +0.090.
+
+Limits. Forcing central neurons to fire as Poisson inputs is not a physiological stimulus. Purely excitatory types
+with at least five neurons per side are not a random sample of central types, and the pilot keeps the channels that
+do not ignite the model. The gain is about a third of the gain under sensory drive (+0.168 to +0.223), because the
+uncorrected agreement is higher; this is one draw of 40 types, one library, and the same pair of connectomes.
+
+<!-- sources: central_results.md (verdicts; medians table: r0, W-diff, S-forward; K0 and K1 table; K4 table); central_change_results.md (outcome; change scores table; C1 to C3 rows); analysis_plan_central.md (eligibility rule, seed, dry check); results/central/driven_types.json (n_eligible 241); pilot outcome (40 candidates, 3 dropped, 37 channels, 204 mixtures); controls_results.md (K0 gain +0.168 to +0.223) -->
+
 ## Limits and negative results
 
 **A third connectome (BANC).** A first planned attempt was not testable: under the wiring-only calibration (scalar

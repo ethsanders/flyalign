@@ -101,6 +101,15 @@ stimulus-only change 0.685 to 0.754, with W-diff ahead in 2 of 4 directions. So 
 differences" now rests on a test of the difference itself, and the same test shows that the source's simulated
 activity is not needed and that much of the predicted change is a one-step difference in summed input.
 
+Central cell types as stimulus channels (`docs/central_results.md`, `docs/central_change_results.md`, plan frozen
+before the types were drawn; 2026-12-04). 241 eligible excitatory central types, 40 drawn by fixed seed, 37 survived
+the pilot. Z0, Z1 and Z2 held in 4 of 4 directions: no correction 0.772 to 0.792, W-diff 0.822 to 0.876 (gain
++0.049 to +0.072 over channel sets, +0.048 to +0.071 over the best learned map); the gain needs the target's wiring;
+change score 0.629 to 0.758 against 0.119 to 0.202 with the source's other side wiring, specific to the stimulus.
+So the result is not confined to sensory input, but the gain is about a third of that under sensory drive because
+the uncorrected agreement is higher, and the stimulus-only predictor again does as well as W-diff on the whole
+response (0 of 4). Forced firing of central types is not a physiological stimulus.
+
 Shuffled cell-type matches (`docs/shuffle_results.md`, plan frozen first after a dry run; 2026-12-04). The target
 wiring given to the correction had its eligible cell types relabelled by a permutation, 20 seeds at each of three
 levels: all 6,949 eligible types among themselves; only within FlyWire cell class; only within cell class and size
