@@ -19,7 +19,7 @@ PRED = [('W_diff', '**W-diff, target wiring**'), ('W_diff_0pass', 'W-diff, no ex
         ('S_change', 'stimulus-only model, target minus source'), ('S_forward', 'stimulus-only model minus source activity'),
         ('r2_gain_per_unit', 'learned gain per unit (frozen grid)'), ('r3_ridge_identity', 'learned ridge map (frozen grid)'), ('shrink', 'minus the source activity (every unit moves towards zero)')]
 RAWT = ('raw_W_diff_vs_shrink', 'W-diff minus "towards zero", raw change score')
-TEST = [('C1_W_diff_above_zero', 'C1: W-diff change score above zero'), ('C2_W_diff_vs_other_wiring', "C2: W-diff, target wiring minus source's other side"), ('C3_matched_vs_mismatched', 'C3: same stimulus minus other stimuli'),
+TEST = [('C1_W_diff_above_zero', 'C1: W-diff change score above zero'), ('C2_W_diff_vs_other_wiring', "C2: W-diff, target wiring minus source's other side"), ('C3_matched_vs_mismatched', 'C3: share of other stimuli scored below the same stimulus, minus one half'), ('matched_minus_mean_mismatched', 'same stimulus minus the mean over other stimuli (descriptive)'),
 ('W_diff_vs_raw_drive', 'W-diff minus difference in summed input'), ('raw_drive_above_zero', 'difference in summed input above zero'),
         ('raw_drive_vs_raw_drive_other', "difference in summed input: target wiring minus source's other side"), ('W_diff_vs_0pass', 'W-diff minus W-diff with no extra passes'),
         ('W_diff_vs_S_change', 'W-diff minus stimulus-only change'), ('W_diff_vs_S_forward', 'W-diff minus (stimulus-only model minus source activity)'),
@@ -42,6 +42,7 @@ L += ['## Change scores', '', 'Median over test stimuli. "Ceiling": the same sco
 L += ['| predicted change | ' + ' | '.join(dl(r) for r in AP) + ' |', '|---|' + '---|' * len(AP)]
 for k, t in PRED: L.append(f'| {t} | ' + ' | '.join(f3(r['change_medians'][k]) for r in AP) + ' |')
 L.append('| W-diff scored against the target responses to other stimuli | ' + ' | '.join(f3(r['mismatched_median']) for r in AP) + ' |')
+L.append('| share of other stimuli scored below the same stimulus, minus one half | ' + ' | '.join(s3(r['specificity_rank_median']) for r in AP) + ' |')
 L.append('| ceiling | ' + ' | '.join(f3(r['change_ceiling']) for r in AP) + ' |')
 L.append('| units; stimuli | ' + ' | '.join(f"{r['n_units']}; {r['n_mixtures_analysed']}" for r in AP) + ' |')
 und = [(t, [r['n_undefined'][k] for r in AP]) for k, t in PRED if any(r['n_undefined'][k] for r in AP)]

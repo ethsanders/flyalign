@@ -74,7 +74,7 @@ def run_pair(src, tgt):
     U = elig & ((A['F'][ok] > 0).any((0, 1)) | (FB[ok] > 0).any((0, 1))); Xu = Xf[:, U]; Ytr = FB[:, :, U]; Y = Ytr.mean(1)
     ceil = tr_.corr_rows(Ytr[:, 0], Ytr[:, 1]); Ds = tr_.drive(Xf, A['S'], A['n'])[:, U]
     lev = {k: np.full(nm, np.nan) for k in ('r0_anatomical', 'W_diff')}
-    sc = {k: np.zeros(nm) for k in PRED}; raw = {k: np.zeros(nm) for k in PRED}; cch = np.zeros(nm); mis = np.zeros(nm); done = np.zeros(nm, bool)
+    sc = {k: np.zeros(nm) for k in PRED}; raw = {k: np.zeros(nm) for k in PRED}; cch = np.zeros(nm); mis = np.zeros(nm); rank = np.zeros(nm); done = np.zeros(nm, bool)
     for f in range(nfold):
         te = ok & (fold == f); fit = ok & (fold != f) & (kind != 'reserved'); ti = np.flatnonzero(te)
         lad = tr_.Ladder.fit_cv(Xu[fit], Y[fit], Ytr[fit]); th, sl = tr_.fit_transfer(Ds[fit], Xu[fit])
@@ -95,17 +95,19 @@ def run_pair(src, tgt):
                 for name in ch: sc[name][te] += tr_.corr_rows(chr_[name], Yr) / 4; raw[name][te] += tr_.corr_rows(ch[name], Yk - Xb) / 4
                 for i in range(len(ti)):                                       # the same predicted change against the target responses to other stimuli, source held fixed
                     c = tr_.corr_rows(np.repeat(chr_['W_diff'][i:i + 1], len(ti), 0), resid(Yk, Xb[i])); c[~diffset[i]] = np.nan
-                    with np.errstate(invalid='ignore'): mis[ti[i]] += (np.nanmean(c) if np.isfinite(c).any() else np.nan) / 4
+                    fin = np.isfinite(c); own = tr_.corr_rows(chr_['W_diff'][i:i + 1], Yr[i:i + 1])[0]
+                    mis[ti[i]] += (c[fin].mean() if fin.any() else np.nan) / 4
+                    rank[ti[i]] += ((own > c[fin]).mean() + 0.5 * (own == c[fin]).mean() - 0.5 if fin.any() and np.isfinite(own) else np.nan) / 4
             cch[te] += tr_.corr_rows(resid(Ytr[te, 0], Xau), resid(Ytr[te, 1], Xb)) / 2
         done |= te
-    for v in list(sc.values()) + list(raw.values()) + [cch, mis]: v[~done] = np.nan
+    for v in list(sc.values()) + list(raw.values()) + [cch, mis, rank]: v[~done] = np.nan
     med = lambda v: None if not np.isfinite(v[ok]).any() else round(float(np.nanmedian(v[ok])), 4)
     D = lambda p, q: both(sc[p] - sc[q], ok)
     return dict(source='_'.join(src), target='_'.join(tgt), n_units=int(U.sum()), n_mixtures_analysed=int(ok.sum()),
                 level_medians={k: tr_.summarise(v[ok], ceil[ok])['median'] for k, v in lev.items()},
-                change_medians={k: med(v) for k, v in sc.items()}, raw_change_medians={k: med(v) for k, v in raw.items()}, change_ceiling=med(cch), mismatched_median=med(mis),
+                change_medians={k: med(v) for k, v in sc.items()}, raw_change_medians={k: med(v) for k, v in raw.items()}, change_ceiling=med(cch), mismatched_median=med(mis), specificity_rank_median=med(rank),
                 n_undefined={k: int((~np.isfinite(v[ok])).sum()) for k, v in sc.items()},
-                tests=dict(C1_W_diff_above_zero=both(sc['W_diff'], ok), C2_W_diff_vs_other_wiring=D('W_diff', 'other_wiring'), C3_matched_vs_mismatched=both(sc['W_diff'] - mis, ok),
+                tests=dict(C1_W_diff_above_zero=both(sc['W_diff'], ok), C2_W_diff_vs_other_wiring=D('W_diff', 'other_wiring'), C3_matched_vs_mismatched=both(rank, ok), matched_minus_mean_mismatched=both(sc['W_diff'] - mis, ok),
                            raw_W_diff_vs_shrink=both(raw['W_diff'] - raw['shrink'], ok), W_diff_vs_raw_drive=D('W_diff', 'raw_drive'), raw_drive_above_zero=both(sc['raw_drive'], ok),
                            raw_drive_vs_raw_drive_other=D('raw_drive', 'raw_drive_other'), W_diff_vs_0pass=D('W_diff', 'W_diff_0pass'), W_diff_vs_S_change=D('W_diff', 'S_change'),
                            W_diff_vs_S_forward=D('W_diff', 'S_forward'), W_diff_vs_r2=D('W_diff', 'r2_gain_per_unit'), W_diff_vs_r3=D('W_diff', 'r3_ridge_identity'),
@@ -125,5 +127,5 @@ result = dict(plan='docs/analysis_plan_change.md', dry=bool(a.dry), reproduction
 json.dump(result, open(out / 'results.json', 'w'), indent=1)
 print('dry' if a.dry else 'real', '| reproduction', None if repro is None else repro['holds'], '|', V, '| wall', result['wall_s'], 's')
 for r in AP:
-    print(r['source'], '->', r['target'], '| change', r['change_medians'], '| raw', r['raw_change_medians'], '| ceiling', r['change_ceiling'], '| mismatched', r['mismatched_median'])
+    print(r['source'], '->', r['target'], '| change', r['change_medians'], '| raw', r['raw_change_medians'], '| ceiling', r['change_ceiling'], '| mismatched', r['mismatched_median'], '| rank', r['specificity_rank_median'])
     for k, t in r['tests'].items(): print('   ', k, 'holds', t['holds'], '| sets', t['sets']['median'], t['sets']['wilcoxon_p'], '| channels', t['channels']['n'], t['channels']['median'], t['channels']['wilcoxon_p'])

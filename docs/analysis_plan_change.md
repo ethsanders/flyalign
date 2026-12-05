@@ -49,8 +49,12 @@ source. The plain score is still reported, labelled descriptive, with that predi
 
 **Specificity to the stimulus.** For W-diff, the predicted change for a test stimulus is also scored against the
 target responses to every other test stimulus of the same fold with a different channel set, with the source held
-fixed: the same source trial of the first stimulus is regressed out of those responses. The mean of these is the
-mismatched score. Only the target response differs between the matched and the mismatched score.
+fixed: the same source trial of the first stimulus is regressed out of those responses. Only the target response differs between the matched and the mismatched scores. The specificity
+value of a stimulus is the share of its mismatched scores that lie below its matched score (ties count one half),
+minus one half: zero when the matched response is no better placed than any other, at most one half. A share is
+used, not the matched score minus the mean mismatched score, because the second dry run showed that mismatched
+scores are skewed (most near zero, a few large), so that the mean of many sits above a typical single one and the
+difference is negative when nothing is there. That difference is still reported as descriptive.
 
 ## Tests
 
@@ -65,7 +69,7 @@ single-channel level is added because channel sets share channels.
   the same for every stimulus counts here; C3 asks for more.)
 - **C2.** The W-diff change score is higher with the target's wiring than with the wiring of the source's other side,
   in all four directions.
-- **C3.** The W-diff change score for the same stimulus is higher than its mismatched score, in all four directions.
+- **C3.** The specificity value of W-diff is above zero in all four directions.
 
 No prediction is made for the other rows (W-diff against the difference in summed input, against the stimulus-only
 change, against the learned maps, against zero extra passes; W-diff against "towards zero" on the plain score; the difference in summed input
