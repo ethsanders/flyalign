@@ -118,7 +118,11 @@ of 4; in male left to FlyWire left it is ahead by +0.122 over channel sets but +
 channels. On the change score it is ahead of both in 4 of 4. Consequence for the claim, decided 2026-12-04 under
 the delegated wording: the paper says that part of the gain (about a fifth to two fifths) is how much input each
 cell type receives, and that the cell-type-specific wiring beyond that is shown in 3 of 4 directions on the whole
-response and 4 of 4 on the change. The title stands: input per cell type is itself a cell-type wiring difference.
+response and 4 of 4 on the change. Correction, 2026-12-06: keeping the title went against the frozen plan, which says that if
+G1 fails the title's "cell-type wiring differences" is not supported beyond that coarse correction "and is
+reworded". The plan is followed: the title becomes "Wiring differences predict simulated activity differences
+between two fly connectomes", and the text says that how much input each cell type receives carries part of the
+gain.
 
 Shuffled cell-type matches (`docs/shuffle_results.md`, plan frozen first after a dry run; 2026-12-04). The target
 wiring given to the correction had its eligible cell types relabelled by a permutation, 20 seeds at each of three

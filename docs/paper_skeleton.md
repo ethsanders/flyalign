@@ -5,7 +5,10 @@ next to it; when a results document changes, this file is corrected from it. Not
 
 ## Working title
 
-Cell-type wiring differences predict simulated activity differences between fly connectomes
+Wiring differences predict simulated activity differences between two fly connectomes
+
+(Reworded 2026-12-06 as the coarse-correction plan requires after G1 failed; earlier title: "Cell-type wiring
+differences predict simulated activity differences between fly connectomes".)
 
 ## One-paragraph summary (draft)
 
