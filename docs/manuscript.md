@@ -161,8 +161,8 @@ connectome's other side, reported without a prediction, the wiring model scores 
 part of what it uses is specific to the connectome and part to the side (Figure 3). These tests are over channel sets
 only.
 
-The closest prior work reports that much of its correction's gain remains when matches are shuffled (0.77 against
-0.89; Peng and Li), so part of that effect is normalisation as such. We repeated our permutation with 20 seeds and
+The closest prior work reports that much of its correction's gain remains when matches are shuffled (Spearman agreement 0.77 with shuffled
+matches against 0.89 with the true ones, from 0.60 without rescaling; Peng and Li), so part of that effect is normalisation as such. We repeated our permutation with 20 seeds and
 with shuffles that keep coarse properties of a cell type: among all 6,949 eligible types, only among types of the same
 FlyWire cell class, and only among types of the same class and size bin; a partial shuffle moves a random 10, 25 or 50
 % of the types. Both planned predictions held. At all three levels the true target beats the shuffled one in all four
