@@ -150,7 +150,7 @@ ch_pilot, ch_mix = spike_changes(OLD, NEW, 'pilot'), spike_changes(OLD, NEW, 'mi
 ch_mm = {v: spike_changes(Path(f'{OLD}_mismatch_{v}'), Path(f'{NEW}_mismatch_{v}'), 'mix') for v in 'AB'}
 gpu_chk = {d: {s: J(CHK / d / f'check_counts_male_{s}.json') for s in SIDES} for d in ('main', 'mismatch_A', 'mismatch_B')} if CHK.exists() else None
 rean = numeric_diff(old, J(REAN / 'results.json')) if (REAN / 'results.json').exists() else None
-expl_old, expl_new = J(OLD / 'exploratory.json'), J(NEW / 'exploratory.json')
+expl_old, expl_new = J(OLD / 'exploratory.json'), J(ARCH / 'crossanimal_official' / 'exploratory.json')
 guard_frac = {v: {s: ch_mm[v][s]['ignited_now'] / ch_mm[v][s]['stimuli'] for s in SIDES} for v in 'AB'}
 
 summary = dict(plan='docs/analysis_plan_official_rerun.md', R1=R1, R1_largest=r1_max, R1_all=r1, R2=R2,
