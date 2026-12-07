@@ -11,7 +11,9 @@ whole-brain model, the difference between their wiring at the level of cell type
 unseen stimuli differ. A two-parameter group-level forward model, fitted on one connectome and given the other's
 wiring, predicts the other's activity on stimulus channels neither was fitted on (0.85 to 0.91 in median pattern
 correlation, against 0.63 to 0.70 for assuming that matched cell types respond alike). The gain needs that
-connectome's wiring: with another real brain's wiring it falls back to the uncorrected level [CHECK-SIDEFIX: relabelled, the source's other side scores 0.687 to 0.728 against no correction 0.633 to 0.696; at the uncorrected level only from FlyWire left to male left]. It holds for units
+connectome's wiring: given the wiring of the source connectome's other side instead, it scores 0.687 to 0.728,
+close to no correction from FlyWire left to male left (0.687 against 0.691) and above it in the other three
+directions (a difference not tested), and the true target's wiring is ahead in all four. It holds for units
 with no direct input from the stimulated neurons, in four classes of neuron model, and between the two halves of
 each brain, and on five further stimulus libraries drawn from the same channels. Maps learned from the two
 connectomes' paired activity gain little on stimuli they have not seen: with tuning grids widened until they stop
@@ -40,7 +42,8 @@ holds with the Princeton build on the FlyWire side (D4 held; W-diff 0.759 to 0.9
 uncorrected, ahead of the best learned map in all four directions). **Without the weight calibration none of the
 three holds:** the uncalibrated Princeton build against the Buhmann one scores 0.737 and 0.640, not distinguishable
 from what the male brain scores (0.697 and 0.642), and W-diff then still beats no correction in all four directions
-but beats the best learned map in two of four only [CHECK-SIDEFIX: relabelled, one of four at p < 0.01 (p = 0.02, 0.006, 0.4, 0.02)]. So the weight
+but beats the best learned map in one of four only (male left to FlyWire left, p = 0.006; p = 0.02, 0.4 and 0.02 in
+the other three). So the weight
 calibration is a necessary condition of the result, not a detail, and a difference in how many synapses a detector
 finds is by itself enough to produce a between-connectome-sized difference in this model. How sharp that condition
 is: next paragraph.
@@ -52,10 +55,12 @@ gains over channel sets +0.096 to +0.327) and beats the best learned map in all 
 given the scale, it still beats no correction in all four directions from 0.5 to 1.4 (C2, which asked this of 0.85
 and 1.2 only, held; +0.087 to +0.225) and the best learned map from 0.5 to 1.2. At 1.4 the male brain trips the
 ignition guard on 45 and 23 of 180 stimuli and the advantage over the best learned map is gone (two of four
-directions when given the scale, none when not). At 2.0, 168 and 143 of 180 stimuli trip the guard and nothing can
-be analysed [CHECK-SIDEFIX: the relabelled calib_results.md analyses 2.0 times on 12 to 37 stimuli per direction, below the testability rule of 90]. This is in line with the synapse-detection pair: the uncalibrated Princeton build runs at about 1.37
+directions when given the scale, none when not). At 2.0, 168 and 143 of 180 stimuli trip the guard and 12 to 37
+stimuli per direction remain, below the plan's testability rule (at least 90 of 180 in every direction), so 2.0 is
+not counted (analysed anyway: ahead of no correction in 2 of 4 directions when given the scale, 0 of 4 when not).
+This is in line with the synapse-detection pair: the uncalibrated Princeton build runs at about 1.37
 times the calibrated scale (1 / 0.7284), and the outcome there was the same in kind, ahead of no correction in four
-directions and ahead of the best learned map in two [CHECK-SIDEFIX: relabelled, in one]. So the condition is wider than "exactly calibrated" and
+directions and ahead of the best learned map in one. So the condition is wider than "exactly calibrated" and
 narrower than "any scale": the gain over no correction holds from half to 1.4 times the calibrated scale; the
 advantage over learned maps holds up to 1.2 times and is lost at 1.4; nothing holds once the model ignites.
 
@@ -221,12 +226,11 @@ model-class test, that is said plainly and the claim stays model-specific.
    difference. So the objection is answered only under the calibration rule, and the paper says so. Imaging,
    segmentation, animal and sex remain inseparable.
 4. Ridge is a weak learned baseline: answered, and the answer changes the wording (`docs/baselines_results.md`).
-   Five learners tuned by leaving channel folds out, at a quarter to four times the paired data: three of them
-   beat no correction on new channels by at most 0.019; the wiring correction is at least 0.147 ahead of every one
-   of them, and +0.150 to +0.216 ahead of the best [CHECK-SIDEFIX: relabelled (`docs/baselines_results.md`): two of them (ridge,
-   kernel ridge) beat no correction in three or more directions, by at most 0.015; closest learner 0.130 behind (the defective MLP,
-   p = 0.09); +0.143 to +0.209 ahead of the best] at the current and fourfold data size (corrected 2026-12-03 from
-   "0.147 to 0.23"). A wiring-masked learned map does not close the gap either. The audit's follow-up objection,
+   Five learners tuned by leaving channel folds out, at a quarter to four times the paired data: two of them (ridge,
+   kernel ridge) beat no correction on new channels in three or more directions, by at most 0.015; the wiring
+   correction is at least 0.130 ahead of every one of them (the closest is the planned MLP with its preprocessing
+   defect, p = 0.09; the next, ridge, is 0.136 behind), and +0.143 to +0.209 ahead of the best at the current and
+   fourfold data size (corrected 2026-12-03 from "0.147 to 0.23"). A wiring-masked learned map does not close the gap either. The audit's follow-up objection,
    that those learners sat at the edge of their grids and that ridge predictions were not clipped, is answered by
    `docs/learners_results.md` (2026-12-03, L1 to L4 held): with grids widened until they stop helping and
    predictions clipped, the largest learned gain is 0.017 and the wiring correction is at least 0.133 ahead of
@@ -234,7 +238,7 @@ model-class test, that is said plainly and the claim stays model-specific.
 5. "The other animal just has fewer sensory neurons": answered only by an exploratory analysis; make it planned.
 6. Calibration scalar: rule-based, one number. Sensitivity curve done (`docs/calib_results.md`, read 2026-12-03):
    C1 and C2 held; the weight-scale paragraph at the top says where the result stops holding (the advantage over
-   learned maps at 1.4 times the calibrated scale, everything at 2.0 times).
+   learned maps at 1.4 times the calibrated scale; 2.0 times is not testable under the plan's rule).
 7. Narrow stimulus set (25 touch and taste channels): true, and it stays. Within those channels the result does
    not depend on the library: five further libraries all held (`docs/replib_results.md`). Smell was tried under a frozen plan and
    is not testable in this model (`docs/modalities_olfactory_results.md`, 2026-12-03): 50 of 51 odour channels trip
@@ -353,7 +357,7 @@ al. 2021 in 33 flies.
 All tests over distinct channel sets, four primary directions, official-rerun simulations.
 - Held: the headline at channel-set level (W-diff minus r0 +0.155 to +0.195; minus the best learned map +0.145 to
   +0.195). Held: the gain needs the target animal's wiring (given the source's other side instead, W-diff scores
-  0.687 to 0.728, about r0 [CHECK-SIDEFIX: r0 is 0.633 to 0.696; the other side is above it in three directions]; given a permuted target, 0.298 to 0.357). Held: the forward prediction needs the target's
+  0.687 to 0.728 against r0 0.633 to 0.696, above r0 in three directions, a difference not tested; given a permuted target, 0.298 to 0.357). Held: the forward prediction needs the target's
   wiring. Held: units with no direct input from stimulated groups (W-diff 0.611 to 0.843 against r0 0.156 to 0.317).
   The gain is not tied to unequal numbers of stimulated neurons.
 - **Did not hold in the result's favour: W-diff does not beat a predictor that sees only the stimulus and the

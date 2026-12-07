@@ -187,10 +187,10 @@ threshold-linear transfer function with two parameters fitted on the source alon
 target. Tested on channels that were in no fitting stimulus, it scores 0.881, 0.846, 0.910 and 0.878 (Table 1,
 Figure 2). Over single channels (the stimuli that drive one channel alone, averaged per channel; 23, 21, 23 and
 21 channels have a defined score) it is ahead of no correction by a median of +0.122, +0.144, +0.100 and +0.180,
-with p = 5e-05, 3e-06, 0.012 and 1e-05; 19 to 20 channels are better and 1 to 4 worse. [CHECK-SIDEFIX: the text implies the
-single-channel test holds in all four directions; with the relabelled results it has p = 0.012, above 0.01, from male left to
-FlyWire left (results/crossanimal_official/results.json, channel_level).] This test was part of the
-original plan. Over channel sets, the test the later plans made primary, it is ahead by +0.155, +0.172, +0.163
+with p = 5e-05, 3e-06, 0.012 and 1e-05; 19 to 20 channels are better and 1 to 4 worse. The gain is positive in
+all four directions and below p = 0.01 in three of them; from male left to FlyWire left p = 0.012, so by the rule
+used here it does not hold over single channels in that direction. This test was part of the
+original plan, as a check on the planned test over single stimuli, with no threshold of its own. Over channel sets, the test the later plans made primary, it is ahead by +0.155, +0.172, +0.163
 and +0.195, with p of 5e-13 or smaller in each direction (planned, K0 held; between 85 and 92 of 93 to 95 channel
 sets better). At the level of single stimuli, which counts rate variants of one channel set as separate and is
 therefore descriptive only, the correction is better than r0 in 153 to 161 stimuli and worse in 4 to 12 (original side labels).
@@ -239,16 +239,13 @@ gain at most 0.017 where the wiring correction gains +0.155 to +0.195 (medians o
 **The first connectome's activity is not needed.** A predictor that never sees the source's response to the test
 stimulus, only the nominal stimulus, the target's wiring and the transfer function fitted on the source, scores
 0.898, 0.890, 0.906 and 0.891. The wiring correction does not beat it: over channel sets the difference is -0.000,
--0.025, -0.001 and -0.010, negative in all four directions (0 of 4 hold; no prediction had been made). In two
-directions the stimulus-only predictor is significantly ahead of the wiring correction: FlyWire right to male right
-(-0.025, p = 1e-06, the wiring correction better in 28 and worse in 66 of 94 channel sets) and male right to
-FlyWire right (-0.009, p = 0.002, 34 and 62 of 96). [CHECK-SIDEFIX: old claim, significantly ahead in two directions; new numbers
-(controls_results.md, K2 and K3 table) say one: FlyWire right to male right -0.025, p = 2e-05, 30 better and 64 worse of 94;
-male right to FlyWire right -0.010, p = 0.02, 40 and 56 of 96, not significant.] On the left side the two do not differ (-0.000 and
--0.001, p = 0.2 and 0.5). The second of the two leads is not robust to how the stimulus-only predictor is
-built: with eleven drive computations, a variant the plan had us report, the differences are +0.011, -0.034,
--0.002 and -0.007 with p = 0.9, 4e-08, 0.4 and 0.2, so only FlyWire right to male right keeps a significant lead.
-The stimulus-only predictor is itself ahead of no correction by +0.176 to +0.243.
+-0.025, -0.001 and -0.010, negative in all four directions (0 of 4 hold; no prediction had been made). In one
+direction the stimulus-only predictor is significantly ahead of the wiring correction: FlyWire right to male right
+(-0.025, p = 2e-05, the wiring correction better in 30 and worse in 64 of 94 channel sets). From male right to
+FlyWire right it is ahead by 0.010 with p = 0.02 (40 and 56 of 96), not significant at 0.01. On the left side the
+two do not differ (-0.000 and -0.001, p = 0.2 and 0.5). With eleven drive computations, a variant the plan had us
+report, the differences are +0.011, -0.034, -0.002 and -0.007 with p = 0.9, 4e-08, 0.4 and 0.2, so the one
+significant lead, FlyWire right to male right, is kept under that variant too. The stimulus-only predictor is itself ahead of no correction by +0.176 to +0.243.
 
 The consequence was fixed in the plan before the number existed: the text may not say that one connectome's
 activity is translated into the other's. What the evidence supports is that the wiring difference between the two
@@ -264,10 +261,9 @@ correction the source's own wiring returns r0 by construction, and permuting eve
 rows as well. A planned controls study replaced them (Figure 3).
 
 Given the wiring of the source connectome's other side in place of the target's (a real wiring, but of the same
-brain as the source, not of a third fly), the correction scores 0.687, 0.696, 0.728 and 0.693 (no correction: 0.691, 0.633, 0.696, 0.635, so at the uncorrected
-level on the left side and above it on the right, a difference we did not test) [CHECK-SIDEFIX: old claim, at the uncorrected level on
-the left side; new numbers say level from FlyWire left to male left (0.687 against 0.691) but above it from male left to FlyWire left
-(0.728 against 0.696)]; the true target's wiring is
+brain as the source, not of a third fly), the correction scores 0.687, 0.696, 0.728 and 0.693 (no correction: 0.691, 0.633, 0.696, 0.635, so close to the
+uncorrected level from FlyWire left to male left and above it in the other three directions, a difference we did not
+test); the true target's wiring is
 better by +0.128 to +0.166 over channel sets in all four directions. Given the target's wiring with eligible
 non-sensory cell types permuted among themselves and sensory types left in place, it scores 0.298 to 0.357; the
 true target is better by +0.452 to +0.526 (prediction K1, held on both counts). The forward model alone shows the
@@ -370,17 +366,15 @@ sets. W-diff with no extra passes scores 0.632 to 0.712, and the two extra passe
 that lead (W-diff against W-diff with no extra passes). The rest was not tested; as a difference of medians, W-diff
 with no extra passes is above summed input by 0.094 to 0.157 (descriptive). The stimulus-only model, target wiring minus source wiring, which uses no simulated activity of the test
 stimulus, scores 0.672 to 0.751; W-diff is ahead of it in 2 of 4 directions (+0.084 and +0.086) and not shown to be
-ahead in the other two (+0.034 and +0.034 over channel sets, p = 0.021 and 0.019 over single channels). Against the
+ahead in the other two (+0.034 and +0.034 over channel sets, p = 0.019 and 0.021 over single channels). Against the
 stimulus-only model minus the source activity W-diff is ahead in 0 of 4 directions. That predictor computes its
 prediction without the source's response to the test stimulus and uses that response only as the baseline it
 subtracts to form a change; it scores 0.778 to 0.797 on the change, above
-W-diff's median in 3 of 4 directions (W-diff: 0.759, 0.756, 0.830 and 0.769). Over channel sets it is
-significantly ahead of W-diff in one direction, FlyWire right to male right (-0.015, p = 0.002); over single
-channels that lead is not significant (-0.009, p = 0.147), and in the other three directions the two do not
-differ at p < 0.01 at either level. [CHECK-SIDEFIX: old claim, it is significantly ahead over channel sets in one direction and the
-other three do not differ; new numbers (change_results.md, tests table) say it is ahead in no direction at p < 0.01: FlyWire right to
-male right -0.015, p = 0.014 (single channels -0.007, p = 0.235), and W-diff is ahead over channel sets from male left to FlyWire left,
-+0.023, p = 0.009 (single channels +0.015, p = 0.524).] So, as section 2 found for the whole response, the source's simulated
+W-diff's median in 3 of 4 directions (W-diff: 0.759, 0.756, 0.830 and 0.769). It is not significantly ahead of
+W-diff in any direction: it is ahead only from FlyWire right to male right (-0.015 over channel sets, p = 0.014;
+-0.007 over single channels, p = 0.235). W-diff is ahead of it over channel sets from male left to FlyWire left
+(+0.023, p = 0.009) but not over single channels (+0.015, p = 0.524), so by the rule of this section that
+comparison does not hold; in the other two directions neither level reaches p < 0.01. So, as section 2 found for the whole response, the source's simulated
 activity is not needed to predict the change, and a large part of the predicted change is already in a one-step
 difference of summed input.
 
@@ -506,17 +500,17 @@ what the detector change does, in both directions on both sides, by +0.018 to +0
 (prediction D3, held). And the main result does not depend on the detector: with the Princeton build on the FlyWire
 side the correction scores 0.833, 0.923, 0.759 and 0.902 against 0.751, 0.750, 0.630 and 0.628 for no correction and
 0.751, 0.778, 0.658 and 0.647 for the best learned map, and is ahead of both in all four directions (prediction D4,
-held). The stimulus-only predictor scores 0.885, 0.913, 0.857 and 0.900 here, above the correction in three of the
-four directions. [CHECK-SIDEFIX: old claim, above the correction in three of four directions; new numbers (syndet_results.md, D4
-table) say two of four: 0.900 against 0.902 from male right to FlyWire (Princeton) right.]
+held). The stimulus-only predictor scores 0.885, 0.913, 0.857 and 0.900 here, above the correction in two of the
+four directions, from FlyWire to the male CNS on both sides, and below it in the other two (0.913 against 0.923
+and 0.900 against 0.902; no test was computed for this comparison).
 
 Without the calibration none of this holds. In the planned secondary analysis the Princeton build was run at
 scale 1. It then predicts the Buhmann build at 0.737 and 0.640, not distinguishable from what the male CNS scores
 on the same units (0.697 and 0.642; differences +0.004 and -0.004, p = 0.8 and 1); the correction predicts the
 detector change in one direction only on each side; and with the male CNS calibrated to that build the correction
 scores 0.651, 0.758, 0.570 and 0.767, still ahead of no correction in all four directions but ahead of the best
-learned map at p < 0.01 in two of four. [CHECK-SIDEFIX: old claim, two of four; new numbers (syndet_results.md, secondary D4 table)
-say one of four: p = 0.02, 0.006, 0.4 and 0.02.] In those uncalibrated runs 5 stimuli per side trip the guard in the
+learned map at p < 0.01 in one of four (male CNS left to FlyWire left, +0.084, p = 0.006; p = 0.02, 0.4 and 0.02
+in the other three). In those uncalibrated runs 5 stimuli per side trip the guard in the
 Princeton build and 43 and 17 in the male CNS. A change of synapse detector on the same neurons, left uncalibrated, is
 enough to produce a between-connectome-sized difference in this model (the two builds differ in which connections
 exist as well as in how many synapses they have; we did not separate the two), and the calibration rule is a condition of
@@ -678,10 +672,9 @@ cell types respond alike leaves a pattern correlation of 0.63 to 0.70; a thresho
 fitted parameters, given the other connectome's cell-type wiring, reaches 0.85 to 0.91; the model's own
 trial-to-trial agreement is 0.99 (original side labels). Scored on the change alone, the same model reaches 0.756 to 0.830 against a
 ceiling of 0.971 to 0.977 (section 4). Given the wiring of the source's other side in place of the target's, the
-prediction scores 0.687 to 0.728 on the whole response, at the uncorrected level on the left side and above it
-on the right (0.696 and 0.693 against 0.633 and 0.635; a difference we did not test) [CHECK-SIDEFIX: old claim, at the uncorrected
-level on the left side; new numbers say 0.687 against 0.691 from FlyWire left to male left but 0.728 against 0.696 from male left to
-FlyWire left], and well below the true target's
+prediction scores 0.687 to 0.728 on the whole response, close to the uncorrected level from FlyWire left to male
+left (0.687 against 0.691) and above it in the other three directions (0.696, 0.728 and 0.693 against 0.633, 0.696
+and 0.635; a difference we did not test), and well below the true target's
 wiring in all four directions (section 3). The prediction survives removal of the units next to the stimulated
 neurons and holds in other point-neuron model classes on the same wiring.
 
@@ -689,12 +682,12 @@ A sceptical reader should take three things from the Results. First, the source'
 show. A predictor computed from the stimulus and the target's wiring, without the first connectome's response to
 the test stimulus, is not beaten by the wiring correction in any direction on either score. On the whole response
 it never sees that response; it scores 0.890 to 0.906 where the correction scores 0.846 to 0.910, and it is
-significantly ahead in two directions (by 0.025 and 0.009; the second lead does not survive a variant of that
-predictor; section 2). [CHECK-SIDEFIX: old claim, two directions; new numbers say one, FlyWire right to male right, -0.025,
-p = 2e-05; male right to FlyWire right -0.010, p = 0.02.] On the change the source's response enters it only as the baseline subtracted to form the
+significantly ahead in one direction (FlyWire right to male right, by 0.025, p = 2e-05; from male right to
+FlyWire right it is ahead by 0.010, p = 0.02; section 2). On the change the source's response enters it only as the baseline subtracted to form the
 predicted change (the stimulus-only model minus the source activity); it scores 0.778 to 0.797 where the correction
-scores 0.756 to 0.830, and it is ahead over channel sets in one direction (section 4). [CHECK-SIDEFIX: old claim, ahead over
-channel sets in one direction; new numbers say in none at p < 0.01 (-0.015, p = 0.014).] A difference in summed input
+scores 0.756 to 0.830, and neither is significantly ahead of the other in any direction by the rule of section 4
+(its only lead, -0.015 over channel sets from FlyWire right to male right, has p = 0.014; the correction's lead of +0.023 over channel sets,
+p = 0.009, is not seen over single channels, p = 0.524). A difference in summed input
 with no transfer function and no fitted parameter already scores 0.520 to 0.577 on the change. The result can
 therefore be read this way: this model's response to these stimuli is close to a thresholded linear function of
 cell-type input weights, and the two wirings differ enough for that to matter. Second, there is one pair of
@@ -766,7 +759,7 @@ gain. The comparison of true against shuffled wiring is weak taken alone, becaus
 true wiring even against responses reassigned to other stimuli. The strata use FlyWire's class annotation and
 neuron counts only, and the analysis was run on the main study's library alone. Coarse normalisation is still a
 condition of the result: the weight calibration is one scalar per connectome, and in the uncalibrated runs the
-correction is ahead of the best learned map in two of four directions only (section 6).
+correction is ahead of the best learned map in one of four directions only (section 6).
 
 The learned maps tell a narrower story than "learning fails". Fitted on a channel, they reproduce the other
 connectome's response to mixtures of that channel almost to the ceiling, better than the wiring model. On channels
@@ -1100,10 +1093,9 @@ tuned by a cross-validation that mixes channels, so a separate planned study tun
 channel folds out, at a quarter to four times the paired data of the main study (about 30
 to 480 fitting stimuli). The tests and differences of that study are over single test stimuli (paired medians
 over stimuli), as its plan fixed, so its p-values and verdicts are descriptive; the test over channel sets came
-with the later studies. Ridge, reduced-rank ridge and kernel ridge then beat no correction on new channels, by
-small amounts: the largest gain of any of them at any size is 0.015. [CHECK-SIDEFIX: old claim, three learners; new numbers
-(baselines_results.md, B2 row) say ridge and kernel ridge only; reduced-rank ridge no longer beats no correction in three or more
-directions at any size.] More data does not close the distance to the
+with the later studies. Ridge and kernel ridge then beat no correction on new channels in three or more
+directions at some size, and reduced-rank ridge in at most two, by small amounts: the largest gain of any of them at
+any size is 0.015. More data does not close the distance to the
 wiring correction: for the best learner the wiring correction is ahead by +0.147 to +0.209 at the main study's
 size and by +0.143 to +0.193 at four times that (prediction B3, held in 4 of 4 directions); the closest any learner
 comes at any size is 0.130. A hybrid that learns its weights from paired activity but takes its inputs from the
@@ -1117,7 +1109,7 @@ prediction was made: there W-diff is ahead of the two frozen-grid maps by a medi
 21 single channels (p of 7e-05 or smaller) and by +0.480 to +0.659 over channel sets.
 
 Two planned predictions of that study failed and are reported as they came out. B2, that no learner would beat no
-correction in three or more directions, failed: three learners do, by the small amounts above [CHECK-SIDEFIX: new numbers say two, ridge and kernel ridge]. B1, that the wiring
+correction in three or more directions, failed: two learners do, ridge and kernel ridge, by the small amounts above. B1, that the wiring
 correction beats every learner at every size, failed formally in 4 of 100 comparisons, all of them the planned
 multilayer perceptron in one direction. That network had a preprocessing defect of ours (it gives a defined score
 for 9 to 34 of the test stimuli). With a corrected version, written after the result was seen and therefore post
@@ -1221,10 +1213,8 @@ lower with unmatched parameters than with matched ones in 4 of 4 directions. Lim
 classes are point neurons on the same wiring with the same sign rule; the rate network is the easy case, as the
 plan said in advance; each class was run once; and the learners tuned by channel folds (Supplementary note 2) were
 not run in these classes. The comparison with learned maps (MC2) adds little to the comparison with no correction
-(MC1) here. In 15 of the 16 class and direction rows the best of the main study's learned maps on new channels is the
-global gain, which cannot change a correlation, and its gain over no correction is +0.000; the one exception is a
-gain per unit in one direction with unmatched parameters (+0.013). [CHECK-SIDEFIX: old claim, 15 of 16 rows with one exception; new
-numbers (modelclass_results.md) say the global gain is best in 16 of 16 primary rows, +0.000 in all.]
+(MC1) here. In all 16 class and direction rows the best of the main study's learned maps on new channels is the
+global gain, which cannot change a correlation, and its gain over no correction is +0.000.
 
 **Mismatched models (planned; tests over single stimuli, descriptive).** With only the male CNS changed and the predictor not told, the correction still
 beats no correction in all four directions in both variants (prediction M1, held). With the male threshold gap
@@ -1266,7 +1256,7 @@ the run, so the failed verdict stands as the planned outcome and we do not regar
 version on the units active in the target, post hoc, favours the correction over both in 4 of 4. The
 agreement between the two connectomes is carried by few units, and the claim names its metric for that reason.
 
-<!-- sources: modelclass_results.md (summary table; per-class tables: "best = r1" in 15 of 16 primary rows, "best learned gain: new" column; per-class notes; "What this does and does not show"); ladder_results.md (a global gain cannot change the metric); official_rerun_results.md (outcome; R1 table; spike table; "Why none"; mismatch table; guard counts; R2 table M1 to M3); metrics_results.md (outcome table; reproduction check; four per-direction tables and the "stimuli with a defined score" lines; within-one-animal table; M4 paragraph; deviations); results/metrics/summary.json (reproduces_main_metric: false) -->
+<!-- sources: modelclass_results.md (summary table; per-class tables: "best = r1" in 16 of 16 primary rows, "best learned gain: new" column; per-class notes; "What this does and does not show"); ladder_results.md (a global gain cannot change the metric); official_rerun_results.md (outcome; R1 table; spike table; "Why none"; mismatch table; guard counts; R2 table M1 to M3); metrics_results.md (outcome table; reproduction check; four per-direction tables and the "stimuli with a defined score" lines; within-one-animal table; M4 paragraph; deviations); results/metrics/summary.json (reproduces_main_metric: false) -->
 
 ## Supplementary note 5: further stimulus libraries and the weight-scale calibration
 
@@ -1312,14 +1302,14 @@ to +0.139) and the best learned map in 0 of 4.
 
 The upper end is set by the model, not by the predictor. Above the calibrated scale the male CNS starts to enter
 the runaway state the guard detects: 11 and 11 of 180 stimuli (left, right) at 1.2 times, 45 and 23 at 1.4 times,
-168 and 143 at 2.0 times, where the analysis failed or was not run, as the plan allowed for when almost every
-stimulus trips the guard. [CHECK-SIDEFIX: old claim, no analysis at 2.0 times; the relabelled calib_results.md analyses 2.0 times on
-12 to 37 stimuli per direction, below the plan's testability rule of 90: informed reading W-diff 0.547 to 0.943, ahead of no
-correction in 2 of 4; nominal reading 0 of 4.] Scores fall with it: the
+168 and 143 at 2.0 times. At 2.0 times the analysis rests on 12 to 37 stimuli per direction, below the plan's rule
+that a multiplier is testable only if at least 90 of the 180 stimuli remain in every direction, so it is not counted
+(analysed anyway, the correction scores 0.547 to 0.943 and is ahead of no correction in 2 of 4 directions in the
+informed reading and 0 of 4 in the nominal one). Scores fall with it: the
 correction scores 0.846 to 0.910 at the calibrated scale, 0.797 to 0.843 at 1.2 times and 0.629 to 0.773 at 1.4
-times (informed reading). At every multiplier analysed, in both readings, the true target's wiring beats the
-source's other side in 4 of 4 directions. [CHECK-SIDEFIX: true of every testable multiplier; at 2.0 times, now analysed on 12 to 37
-stimuli, it is 3 of 4 (informed) and 0 of 4 (nominal).]
+times (informed reading). At every testable multiplier, in both readings, the true target's wiring beats the
+source's other side in 4 of 4 directions; at 2.0 times, which is not counted, it does so in 3 of 4 (informed) and 0
+of 4 (nominal).
 
 So the result does not need the male CNS at exactly the calibrated scale, and a calibration error of 15 to 20 %
 does not remove it. Together with Results section 6 the condition reads: the male weight scale must lie within
@@ -1459,8 +1449,8 @@ read in full are to be read before submission.
      reason it is not informative; under Spearman, W-diff is stated as worse than no correction in one direction
      (-0.075, p = 2e-04 over stimuli); "four classes" now reads three classes, one with two parameter schemes
      (also in the abstract).
-   - Done. Section 2 and the Discussion: the stimulus-only predictor is significantly ahead of W-diff in two
-     directions, with the numbers.
+   - Done. Section 2 and the Discussion: the stimulus-only predictor is significantly ahead of W-diff in one
+     direction after relabelling (two under the original side labels), with the numbers.
    - Done. Methods: the candidate-channel rule excludes names containing "unclear".
    - Done. Introduction: the 30 % figure no longer says "between brains". Discussion: the Randi et al. sentence
      now says what the abstract says and that only the abstract was read.
@@ -1526,14 +1516,16 @@ read in full are to be read before submission.
      sentence that the gain is smaller "because" the uncorrected agreement is higher is now an observation.
    - Done. The control of sections 3 and 4 is called the wiring of the source's other side everywhere, not
      "another real brain's wiring" (abstract, section 3, Discussion). The Discussion now says, as section 3
-     does, that it scores above no correction on the right side and that this was not tested.
+     does, that it scores above no correction in three of four directions (after relabelling; on the right side
+     under the original labels) and that this was not tested.
    - Done. Supplementary note 1: the class order holds for FlyWire left and for both sides summed; on FlyWire
      right ALLN precedes Kenyon cells (`results/modalities_olfactory/pilot_look.json`, `spikes_by_class`).
    - Done. Non-sensory drive is in the abstract, the outline of the introduction, the Discussion and the Limits paragraph on
      touch and taste, with its limits. "What would change the picture" no longer lists it as undone without comment.
    - Done. Section 4 states that the stimulus-only model minus the source activity scores 0.778 to 0.797 on
      the change, above W-diff's median in 3 of 4 directions, and is ahead over channel sets in one (-0.015,
-     p = 0.002; not over single channels, p = 0.147). [CHECK-SIDEFIX: relabelled, -0.015 with p = 0.014, so in none.] Supplementary note 6 gives the same row for central types.
+     p = 0.002; not over single channels, p = 0.147). After relabelling it is significantly ahead in none (largest
+     lead -0.015, p = 0.014); section 4 and the Discussion say so. Supplementary note 6 gives the same row for central types.
    - Done. The abstract gives the rank-correlation result (-0.075 in one primary direction) and says that the
      result did not pass with a third connectome, as Limits does.
    - Done. Limits restored: channels of one fold share a fit (Methods, Statistics, and section 4); the counts
@@ -1546,8 +1538,8 @@ read in full are to be read before submission.
    - Open. `central_change_results.md` repeats the limits line of `change_results.md` ("25 touch and taste
      channels"), which is wrong for the 37 central channels; the report script writes it. The draft does not use
      that line.
-   - Open. The comparison of the source's other side with no correction on the right side (section 3) is still
-     untested. No test over single channels exists for Z0 and Z1 of non-sensory drive. Whether the higher uncorrected
+   - Open. The comparison of the source's other side with no correction (section 3; above it in three of four
+     directions) is still untested. No test over single channels exists for Z0 and Z1 of non-sensory drive. Whether the higher uncorrected
      agreement under central drive explains the smaller gain was not tested.
 10. After the coarse corrections (section 3) were added (2026-12-06).
    - Done. The coarse corrections checked against `coarse_results.md` and `results/coarse/results.json`; every number matched.
