@@ -43,7 +43,7 @@ well. Part of the gain is the input each cell type receives, and the planned tes
 to it failed in one of four directions. Tests with a third connectome and against recorded auditory activity did
 not pass.
 
-<!-- sources: results/crossanimal_official/results.json (across_primary: new_channels r0_anatomical and W_diff medians, noise_ceiling.new); change_results.md (change scores table: W-diff; tests table: W-diff minus (stimulus-only model minus source activity), 0 of 4); controls_results.md (medians table S-forward; K3); shuffle_results.md (H1, H2; level C); learners_results.md (largest gain +0.033); central_results.md (K0 table: W-diff minus r0, about a third of the K0 gain of controls_results.md); results/central/library.json (37 channels); calib_results.md and syndet_results.md (calibration a condition); coarse_results.md (outcome table: G1 3 of 4 for input totals, G2 fractions kept); threeanimal2_results.md (verdict); pacheco_results.md (verdict) -->
+<!-- sources: results/crossanimal_official/results.json (across_primary: new_channels r0_anatomical and W_diff medians, noise_ceiling.new); change_results.md (change scores table: W-diff; tests table: W-diff minus (stimulus-only model minus source activity), 0 of 4); controls_results.md (medians table S-forward; K3); shuffle_results.md (H1, H2; level C); learners_results.md ("Size of the learned gain": +0.017); central_results.md (K0 table: W-diff minus r0, about a third of the K0 gain of controls_results.md); results/central/library.json (37 channels); calib_results.md and syndet_results.md (calibration a condition); coarse_results.md (outcome table: G1 3 of 4 for input totals, G2 fractions kept); threeanimal2_results.md (verdict); pacheco_results.md (verdict) -->
 
 ## Introduction
 
@@ -63,8 +63,9 @@ The question matters for anyone who runs a model on more than one connectome. Si
 now used to propose circuit mechanisms and to choose neurons for experiments (Shiu et al. 2024), and each new
 connectome invites the question of whether such a result carries over. Rerunning every study on every connectome
 is possible but says nothing about why results differ. A prediction from wiring does: where it succeeds, a
-difference between two connectome models is accounted for by the wiring at the level of cell types, and a result
-found in one can be translated to the other without being rediscovered; where it fails, the difference lies in
+difference between two connectome models is accounted for by the wiring at the level of cell types, and how a
+result found in one should change in the other can be estimated from the wiring before it is rerun; where it
+fails, the difference lies in
 something the cell-type description leaves out, such as recurrence, reconstruction method or model parameters.
 The same question will matter more when connectomes of several individuals of one sex exist and the variation
 between flies, rather than between datasets, can be asked about. This paper cannot answer that question, for the
