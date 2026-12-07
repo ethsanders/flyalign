@@ -679,7 +679,15 @@ and 0.635; a difference we did not test), and well below the true target's
 wiring in all four directions (section 3). The prediction survives removal of the units next to the stimulated
 neurons and holds in other point-neuron model classes on the same wiring.
 
-A sceptical reader should take three things from the Results. First, the source's activity adds nothing we could
+All of this is simulated, and that is the main limit. No fly has both a connectome and recorded activity. The two
+planned comparisons with recordings did not pass: the model's auditory response by neuropil fell short of the
+planned threshold once neuropil size was controlled, and the spread of antennal-lobe wiring across connectomes was
+not related to the spread of recorded odour responses between flies, in a test with low power. There is one pair of
+connectomes, in which sex, individual and reconstruction pipeline are confounded, and the attempt to repeat the
+result with a third connectome (BANC) did not pass (Limits). What is shown is a property of this model on these
+two wirings; whether real activity differences follow wiring differences in the same way is untested.
+
+A sceptical reader should take two further things from the Results. First, the source's activity adds nothing we could
 show. A predictor computed from the stimulus and the target's wiring, without the first connectome's response to
 the test stimulus, is not beaten by the wiring correction in any direction on either score. On the whole response
 it never sees that response; it scores 0.890 to 0.906 where the correction scores 0.846 to 0.910, and it is
@@ -691,9 +699,7 @@ scores 0.756 to 0.830, and neither is significantly ahead of the other in any di
 p = 0.009, is not seen over single channels, p = 0.524). A difference in summed input
 with no transfer function and no fitted parameter already scores 0.520 to 0.577 on the change. The result can
 therefore be read this way: this model's response to these stimuli is close to a thresholded linear function of
-cell-type input weights, and the two wirings differ enough for that to matter. Second, there is one pair of
-connectomes, in which sex, individual and reconstruction pipeline are confounded, and the tests that reach outside
-that pair did not pass: the third connectome and the comparison with recorded activity (Limits). Third, part of
+cell-type input weights, and the two wirings differ enough for that to matter. Second, part of
 the gain is coarse: how much input each cell type receives carries about a quarter to two fifths of it, and wiring
 specific to cell types beyond that is shown in 3 of 4 directions on the whole response (section 3; taken up below).
 
