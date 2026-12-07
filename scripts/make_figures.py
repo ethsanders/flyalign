@@ -5,7 +5,7 @@ caption is taken from a file, and a missing key stops the script.  matplotlib an
 
     python scripts/make_figures.py [--out docs/figures] [--only fig2 fig4 ...]
 
-Writes <out>/fig2_main, fig3_controls, fig4_robustness, fig5_reconstruction, fig6_limits (.png at 300 dpi and .pdf)
+Writes <out>/fig2_main, fig3_controls, fig4_change, fig5_robustness, fig6_reconstruction, fig7_limits (.png at 300 dpi and .pdf)
 and <out>/captions.md.  Colours are three validated categorical hues (blue, orange, aqua) on white plus neutral grey;
 every series also differs by marker shape or fill, or is named on its own row, so no figure depends on colour alone.
 """
@@ -191,7 +191,7 @@ CLASSES = [('het', 'Heterogeneous cell types,\nsame draw in both'), ('het_indep'
 METRICS = [('M0_pearson_rate', 'Pearson, rates (main metric)'), ('M1_pearson_log_rate', 'Pearson, log(1 + rate)'), ('M2_spearman', 'Spearman rank'),
            ('M3a_pearson_without_20_loudest', 'Pearson, without the\n20 loudest units'), ('M3b_pearson_without_100_loudest', 'Pearson, without the\n100 loudest units')]
 MULTS = ('0.5', '0.7', '0.85', '1', '1.2', '1.4', '2.0')
-def fig4_robustness(out):
+def fig5_robustness(out):
     C, AP = primary(); O = J('results/crossanimal_official/results.json'); S = J('results/modelclass_summary.json'); rl = Path('results/replib/summary.json'); has_rl = rl.exists()
     fig = plt.figure(figsize=(W2, 8.9 if has_rl else 6.6), layout='constrained')
     gs = fig.add_gridspec(3 if has_rl else 2, 2, height_ratios=[1, 1.45, 0.95] if has_rl else [1, 1.45], width_ratios=[1, 1])
@@ -273,10 +273,10 @@ def fig4_robustness(out):
                  'Top: W-diff minus no correction; bottom: W-diff minus the best learned map of the main study\'s set; medians over channel sets. '
                  f"W-diff minus no correction {srng([v for _, x in done for v in x['gain_vs_r0']])}, holding in all four directions in {sum(x['holds_vs_r0'] == 4 for _, x in done)} of {len(done)} libraries; "
                  f"W-diff minus the best learned map {srng([v for _, x in done for v in x['gain_vs_learned']])}, holding in all four in {sum(x['holds_vs_learned'] == 4 for _, x in done)} of {len(done)}. Source: `results/replib/summary.json`.") if done else ''
-    save(fig, out, 'fig4_robustness')
+    save(fig, out, 'fig5_robustness')
     an = lambda r: [m for m in MULTS if m != '1' and SM[r][m] is not None]; g_all = lambda r, key: [v for m in an(r) for v in SM[r][m][key]]; full = lambda r, key: [m for m in an(r) if SM[r][m][key] == 4]
-    CAP['fig4_robustness'] = (
-        '**Figure 4. Robustness of the main result.** In every panel one marker is one primary direction. '
+    CAP['fig5_robustness'] = (
+        '**Figure 5. Robustness of the main result.** In every panel one marker is one primary direction. '
         f"**a** Three other classes of neuron model, one of them under two parameter schemes (four variants), each simulated with its own stimulus library ({rng([n for c, _ in CLASSES for n in cls_n[c]], '{}')} stimuli analysed), next to the main study. Median pattern correlation on unseen channels: "
         f"no correction {rng([v for c, _ in CLASSES for v in cls_r[c]])} and W-diff {rng([v for c, _ in CLASSES for v in cls_w[c]])} across the four variants (main study {rng(cls_r['main'])} and {rng(cls_w['main'])}). "
         f"The planned criteria MC1 and MC2 of the model-class study hold in {mc['MC1']} and {mc['MC2']} of {4 * len(CLASSES)} class-by-direction cases. "
@@ -293,7 +293,7 @@ def fig4_robustness(out):
 
 
 # ---------------------------------------------------------------------------------------------------------------- figure 5
-def fig5_reconstruction(out):
+def fig6_reconstruction(out):
     RC = J('results/recon/results.json'); SD = J('results/syndet/results.json'); rs = need(RC, 'sides', where='recon'); pr, se = need(SD, 'primary', 'secondary', where='syndet')
     fig = plt.figure(figsize=(W2, 4.5), layout='constrained'); gs = fig.add_gridspec(2, 3, height_ratios=[1, 1.75])
     tops = [('a', 'Proofreading stage', 'FlyWire v630 against v783', [(s['side'], s['medians']['recon'], s['medians']['animal'], s['medians']['ceiling'], s['n_stimuli'], s['n_units']) for s in rs]),
@@ -320,11 +320,11 @@ def fig5_reconstruction(out):
         ttl(ax, letter, title, f"W-diff beats best learned map: {sum(r['W_diff_vs_best_learned']['holds'] for r in rr)} of 4")
     bx[1].set_xlabel('Median pattern correlation with the simulated target response, unseen channels')
     fig.legend(handles=[handle('r0', 'no correction'), handle('learned', 'best learned map'), handle('wdiff', 'W-diff'), handle('sfwd', 'stimulus and target wiring only')], loc='outside lower center', ncol=4, columnspacing=1.6, handletextpad=0.3)
-    save(fig, out, 'fig5_reconstruction')
+    save(fig, out, 'fig6_reconstruction')
     md = lambda blk, k: [s['medians'][k] for s in blk['sides']]; d4 = lambda rr, k: [getv(r, k) for r in rr]
     hold4 = lambda rr, key: sum(r[key]['holds'] for r in rr)
-    CAP['fig5_reconstruction'] = (
-        '**Figure 5. How much of the difference between the two connectomes could be reconstruction.** '
+    CAP['fig6_reconstruction'] = (
+        '**Figure 6. How much of the difference between the two connectomes could be reconstruction.** '
         'Top row: median over stimuli of the pattern correlation, with matched cell types and no correction, between the FlyWire model (v783, Buhmann synapses) and another build, on the left and the right side. '
         'Filled circle: the same neurons reconstructed differently. Open square: the male CNS on the same units and stimuli. Tick: trial-to-trial ceiling. '
         f"**a** FlyWire v630 against v783 (proofreading stage): {rng(md(RC, 'recon'))} against {rng(md(RC, 'animal'))} for the male CNS; ceiling {rng(md(RC, 'ceiling'))}; {rng([s['n_stimuli'] for s in rs], '{}')} stimuli, {rng([s['n_channel_sets'] for s in rs], '{}')} channel sets, {rng([s['n_units'] for s in rs], '{:,}')} units. "
@@ -342,7 +342,7 @@ def fig5_reconstruction(out):
 
 # ---------------------------------------------------------------------------------------------------------------- figure 6
 PAIRS = [('flywire__male', 'FlyWire and male CNS'), ('flywire__banc', 'FlyWire and BANC'), ('male__banc', 'male CNS and BANC')]
-def fig6_limits(out):
+def fig7_limits(out):
     fig = plt.figure(figsize=(W2, 6.0), layout='constrained'); gs = fig.add_gridspec(4, 2, width_ratios=[1.0, 1.05], height_ratios=[1, 1, 1, 0.8])
     data = []; within = {}
     for p, t in PAIRS:
@@ -376,12 +376,12 @@ def fig6_limits(out):
     st = ax.annotate(f"Spearman {raw['r']:+.3f}; controlling for neuropil size {P1['r']:+.3f}\n(one-sided p = {P1['p_one_sided']:.3f}; planned test {'held' if verd['P1'] else 'did not hold'})",
                      (0.98, 0.02), xycoords='axes fraction', ha='right', va='bottom', fontsize=6.5, color=INK, linespacing=1.4); st.set_in_layout(False)
     n_named = name_points(fig, ax, sorted(((t['model_where'], t['regions'], t['neuropil'].replace('_', ' ')) for t in T), key=lambda p: -p[1]), keep_clear=[st])
-    save(fig, out, 'fig6_limits')
+    save(fig, out, 'fig7_limits')
     cap_pairs = ' '.join(f"{t}: no correction {rng([r['r0'] for r in rows])}, best learned map {rng([r['learned'] for r in rows])}, W-diff {rng([r['w'] for r in rows])} (as planned {rng([r['w_plan'] for r in rows])}); "
                          f"W-diff minus the best learned map {srng([r['gain_l'] for r in rows])} (median over stimuli)." for _, t, rows, _, _ in data)
     S3 = J('results/threeanimal2_sensory/summary.json'); t12 = lambda p, k: sum(bool(v) for v in need(need(S3, 'pairs')[p], k).values())
-    CAP['fig6_limits'] = (
-        '**Figure 6. Limits: a third connectome, and the model against recorded activity.** '
+    CAP['fig7_limits'] = (
+        '**Figure 7. Limits: a third connectome, and the model against recorded activity.** '
         f"**a** The analysis of Figure 2 for each pair among FlyWire, the male CNS and BANC, on the {data[0][3]} channels usable in all three ({data[0][4]} stimuli), with transmitter signs harmonised by cell type. "
         'One row per primary direction; markers are medians over stimuli of the pattern correlation on unseen channels. Filled blue circle: W-diff after a correction of the grouping of sensory neurons, made after the planned result had been seen (post hoc); open blue circle: W-diff as planned. A marker that would cover another is moved up or down within its row. '
         + cap_pairs + ' '
@@ -396,7 +396,7 @@ def fig6_limits(out):
 
 
 # ---------------------------------------------------------------------------------------------------------------- figure 7
-def fig7_change(out):
+def fig4_change(out):
     R = J('results/change/results.json'); AP = need(R, 'across_primary', where='change'); assert len(AP) == 4 and not R.get('dry')
     H = J('results/shuffle/results.json'); HS = need(H, 'summary', where='shuffle'); HP = need(H, 'across_primary', where='shuffle'); assert not H.get('dry')
     rows = [('W_diff', 'Wiring model (W-diff), target wiring', 'wdiff'), ('W_diff_0pass', 'W-diff, no extra passes', 'wdiff_open'),
@@ -428,11 +428,11 @@ def fig7_change(out):
         for i, (k, _) in enumerate(LEV):
             a_, b_ = rg[k][j]; ax.plot([a_, b_], [i + 1 + OFF4[j]] * 2, color=BLUE, lw=0.9, zorder=2); dot(ax, sh[k][j], i + 1 + OFF4[j], 'wdiff_open')
     ttl(ax, 'e', 'The target wiring with cell types relabelled', 'four markers per row: the four directions, in the order of panels a to d; bar: range over seeds')
-    ax.set_xlabel('Median pattern correlation with the simulated target response, stimulus channels not used for fitting'); save(fig, out, 'fig7_change')
+    ax.set_xlabel('Median pattern correlation with the simulated target response, stimulus channels not used for fitting'); save(fig, out, 'fig4_change')
     T = lambda k: [need(need(r, 'tests', where='change'), k, where='change tests') for r in AP]; hold = lambda k: sum(bool(t['holds']) for t in T(k)); sm = lambda k: srng([t['sets']['median'] for t in T(k)])
     seeds = [d['seeds'] for d in HS['C']['per_direction']]; frac = [d['fraction_of_true_gain_kept'] for d in HS['C']['per_direction']]
-    CAP['fig7_change'] = (
-        '**Figure 7. The wiring model predicts the difference between the connectomes, and the prediction needs the right cell-type matches.** '
+    CAP['fig4_change'] = (
+        '**Figure 4. The wiring model predicts the difference between the connectomes, and the prediction needs the right cell-type matches.** '
         'Panels a to d: the four primary directions. The change score of a predictor is the correlation, over units, between its predicted change (prediction minus the source activity it saw) and the simulated target response, '
         'after the source activity has been regressed out of both; marker: median over test stimuli of channels not used for fitting. '
         f"Vertical line: the same score between the two target trials ({rng(ceil)}). W-diff {rng([cm(r, 'W_diff') for r in AP])}; with the wiring of the source\'s other side given as the target\'s {rng([cm(r, 'other_wiring') for r in AP])}; "
@@ -447,12 +447,12 @@ def fig7_change(out):
         'Sources: `results/change/results.json`, `results/shuffle/results.json`.')
 
 
-FIGS = dict(fig2=fig2_main, fig3=fig3_controls, fig4=fig4_robustness, fig5=fig5_reconstruction, fig6=fig6_limits, fig7=fig7_change)
+FIGS = dict(fig2=fig2_main, fig3=fig3_controls, fig4=fig4_change, fig5=fig5_robustness, fig6=fig6_reconstruction, fig7=fig7_limits)
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('--out', default='docs/figures'); ap.add_argument('--only', nargs='*', default=list(FIGS), choices=list(FIGS)); a = ap.parse_args(); out = Path(a.out)
     for f in a.only: FIGS[f](out)
     if set(a.only) == set(FIGS):
         head = ('# Figure captions\n\nWritten by `scripts/make_figures.py` together with the figures; every number below is read from the result file named at the end of its caption. '
                 'Ranges are over the four primary directions unless stated. "Unseen channels": stimulus channels held out from all fitting.\n')
-        (out / 'captions.md').write_text(head + '\n' + '\n\n'.join(CAP[k] for k in ('fig2_main', 'fig3_controls', 'fig4_robustness', 'fig5_reconstruction', 'fig6_limits', 'fig7_change')) + '\n', encoding='utf-8', newline='\n')
+        (out / 'captions.md').write_text(head + '\n' + '\n\n'.join(CAP[k] for k in ('fig2_main', 'fig3_controls', 'fig4_change', 'fig5_robustness', 'fig6_reconstruction', 'fig7_limits')) + '\n', encoding='utf-8', newline='\n')
         print('wrote', (out / 'captions.md').as_posix())

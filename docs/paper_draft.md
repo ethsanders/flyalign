@@ -339,7 +339,7 @@ prediction depends on, not that the model is right about brains.
 
 Every score above is a correlation with the target's whole response, and the two connectomes' responses are already
 correlated at 0.633 to 0.696 with no correction. A predictor could therefore score well without predicting how the
-target differs from the source. This section scores the predicted change directly (`change_results.md`; plan frozen
+target differs from the source. This section scores the predicted change directly (Figure 4; `change_results.md`; plan frozen
 first, after three dry runs on target responses reassigned to other stimuli).
 
 The change score is a partial correlation given the source. For each test stimulus the source's activity is
@@ -418,7 +418,7 @@ as their plans fixed, and their p-values are descriptive only. With both connect
 of neuron model (heterogeneous cell types, with two schemes for drawing its parameters; conductance-based synapses;
 a rate network) and the predictor not told the class, the wiring correction beats no correction and the main
 study's learned maps on new channels in all four primary directions in every class and under both schemes
-(predictions MC1 to MC3, held; Figure 4). It scores 0.702 to 0.788 with the parameters drawn independently in each
+(predictions MC1 to MC3, held; Figure 5). It scores 0.702 to 0.788 with the parameters drawn independently in each
 connectome and 0.875 to 0.927 with conductance-based synapses; all classes are point neurons on the same wiring with
 the same sign rule. With only the male CNS changed and the predictor not told, the correction still beats no
 correction in all four directions in both variants (prediction M1, held), though two of the three predictions of
@@ -436,7 +436,7 @@ run to be ill-defined as we wrote it, the prediction that it beats the best lear
 All analyses of sections 1 to 4 and 6, and the checks above on units without direct input and on stimulated-neuron
 counts, rest on one library of 180 stimuli. Five further libraries built from the same 25 channels with new seeds,
 which changes the assignment of channels to folds, the mixtures and the rates, gave the same result (planned;
-Figure 4d; Supplementary note 5): in five of five libraries the wiring correction beat no correction and the best
+Figure 5d; Supplementary note 5): in five of five libraries the wiring correction beat no correction and the best
 learned map in all four directions (N1), and the gain needed the target's wiring (N2). Across the five, no
 correction scores 0.629 to 0.724 and the wiring correction 0.844 to 0.914. These libraries share the channels, the
 connectomes, the model and the calibration with the original; they are not independent confirmations of it.
@@ -478,7 +478,7 @@ with the same model and stimuli and compared without any correction, v630 predic
 (right), which is the trial-to-trial ceiling of v783 (0.993 and 0.991). On the same units and stimuli the male CNS
 predicts v783 at 0.704 and 0.626. The difference over channel sets is +0.283 and +0.370 (p of 1e-15 or smaller;
 planned prediction, held). Proofreading alone produces 0.024 and 0.029 of the between-connectome shortfall
-(Figure 5). The comparison runs on fewer cell types than the main study (5,556 of 6,949, 1,399 and 943 units, 169
+(Figure 6). The comparison runs on fewer cell types than the main study (5,556 of 6,949, 1,399 and 943 units, 169
 stimuli) because cell types are annotated for v783 neuron IDs only, so 21,180 v630 neurons have none; that gap
 counts against the prediction. Eleven stimuli containing one channel were not run in v630. The pair bounds
 proofreading only: both versions use the same synapse detector.
@@ -495,7 +495,7 @@ any simulation of the second build.
 The Princeton build predicts the Buhmann build at 0.925 (left) and 0.848 (right) without correction, where the male
 CNS predicts it at 0.693 and 0.634 and the ceiling is 0.993 and 0.991. A detector change therefore moves simulated
 activity less than a change of connectome (+0.189 and +0.233 over channel sets; prediction D1, held), but it is not
-small: its shortfall is 0.292 and 0.408 of the between-connectome one (Figure 5). The wiring correction predicts
+small: its shortfall is 0.292 and 0.408 of the between-connectome one (Figure 6). The wiring correction predicts
 what the detector change does, in both directions on both sides, by +0.018 to +0.078 over no correction
 (prediction D3, held). And the main result does not depend on the detector: with the Princeton build on the FlyWire
 side the correction scores 0.833, 0.923, 0.759 and 0.902 against 0.751, 0.750, 0.630 and 0.628 for no correction and
@@ -532,7 +532,7 @@ Under it the FlyWire and male CNS pair passes again on this second stimulus set 
 0.769 to 0.901 against r0 0.523 to 0.626, ahead of no correction and of the best learned map in 4 of 4
 directions). The pairs with BANC do not: FlyWire with BANC, W-diff 0.364 to 0.781 against r0 0.349 to 0.381, ahead
 of no correction in 4 of 4 directions and of the best learned map in 2 of 4; male CNS with BANC, 0.282 to 0.601
-against 0.306 to 0.369, 3 of 4 and 2 of 4. By the plan's rule the result is not shown in a second pair of
+against 0.306 to 0.369, 3 of 4 and 2 of 4 (Figure 7a). By the plan's rule the result is not shown in a second pair of
 connectomes. An audit then found an error in our analysis that handicapped the wiring correction in pairs with
 BANC (sensory neurons were stimulated by channel name but grouped by exact cell type). With that corrected, post
 hoc, the correction rises to 0.495 to 0.781 and 0.337 to 0.644 and beats no correction in 4 of 4 directions in
@@ -547,7 +547,7 @@ in that study are the two that cannot fail (Results, section 3).
 No fly has both a connectome and recorded activity, so nothing here tests the claim against animals. Two planned
 analyses touch recordings. The model, driven through the sound-receptor neurons of Johnston's organ, was compared by
 neuropil with the auditory regions recorded by Pacheco et al. (2021) in 33 flies. Model and recording agree on where
-activity is across 36 neuropils (Spearman +0.514), but with neuropil size controlled the partial correlation is
+activity is across 36 neuropils (Spearman +0.514; Figure 7c), but with neuropil size controlled the partial correlation is
 +0.366 with one-sided p = 0.015, short of the 0.01 fixed in the plan; the prediction did not hold. Anatomy alone, a
 count of weight within two synaptic steps, gives +0.308, and the simulation is not shown to add to it (+0.212,
 p = 0.11). The model's difference between the two connectomes does not follow the recorded variability between
@@ -1201,7 +1201,7 @@ This note gives the studies summarised in the third paragraph of Results section
 mismatched-model and metric studies below are over single stimuli, as their plans fixed, and their p-values are
 descriptive only (see the notation at the start of Results); the verdicts are given as the plans defined them.
 
-**Model classes (planned; Figure 4).** Both connectomes were rerun in three other classes of neuron model
+**Model classes (planned; Figure 5).** Both connectomes were rerun in three other classes of neuron model
 (heterogeneous cell types, conductance-based synapses, a rate network), the first with two schemes for drawing
 its parameters, while the predictor stayed as it was and was not told the class. The wiring correction beats no
 correction and the main study's learned maps on new channels in all four primary directions in every class and
@@ -1368,11 +1368,12 @@ same pair of connectomes.
 
 ## Figures
 
-Figures 2 to 6 exist as files: `docs/figures/fig2_main`, `fig3_controls`, `fig4_robustness`, `fig5_reconstruction`
-and `fig6_limits` (.png and .pdf), written by `scripts/make_figures.py` from the result files, with full captions
-in `docs/figures/captions.md` (every number in a caption is read from a result file by the script). Figure 2 has a
-row for the best learned map of the widened-grid study; Figure 4 has a panel for the five further libraries.
-Figure 1 is a schematic and has not been drawn. The list below is the plan the figures were made to.
+Figures 1 to 7 exist as files in `docs/figures/` (.pdf; .png for 2 to 7). Figure 1 (`fig1_schema.pdf`) is drawn from
+`paper/fig1_schema.tex`; Figures 2 to 7 (`fig2_main`, `fig3_controls`, `fig4_change`, `fig5_robustness`,
+`fig6_reconstruction`, `fig7_limits`) are written by `scripts/make_figures.py` from the result files, with full
+captions in `docs/figures/captions.md` (every number in a caption is read from a result file by the script). The
+list below is the plan the figures were made to, in the original numbering (the change score figure, now 4, was
+added later; robustness, reconstruction and limits are now 5, 6 and 7).
 
 1. **The question.** Two connectomes, one model, the same stimulus, different responses; the three kinds of
    predictor (matched cell types, a learned map, the wiring forward model). *Caption stub:* scatter of unit
