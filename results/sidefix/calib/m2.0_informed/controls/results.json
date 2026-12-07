@@ -1,0 +1,889 @@
+{
+ "plan": "docs/analysis_plan_controls.md",
+ "simulations": "results/calib/m2.0_informed",
+ "n_types_universe": 10254,
+ "n_types_eligible": 6949,
+ "across_primary": [
+  {
+   "source": "flywire_left",
+   "target": "male_left",
+   "n_units": 1393,
+   "n_mixtures_analysed": 12,
+   "n_channel_sets": 11,
+   "stimulus_gain_per_fold": [
+    1.0046,
+    1.0037,
+    0.9916,
+    1.0248,
+    1.003
+   ],
+   "medians": {
+    "r0_anatomical": 0.5696,
+    "r1_global_gain": 0.5696,
+    "r2_gain_per_unit": 0.5696,
+    "r3_ridge_identity": 0.5696,
+    "W_diff": 0.9354,
+    "W_forward": 0.9379,
+    "K1a_source_other_side": 0.6712,
+    "K1b_restricted_permutation": 0.0714,
+    "K1c_target_other_side": 0.7378,
+    "K2_forward_source_wiring": 0.6029,
+    "S_forward": 0.9392,
+    "S_forward_source": 0.5787,
+    "S_forward_11": 0.9185,
+    "S_diff": 0.9366,
+    "ridge_cf": 0.5696,
+    "kernel_ridge": 0.3702
+   },
+   "comparisons": {
+    "K0_W_diff_vs_r0": {
+     "n_sets": 9,
+     "median": 0.3102,
+     "n_better": 8,
+     "n_worse": 1,
+     "wilcoxon_p": 0.0078125,
+     "holds": true
+    },
+    "K0_W_diff_vs_best_learned": {
+     "best_learned": "r1_global_gain",
+     "n_sets": 9,
+     "median": 0.3102,
+     "n_better": 8,
+     "n_worse": 1,
+     "wilcoxon_p": 0.0078125,
+     "holds": true
+    },
+    "K1a_true_vs_source_other_side": {
+     "n_sets": 10,
+     "median": 0.2598,
+     "n_better": 9,
+     "n_worse": 1,
+     "wilcoxon_p": 0.00390625,
+     "holds": true
+    },
+    "K1b_true_vs_restricted_permutation": {
+     "n_sets": 10,
+     "median": 0.8286,
+     "n_better": 10,
+     "n_worse": 0,
+     "wilcoxon_p": 0.001953125,
+     "holds": true
+    },
+    "K1c_true_vs_target_other_side": {
+     "n_sets": 10,
+     "median": 0.2294,
+     "n_better": 10,
+     "n_worse": 0,
+     "wilcoxon_p": 0.001953125,
+     "holds": true
+    },
+    "K2_forward_target_vs_source_wiring": {
+     "n_sets": 10,
+     "median": 0.3317,
+     "n_better": 10,
+     "n_worse": 0,
+     "wilcoxon_p": 0.001953125,
+     "holds": true
+    },
+    "K3_W_diff_vs_S_forward": {
+     "n_sets": 11,
+     "median": -0.0041,
+     "n_better": 3,
+     "n_worse": 8,
+     "wilcoxon_p": 0.0673828125,
+     "holds": false
+    },
+    "K3_W_forward_vs_S_forward": {
+     "n_sets": 11,
+     "median": 0.0004,
+     "n_better": 7,
+     "n_worse": 4,
+     "wilcoxon_p": 0.9658203125,
+     "holds": false
+    },
+    "K3_W_diff_vs_S_forward_11": {
+     "n_sets": 11,
+     "median": 0.0077,
+     "n_better": 6,
+     "n_worse": 5,
+     "wilcoxon_p": 0.5771484375,
+     "holds": false
+    },
+    "K3_W_diff_vs_S_diff": {
+     "n_sets": 11,
+     "median": -0.0029,
+     "n_better": 4,
+     "n_worse": 7,
+     "wilcoxon_p": 0.2060546875,
+     "holds": false
+    },
+    "K3_S_forward_target_vs_source": {
+     "n_sets": 10,
+     "median": 0.3268,
+     "n_better": 10,
+     "n_worse": 0,
+     "wilcoxon_p": 0.001953125,
+     "holds": true
+    },
+    "K3_S_forward_vs_r0": {
+     "n_sets": 9,
+     "median": 0.3199,
+     "n_better": 9,
+     "n_worse": 0,
+     "wilcoxon_p": 0.00390625,
+     "holds": true
+    }
+   },
+   "K4_units_without_direct_input": {
+    "testable": true,
+    "n_units": 1072,
+    "medians": {
+     "r0_anatomical": 0.6619,
+     "W_diff": 0.861,
+     "r1_global_gain": 0.6619,
+     "r2_gain_per_unit": 0.6619,
+     "r3_ridge_identity": 0.6619,
+     "ridge_cf": 0.6619,
+     "kernel_ridge": 0.2467
+    },
+    "W_diff_vs_r0": {
+     "n_sets": 4,
+     "median": 0.2703,
+     "n_better": 4,
+     "n_worse": 0,
+     "wilcoxon_p": 0.125,
+     "holds": false
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "r1_global_gain",
+     "n_sets": 4,
+     "median": 0.2703,
+     "n_better": 4,
+     "n_worse": 0,
+     "wilcoxon_p": 0.125,
+     "holds": false
+    }
+   },
+   "K5_stimulated_counts": {
+    "n_channels": 5,
+    "channels_within_0p8_1p25": 15,
+    "n_channels_library": 25,
+    "spearman_gain_vs_abs_log_ratio": -0.7,
+    "spearman_p": 0.1881204043741873,
+    "ratio_source_over_target": {
+     "BM_InOm": 1.632,
+     "BM_MaPa": 2.333,
+     "BM_Taste": 1.522,
+     "BM_Vib": 1.5,
+     "BM_vOcci_vPoOr": 5.4,
+     "JO-B1_a": 6.417,
+     "JO-B1_b": 2.0,
+     "JO-CL": 1.077,
+     "JO-CM": 1.125,
+     "JO-ED1": 1.0,
+     "JO-ED2_a": 0.913,
+     "JO-ED2_b": 1.0,
+     "JO-ED2_c": 0.889,
+     "JO-EV1": 1.194,
+     "JO-EV2": 1.15,
+     "JO-EV3": 1.136,
+     "JO-EV5": 1.077,
+     "JO-EV6": 1.0,
+     "JO-FV": 2.389,
+     "LB1c": 0.556,
+     "TPMN1": 1.65,
+     "TPMN2": 1.0,
+     "aPhM1": 1.182,
+     "claw_tpGRN": 1.24,
+     "dorsal_tpGRN": 1.0
+    },
+    "matched_stimuli": 6,
+    "W_diff_vs_r0_matched": {
+     "n_sets": 5,
+     "median": 0.2482,
+     "n_better": 5,
+     "n_worse": 0,
+     "wilcoxon_p": 0.0625,
+     "holds": false
+    }
+   }
+  },
+  {
+   "source": "flywire_right",
+   "target": "male_right",
+   "n_units": 3463,
+   "n_mixtures_analysed": 37,
+   "n_channel_sets": 20,
+   "stimulus_gain_per_fold": [
+    0.997,
+    0.9977,
+    0.9936,
+    0.9975,
+    0.9965
+   ],
+   "medians": {
+    "r0_anatomical": 0.5974,
+    "r1_global_gain": 0.5974,
+    "r2_gain_per_unit": 0.5765,
+    "r3_ridge_identity": 0.5849,
+    "W_diff": 0.9432,
+    "W_forward": 0.9404,
+    "K1a_source_other_side": 0.6174,
+    "K1b_restricted_permutation": 0.0362,
+    "K1c_target_other_side": 0.7259,
+    "K2_forward_source_wiring": 0.5997,
+    "S_forward": 0.9369,
+    "S_forward_source": 0.6051,
+    "S_forward_11": 0.9492,
+    "S_diff": 0.9388,
+    "ridge_cf": 0.5547,
+    "kernel_ridge": 0.4878
+   },
+   "comparisons": {
+    "K0_W_diff_vs_r0": {
+     "n_sets": 17,
+     "median": 0.3222,
+     "n_better": 16,
+     "n_worse": 0,
+     "wilcoxon_p": 3.0517578125e-05,
+     "holds": true
+    },
+    "K0_W_diff_vs_best_learned": {
+     "best_learned": "r1_global_gain",
+     "n_sets": 17,
+     "median": 0.3222,
+     "n_better": 16,
+     "n_worse": 0,
+     "wilcoxon_p": 3.0517578125e-05,
+     "holds": true
+    },
+    "K1a_true_vs_source_other_side": {
+     "n_sets": 19,
+     "median": 0.298,
+     "n_better": 18,
+     "n_worse": 1,
+     "wilcoxon_p": 7.62939453125e-06,
+     "holds": true
+    },
+    "K1b_true_vs_restricted_permutation": {
+     "n_sets": 18,
+     "median": 0.8538,
+     "n_better": 18,
+     "n_worse": 0,
+     "wilcoxon_p": 7.62939453125e-06,
+     "holds": true
+    },
+    "K1c_true_vs_target_other_side": {
+     "n_sets": 19,
+     "median": 0.2286,
+     "n_better": 19,
+     "n_worse": 0,
+     "wilcoxon_p": 3.814697265625e-06,
+     "holds": true
+    },
+    "K2_forward_target_vs_source_wiring": {
+     "n_sets": 18,
+     "median": 0.2963,
+     "n_better": 18,
+     "n_worse": 0,
+     "wilcoxon_p": 7.62939453125e-06,
+     "holds": true
+    },
+    "K3_W_diff_vs_S_forward": {
+     "n_sets": 19,
+     "median": 0.001,
+     "n_better": 11,
+     "n_worse": 7,
+     "wilcoxon_p": 0.5412178039550781,
+     "holds": false
+    },
+    "K3_W_forward_vs_S_forward": {
+     "n_sets": 19,
+     "median": 0.0012,
+     "n_better": 11,
+     "n_worse": 7,
+     "wilcoxon_p": 0.4653167724609375,
+     "holds": false
+    },
+    "K3_W_diff_vs_S_forward_11": {
+     "n_sets": 19,
+     "median": 0.001,
+     "n_better": 10,
+     "n_worse": 8,
+     "wilcoxon_p": 0.2753410339355469,
+     "holds": false
+    },
+    "K3_W_diff_vs_S_diff": {
+     "n_sets": 19,
+     "median": 0.001,
+     "n_better": 11,
+     "n_worse": 7,
+     "wilcoxon_p": 0.3320655822753906,
+     "holds": false
+    },
+    "K3_S_forward_target_vs_source": {
+     "n_sets": 19,
+     "median": 0.3152,
+     "n_better": 19,
+     "n_worse": 0,
+     "wilcoxon_p": 3.814697265625e-06,
+     "holds": true
+    },
+    "K3_S_forward_vs_r0": {
+     "n_sets": 17,
+     "median": 0.3214,
+     "n_better": 15,
+     "n_worse": 1,
+     "wilcoxon_p": 0.0001068115234375,
+     "holds": true
+    }
+   },
+   "K4_units_without_direct_input": {
+    "testable": true,
+    "n_units": 2868,
+    "medians": {
+     "r0_anatomical": 0.8837,
+     "W_diff": 0.9049,
+     "r1_global_gain": 0.8837,
+     "r2_gain_per_unit": 0.8837,
+     "r3_ridge_identity": 0.84,
+     "ridge_cf": 0.84,
+     "kernel_ridge": 0.1632
+    },
+    "W_diff_vs_r0": {
+     "n_sets": 8,
+     "median": 0.0315,
+     "n_better": 5,
+     "n_worse": 1,
+     "wilcoxon_p": 0.0625,
+     "holds": false
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "r1_global_gain",
+     "n_sets": 8,
+     "median": 0.0315,
+     "n_better": 5,
+     "n_worse": 1,
+     "wilcoxon_p": 0.109375,
+     "holds": false
+    }
+   },
+   "K5_stimulated_counts": {
+    "n_channels": 6,
+    "channels_within_0p8_1p25": 12,
+    "n_channels_library": 25,
+    "spearman_gain_vs_abs_log_ratio": -0.4857,
+    "spearman_p": 0.3287230320699708,
+    "ratio_source_over_target": {
+     "BM_InOm": 1.378,
+     "BM_MaPa": 1.111,
+     "BM_Taste": 2.176,
+     "BM_Vib": 1.9,
+     "BM_vOcci_vPoOr": 1.19,
+     "JO-B1_a": 5.6,
+     "JO-B1_b": 2.6,
+     "JO-CL": 1.833,
+     "JO-CM": 1.214,
+     "JO-ED1": 2.8,
+     "JO-ED2_a": 1.6,
+     "JO-ED2_b": 1.0,
+     "JO-ED2_c": 1.8,
+     "JO-EV1": 1.737,
+     "JO-EV2": 1.062,
+     "JO-EV3": 0.913,
+     "JO-EV5": 1.5,
+     "JO-EV6": 2.0,
+     "JO-FV": 2.353,
+     "LB1c": 0.857,
+     "TPMN1": 1.071,
+     "TPMN2": 1.0,
+     "aPhM1": 1.2,
+     "claw_tpGRN": 1.16,
+     "dorsal_tpGRN": 1.2
+    },
+    "matched_stimuli": 1,
+    "W_diff_vs_r0_matched": {
+     "n_sets": 1,
+     "median": 0.305,
+     "n_better": 1,
+     "n_worse": 0,
+     "wilcoxon_p": 1.0,
+     "holds": false
+    }
+   }
+  },
+  {
+   "source": "male_left",
+   "target": "flywire_left",
+   "n_units": 1393,
+   "n_mixtures_analysed": 12,
+   "n_channel_sets": 11,
+   "stimulus_gain_per_fold": [
+    0.9857,
+    0.9866,
+    0.9854,
+    0.9721,
+    0.9925
+   ],
+   "medians": {
+    "r0_anatomical": 0.5741,
+    "r1_global_gain": 0.5741,
+    "r2_gain_per_unit": 0.6737,
+    "r3_ridge_identity": 0.5784,
+    "W_diff": 0.547,
+    "W_forward": 0.9123,
+    "K1a_source_other_side": 0.5927,
+    "K1b_restricted_permutation": 0.1109,
+    "K1c_target_other_side": 0.4886,
+    "K2_forward_source_wiring": 0.551,
+    "S_forward": 0.913,
+    "S_forward_source": 0.5609,
+    "S_forward_11": 0.913,
+    "S_diff": 0.625,
+    "ridge_cf": 0.5768,
+    "kernel_ridge": 0.582
+   },
+   "comparisons": {
+    "K0_W_diff_vs_r0": {
+     "n_sets": 9,
+     "median": -0.025,
+     "n_better": 4,
+     "n_worse": 5,
+     "wilcoxon_p": 1.0,
+     "holds": false
+    },
+    "K0_W_diff_vs_best_learned": {
+     "best_learned": "r2_gain_per_unit",
+     "n_sets": 9,
+     "median": 0.0558,
+     "n_better": 6,
+     "n_worse": 3,
+     "wilcoxon_p": 0.65234375,
+     "holds": false
+    },
+    "K1a_true_vs_source_other_side": {
+     "n_sets": 9,
+     "median": 0.0659,
+     "n_better": 6,
+     "n_worse": 3,
+     "wilcoxon_p": 0.5703125,
+     "holds": false
+    },
+    "K1b_true_vs_restricted_permutation": {
+     "n_sets": 9,
+     "median": 0.4254,
+     "n_better": 9,
+     "n_worse": 0,
+     "wilcoxon_p": 0.00390625,
+     "holds": true
+    },
+    "K1c_true_vs_target_other_side": {
+     "n_sets": 9,
+     "median": 0.1671,
+     "n_better": 8,
+     "n_worse": 1,
+     "wilcoxon_p": 0.01171875,
+     "holds": false
+    },
+    "K2_forward_target_vs_source_wiring": {
+     "n_sets": 9,
+     "median": 0.2977,
+     "n_better": 9,
+     "n_worse": 0,
+     "wilcoxon_p": 0.00390625,
+     "holds": true
+    },
+    "K3_W_diff_vs_S_forward": {
+     "n_sets": 9,
+     "median": -0.3041,
+     "n_better": 0,
+     "n_worse": 9,
+     "wilcoxon_p": 0.00390625,
+     "holds": false
+    },
+    "K3_W_forward_vs_S_forward": {
+     "n_sets": 9,
+     "median": -0.0006,
+     "n_better": 4,
+     "n_worse": 5,
+     "wilcoxon_p": 0.734375,
+     "holds": false
+    },
+    "K3_W_diff_vs_S_forward_11": {
+     "n_sets": 9,
+     "median": -0.3041,
+     "n_better": 0,
+     "n_worse": 9,
+     "wilcoxon_p": 0.00390625,
+     "holds": false
+    },
+    "K3_W_diff_vs_S_diff": {
+     "n_sets": 9,
+     "median": 0.0173,
+     "n_better": 6,
+     "n_worse": 3,
+     "wilcoxon_p": 0.359375,
+     "holds": false
+    },
+    "K3_S_forward_target_vs_source": {
+     "n_sets": 9,
+     "median": 0.2842,
+     "n_better": 9,
+     "n_worse": 0,
+     "wilcoxon_p": 0.00390625,
+     "holds": true
+    },
+    "K3_S_forward_vs_r0": {
+     "n_sets": 9,
+     "median": 0.2709,
+     "n_better": 9,
+     "n_worse": 0,
+     "wilcoxon_p": 0.00390625,
+     "holds": true
+    }
+   },
+   "K4_units_without_direct_input": {
+    "testable": true,
+    "n_units": 1072,
+    "medians": {
+     "r0_anatomical": 0.6375,
+     "W_diff": 0.5657,
+     "r1_global_gain": 0.6375,
+     "r2_gain_per_unit": 0.4248,
+     "r3_ridge_identity": 0.6436,
+     "ridge_cf": 0.6435,
+     "kernel_ridge": 0.5139
+    },
+    "W_diff_vs_r0": {
+     "n_sets": 4,
+     "median": -0.1162,
+     "n_better": 0,
+     "n_worse": 4,
+     "wilcoxon_p": 0.125,
+     "holds": false
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "r3_ridge_identity",
+     "n_sets": 4,
+     "median": -0.1173,
+     "n_better": 0,
+     "n_worse": 4,
+     "wilcoxon_p": 0.125,
+     "holds": false
+    }
+   },
+   "K5_stimulated_counts": {
+    "n_channels": 5,
+    "channels_within_0p8_1p25": 15,
+    "n_channels_library": 25,
+    "spearman_gain_vs_abs_log_ratio": 0.3,
+    "spearman_p": 0.623837664781073,
+    "ratio_source_over_target": {
+     "BM_InOm": 0.613,
+     "BM_MaPa": 0.429,
+     "BM_Taste": 0.657,
+     "BM_Vib": 0.667,
+     "BM_vOcci_vPoOr": 0.185,
+     "JO-B1_a": 0.156,
+     "JO-B1_b": 0.5,
+     "JO-CL": 0.929,
+     "JO-CM": 0.889,
+     "JO-ED1": 1.0,
+     "JO-ED2_a": 1.095,
+     "JO-ED2_b": 1.0,
+     "JO-ED2_c": 1.125,
+     "JO-EV1": 0.838,
+     "JO-EV2": 0.87,
+     "JO-EV3": 0.88,
+     "JO-EV5": 0.929,
+     "JO-EV6": 1.0,
+     "JO-FV": 0.419,
+     "LB1c": 1.8,
+     "TPMN1": 0.606,
+     "TPMN2": 1.0,
+     "aPhM1": 0.846,
+     "claw_tpGRN": 0.806,
+     "dorsal_tpGRN": 1.0
+    },
+    "matched_stimuli": 6,
+    "W_diff_vs_r0_matched": {
+     "n_sets": 5,
+     "median": -0.0292,
+     "n_better": 2,
+     "n_worse": 3,
+     "wilcoxon_p": 1.0,
+     "holds": false
+    }
+   }
+  },
+  {
+   "source": "male_right",
+   "target": "flywire_right",
+   "n_units": 3463,
+   "n_mixtures_analysed": 37,
+   "n_channel_sets": 20,
+   "stimulus_gain_per_fold": [
+    1.0013,
+    1.0006,
+    0.9768,
+    1.0062,
+    1.0013
+   ],
+   "medians": {
+    "r0_anatomical": 0.614,
+    "r1_global_gain": 0.614,
+    "r2_gain_per_unit": 0.2771,
+    "r3_ridge_identity": 0.5524,
+    "W_diff": 0.6455,
+    "W_forward": 0.6628,
+    "K1a_source_other_side": 0.5978,
+    "K1b_restricted_permutation": 0.4056,
+    "K1c_target_other_side": 0.6473,
+    "K2_forward_source_wiring": 0.4568,
+    "S_forward": 0.659,
+    "S_forward_source": 0.48,
+    "S_forward_11": 0.6228,
+    "S_diff": 0.6453,
+    "ridge_cf": 0.552,
+    "kernel_ridge": 0.6073
+   },
+   "comparisons": {
+    "K0_W_diff_vs_r0": {
+     "n_sets": 17,
+     "median": 0.0737,
+     "n_better": 13,
+     "n_worse": 4,
+     "wilcoxon_p": 0.02667236328125,
+     "holds": false
+    },
+    "K0_W_diff_vs_best_learned": {
+     "best_learned": "r1_global_gain",
+     "n_sets": 17,
+     "median": 0.0737,
+     "n_better": 13,
+     "n_worse": 4,
+     "wilcoxon_p": 0.02667236328125,
+     "holds": false
+    },
+    "K1a_true_vs_source_other_side": {
+     "n_sets": 18,
+     "median": 0.0923,
+     "n_better": 14,
+     "n_worse": 4,
+     "wilcoxon_p": 0.0076904296875,
+     "holds": true
+    },
+    "K1b_true_vs_restricted_permutation": {
+     "n_sets": 18,
+     "median": 0.1883,
+     "n_better": 18,
+     "n_worse": 0,
+     "wilcoxon_p": 7.62939453125e-06,
+     "holds": true
+    },
+    "K1c_true_vs_target_other_side": {
+     "n_sets": 18,
+     "median": 0.0993,
+     "n_better": 13,
+     "n_worse": 5,
+     "wilcoxon_p": 0.0065765380859375,
+     "holds": true
+    },
+    "K2_forward_target_vs_source_wiring": {
+     "n_sets": 18,
+     "median": 0.1748,
+     "n_better": 16,
+     "n_worse": 2,
+     "wilcoxon_p": 0.00025177001953125,
+     "holds": true
+    },
+    "K3_W_diff_vs_S_forward": {
+     "n_sets": 18,
+     "median": -0.0422,
+     "n_better": 6,
+     "n_worse": 12,
+     "wilcoxon_p": 0.18146514892578125,
+     "holds": false
+    },
+    "K3_W_forward_vs_S_forward": {
+     "n_sets": 18,
+     "median": 0.0021,
+     "n_better": 10,
+     "n_worse": 8,
+     "wilcoxon_p": 0.9661178588867188,
+     "holds": false
+    },
+    "K3_W_diff_vs_S_forward_11": {
+     "n_sets": 18,
+     "median": -0.0448,
+     "n_better": 7,
+     "n_worse": 11,
+     "wilcoxon_p": 0.8985748291015625,
+     "holds": false
+    },
+    "K3_W_diff_vs_S_diff": {
+     "n_sets": 18,
+     "median": 0.0122,
+     "n_better": 14,
+     "n_worse": 4,
+     "wilcoxon_p": 0.02367401123046875,
+     "holds": false
+    },
+    "K3_S_forward_target_vs_source": {
+     "n_sets": 18,
+     "median": 0.183,
+     "n_better": 17,
+     "n_worse": 1,
+     "wilcoxon_p": 0.00025177001953125,
+     "holds": true
+    },
+    "K3_S_forward_vs_r0": {
+     "n_sets": 17,
+     "median": 0.2049,
+     "n_better": 12,
+     "n_worse": 5,
+     "wilcoxon_p": 0.010986328125,
+     "holds": false
+    }
+   },
+   "K4_units_without_direct_input": {
+    "testable": true,
+    "n_units": 2868,
+    "medians": {
+     "r0_anatomical": 0.8913,
+     "W_diff": 0.9009,
+     "r1_global_gain": 0.8913,
+     "r2_gain_per_unit": 0.6263,
+     "r3_ridge_identity": 0.8915,
+     "ridge_cf": 0.8895,
+     "kernel_ridge": 0.9005
+    },
+    "W_diff_vs_r0": {
+     "n_sets": 8,
+     "median": 0.0232,
+     "n_better": 8,
+     "n_worse": 0,
+     "wilcoxon_p": 0.0078125,
+     "holds": true
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "kernel_ridge",
+     "n_sets": 10,
+     "median": 0.0149,
+     "n_better": 9,
+     "n_worse": 1,
+     "wilcoxon_p": 0.064453125,
+     "holds": false
+    }
+   },
+   "K5_stimulated_counts": {
+    "n_channels": 6,
+    "channels_within_0p8_1p25": 12,
+    "n_channels_library": 25,
+    "spearman_gain_vs_abs_log_ratio": -0.1429,
+    "spearman_p": 0.7871720116618076,
+    "ratio_source_over_target": {
+     "BM_InOm": 0.726,
+     "BM_MaPa": 0.9,
+     "BM_Taste": 0.459,
+     "BM_Vib": 0.526,
+     "BM_vOcci_vPoOr": 0.84,
+     "JO-B1_a": 0.179,
+     "JO-B1_b": 0.385,
+     "JO-CL": 0.545,
+     "JO-CM": 0.824,
+     "JO-ED1": 0.357,
+     "JO-ED2_a": 0.625,
+     "JO-ED2_b": 1.0,
+     "JO-ED2_c": 0.556,
+     "JO-EV1": 0.576,
+     "JO-EV2": 0.941,
+     "JO-EV3": 1.095,
+     "JO-EV5": 0.667,
+     "JO-EV6": 0.5,
+     "JO-FV": 0.425,
+     "LB1c": 1.167,
+     "TPMN1": 0.933,
+     "TPMN2": 1.0,
+     "aPhM1": 0.833,
+     "claw_tpGRN": 0.862,
+     "dorsal_tpGRN": 0.833
+    },
+    "matched_stimuli": 1,
+    "W_diff_vs_r0_matched": {
+     "n_sets": 1,
+     "median": -0.0056,
+     "n_better": 0,
+     "n_worse": 1,
+     "wilcoxon_p": 1.0,
+     "holds": false
+    }
+   }
+  }
+ ],
+ "reproduction": {
+  "rows": [
+   {
+    "direction": "flywire_left -> male_left",
+    "r0": [
+     0.5696,
+     0.5696
+    ],
+    "W_diff": [
+     0.9354,
+     0.9354
+    ],
+    "W_forward": [
+     0.9379,
+     0.9379
+    ]
+   },
+   {
+    "direction": "flywire_right -> male_right",
+    "r0": [
+     0.5974,
+     0.5974
+    ],
+    "W_diff": [
+     0.9432,
+     0.9432
+    ],
+    "W_forward": [
+     0.9404,
+     0.9404
+    ]
+   },
+   {
+    "direction": "male_left -> flywire_left",
+    "r0": [
+     0.5741,
+     0.5741
+    ],
+    "W_diff": [
+     0.547,
+     0.547
+    ],
+    "W_forward": [
+     0.9123,
+     0.9123
+    ]
+   },
+   {
+    "direction": "male_right -> flywire_right",
+    "r0": [
+     0.614,
+     0.614
+    ],
+    "W_diff": [
+     0.6455,
+     0.6455
+    ],
+    "W_forward": [
+     0.6628,
+     0.6628
+    ]
+   }
+  ],
+  "holds": true
+ }
+}
