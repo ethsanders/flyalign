@@ -277,8 +277,8 @@ def fig4_robustness(out):
     an = lambda r: [m for m in MULTS if m != '1' and SM[r][m] is not None]; g_all = lambda r, key: [v for m in an(r) for v in SM[r][m][key]]; full = lambda r, key: [m for m in an(r) if SM[r][m][key] == 4]
     CAP['fig4_robustness'] = (
         '**Figure 4. Robustness of the main result.** In every panel one marker is one primary direction. '
-        f"**a** Four further classes of neuron model, each simulated with its own stimulus library ({rng([n for c, _ in CLASSES for n in cls_n[c]], '{}')} stimuli analysed), next to the main study. Median pattern correlation on unseen channels: "
-        f"no correction {rng([v for c, _ in CLASSES for v in cls_r[c]])} and W-diff {rng([v for c, _ in CLASSES for v in cls_w[c]])} across the four classes (main study {rng(cls_r['main'])} and {rng(cls_w['main'])}). "
+        f"**a** Three other classes of neuron model, one of them under two parameter schemes (four variants), each simulated with its own stimulus library ({rng([n for c, _ in CLASSES for n in cls_n[c]], '{}')} stimuli analysed), next to the main study. Median pattern correlation on unseen channels: "
+        f"no correction {rng([v for c, _ in CLASSES for v in cls_r[c]])} and W-diff {rng([v for c, _ in CLASSES for v in cls_w[c]])} across the four variants (main study {rng(cls_r['main'])} and {rng(cls_w['main'])}). "
         f"The planned criteria MC1 and MC2 of the model-class study hold in {mc['MC1']} and {mc['MC2']} of {4 * len(CLASSES)} class-by-direction cases. "
         '**b** The same predictions scored in other ways; the value is the median over stimuli of the difference in score, positive when W-diff is better (upper line of each pair: against no correction; lower line: against the best learned map; a marker that would cover another is moved up or down). '
         + ' '.join(f"{t.replace(chr(10), ' ')}: against no correction {srng(d0[m])}, against the best learned map {srng(d1[m])}." for m, t in METRICS) +
