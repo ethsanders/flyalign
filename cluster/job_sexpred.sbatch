@@ -12,5 +12,6 @@ case "${1:-}" in
 dry)     python scripts/xa_sexpred.py --out results/sexpred_dry --dry && echo "DRY OK" ;;
 analyze) python scripts/xa_sexpred.py --out results/sexpred && echo "ANALYZE DONE" ;;
 silent)  python scripts/xa_silent_check.py && echo "SILENT OK" ;;
+sideflip) python scripts/xa_sideflip.py && echo "SIDEFLIP OK" ;;
 *) echo "usage: job_sexpred.sbatch dry | analyze | silent"; exit 2 ;;
 esac
