@@ -89,8 +89,8 @@ def name_points(fig, ax, pts, keep_clear=(), fs=6):
             if b[0] < box.x0 + s or b[2] > box.x1 - s or b[1] < box.y0 + s or b[3] > box.y1 - s or any(hit(b, o) for o in taken): continue
             ax.annotate(name, (x, y), xytext=(dx, dy), textcoords='offset points', ha=ha, va=va, fontsize=fs, color=INK2, zorder=4).set_in_layout(False); taken.append(b); n += 1; break
     return n
-def val(ax, x, y, side='left', fmt='{:.2f}', dx=5):
-    if x is not None: ax.annotate(fmt.format(x), (x, y), xytext=(-dx if side == 'left' else dx, 0), textcoords='offset points', ha='right' if side == 'left' else 'left', va='center', fontsize=6, color=INK2, zorder=4)
+def val(ax, x, y, side='left', fmt='{:.2f}', dx=5, at=None):
+    if x is not None: ax.annotate(fmt.format(x), (x if at is None else at, y), xytext=(-dx if side == 'left' else dx, 0), textcoords='offset points', ha='right' if side == 'left' else 'left', va='center', fontsize=6, color=INK2, zorder=4)
 def handle(kind, label):
     return Line2D([], [], linestyle='none', label=label, **MK[kind])
 def floor_to(x, step):
@@ -125,10 +125,10 @@ def fig2_main(out):
         if j == 0: ax.annotate('trial-to-trial ceiling', (c, -0.9), xytext=(2, 0), textcoords='offset points', ha='right', va='bottom', fontsize=6, color=INK2)
         nc = need(o, 'new_channels', where='official')
         for i, (k, _, kind) in enumerate(rows):
-            v = med(j, r, k)
-            if k in nc and nc[k].get('ci95') and nc[k].get('median') == v: ax.hlines(i, *nc[k]['ci95'], color=INK2, lw=0.9, zorder=2)   # 95 % interval of the median, same analysis
+            v = med(j, r, k); ci = nc[k]['ci95'] if k in nc and nc[k].get('ci95') and nc[k].get('median') == v else None
+            if ci: ax.hlines(i, *ci, color=INK2, lw=0.9, zorder=2)   # 95 % interval of the median, same analysis
             dot(ax, v, i, kind)
-            if k in ('r0_anatomical', 'W_diff', 'S_forward', BEST): val(ax, v, i)
+            if k in ('r0_anatomical', 'W_diff', 'S_forward', BEST): val(ax, v, i, at=min(v, ci[0]) if ci else None)
         ttl(ax, 'abcd'[j], dir2(r), f"{need(r, 'n_units'):,} units, {need(r, 'n_mixtures_analysed')} stimuli")
         ax.set_xticks([x / 10 for x in range(int(round(xlim[0] * 10)), 11, 2)])
     fig.supxlabel('Median pattern correlation with the simulated target response, stimulus channels not used for fitting', fontsize=7, color=INK2)
