@@ -1012,6 +1012,27 @@ exploratory lower-rate runs lacked it as well and was amended after them (Supple
 
 <!-- sources: audit_2026-12-02.md (sound; findings 1 to 7; what changes now); analysis_plan_controls.md (why); analysis_plan_learners.md (why); modalities_olfactory_results.md (Reading, first item); exploratory_olfactory_dose.md (added after the run) -->
 
+## Data and code availability
+
+**Connectomes and annotations.** FlyWire v783 as distributed with the Shiu et al. model
+(github.com/philshiu/Drosophila_brain_model, commit 91bdd1e, 2024-09-14); FlyWire cell types and sides from
+github.com/flyconnectome/flywire_annotations (commit a83b277, 2026-09-29); the male CNS v1.0 official flat files
+(connectome weights and body annotations at minimum confidence 0.5, body neurotransmitters; Berg et al. 2026);
+BANC release 888 (edge list and metadata; Bates, Phelps et al. 2026); the Princeton synapse table for FlyWire v783
+(`connections_princeton_no_threshold.csv.gz`, FlyWire Codex storage, `codex/data/fafb/783/`; Yu et al. 2025). All were downloaded on 2026-12-01; the code records each input file's SHA-256 in every result file.
+No connectome data are redistributed with the code.
+
+**Recordings.** Median auditory responses of Pacheco et al. (2021) and the antennal-lobe responses of Churgin et
+al. (2025), as published by the authors.
+
+**Code.** All simulation and analysis code, the frozen analysis plans with their commit history, and every result
+file named in the text are in the project repository [repository address and commit to be added on release].
+Simulations ran on NVIDIA L40S GPUs with PyTorch 2.15.0 (CUDA 13.2), Python 3.13.18, NumPy 2.5.3 and SciPy 1.18.1;
+the reference simulator is Brian2 2.11.0, against which the PyTorch simulator matches spike for spike on CPU.
+Exact package versions are in `requirements-lock.txt`.
+
+**Author contributions, competing interests, funding.** [To be completed by the authors.]
+
 ## Supplementary note 1: olfactory ignition
 
 There is no result on this paper's question for smell: the planned olfactory study was not testable (Limits,
