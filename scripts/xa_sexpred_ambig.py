@@ -2,7 +2,7 @@
 that still matches FlyWire better with left and right exchanged after the relabelling (results/sideflip_wiring_matched).
 Standard library only.  -> docs/sexpred_ambiguity_check.md"""
 import json
-R = json.load(open('results/sexpred/results.json')); A = {r['type'] for r in json.load(open('results/sideflip_wiring_matched/results.json'))['flipped']}
+R = json.load(open('results/sexpred/results.json')); AD = {r['type']: r for r in json.load(open('results/sideflip_wiring_matched/results.json'))['flipped']}; A = set(AD)
 base = lambda g: g.split(' (')[0]
 L = ['# Female-versus-male predictions against the side labels that remain ambiguous (exploratory, post hoc)', '',
      'Written by `scripts/xa_sexpred_ambig.py` from `results/sexpred/results.json` (relabelled run) and `results/sideflip_wiring_matched/results.json` '
@@ -18,4 +18,13 @@ L += ['', f"**{R['n_positive']} positives: {n_self} are themselves an ambiguous 
       f"Of the {len(q)} cell types still silent in one connectome, {len(q & A)} are ambiguous types.", '',
       'Reading: after the relabelling the positives no longer rest on cell types that were silent only because of their side label; '
       'the ones listed above with an ambiguous input should be checked by hand before they are offered for an experiment.', '']
+det = []
+for i, r in enumerate(R['positives'], 1):
+    for k, x in enumerate(r.get('inputs_driving_the_difference', []), 1):
+        t = base(x)
+        if t in A:
+            d = AD[t]; det.append(f"- #{i} {r['group']} ({r['channel']}): {t} is main input {k} of {len(r['inputs_driving_the_difference'])}; neurons left/right FlyWire "
+                                  f"{'/'.join('%g' % v for v in d['n_fw'])}, male {'/'.join('%g' % v for v in d['n_male'])}; input match as labelled {d['r_same']}, exchanged {d['r_swapped']}.")
+if det:
+    L += ['## Ambiguous inputs in detail', ''] + det + ['', 'These predictions are offered with lower confidence: part of the wiring difference behind them may be a side-label or matching error in one input type.', '']
 open('docs/sexpred_ambiguity_check.md', 'w', encoding='utf-8', newline='\n').write('\n'.join(L)); print('positives', R['n_positive'], '| self', n_self, '| input', n_in, '| silent ambiguous', len(q & A), 'of', len(q))

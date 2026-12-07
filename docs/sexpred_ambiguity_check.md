@@ -31,3 +31,9 @@ Written by `scripts/xa_sexpred_ambig.py` from `results/sexpred/results.json` (re
 **23 positives: 0 are themselves an ambiguous type; 1 list an ambiguous type among their three main inputs.** Of the 27 cell types still silent in one connectome, 3 are ambiguous types.
 
 Reading: after the relabelling the positives no longer rest on cell types that were silent only because of their side label; the ones listed above with an ambiguous input should be checked by hand before they are offered for an experiment.
+
+## Ambiguous inputs in detail
+
+- #20 AVLP201 (stimulated side) (BM_InOm): AN_AVLP_GNG_8 is main input 3 of 3; neurons left/right FlyWire 1/1, male 2/1; input match as labelled 0.291, exchanged 0.633.
+
+These predictions are offered with lower confidence: part of the wiring difference behind them may be a side-label or matching error in one input type.
