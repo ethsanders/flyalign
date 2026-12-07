@@ -118,8 +118,25 @@ for r in P[:40]:                                                                
     sgn = np.sign(r['d_main'][0]); top = sorted((p for p in tot if np.sign(tot[p]) == sgn), key=lambda p: -abs(tot[p]))[:3]
     r['inputs_driving_the_difference'] = [gname(p) for p in top]
 cnt = {k: int(sum(r['checks'][k] for r in rows)) for k in rows[0]['checks']} if rows else {}
-result = dict(plan='docs/analysis_plan_sexpred.md', dry=bool(a.dry), n_candidates=len(rows), n_positive=len(P), n_cell_type_wide=len(W), n_silent_in_one=len(Q), n_silent_in_one_groups=len({r['g'] for r in Q}), n_null=len(N), cell_type_wide=W[:60], silent_in_one=Q[:80], passing_each_check=cnt,
+def screen(name):
+    """Count of (channel, group) passing the single-simulation screen (P1, P5, P6, activity) for one pair of simulations.  Applied to the
+    female-versus-male pair and to two female-versus-female pairs (reconstruction v630 against v783; Princeton against Buhmann synapses),
+    where no sex difference exists: the control counts estimate how many screen passes differences other than sex produce."""
+    S_ = SRC[name]; ch = [c for c in CH if all(c in S_[s] for s in X.SIDES)]
+    D = {s: np.array([dlog(S_[s][c]) for c in ch]) for s in X.SIDES}; R = {s: np.array([np.maximum(S_[s][c]['f'], S_[s][c]['m']) for c in ch]) for s in X.SIDES}
+    both = np.ones(2 * T, bool)
+    for s in X.SIDES: both &= np.minimum(np.max([S_[s][c]['f'] for c in ch], 0), np.max([S_[s][c]['m'] for c in ch], 0)) >= ACT
+    n = 0
+    for i in range(len(ch)):
+        for g in np.flatnonzero(elig & both):
+            dm = [D[s][i, g] for s in X.SIDES]; sg = np.sign(dm[0])
+            if min(R[s][i, g] for s in X.SIDES) < ACT or np.sign(dm[1]) != sg or min(abs(v) for v in dm) < LN2: continue
+            sp2 = [D[s][i, g] - np.median(np.delete(D[s][:, g], i)) for s in X.SIDES]
+            n += all(np.sign(v) == sg and abs(v) >= LN2 for v in sp2)
+    return dict(n=int(n), channels=len(ch))
+SCREEN = {k: screen(k) for k in ('main', 'floor_proofreading', 'floor_detector')}
+result = dict(plan='docs/analysis_plan_sexpred.md', dry=bool(a.dry), n_candidates=len(rows), n_positive=len(P), n_cell_type_wide=len(W), n_silent_in_one=len(Q), n_silent_in_one_groups=len({r['g'] for r in Q}), n_null=len(N), screen=SCREEN, cell_type_wide=W[:60], silent_in_one=Q[:80], passing_each_check=cnt,
               sources=sorted(SRC), positives=P, nulls=sorted(N, key=lambda r: -min(r['rate_female'] + r['rate_male']))[:60], wall_s=round(time.time() - t0, 1))
 json.dump(result, open(out / 'results.json', 'w'), indent=1)
-print('dry' if a.dry else 'real', '| candidates', len(rows), '| positive', len(P), '| cell-type-wide', len(W), '| silent in one', len(Q), '(groups', len({r['g'] for r in Q}), ') | null', len(N), '| each check', cnt, '| wall', result['wall_s'], 's')
+print('dry' if a.dry else 'real', '| candidates', len(rows), '| positive', len(P), '| cell-type-wide', len(W), '| silent in one', len(Q), '(groups', len({r['g'] for r in Q}), ') | null', len(N), '| screen', SCREEN, '| each check', cnt, '| wall', result['wall_s'], 's')
 for r in P[:15]: print(' ', r['channel'], '|', r['group'], '| d', r['d_main'], '| f', r['rate_female'], '| m', r['rate_male'], '| via', r.get('inputs_driving_the_difference'))
