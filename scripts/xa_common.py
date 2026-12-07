@@ -51,6 +51,12 @@ def load(which, fw_data=FW_DATA, fw_annot=FW_ANNOT, male=MALE, calibrate=True, m
         wm = float(os.environ.get('FLYALIGN_MALE_WMULT', '1'))
         if wm != 1.0:
             ma.w_scale *= wm; ma.info['w_mult_analysis'] = wm
+    apply_side_rule(ma)
+    return _mark_driven(dict(flywire=fw, male=ma))
+
+
+def apply_side_rule(ma):
+    """The male side-label rule of FLYALIGN_MALE_SIDE_RULE (docs/analysis_plan_sidefix.md), applied after calibration."""
     if SIDE_RULE == 'wiring_matched':
         # Side-label study only (docs/analysis_plan_sidefix.md): the male labels of the cell types listed in
         # results/sideflip/results.json (input pattern matches FlyWire only with left and right exchanged; wiring only) are exchanged.
@@ -62,7 +68,7 @@ def load(which, fw_data=FW_DATA, fw_annot=FW_ANNOT, male=MALE, calibrate=True, m
         # crossing neurons.  This rule labels male ascending neurons by root side (entry into the brain) where given.
         m = (np.char.find(ma.info['superclass'].astype(str), 'ascending') >= 0) & (ma.info['root_side'] >= 0)
         ma.info['side_relabelled'] = int((ma.side[m] != ma.info['root_side'][m]).sum()); ma.side = ma.side.copy(); ma.side[m] = ma.info['root_side'][m]
-    return _mark_driven(dict(flywire=fw, male=ma))
+    return ma
 
 
 def candidate_channels(fw, ma, min_per_side=5):

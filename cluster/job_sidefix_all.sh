@@ -18,6 +18,8 @@ st main       python scripts/xa_analyze.py --res $O
 st mismatchA  python scripts/xa_analyze.py --res ${O}_mismatch_A
 st mismatchB  python scripts/xa_analyze.py --res ${O}_mismatch_B
 st controls   bash cluster/job_controls.sh
+st baselines  bash cluster/job_baselines.sbatch analyze
+st baselinesR bash cluster/job_baselines.sbatch report
 st learners   bash cluster/job_learners.sbatch analyze
 st learnersR  bash cluster/job_learners.sbatch report
 st modelclass bash cluster/job_modelclass.sbatch analyze

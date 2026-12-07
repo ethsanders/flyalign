@@ -54,9 +54,9 @@ def load(which):
         fwP1 = princeton_brain(fwB)
         if 'fwP1' in which: out['fwP1'] = fwP1
         if 'maleP' in which:
-            m = male(); m.calibrate_to(fwP1, shared_types(fwP1, m)); out['maleP'] = m
+            m = male(); m.calibrate_to(fwP1, shared_types(fwP1, m)); X.apply_side_rule(m); out['maleP'] = m
     if 'fwP' in which:
         fwP = princeton_brain(fwB); fwP.calibrate_to(fwB, shared_types(fwB, fwP)); out['fwP'] = fwP
     if 'maleB' in which:
-        m = male(); m.calibrate_to(fwB, shared_types(fwB, m)); out['maleB'] = m
+        m = male(); m.calibrate_to(fwB, shared_types(fwB, m)); X.apply_side_rule(m); out['maleB'] = m
     return out
