@@ -1,0 +1,24 @@
+"""Every number printed in docs/manuscript.md must occur, printed the same way, in docs/paper_draft.md (whose numbers are
+each traced to a result file by the source comment under its paragraph).  Standard library only.
+  python -I scripts/check_manuscript_numbers.py [manuscript] [draft]   -> exit 1 and a list if any number is not found"""
+import re, sys
+from pathlib import Path
+
+man = Path(sys.argv[1] if len(sys.argv) > 1 else 'docs/manuscript.md').read_text(encoding='utf-8')
+draft = Path(sys.argv[2] if len(sys.argv) > 2 else 'docs/paper_draft.md').read_text(encoding='utf-8')
+NUM = re.compile(r'(?<![\w.])[+\-−]?\d[\d,]*(?:\.\d+)?(?:e[+\-]?\d+)?(?![\w])')
+def nums(t):
+    t = re.sub(r'<!--.*?-->', '', t, flags=re.S)
+    return [m.group(0) for m in NUM.finditer(t)]
+have = set(nums(draft)) | set(n.lstrip('+-−') for n in nums(draft))
+trivial = lambda n: re.fullmatch(r'\d', n.lstrip('+-−')) is not None or re.fullmatch(r'(19|20)\d\d', n) is not None
+missing = {}
+for n in nums(man):
+    if trivial(n) or n in have or n.lstrip('+-−') in have: continue
+    missing[n] = missing.get(n, 0) + 1
+lines = man.splitlines()
+for n in sorted(missing):
+    where = [i + 1 for i, l in enumerate(lines) if re.search(r'(?<![\w.])' + re.escape(n) + r'(?![\w])', l)]
+    print(f'NOT IN DRAFT: {n}  (lines {where[:6]})')
+print(f'{len(nums(man))} numbers checked; {len(missing)} distinct not found in the draft')
+sys.exit(1 if missing else 0)
