@@ -81,6 +81,10 @@ for s in X.SIDES:
 gname = lambda g: f"{types[g % T]} ({'stimulated side' if g < T else 'other side'})"
 
 # ---- criteria (docs/analysis_plan_sexpred.md)
+DALL = {s: np.array([dlog(SRC['main'][s][c]) for c in CH if c in SRC['main'][s]]) for s in X.SIDES}; CIDX = {s: [c for c in CH if c in SRC['main'][s]] for s in X.SIDES}
+def specificity(s, c, g):
+    """d of (c, g) minus the median d of g over the other channels: how far the difference is specific to channel c."""
+    i = CIDX[s].index(c); o = np.delete(DALL[s][:, g], i); return float(DALL[s][i, g] - np.median(o))
 rows = []
 for c in CH:
     if not all(c in SRC['main'][s] for s in X.SIDES): continue
@@ -97,12 +101,13 @@ for c in CH:
                    P2_modelclass=bool(sum(1 for v in mc.values() if v and all(np.sign(x) == sg for x in v)) >= 3),
                    P2_calib=bool(len(cal) and all(np.sign(v) == sg for v in cal)), P2_same_detector=bool(len(sd) and all(np.sign(v) == sg for v in sd)),
                    P3_floor=bool(min(abs(v) for v in dm) > 2 * floor), P4_wiring=bool(len(wd) == 2 and all(np.sign(v) == sg for v in wd)))
-        null = bool(max(abs(v) for v in dm) < LN125 and (not rep or max(abs(v) for v in rep) < LN125) and floor < LN125)
+        sp_ = [specificity(s, c, g) for s in X.SIDES]; P5 = bool(all(np.sign(v) == sg and abs(v) >= LN2 for v in sp_))
+        null = bool(max(abs(v) for v in dm) < LN125 and (not rep or sum(abs(v) < LN125 for v in rep) >= 0.8 * len(rep)) and floor < np.log(1.5))
         rows.append(dict(channel=c, group=gname(g), g=int(g), d_main=[round(v, 3) for v in dm], rate_female=[round(float(SRC['main'][s][c]['f'][g]), 2) for s in X.SIDES],
                          rate_male=[round(float(SRC['main'][s][c]['m'][g]), 2) for s in X.SIDES], d_replib_range=[round(min(rep), 3), round(max(rep), 3)] if rep else None,
                          d_floor_max=round(floor, 3), d_wiring=[round(v, 3) for v in wd], conservative=round(min(abs(v) for v in dm + rep), 3) if rep else round(min(abs(v) for v in dm), 3),
-                         checks=pos, positive=bool(all(pos.values())), null=null))
-P = sorted([r for r in rows if r['positive']], key=lambda r: -r['conservative']); N = [r for r in rows if r['null']]
+                         specificity=[round(v, 3) for v in sp_], checks=dict(pos, P5_channel_specific=P5), positive=bool(all(pos.values()) and P5), cell_type_wide=bool(all(pos.values()) and not P5), null=null))
+P = sorted([r for r in rows if r['positive']], key=lambda r: -r['conservative']); N = [r for r in rows if r['null']]; W = sorted([r for r in rows if r['cell_type_wide']], key=lambda r: -r['conservative'])
 for r in P[:40]:                                                                            # mechanism: presynaptic groups whose change in input moves the drive in the predicted direction, both sides
     tot = {}
     for s in X.SIDES:
@@ -111,8 +116,8 @@ for r in P[:40]:                                                                
     sgn = np.sign(r['d_main'][0]); top = sorted((p for p in tot if np.sign(tot[p]) == sgn), key=lambda p: -abs(tot[p]))[:3]
     r['inputs_driving_the_difference'] = [gname(p) for p in top]
 cnt = {k: int(sum(r['checks'][k] for r in rows)) for k in rows[0]['checks']} if rows else {}
-result = dict(plan='docs/analysis_plan_sexpred.md', dry=bool(a.dry), n_candidates=len(rows), n_positive=len(P), n_null=len(N), passing_each_check=cnt,
+result = dict(plan='docs/analysis_plan_sexpred.md', dry=bool(a.dry), n_candidates=len(rows), n_positive=len(P), n_cell_type_wide=len(W), n_null=len(N), cell_type_wide=W[:60], passing_each_check=cnt,
               sources=sorted(SRC), positives=P, nulls=sorted(N, key=lambda r: -min(r['rate_female'] + r['rate_male']))[:60], wall_s=round(time.time() - t0, 1))
 json.dump(result, open(out / 'results.json', 'w'), indent=1)
-print('dry' if a.dry else 'real', '| candidates', len(rows), '| positive', len(P), '| null', len(N), '| each check', cnt, '| wall', result['wall_s'], 's')
+print('dry' if a.dry else 'real', '| candidates', len(rows), '| positive', len(P), '| cell-type-wide', len(W), '| null', len(N), '| each check', cnt, '| wall', result['wall_s'], 's')
 for r in P[:15]: print(' ', r['channel'], '|', r['group'], '| d', r['d_main'], '| f', r['rate_female'], '| m', r['rate_male'], '| via', r.get('inputs_driving_the_difference'))
