@@ -100,6 +100,11 @@ The last two columns are medians over channel sets; all eight have p of 2e-12 or
 best, by its median on the test stimuli, of the learned maps that use activity alone (section 2), a choice that
 favours the learned maps.
 
+Bootstrap 95 % intervals of these medians (descriptive; 10,000 resamples over channel sets):
+wiring model minus no correction 0.133 to 0.178, 0.164 to 0.198, 0.143 to 0.186 and 0.174 to 0.237 in the order of the table; wiring model minus
+the main study's best learned map 0.128 to 0.172, 0.143 to 0.176, 0.130 to 0.167 and 0.174 to 0.237. Over the 21 to 23
+single channels, the lower ends against no correction are 0.048 to 0.135.
+
 ### 1. Two connectomes in one model respond differently to the same stimuli
 
 FlyWire v783 and the male CNS (brain only, weights calibrated; Methods) were each stimulated on the left and on the
@@ -190,7 +195,15 @@ four directions. Both constructions start from the source's own cell-type wiring
 forward model as the predictor they test: they show what the prediction depends on, not that the model is right about
 brains.
 
-[matching-error test: to be added]
+A further planned test (planned and frozen before it ran) asked
+whether the gain comes from cell types whose matching between the connectomes is doubtful. It scored only the 2,524
+types whose neuron counts agree within a factor 0.8 to 1.25 on both sides, that receive at least 20 synapses per
+neuron, whose wiring agrees at or above the median (0.6996) and that are not side-ambiguous. On these types the
+wiring model is ahead of no correction by +0.128 to +0.153 and of the best learned map by +0.117 to +0.153 over channel
+sets (p of 7.1e-11 or smaller), in all four directions, and keeps 0.74 to 0.90 of the gain over all units; all three
+planned predictions held. On the remaining types the gain is larger (+0.159 to +0.335). Doubtful matches between the
+connectomes therefore do not produce the result; the test bounds this one source of error and says nothing about
+whether the model is right about brains.
 
 ### 4. The wiring model predicts the difference itself, stimulus by stimulus
 

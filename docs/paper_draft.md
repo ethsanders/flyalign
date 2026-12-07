@@ -22,8 +22,7 @@ differ.
 
 On 2026-12-06 the left/right labels of 127 ascending-neuron types in the male connectome were found to be
 opposite to FlyWire's (`docs/sidefix_results.md`); all analyses were rerun with the labels exchanged under a plan
-frozen beforehand, every planned outcome is unchanged, and the numbers here are the rerun's. Numbers marked
-"(original side labels)" come from documents that compare builds under the original labels and were not rerun.
+frozen beforehand, every planned outcome is unchanged, and the numbers here are the rerun's.
 
 ## Abstract
 
@@ -163,6 +162,11 @@ with a widened grid, and the main study's three). The hybrid that takes its inpu
 among them, as that study's plan fixed; in the fourth direction it scores higher than they do, 0.679, and W-diff
 is ahead of it by +0.167. Against the best of the main study's own learned maps the last column reads +0.145,
 +0.165, +0.150 and +0.195.
+
+Bootstrap 95 % intervals of these medians (descriptive; 10,000 resamples over channel sets; `scripts/xa_headline_ci.py`):
+W-diff minus r0 0.133 to 0.178, 0.164 to 0.198, 0.143 to 0.186 and 0.174 to 0.237 in the order of the table; W-diff minus
+the main study's best learned map 0.128 to 0.172, 0.143 to 0.176, 0.130 to 0.167 and 0.174 to 0.237. Over the 21 to 23
+single channels, the lower ends against r0 are 0.048 to 0.135.
 
 <!-- sources: controls_results.md (medians table; K0 and K1 table); learners_results.md (x1: "W-diff against the best learned map" table, medians, differences and p-values); results/crossanimal_official/results.json (across_primary noise_ceiling.new) -->
 
@@ -334,6 +338,16 @@ of "coarse" among many, on the main study's library only, and both start from th
 All the controls in this section use the same forward model as the predictor they test. They show what the
 prediction depends on, not that the model is right about brains.
 
+A further planned test (`docs/analysis_plan_matching.md`, frozen before it ran; `docs/matching_results.md`) asked
+whether the gain comes from cell types whose matching between the connectomes is doubtful. It scored only the 2,524
+types whose neuron counts agree within a factor 0.8 to 1.25 on both sides, that receive at least 20 synapses per
+neuron, whose wiring agrees at or above the median (0.6996) and that are not side-ambiguous. On these types the
+wiring model is ahead of no correction by +0.128 to +0.153 and of the best learned map by +0.117 to +0.153 over channel
+sets (p of 7.1e-11 or smaller), in all four directions, and keeps 0.74 to 0.90 of the gain over all units; all three
+planned predictions held. On the remaining types the gain is larger (+0.159 to +0.335). Doubtful matches between the
+connectomes therefore do not produce the result; the test bounds this one source of error and says nothing about
+whether the model is right about brains.
+
 <!-- sources: coarse_results.md (outcome table G1, G2 with fractions kept; scores table; tests table rows G1, coarse minus no correction, change score; limits; deviations: none); analysis_plan_coarse.md (constructions; dry run); controls_results.md (limits) -->
 
 ### 4. The wiring model predicts the difference itself, stimulus by stimulus
@@ -409,7 +423,7 @@ unequal the counts are (Spearman -0.474 to +0.259, p from 0.02 to 0.8). On the s
 ratio in that range (71 on the left, 42 on the right), the correction is ahead of no correction by +0.108 to
 +0.204 over 21 to 34 channel sets, in all four directions. No prediction had been made for this analysis; a
 simulation with equalised counts was to follow only if it had failed. An exploratory split, not part of any plan,
-attributes 62 to 89 % of the correction's gain in the primary directions to pattern and 6 to 27 % to overall size (original side labels).
+attributes 60 to 87 % of the correction's gain in the primary directions to pattern and 6 to 32 % to overall size.
 
 <!-- sources: controls_results.md (K5 table and sentence under it); official_rerun_results.md (exploratory size versus pattern, official files, the four primary rows) -->
 
