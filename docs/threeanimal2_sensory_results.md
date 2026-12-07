@@ -8,9 +8,9 @@ Sanity condition of the plan (no correction and the learned maps unchanged, with
 
 | animal pair | T1, original | T1, corrected | T2, original | T2, corrected | W-diff, original | W-diff, corrected |
 |---|---|---|---|---|---|---|
-| FlyWire (female) and male CNS | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 0.763 to 0.900 | 0.763 to 0.900 |
+| FlyWire (female) and male CNS | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 0.769 to 0.901 | 0.768 to 0.901 |
 | FlyWire (female) and BANC (female) | 4 of 4 | 4 of 4 | 2 of 4 | 2 of 4 | 0.371 to 0.784 | 0.485 to 0.784 |
-| male CNS and BANC (female) | 3 of 4 | 4 of 4 | 2 of 4 | 2 of 4 | 0.283 to 0.601 | 0.337 to 0.644 |
+| male CNS and BANC (female) | 3 of 4 | 4 of 4 | 2 of 4 | 2 of 4 | 0.273 to 0.601 | 0.332 to 0.644 |
 
 T1: W-diff beats no correction (r0). T2: W-diff beats the best learned map. Counted over the four primary directions, by the rules of the second plan.
 
@@ -24,10 +24,10 @@ Folds (channels): 1: BM_InOm, LB1e, aPhM1; 2: BM_MaPa, JO-C, TPMN2; 3: BM_vOcci_
 
 | source -> target | r0 | best learned | W-diff, original | W-diff, corrected | W-diff minus best learned, original | corrected | T1 / T2, original | T1 / T2, corrected | W-diff minus r0 by fold, original | corrected |
 |---|---|---|---|---|---|---|---|---|---|---|
-| FlyWire left -> male left | 0.500 | 0.516 | 0.763 | **0.763** | +0.176 (p = 1e-25) | **+0.177** (p = 1e-25) | yes / yes | **yes / yes** | +0.29 +0.27 +0.19 +0.03 +0.17 | +0.29 +0.27 +0.19 +0.03 +0.17 |
-| FlyWire right -> male right | 0.575 | 0.642 | 0.877 | **0.877** | +0.243 (p = 3e-26) | **+0.243** (p = 3e-26) | yes / yes | **yes / yes** | +0.16 +0.28 +0.28 +0.21 +0.32 | +0.16 +0.28 +0.28 +0.21 +0.32 |
-| male left -> FlyWire left | 0.502 | 0.645 | 0.900 | **0.900** | +0.226 (p = 3e-26) | **+0.226** (p = 3e-26) | yes / yes | **yes / yes** | +0.53 +0.38 +0.25 +0.21 +0.24 | +0.53 +0.38 +0.25 +0.21 +0.24 |
-| male right -> FlyWire right | 0.571 | 0.650 | 0.886 | **0.892** | +0.209 (p = 5e-27) | **+0.213** (p = 5e-27) | yes / yes | **yes / yes** | +0.53 +0.25 +0.20 +0.22 +0.40 | +0.53 +0.25 +0.24 +0.22 +0.42 |
+| FlyWire left -> male left | 0.523 | 0.543 | 0.769 | **0.768** | +0.158 (p = 1e-25) | **+0.159** (p = 1e-25) | yes / yes | **yes / yes** | +0.19 +0.27 +0.19 +0.01 +0.17 | +0.19 +0.27 +0.19 +0.01 +0.17 |
+| FlyWire right -> male right | 0.626 | 0.648 | 0.886 | **0.885** | +0.205 (p = 6e-25) | **+0.205** (p = 7e-25) | yes / yes | **yes / yes** | +0.06 +0.28 +0.21 +0.17 +0.32 | +0.06 +0.28 +0.21 +0.17 +0.32 |
+| male left -> FlyWire left | 0.524 | 0.670 | 0.901 | **0.901** | +0.177 (p = 4e-26) | **+0.177** (p = 4e-26) | yes / yes | **yes / yes** | +0.40 +0.38 +0.25 +0.19 +0.24 | +0.40 +0.38 +0.25 +0.19 +0.24 |
+| male right -> FlyWire right | 0.615 | 0.710 | 0.896 | **0.899** | +0.180 (p = 5e-27) | **+0.186** (p = 5e-27) | yes / yes | **yes / yes** | +0.41 +0.27 +0.18 +0.19 +0.40 | +0.41 +0.27 +0.18 +0.19 +0.42 |
 
 ## FlyWire (female) and BANC (female)
 
@@ -42,10 +42,10 @@ Folds (channels): 1: BM_InOm, LB1e, aPhM1; 2: BM_MaPa, JO-C, TPMN2; 3: BM_vOcci_
 
 | source -> target | r0 | best learned | W-diff, original | W-diff, corrected | W-diff minus best learned, original | corrected | T1 / T2, original | T1 / T2, corrected | W-diff minus r0 by fold, original | corrected |
 |---|---|---|---|---|---|---|---|---|---|---|
-| male left -> BANC left | 0.369 | 0.397 | 0.501 | **0.581** | +0.174 (p = 2e-10) | **+0.292** (p = 3e-16) | yes / yes | **yes / yes** | +0.03 +0.23 -0.00 +0.18 +0.06 | +0.03 +0.22 +0.36 +0.18 +0.08 |
-| male right -> BANC right | 0.307 | 0.551 | 0.527 | **0.567** | +0.009 (p = 0.6) | **+0.042** (p = 0.2) | yes / no | **yes / no** | +0.17 +0.04 +0.39 +0.12 +0.33 | +0.17 +0.07 +0.40 +0.12 +0.39 |
-| BANC left -> male left | 0.314 | 0.419 | 0.601 | **0.644** | +0.193 (p = 9e-10) | **+0.228** (p = 8e-17) | yes / yes | **yes / yes** | +0.22 +0.26 +0.13 +0.25 +0.00 | +0.22 +0.30 +0.18 +0.25 +0.12 |
-| BANC right -> male right | 0.306 | 0.546 | 0.283 | **0.337** | -0.145 (p = 3e-09) | **-0.070** (p = 9e-06) | no / no | **yes / no** | +0.03 +0.01 +0.17 -0.10 -0.00 | +0.03 +0.02 +0.17 -0.10 +0.16 |
+| male left -> BANC left | 0.369 | 0.397 | 0.494 | **0.581** | +0.168 (p = 2e-10) | **+0.292** (p = 3e-16) | yes / yes | **yes / yes** | +0.03 +0.22 -0.00 +0.18 +0.06 | +0.03 +0.22 +0.36 +0.18 +0.08 |
+| male right -> BANC right | 0.294 | 0.546 | 0.527 | **0.567** | +0.012 (p = 0.5) | **+0.045** (p = 0.2) | yes / no | **yes / no** | +0.21 +0.03 +0.40 +0.13 +0.33 | +0.21 +0.07 +0.40 +0.13 +0.39 |
+| BANC left -> male left | 0.306 | 0.419 | 0.601 | **0.644** | +0.195 (p = 7e-10) | **+0.228** (p = 7e-17) | yes / yes | **yes / yes** | +0.23 +0.26 +0.13 +0.25 +0.00 | +0.23 +0.30 +0.18 +0.25 +0.12 |
+| BANC right -> male right | 0.291 | 0.528 | 0.273 | **0.332** | -0.140 (p = 7e-09) | **-0.070** (p = 2e-05) | no / no | **yes / no** | +0.05 +0.01 +0.17 -0.10 -0.00 | +0.05 +0.02 +0.17 -0.10 +0.16 |
 
 ## Limits
 

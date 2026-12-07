@@ -8,9 +8,9 @@ Channels: 14 candidates, dropped by the pilot rule: {'JO-F': ['banc_left']}; 13 
 
 | animal pair | T1: W-diff beats r0 | T2: W-diff beats best learned | T3: controls | r0, primary directions | W-diff, primary directions |
 |---|---|---|---|---|---|
-| FlyWire (female) and male CNS | held (4 of 4) | held (4 of 4) | held (4 of 4) | 0.500 to 0.575 | 0.763 to 0.900 |
+| FlyWire (female) and male CNS | held (4 of 4) | held (4 of 4) | held (4 of 4) | 0.523 to 0.626 | 0.769 to 0.901 |
 | FlyWire (female) and BANC (female) | held (4 of 4) | FAILED (2 of 4) | held (4 of 4) | 0.347 to 0.354 | 0.371 to 0.784 |
-| male CNS and BANC (female) | FAILED (3 of 4) | FAILED (2 of 4) | held (4 of 4) | 0.306 to 0.369 | 0.283 to 0.601 |
+| male CNS and BANC (female) | FAILED (3 of 4) | FAILED (2 of 4) | held (4 of 4) | 0.291 to 0.369 | 0.273 to 0.601 |
 
 The three r0 ranges are the comparison the plan makes no prediction about: one pair is female-female, two are female-male, and every pair also differs in imaging and reconstruction.
 
@@ -39,22 +39,22 @@ Calibration scalars: FlyWire (female) 1.0000, male CNS 0.5583. Eligible cell typ
 | source -> target | units | ceiling | r0 | r3 ridge | ridge, channel-fold tuning | kernel ridge | **W-diff** | W-diff better / worse than r0 | W-diff minus best learned | controls: same wiring / permuted types |
 |---|---|---|---|---|---|---|---|---|---|---|
 | **Across animals, same side (primary)** |  |  |  |  |  |  |  |  |  |  |
-| FlyWire left -> male left | 2048 | 0.992 | 0.500 | 0.428 | 0.507 | 0.516 | **0.763** | 142 / 13 (p = 1e-25), 5 of 5 folds | +0.176 (p = 1e-25; kernel_ridge) | 0.500 / 0.341 |
-| FlyWire right -> male right | 1332 | 0.990 | 0.575 | 0.584 | 0.614 | 0.640 | **0.877** | 146 / 3 (p = 9e-26), 5 of 5 folds | +0.243 (p = 3e-26; r2_gain_per_unit) | 0.575 / 0.412 |
-| male left -> FlyWire left | 2048 | 0.995 | 0.502 | 0.611 | 0.645 | 0.561 | **0.900** | 155 / 0 (p = 3e-27), 5 of 5 folds | +0.226 (p = 3e-26; ridge_cf) | 0.502 / 0.397 |
-| male right -> FlyWire right | 1332 | 0.992 | 0.571 | 0.567 | 0.650 | 0.587 | **0.886** | 154 / 0 (p = 5e-27), 5 of 5 folds | +0.209 (p = 5e-27; ridge_cf) | 0.571 / 0.454 |
+| FlyWire left -> male left | 2036 | 0.992 | 0.523 | 0.429 | 0.543 | 0.527 | **0.769** | 138 / 17 (p = 1e-24), 5 of 5 folds | +0.158 (p = 1e-25; ridge_cf) | 0.523 / 0.362 |
+| FlyWire right -> male right | 1320 | 0.990 | 0.626 | 0.611 | 0.636 | 0.648 | **0.886** | 141 / 8 (p = 6e-25), 5 of 5 folds | +0.205 (p = 6e-25; kernel_ridge) | 0.626 / 0.421 |
+| male left -> FlyWire left | 2036 | 0.995 | 0.524 | 0.661 | 0.670 | 0.545 | **0.901** | 155 / 0 (p = 3e-27), 5 of 5 folds | +0.177 (p = 4e-26; ridge_cf) | 0.524 / 0.402 |
+| male right -> FlyWire right | 1320 | 0.992 | 0.615 | 0.576 | 0.710 | 0.606 | **0.896** | 154 / 0 (p = 5e-27), 5 of 5 folds | +0.180 (p = 5e-27; ridge_cf) | 0.615 / 0.506 |
 | **Across animals, opposite sides (secondary)** |  |  |  |  |  |  |  |  |  |  |
-| FlyWire left -> male right | 1320 | 0.990 | 0.646 | 0.553 | 0.568 | 0.627 | **0.800** | 123 / 26 (p = 1e-18), 4 of 5 folds | +0.121 (p = 4e-19; r1_global_gain) | 0.646 / 0.431 |
-| FlyWire right -> male left | 2052 | 0.992 | 0.642 | 0.389 | 0.628 | 0.654 | **0.876** | 154 / 2 (p = 3e-27), 5 of 5 folds | +0.214 (p = 2e-26; r2_gain_per_unit) | 0.642 / 0.431 |
-| male left -> FlyWire right | 2052 | 0.992 | 0.641 | 0.521 | 0.671 | 0.638 | **0.841** | 156 / 0 (p = 2e-27), 5 of 5 folds | +0.119 (p = 2e-27; ridge_cf) | 0.641 / 0.460 |
-| male right -> FlyWire left | 1320 | 0.995 | 0.647 | 0.579 | 0.705 | 0.684 | **0.923** | 152 / 1 (p = 8e-27), 5 of 5 folds | +0.218 (p = 7e-27; ridge_cf) | 0.647 / 0.504 |
+| FlyWire left -> male right | 1308 | 0.990 | 0.692 | 0.575 | 0.653 | 0.656 | **0.810** | 121 / 28 (p = 1e-15), 4 of 5 folds | +0.068 (p = 4e-16; r1_global_gain) | 0.692 / 0.461 |
+| FlyWire right -> male left | 2039 | 0.992 | 0.667 | 0.440 | 0.645 | 0.668 | **0.879** | 154 / 2 (p = 3e-27), 5 of 5 folds | +0.196 (p = 3e-27; kernel_ridge) | 0.667 / 0.431 |
+| male left -> FlyWire right | 2039 | 0.992 | 0.668 | 0.587 | 0.737 | 0.655 | **0.850** | 156 / 0 (p = 2e-27), 5 of 5 folds | +0.114 (p = 2e-27; ridge_cf) | 0.668 / 0.508 |
+| male right -> FlyWire left | 1308 | 0.995 | 0.693 | 0.587 | 0.737 | 0.709 | **0.926** | 153 / 0 (p = 7e-27), 5 of 5 folds | +0.182 (p = 7e-27; ridge_cf) | 0.693 / 0.533 |
 | **Within one animal, left vs right** |  |  |  |  |  |  |  |  |  |  |
 | FlyWire left -> FlyWire right | 977 | 0.992 | 0.736 | 0.625 | 0.717 | 0.692 | **0.889** | 128 / 27 (p = 2e-12), 4 of 5 folds | +0.052 (p = 2e-12; r1_global_gain) | 0.736 / 0.594 |
 | FlyWire right -> FlyWire left | 977 | 0.995 | 0.737 | 0.628 | 0.737 | 0.738 | **0.930** | 155 / 0 (p = 3e-27), 5 of 5 folds | +0.184 (p = 9e-27; kernel_ridge) | 0.737 / 0.542 |
-| male left -> male right | 1931 | 0.990 | 0.784 | 0.564 | 0.619 | 0.737 | **0.907** | 117 / 32 (p = 1e-08), 4 of 5 folds | +0.062 (p = 4e-09; r1_global_gain) | 0.784 / 0.588 |
+| male left -> male right | 1931 | 0.990 | 0.784 | 0.564 | 0.619 | 0.737 | **0.907** | 117 / 32 (p = 1e-08), 4 of 5 folds | +0.062 (p = 4e-09; r1_global_gain) | 0.784 / 0.586 |
 | male right -> male left | 1931 | 0.992 | 0.786 | 0.361 | 0.720 | 0.766 | **0.900** | 152 / 2 (p = 4e-26), 5 of 5 folds | +0.096 (p = 4e-26; r1_global_gain) | 0.786 / 0.515 |
 
-Known channels (reserved mixtures), primary directions: FlyWire left -> male left: r0 0.525, best learned 0.982, W-diff 0.761; FlyWire right -> male right: r0 0.619, best learned 0.987, W-diff 0.890; male left -> FlyWire left: r0 0.527, best learned 0.991, W-diff 0.907; male right -> FlyWire right: r0 0.609, best learned 0.987, W-diff 0.892.
+Known channels (reserved mixtures), primary directions: FlyWire left -> male left: r0 0.555, best learned 0.982, W-diff 0.758; FlyWire right -> male right: r0 0.668, best learned 0.987, W-diff 0.895; male left -> FlyWire left: r0 0.547, best learned 0.991, W-diff 0.910; male right -> FlyWire right: r0 0.631, best learned 0.987, W-diff 0.902.
 
 ## FlyWire (female) and BANC (female)
 
@@ -87,22 +87,22 @@ Calibration scalars: male CNS 0.5583, BANC (female) 2.0857. Eligible cell types:
 | source -> target | units | ceiling | r0 | r3 ridge | ridge, channel-fold tuning | kernel ridge | **W-diff** | W-diff better / worse than r0 | W-diff minus best learned | controls: same wiring / permuted types |
 |---|---|---|---|---|---|---|---|---|---|---|
 | **Across animals, same side (primary)** |  |  |  |  |  |  |  |  |  |  |
-| male left -> BANC left | 2777 | 0.989 | 0.369 | 0.397 | 0.334 | 0.352 | **0.501** | 117 / 32 (p = 2e-12), 4 of 5 folds | +0.174 (p = 2e-10; r3_ridge_identity) | 0.369 / 0.241 |
-| male right -> BANC right | 2998 | 0.979 | 0.307 | 0.551 | 0.522 | 0.404 | **0.527** | 147 / 3 (p = 3e-26), 5 of 5 folds | +0.009 (p = 0.6; r3_ridge_identity) | 0.307 / 0.207 |
-| BANC left -> male left | 2777 | 0.993 | 0.314 | 0.229 | 0.269 | 0.419 | **0.601** | 133 / 20 (p = 8e-22), 5 of 5 folds | +0.193 (p = 9e-10; kernel_ridge) | 0.314 / 0.285 |
-| BANC right -> male right | 2998 | 0.990 | 0.306 | 0.503 | 0.456 | 0.546 | **0.283** | 88 / 59 (p = 0.02), 3 of 5 folds | -0.145 (p = 3e-09; kernel_ridge) | 0.306 / 0.209 |
+| male left -> BANC left | 2782 | 0.989 | 0.369 | 0.397 | 0.334 | 0.352 | **0.494** | 117 / 32 (p = 5e-13), 4 of 5 folds | +0.168 (p = 2e-10; r3_ridge_identity) | 0.369 / 0.242 |
+| male right -> BANC right | 3010 | 0.979 | 0.294 | 0.546 | 0.499 | 0.401 | **0.527** | 145 / 5 (p = 4e-26), 5 of 5 folds | +0.012 (p = 0.5; r3_ridge_identity) | 0.294 / 0.181 |
+| BANC left -> male left | 2782 | 0.993 | 0.306 | 0.229 | 0.268 | 0.419 | **0.601** | 132 / 21 (p = 1e-21), 5 of 5 folds | +0.195 (p = 7e-10; kernel_ridge) | 0.306 / 0.268 |
+| BANC right -> male right | 3010 | 0.990 | 0.291 | 0.478 | 0.444 | 0.528 | **0.273** | 89 / 58 (p = 0.004), 3 of 5 folds | -0.140 (p = 7e-09; kernel_ridge) | 0.291 / 0.202 |
 | **Across animals, opposite sides (secondary)** |  |  |  |  |  |  |  |  |  |  |
-| male left -> BANC right | 3126 | 0.979 | 0.334 | 0.645 | 0.679 | 0.401 | **0.483** | 149 / 5 (p = 5e-24), 5 of 5 folds | -0.183 (p = 3e-08; ridge_cf) | 0.334 / 0.224 |
-| male right -> BANC left | 2606 | 0.989 | 0.283 | 0.413 | 0.334 | 0.389 | **0.729** | 127 / 21 (p = 2e-21), 5 of 5 folds | +0.170 (p = 4e-06; r3_ridge_identity) | 0.283 / 0.173 |
-| BANC left -> male right | 2606 | 0.990 | 0.283 | 0.340 | 0.414 | 0.377 | **0.535** | 120 / 28 (p = 8e-22), 4 of 5 folds | +0.141 (p = 6e-04; r2_gain_per_unit) | 0.283 / 0.265 |
-| BANC right -> male left | 3126 | 0.993 | 0.340 | 0.506 | 0.527 | 0.566 | **0.261** | 72 / 82 (p = 0.6), 2 of 5 folds | -0.062 (p = 8e-09; kernel_ridge) | 0.340 / 0.215 |
+| male left -> BANC right | 3140 | 0.979 | 0.330 | 0.576 | 0.549 | 0.399 | **0.481** | 148 / 6 (p = 3e-24), 5 of 5 folds | -0.056 (p = 0.03; r3_ridge_identity) | 0.330 / 0.198 |
+| male right -> BANC left | 2612 | 0.989 | 0.274 | 0.411 | 0.314 | 0.303 | **0.710** | 129 / 19 (p = 5e-22), 5 of 5 folds | +0.170 (p = 3e-06; r3_ridge_identity) | 0.274 / 0.170 |
+| BANC left -> male right | 2612 | 0.990 | 0.277 | 0.339 | 0.414 | 0.378 | **0.535** | 120 / 28 (p = 9e-22), 4 of 5 folds | +0.162 (p = 4e-04; r2_gain_per_unit) | 0.277 / 0.253 |
+| BANC right -> male left | 3140 | 0.993 | 0.330 | 0.494 | 0.492 | 0.554 | **0.256** | 72 / 82 (p = 1), 2 of 5 folds | -0.062 (p = 5e-08; kernel_ridge) | 0.330 / 0.209 |
 | **Within one animal, left vs right** |  |  |  |  |  |  |  |  |  |  |
 | male left -> male right | 1575 | 0.990 | 0.795 | 0.604 | 0.686 | 0.732 | **0.901** | 114 / 34 (p = 1e-07), 4 of 5 folds | +0.045 (p = 8e-08; r1_global_gain) | 0.795 / 0.592 |
-| male right -> male left | 1575 | 0.993 | 0.791 | 0.461 | 0.756 | 0.764 | **0.895** | 145 / 8 (p = 2e-25), 5 of 5 folds | +0.080 (p = 2e-25; r1_global_gain) | 0.791 / 0.534 |
+| male right -> male left | 1575 | 0.993 | 0.791 | 0.461 | 0.756 | 0.764 | **0.895** | 145 / 8 (p = 2e-25), 5 of 5 folds | +0.080 (p = 2e-25; r1_global_gain) | 0.791 / 0.533 |
 | BANC left -> BANC right | 3230 | 0.979 | 0.402 | 0.471 | 0.425 | 0.447 | **0.583** | 146 / 6 (p = 4e-26), 5 of 5 folds | +0.078 (p = 0.004; r3_ridge_identity) | 0.402 / 0.347 |
 | BANC right -> BANC left | 3230 | 0.990 | 0.406 | 0.388 | 0.299 | 0.397 | **0.417** | 79 / 69 (p = 0.2), 2 of 5 folds | +0.009 (p = 0.2; r1_global_gain) | 0.406 / 0.304 |
 
-Known channels (reserved mixtures), primary directions: male left -> BANC left: r0 0.339, best learned 0.968, W-diff 0.544; male right -> BANC right: r0 0.256, best learned 0.963, W-diff 0.475; BANC left -> male left: r0 0.296, best learned 0.965, W-diff 0.630; BANC right -> male right: r0 0.290, best learned 0.957, W-diff 0.196.
+Known channels (reserved mixtures), primary directions: male left -> BANC left: r0 0.333, best learned 0.968, W-diff 0.543; male right -> BANC right: r0 0.256, best learned 0.963, W-diff 0.477; BANC left -> male left: r0 0.276, best learned 0.965, W-diff 0.632; BANC right -> male right: r0 0.287, best learned 0.957, W-diff 0.193.
 
 ## What this does and does not show
 

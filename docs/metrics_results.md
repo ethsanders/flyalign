@@ -12,63 +12,63 @@ Plan: `docs/analysis_plan_metrics.md` (frozen before any metric other than the m
 | M3b Pearson without the 100 loudest units | held (4 of 4) | held (4 of 4) |
 | M4 median absolute log error (lower is better) | held (4 of 4) | FAILED (0 of 4) |
 
-Reproduction check: under M0 the medians of r0, r3 and W-diff computed here differ from those of the main analysis by at most 0.0048 over all 8 pairs. They are not identical because the main analysis takes its medians over the stimuli with a defined noise ceiling and this script over all stimuli with a defined score (1 to 5 more per pair); see the deviations.
+Reproduction check: under M0 the medians of r0, r3 and W-diff computed here differ from those of the main analysis by at most 0.0073 over all 8 pairs. They are not identical because the main analysis takes its medians over the stimuli with a defined noise ceiling and this script over all stimuli with a defined score (1 to 5 more per pair); see the deviations.
 
-**M4 as I defined it does not compare like with like, and I found that only after the run.** It takes each predictor's median over the units active in the prediction or in the target. The learned maps give a small non-zero value to almost every unit (median number of units predicted non-zero in FlyWire left -> male left: r0 38, r3 ridge 979, ridge, channel-fold tuning 999, kernel ridge 1619, W-diff 257; active in the target: 51), so their median is taken mostly over units that are silent in the target and are scored as nearly perfect, while r0 and W-diff are scored on the units that respond. The Q2 failure under M4 is reported as it came out and is not informative. A corrected version on the same units for every predictor (those active in the target; X1 in the tables) is post hoc: under it W-diff is better than r0 in 4 of 4 directions and better than the best learned map in 4 of 4.
+**M4 as I defined it does not compare like with like, and I found that only after the run.** It takes each predictor's median over the units active in the prediction or in the target. The learned maps give a small non-zero value to almost every unit (median number of units predicted non-zero in FlyWire left -> male left: r0 38, r3 ridge 974, ridge, channel-fold tuning 993, kernel ridge 1601, W-diff 257; active in the target: 51), so their median is taken mostly over units that are silent in the target and are scored as nearly perfect, while r0 and W-diff are scored on the units that respond. The Q2 failure under M4 is reported as it came out and is not informative. A corrected version on the same units for every predictor (those active in the target; X1 in the tables) is post hoc: under it W-diff is better than r0 in 4 of 4 directions and better than the best learned map in 4 of 4.
 
-## FlyWire left -> male left (2273 units, 178 stimuli)
+## FlyWire left -> male left (2260 units, 178 stimuli)
 
 | metric | ceiling | r0 | r3 ridge | ridge, channel-fold tuning | kernel ridge | **W-diff** | W-diff vs r0: median difference (better / worse, p) | W-diff vs best learned (which) |
 |---|---|---|---|---|---|---|---|---|
-| M0 Pearson, rates (main metric) | 0.993 | 0.679 | 0.592 | 0.684 | 0.690 | 0.874 | +0.163 (162 / 12, 1e-27) | +0.164 (7e-29; kernel ridge) |
-| M1 Pearson, log(1 + rate) | 0.976 | 0.568 | 0.432 | 0.565 | 0.584 | 0.709 | +0.123 (144 / 30, 2e-20) | +0.122 (3e-25; kernel ridge) |
-| M2 Spearman rank | 0.907 | 0.448 | 0.107 | 0.149 | 0.139 | 0.395 | -0.070 (60 / 114, 0.001) | +0.254 (4e-29; ridge, channel-fold tuning) |
-| M3a Pearson without the 20 loudest units | 0.956 | 0.282 | 0.221 | 0.285 | 0.298 | 0.570 | +0.243 (127 / 2, 1e-22) | +0.195 (2e-23; kernel ridge) |
-| M3b Pearson without the 100 loudest units | 0.811 | 0.134 | 0.112 | 0.140 | 0.141 | 0.274 | +0.133 (50 / 0, 2e-15) | +0.127 (5e-10; kernel ridge) |
-| M4 median absolute log error (lower is better) | 0.201 | 1.586 | 0.297 | 0.061 | 0.045 | 0.462 | +0.945 (177 / 0, 8e-31) | -0.411 (6e-31; kernel ridge) |
-| X1 (post hoc) median absolute log error on the units active in the target (lower is better) | 0.201 | 1.134 | 0.973 | 0.988 | 1.043 | 0.566 | +0.582 (172 / 4, 4e-30) | +0.385 (1e-29; r3 ridge) |
+| M0 Pearson, rates (main metric) | 0.993 | 0.691 | 0.612 | 0.695 | 0.694 | 0.882 | +0.151 (159 / 15, 3e-27) | +0.142 (6e-28; ridge, channel-fold tuning) |
+| M1 Pearson, log(1 + rate) | 0.976 | 0.589 | 0.434 | 0.570 | 0.597 | 0.713 | +0.120 (140 / 34, 3e-19) | +0.115 (1e-23; kernel ridge) |
+| M2 Spearman rank | 0.907 | 0.464 | 0.108 | 0.150 | 0.140 | 0.397 | -0.075 (59 / 115, 2e-04) | +0.258 (4e-29; ridge, channel-fold tuning) |
+| M3a Pearson without the 20 loudest units | 0.956 | 0.315 | 0.228 | 0.323 | 0.332 | 0.588 | +0.220 (127 / 2, 1e-22) | +0.191 (1e-23; kernel ridge) |
+| M3b Pearson without the 100 loudest units | 0.811 | 0.182 | 0.102 | 0.164 | 0.177 | 0.303 | +0.128 (50 / 0, 2e-15) | +0.133 (5e-10; kernel ridge) |
+| M4 median absolute log error (lower is better) | 0.201 | 1.522 | 0.296 | 0.061 | 0.037 | 0.452 | +0.913 (177 / 0, 8e-31) | -0.416 (6e-31; kernel ridge) |
+| X1 (post hoc) median absolute log error on the units active in the target (lower is better) | 0.201 | 1.134 | 0.973 | 1.004 | 1.072 | 0.572 | +0.550 (172 / 4, 3e-30) | +0.379 (1e-29; r3 ridge) |
 
 Differences are signed so that positive means W-diff is better under that metric. Stimuli with a defined score: M0 174 to 177; M1 174 to 177; M2 174 to 177; M3a 129 to 134; M3b 50 to 51; M4 177 to 178; X1 177 to 177.
 
-## FlyWire right -> male right (1631 units, 179 stimuli)
+## FlyWire right -> male right (1619 units, 179 stimuli)
 
 | metric | ceiling | r0 | r3 ridge | ridge, channel-fold tuning | kernel ridge | **W-diff** | W-diff vs r0: median difference (better / worse, p) | W-diff vs best learned (which) |
 |---|---|---|---|---|---|---|---|---|
-| M0 Pearson, rates (main metric) | 0.989 | 0.591 | 0.416 | 0.625 | 0.658 | 0.840 | +0.212 (159 / 5, 3e-28) | +0.185 (3e-28; kernel ridge) |
-| M1 Pearson, log(1 + rate) | 0.971 | 0.514 | 0.321 | 0.494 | 0.543 | 0.722 | +0.217 (157 / 7, 5e-28) | +0.185 (8e-29; kernel ridge) |
-| M2 Spearman rank | 0.901 | 0.401 | 0.080 | 0.148 | 0.150 | 0.495 | +0.116 (127 / 37, 3e-16) | +0.340 (4e-29; kernel ridge) |
-| M3a Pearson without the 20 loudest units | 0.957 | 0.229 | 0.163 | 0.278 | 0.268 | 0.537 | +0.268 (111 / 0, 6e-20) | +0.226 (3e-20; ridge, channel-fold tuning) |
-| M3b Pearson without the 100 loudest units | 0.820 | 0.107 | 0.088 | 0.140 | 0.107 | 0.312 | +0.206 (46 / 2, 5e-14) | +0.173 (2e-13; ridge, channel-fold tuning) |
-| M4 median absolute log error (lower is better) | 0.251 | 1.609 | 0.402 | 0.127 | 0.019 | 0.629 | +0.837 (173 / 1, 3e-30) | -0.571 (8e-31; kernel ridge) |
-| X1 (post hoc) median absolute log error on the units active in the target (lower is better) | 0.251 | 1.354 | 1.119 | 1.099 | 1.244 | 0.604 | +0.677 (163 / 4, 5e-28) | +0.470 (3e-26; ridge, channel-fold tuning) |
+| M0 Pearson, rates (main metric) | 0.989 | 0.628 | 0.428 | 0.662 | 0.672 | 0.845 | +0.174 (158 / 6, 6e-28) | +0.165 (5e-28; kernel ridge) |
+| M1 Pearson, log(1 + rate) | 0.971 | 0.543 | 0.339 | 0.494 | 0.550 | 0.732 | +0.198 (157 / 7, 7e-28) | +0.185 (8e-29; kernel ridge) |
+| M2 Spearman rank | 0.902 | 0.425 | 0.086 | 0.143 | 0.157 | 0.496 | +0.094 (122 / 42, 1e-13) | +0.330 (4e-29; kernel ridge) |
+| M3a Pearson without the 20 loudest units | 0.957 | 0.304 | 0.167 | 0.320 | 0.322 | 0.554 | +0.238 (110 / 1, 7e-20) | +0.231 (2e-20; kernel ridge) |
+| M3b Pearson without the 100 loudest units | 0.820 | 0.155 | 0.096 | 0.166 | 0.161 | 0.271 | +0.112 (44 / 3, 5e-13) | +0.139 (8e-12; ridge, channel-fold tuning) |
+| M4 median absolute log error (lower is better) | 0.251 | 1.574 | 0.407 | 0.145 | 0.003 | 0.626 | +0.788 (173 / 1, 3e-30) | -0.591 (8e-31; kernel ridge) |
+| X1 (post hoc) median absolute log error on the units active in the target (lower is better) | 0.251 | 1.301 | 1.101 | 1.094 | 1.241 | 0.606 | +0.605 (163 / 4, 7e-28) | +0.410 (7e-26; ridge, channel-fold tuning) |
 
-Differences are signed so that positive means W-diff is better under that metric. Stimuli with a defined score: M0 164 to 167; M1 164 to 167; M2 164 to 167; M3a 111 to 114; M3b 48 to 48; M4 175 to 179; X1 167 to 167.
+Differences are signed so that positive means W-diff is better under that metric. Stimuli with a defined score: M0 164 to 167; M1 164 to 167; M2 164 to 167; M3a 111 to 114; M3b 47 to 48; M4 175 to 179; X1 167 to 167.
 
-## male left -> FlyWire left (2273 units, 178 stimuli)
-
-| metric | ceiling | r0 | r3 ridge | ridge, channel-fold tuning | kernel ridge | **W-diff** | W-diff vs r0: median difference (better / worse, p) | W-diff vs best learned (which) |
-|---|---|---|---|---|---|---|---|---|
-| M0 Pearson, rates (main metric) | 0.993 | 0.678 | 0.582 | 0.699 | 0.686 | 0.907 | +0.176 (162 / 12, 9e-24) | +0.165 (2e-23; ridge, channel-fold tuning) |
-| M1 Pearson, log(1 + rate) | 0.981 | 0.568 | 0.487 | 0.592 | 0.597 | 0.771 | +0.177 (158 / 16, 4e-25) | +0.160 (4e-27; kernel ridge) |
-| M2 Spearman rank | 0.928 | 0.452 | 0.130 | 0.146 | 0.196 | 0.497 | +0.073 (118 / 56, 7e-07) | +0.262 (4e-30; kernel ridge) |
-| M3a Pearson without the 20 loudest units | 0.966 | 0.289 | 0.284 | 0.296 | 0.313 | 0.605 | +0.314 (115 / 3, 6e-21) | +0.266 (5e-21; kernel ridge) |
-| M3b Pearson without the 100 loudest units | 0.898 | 0.097 | 0.124 | 0.110 | 0.099 | 0.428 | +0.267 (41 / 2, 2e-12) | +0.269 (4e-11; r3 ridge) |
-| M4 median absolute log error (lower is better) | 0.156 | 1.541 | 0.157 | 0.042 | 0.063 | 0.642 | +0.721 (172 / 4, 3e-30) | -0.538 (1e-30; ridge, channel-fold tuning) |
-| X1 (post hoc) median absolute log error on the units active in the target (lower is better) | 0.156 | 1.099 | 0.956 | 1.030 | 1.099 | 0.465 | +0.600 (167 / 4, 7e-28) | +0.464 (2e-26; r3 ridge) |
-
-Differences are signed so that positive means W-diff is better under that metric. Stimuli with a defined score: M0 174 to 174; M1 174 to 174; M2 174 to 174; M3a 118 to 119; M3b 43 to 43; M4 177 to 178; X1 174 to 174.
-
-## male right -> FlyWire right (1631 units, 179 stimuli)
+## male left -> FlyWire left (2260 units, 178 stimuli)
 
 | metric | ceiling | r0 | r3 ridge | ridge, channel-fold tuning | kernel ridge | **W-diff** | W-diff vs r0: median difference (better / worse, p) | W-diff vs best learned (which) |
 |---|---|---|---|---|---|---|---|---|
-| M0 Pearson, rates (main metric) | 0.991 | 0.591 | 0.510 | 0.638 | 0.621 | 0.867 | +0.234 (153 / 11, 2e-26) | +0.207 (2e-26; ridge, channel-fold tuning) |
-| M1 Pearson, log(1 + rate) | 0.972 | 0.513 | 0.435 | 0.534 | 0.537 | 0.730 | +0.227 (154 / 10, 5e-26) | +0.162 (3e-29; kernel ridge) |
-| M2 Spearman rank | 0.910 | 0.397 | 0.121 | 0.154 | 0.186 | 0.495 | +0.113 (135 / 29, 5e-17) | +0.270 (6e-30; kernel ridge) |
-| M3a Pearson without the 20 loudest units | 0.940 | 0.185 | 0.158 | 0.220 | 0.227 | 0.504 | +0.225 (102 / 3, 8e-19) | +0.206 (3e-18; kernel ridge) |
-| M3b Pearson without the 100 loudest units | 0.615 | 0.033 | 0.055 | 0.048 | 0.037 | 0.254 | +0.131 (30 / 2, 7e-09) | +0.180 (1e-07; r3 ridge) |
-| M4 median absolute log error (lower is better) | 0.206 | 1.557 | 0.225 | 0.073 | 0.028 | 0.697 | +0.774 (167 / 7, 1e-29) | -0.647 (1e-30; kernel ridge) |
-| X1 (post hoc) median absolute log error on the units active in the target (lower is better) | 0.206 | 1.119 | 1.099 | 1.056 | 1.105 | 0.545 | +0.591 (162 / 9, 7e-28) | +0.447 (3e-25; ridge, channel-fold tuning) |
+| M0 Pearson, rates (main metric) | 0.993 | 0.692 | 0.592 | 0.702 | 0.728 | 0.909 | +0.159 (161 / 13, 3e-23) | +0.150 (4e-23; kernel ridge) |
+| M1 Pearson, log(1 + rate) | 0.981 | 0.589 | 0.491 | 0.602 | 0.601 | 0.781 | +0.173 (157 / 17, 5e-25) | +0.169 (3e-26; ridge, channel-fold tuning) |
+| M2 Spearman rank | 0.928 | 0.464 | 0.131 | 0.145 | 0.215 | 0.506 | +0.056 (118 / 56, 2e-06) | +0.256 (4e-30; kernel ridge) |
+| M3a Pearson without the 20 loudest units | 0.966 | 0.297 | 0.289 | 0.318 | 0.320 | 0.619 | +0.297 (114 / 3, 9e-21) | +0.269 (4e-21; kernel ridge) |
+| M3b Pearson without the 100 loudest units | 0.898 | 0.099 | 0.126 | 0.108 | 0.106 | 0.428 | +0.276 (41 / 2, 2e-12) | +0.269 (2e-11; r3 ridge) |
+| M4 median absolute log error (lower is better) | 0.156 | 1.490 | 0.156 | 0.035 | 0.070 | 0.634 | +0.710 (172 / 4, 3e-30) | -0.537 (1e-30; ridge, channel-fold tuning) |
+| X1 (post hoc) median absolute log error on the units active in the target (lower is better) | 0.156 | 1.099 | 0.936 | 0.975 | 1.063 | 0.454 | +0.593 (166 / 5, 8e-28) | +0.420 (9e-26; r3 ridge) |
+
+Differences are signed so that positive means W-diff is better under that metric. Stimuli with a defined score: M0 174 to 174; M1 174 to 174; M2 174 to 174; M3a 117 to 119; M3b 43 to 43; M4 177 to 178; X1 174 to 174.
+
+## male right -> FlyWire right (1619 units, 179 stimuli)
+
+| metric | ceiling | r0 | r3 ridge | ridge, channel-fold tuning | kernel ridge | **W-diff** | W-diff vs r0: median difference (better / worse, p) | W-diff vs best learned (which) |
+|---|---|---|---|---|---|---|---|---|
+| M0 Pearson, rates (main metric) | 0.991 | 0.634 | 0.522 | 0.607 | 0.625 | 0.877 | +0.207 (153 / 11, 3e-26) | +0.215 (9e-29; kernel ridge) |
+| M1 Pearson, log(1 + rate) | 0.972 | 0.538 | 0.438 | 0.531 | 0.552 | 0.752 | +0.189 (154 / 10, 7e-26) | +0.156 (3e-29; kernel ridge) |
+| M2 Spearman rank | 0.910 | 0.419 | 0.121 | 0.152 | 0.180 | 0.509 | +0.098 (132 / 32, 7e-16) | +0.282 (6e-30; kernel ridge) |
+| M3a Pearson without the 20 loudest units | 0.940 | 0.218 | 0.159 | 0.214 | 0.243 | 0.531 | +0.221 (104 / 1, 7e-19) | +0.205 (1e-17; kernel ridge) |
+| M3b Pearson without the 100 loudest units | 0.615 | 0.042 | 0.056 | 0.045 | 0.049 | 0.274 | +0.125 (30 / 2, 7e-09) | +0.180 (1e-07; r3 ridge) |
+| M4 median absolute log error (lower is better) | 0.206 | 1.464 | 0.224 | 0.057 | 0.025 | 0.696 | +0.721 (167 / 7, 1e-29) | -0.649 (1e-30; kernel ridge) |
+| X1 (post hoc) median absolute log error on the units active in the target (lower is better) | 0.206 | 1.099 | 1.099 | 1.095 | 1.091 | 0.518 | +0.556 (163 / 9, 6e-28) | +0.531 (3e-27; kernel ridge) |
 
 Differences are signed so that positive means W-diff is better under that metric. Stimuli with a defined score: M0 164 to 172; M1 164 to 172; M2 164 to 172; M3a 105 to 105; M3b 32 to 32; M4 175 to 179; X1 172 to 172.
 
@@ -93,16 +93,16 @@ Differences are signed so that positive means W-diff is better under that metric
 | male left -> male right | M0 | 0.761 | 0.778 | 0.894 | +0.100 (3e-21) |
 | male left -> male right | M1 | 0.664 | 0.676 | 0.807 | +0.113 (4e-27) |
 | male left -> male right | M2 | 0.518 | 0.235 | 0.538 | +0.026 (9e-05) |
-| male left -> male right | M3a | 0.429 | 0.468 | 0.678 | +0.173 (5e-18) |
-| male left -> male right | M3b | 0.385 | 0.406 | 0.491 | +0.098 (1e-10) |
+| male left -> male right | M3a | 0.429 | 0.468 | 0.678 | +0.173 (6e-18) |
+| male left -> male right | M3b | 0.373 | 0.395 | 0.489 | +0.095 (7e-11) |
 | male left -> male right | M4 | 1.368 | 0.027 | 0.625 | +0.594 (4e-28) |
 | male left -> male right | X1 | 1.099 | 1.030 | 0.540 | +0.526 (2e-28) |
 | male right -> male left | M0 | 0.768 | 0.777 | 0.926 | +0.143 (9e-28) |
 | male right -> male left | M1 | 0.667 | 0.665 | 0.796 | +0.121 (2e-27) |
 | male right -> male left | M2 | 0.518 | 0.167 | 0.538 | +0.032 (8e-06) |
-| male right -> male left | M3a | 0.435 | 0.408 | 0.679 | +0.223 (1e-20) |
-| male right -> male left | M3b | 0.261 | 0.279 | 0.442 | +0.135 (6e-14) |
-| male right -> male left | M4 | 1.361 | 0.032 | 0.672 | +0.624 (1e-30) |
+| male right -> male left | M3a | 0.435 | 0.408 | 0.679 | +0.222 (1e-20) |
+| male right -> male left | M3b | 0.261 | 0.279 | 0.435 | +0.135 (6e-14) |
+| male right -> male left | M4 | 1.361 | 0.032 | 0.671 | +0.624 (1e-30) |
 | male right -> male left | X1 | 1.099 | 1.037 | 0.469 | +0.626 (3e-29) |
 
 ## What this does and does not show
