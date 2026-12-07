@@ -1,12 +1,12 @@
 """docs/sidefix_results.md: the main analysis with and without the side relabelling (docs/analysis_plan_sidefix.md).  Standard library only.
     python scripts/xa_sidefix_report.py"""
 import json
-A = json.load(open('results/crossanimal_official/results.json')); B = json.load(open('results/crossanimal_official_sidefix/results.json'))
+A = json.load(open('results/published_soma_labels/crossanimal_official/results.json')); B = json.load(open('results/crossanimal_official_sidefix/results.json'))
 F = json.load(open('results/sideflip/results.json')); G = json.load(open('results/sideflip_wiring_matched/results.json'))
 NAME = dict(flywire='FlyWire', male='male'); lab = lambda s: '%s %s' % (NAME[s.rsplit('_', 1)[0]], s.rsplit('_', 1)[1])
 HEAD = [('r0_anatomical', 'median', 'no correction'), ('W_diff', 'median', 'W-diff'), ('W_diff', 'median_gain', 'gain of W-diff over no correction (median per stimulus)')]
 moved = 0.0; S1 = True; L = ['# Left/right labels of ascending neurons: effect on the main result', '',
-     'Plan: `docs/analysis_plan_sidefix.md` (frozen before the rerun). Written by `scripts/xa_sidefix_report.py` from `results/crossanimal_official/results.json` (published) and '
+     'Plan: `docs/analysis_plan_sidefix.md` (frozen before the rerun). Written by `scripts/xa_sidefix_report.py` from `results/published_soma_labels/crossanimal_official/results.json` (published) and '
      '`results/crossanimal_official_sidefix/results.json` (male side labels of the flagged types exchanged; same simulations). New channels, across connectomes, primary directions.', '',
      f"Flagged types: {F['n_flipped']} of {F['n_types_judged']} judged ({F['flipped_prefixes']['AN']} ascending). After relabelling, {G['n_flipped']} types still match better exchanged.", '']
 L += ['| | ' + ' | '.join(f"{lab(r['source'])} -> {lab(r['target'])}" for r in A['across_primary']) + ' |', '|---|' + '---|' * 4]

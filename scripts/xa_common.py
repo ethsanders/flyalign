@@ -20,7 +20,7 @@ BRAINS = ('flywire', 'male'); SIDES = ('left', 'right')
 # stimulus channels.  Their neurons are marked as input neurons after calibration, so that they are driven, never read out,
 # and their types never units, by the same code that handles sensory neurons.  Unset in every other study.
 DRIVEN = os.environ.get('FLYALIGN_XA_DRIVEN', '')
-SIDE_RULE = os.environ.get('FLYALIGN_MALE_SIDE_RULE', 'soma')            # 'soma' (all studies so far) or 'root_for_ascending'
+SIDE_RULE = os.environ.get('FLYALIGN_MALE_SIDE_RULE', 'wiring_matched')   # default since 2026-12-06 (docs/analysis_plan_sidefix.md); 'soma' reproduces results/published_soma_labels
 
 
 def _mark_driven(brains):
