@@ -123,8 +123,11 @@ def fig2_main(out):
         rows_axis(ax, [t for _, t, _ in rows], xlim, show=j == 0, top_room=0.75)
         ax.plot([c, c], [len(rows) - 0.45, -0.85], color=INK2, lw=0.8, zorder=1)
         if j == 0: ax.annotate('trial-to-trial ceiling', (c, -0.9), xytext=(2, 0), textcoords='offset points', ha='right', va='bottom', fontsize=6, color=INK2)
+        nc = need(o, 'new_channels', where='official')
         for i, (k, _, kind) in enumerate(rows):
-            v = med(j, r, k); dot(ax, v, i, kind)
+            v = med(j, r, k)
+            if k in nc and nc[k].get('ci95') and nc[k].get('median') == v: ax.hlines(i, *nc[k]['ci95'], color=INK2, lw=0.9, zorder=2)   # 95 % interval of the median, same analysis
+            dot(ax, v, i, kind)
             if k in ('r0_anatomical', 'W_diff', 'S_forward', BEST): val(ax, v, i)
         ttl(ax, 'abcd'[j], dir2(r), f"{need(r, 'n_units'):,} units, {need(r, 'n_mixtures_analysed')} stimuli")
         ax.set_xticks([x / 10 for x in range(int(round(xlim[0] * 10)), 11, 2)])
@@ -136,6 +139,7 @@ def fig2_main(out):
         '**Figure 2. Predicting one connectome\'s simulated response from the other\'s, on stimulus channels not used for fitting.** '
         'Panels a to d: the four primary directions (source → target). Each row is one predictor; the marker is the median, over the stimuli analysed, of the pattern correlation between the predicted and the simulated response of the target '
         f"({rng([r['n_units'] for r in AP], '{:,}')} units; {rng([r['n_mixtures_analysed'] for r in AP], '{}')} stimuli). Vertical line: trial-to-trial ceiling of the target ({rng(ceil)}). "
+        'Horizontal bars, where drawn: 95 % bootstrap interval of the median over stimuli (2,000 resamples, from the main analysis); stimuli that share channels are not independent, so these bars are narrower than an interval over channel sets would be, and the planned tests below are over channel sets. '
         f"No correction {rng(m('r0_anatomical'))}; W-diff {rng(m('W_diff'))}; stimulus-only predictor {rng(m('S_forward'))}. "
         'The learned maps are fitted on the paired activity of the two connectomes; a global gain cannot change a correlation and sits on the no-correction value. '
         f"Planned test (differences averaged within each distinct channel set, Wilcoxon signed-rank over sets): W-diff minus no correction {srng([c['median'] for c in c0])} over {rng([c['n_sets'] for c in c0], '{}')} channel sets, "
