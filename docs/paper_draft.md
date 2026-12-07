@@ -466,8 +466,9 @@ C2, held) and at 1.4 times. The lead over the best learned map is the fragile pa
 directions in the first reading and in 0 of 4 in the second. Above the calibrated scale the male CNS starts to enter
 the runaway state the guard detects (45 and 23 of 180 stimuli at 1.4 times, 168 and 143 at 2.0 times). So the
 result does not need the male CNS at exactly the calibrated scale, and a calibration error of 15 to 20 % does not
-remove it; with section 6, the condition is that the male weight scale must lie within roughly half to 1.2 times the
-wiring-only value for this pair.
+remove it. Scales from 0.5 to 2.0 times the calibrated value were tested: the gain over no correction holds from 0.5
+to 1.4, the lead over the learned maps is lost at 1.4, and at 2.0 the model leaves the regime in which it can be
+analysed. 0.5 is the lowest value tested, not a bound.
 
 <!-- sources: calib_results.md (both tables, C1 and C2 statements, limits); official_rerun_results.md (calibration scalar) -->
 
@@ -504,7 +505,7 @@ held). The stimulus-only predictor scores 0.885, 0.913, 0.857 and 0.900 here, ab
 four directions, from FlyWire to the male CNS on both sides, and below it in the other two (0.913 against 0.923
 and 0.900 against 0.902; no test was computed for this comparison).
 
-Without the calibration none of this holds. In the planned secondary analysis the Princeton build was run at
+Without the calibration the detector comparison changes; the gain over no correction remains. In the planned secondary analysis the Princeton build was run at
 scale 1. It then predicts the Buhmann build at 0.737 and 0.640, not distinguishable from what the male CNS scores
 on the same units (0.697 and 0.642; differences +0.004 and -0.004, p = 0.8 and 1); the correction predicts the
 detector change in one direction only on each side; and with the male CNS calibrated to that build the correction
@@ -1312,8 +1313,8 @@ source's other side in 4 of 4 directions; at 2.0 times, which is not counted, it
 of 4 (nominal).
 
 So the result does not need the male CNS at exactly the calibrated scale, and a calibration error of 15 to 20 %
-does not remove it. Together with Results section 6 the condition reads: the male weight scale must lie within
-roughly half to 1.2 times the wiring-only value for this pair, and a common scale alone is not enough (in the
+does not remove it. Of the scales tested (0.5 to 2.0 times the calibrated value), the lead over the learned maps
+holds from 0.5 to 1.2 and is lost at 1.4, and a common scale alone is not enough (in the
 uncalibrated runs of Results section 6 the male CNS was calibrated to the Princeton build, and the lead over learned
 maps was still lost); beyond about 1.4 times the model itself leaves the regime in which it can be read. Only the
 overall scale of one connectome was varied.
