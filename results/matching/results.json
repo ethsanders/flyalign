@@ -1,0 +1,423 @@
+{
+ "plan": "docs/analysis_plan_matching.md",
+ "side_rule": "wiring_matched",
+ "mask": {
+  "n_types_eligible": 6949,
+  "n_types_judged": 6834,
+  "r_same_median_cut": 0.6996,
+  "n_count_ok": 5048,
+  "n_high_confidence": 2524,
+  "n_ambiguous_side": 16,
+  "high_confidence_neurons": {
+   "flywire": 74910,
+   "male": 82836
+  },
+  "eligible_neurons": {
+   "flywire": 114355,
+   "male": 126871
+  }
+ },
+ "directions": [
+  {
+   "source": "flywire_left",
+   "target": "male_left",
+   "n_mixtures_analysed": 178,
+   "all": {
+    "n_units": 2260,
+    "testable": true,
+    "ceiling": 0.9928,
+    "medians": {
+     "r0_anatomical": 0.6909,
+     "W_diff": 0.8811,
+     "r1_global_gain": 0.6909,
+     "r2_gain_per_unit": 0.6246,
+     "r3_ridge_identity": 0.6139,
+     "ridge_cf": 0.6939,
+     "kernel_ridge": 0.6921
+    },
+    "best_learned": "ridge_cf",
+    "W_diff_vs_r0": {
+     "n_sets": 95,
+     "median": 0.1548,
+     "n_better": 85,
+     "n_worse": 10,
+     "wilcoxon_p": 3.4664165441099336e-15,
+     "holds": true
+    },
+    "W_diff_vs_best_learned": {
+     "n_sets": 95,
+     "median": 0.145,
+     "n_better": 88,
+     "n_worse": 7,
+     "wilcoxon_p": 1.2537565317980642e-15,
+     "holds": true
+    }
+   },
+   "high": {
+    "n_units": 1294,
+    "testable": true,
+    "ceiling": 0.9937,
+    "medians": {
+     "r0_anatomical": 0.7062,
+     "W_diff": 0.8865,
+     "r1_global_gain": 0.7062,
+     "r2_gain_per_unit": 0.6549,
+     "r3_ridge_identity": 0.6141,
+     "ridge_cf": 0.7237,
+     "kernel_ridge": 0.7216
+    },
+    "best_learned": "ridge_cf",
+    "W_diff_vs_r0": {
+     "n_sets": 94,
+     "median": 0.1396,
+     "n_better": 84,
+     "n_worse": 10,
+     "wilcoxon_p": 3.950633647973716e-14,
+     "holds": true
+    },
+    "W_diff_vs_best_learned": {
+     "n_sets": 94,
+     "median": 0.1345,
+     "n_better": 84,
+     "n_worse": 10,
+     "wilcoxon_p": 9.38042663183218e-15,
+     "holds": true
+    }
+   },
+   "rest": {
+    "n_units": 966,
+    "testable": true,
+    "ceiling": 0.9923,
+    "medians": {
+     "r0_anatomical": 0.6817,
+     "W_diff": 0.8321,
+     "r1_global_gain": 0.6817,
+     "r2_gain_per_unit": 0.6366,
+     "r3_ridge_identity": 0.5423,
+     "ridge_cf": 0.6773,
+     "kernel_ridge": 0.6796
+    },
+    "best_learned": "r1_global_gain",
+    "W_diff_vs_r0": {
+     "n_sets": 92,
+     "median": 0.1589,
+     "n_better": 76,
+     "n_worse": 16,
+     "wilcoxon_p": 2.1201314241341538e-11,
+     "holds": true
+    },
+    "W_diff_vs_best_learned": {
+     "n_sets": 92,
+     "median": 0.1589,
+     "n_better": 76,
+     "n_worse": 16,
+     "wilcoxon_p": 2.1201314241341538e-11,
+     "holds": true
+    }
+   },
+   "gain_ratio_high_over_all": 0.9018
+  },
+  {
+   "source": "flywire_right",
+   "target": "male_right",
+   "n_mixtures_analysed": 179,
+   "all": {
+    "n_units": 1619,
+    "testable": true,
+    "ceiling": 0.9892,
+    "medians": {
+     "r0_anatomical": 0.6328,
+     "W_diff": 0.8463,
+     "r1_global_gain": 0.6328,
+     "r2_gain_per_unit": 0.6212,
+     "r3_ridge_identity": 0.4352,
+     "ridge_cf": 0.6691,
+     "kernel_ridge": 0.6758
+    },
+    "best_learned": "kernel_ridge",
+    "W_diff_vs_r0": {
+     "n_sets": 93,
+     "median": 0.1725,
+     "n_better": 92,
+     "n_worse": 1,
+     "wilcoxon_p": 7.462863988798968e-17,
+     "holds": true
+    },
+    "W_diff_vs_best_learned": {
+     "n_sets": 94,
+     "median": 0.1645,
+     "n_better": 90,
+     "n_worse": 4,
+     "wilcoxon_p": 9.630543745000529e-17,
+     "holds": true
+    }
+   },
+   "high": {
+    "n_units": 917,
+    "testable": true,
+    "ceiling": 0.9901,
+    "medians": {
+     "r0_anatomical": 0.6882,
+     "W_diff": 0.8632,
+     "r1_global_gain": 0.6882,
+     "r2_gain_per_unit": 0.6479,
+     "r3_ridge_identity": 0.4893,
+     "ridge_cf": 0.7254,
+     "kernel_ridge": 0.7035
+    },
+    "best_learned": "ridge_cf",
+    "W_diff_vs_r0": {
+     "n_sets": 93,
+     "median": 0.1276,
+     "n_better": 87,
+     "n_worse": 6,
+     "wilcoxon_p": 5.6869816158706e-15,
+     "holds": true
+    },
+    "W_diff_vs_best_learned": {
+     "n_sets": 93,
+     "median": 0.1169,
+     "n_better": 87,
+     "n_worse": 6,
+     "wilcoxon_p": 3.825607865824539e-15,
+     "holds": true
+    }
+   },
+   "rest": {
+    "n_units": 702,
+    "testable": true,
+    "ceiling": 0.9894,
+    "medians": {
+     "r0_anatomical": 0.4831,
+     "W_diff": 0.8191,
+     "r1_global_gain": 0.4831,
+     "r2_gain_per_unit": 0.5207,
+     "r3_ridge_identity": 0.2968,
+     "ridge_cf": 0.4717,
+     "kernel_ridge": 0.4556
+    },
+    "best_learned": "r2_gain_per_unit",
+    "W_diff_vs_r0": {
+     "n_sets": 87,
+     "median": 0.2309,
+     "n_better": 85,
+     "n_worse": 2,
+     "wilcoxon_p": 4.124610913942361e-15,
+     "holds": true
+    },
+    "W_diff_vs_best_learned": {
+     "n_sets": 87,
+     "median": 0.2093,
+     "n_better": 82,
+     "n_worse": 5,
+     "wilcoxon_p": 1.2149043304549497e-13,
+     "holds": true
+    }
+   },
+   "gain_ratio_high_over_all": 0.7397
+  },
+  {
+   "source": "male_left",
+   "target": "flywire_left",
+   "n_mixtures_analysed": 178,
+   "all": {
+    "n_units": 2260,
+    "testable": true,
+    "ceiling": 0.9934,
+    "medians": {
+     "r0_anatomical": 0.6955,
+     "W_diff": 0.9097,
+     "r1_global_gain": 0.6955,
+     "r2_gain_per_unit": 0.5966,
+     "r3_ridge_identity": 0.5922,
+     "ridge_cf": 0.7025,
+     "kernel_ridge": 0.7294
+    },
+    "best_learned": "kernel_ridge",
+    "W_diff_vs_r0": {
+     "n_sets": 95,
+     "median": 0.1625,
+     "n_better": 87,
+     "n_worse": 8,
+     "wilcoxon_p": 4.549272444216353e-13,
+     "holds": true
+    },
+    "W_diff_vs_best_learned": {
+     "n_sets": 95,
+     "median": 0.1496,
+     "n_better": 87,
+     "n_worse": 8,
+     "wilcoxon_p": 7.84201073846745e-13,
+     "holds": true
+    }
+   },
+   "high": {
+    "n_units": 1294,
+    "testable": true,
+    "ceiling": 0.9928,
+    "medians": {
+     "r0_anatomical": 0.7051,
+     "W_diff": 0.9077,
+     "r1_global_gain": 0.7051,
+     "r2_gain_per_unit": 0.6029,
+     "r3_ridge_identity": 0.5949,
+     "ridge_cf": 0.7239,
+     "kernel_ridge": 0.7446
+    },
+    "best_learned": "kernel_ridge",
+    "W_diff_vs_r0": {
+     "n_sets": 94,
+     "median": 0.1349,
+     "n_better": 83,
+     "n_worse": 11,
+     "wilcoxon_p": 1.459634703016366e-11,
+     "holds": true
+    },
+    "W_diff_vs_best_learned": {
+     "n_sets": 94,
+     "median": 0.1411,
+     "n_better": 84,
+     "n_worse": 10,
+     "wilcoxon_p": 7.122236760552153e-11,
+     "holds": true
+    }
+   },
+   "rest": {
+    "n_units": 966,
+    "testable": true,
+    "ceiling": 0.9953,
+    "medians": {
+     "r0_anatomical": 0.6843,
+     "W_diff": 0.9222,
+     "r1_global_gain": 0.6843,
+     "r2_gain_per_unit": 0.6274,
+     "r3_ridge_identity": 0.5517,
+     "ridge_cf": 0.6755,
+     "kernel_ridge": 0.6913
+    },
+    "best_learned": "kernel_ridge",
+    "W_diff_vs_r0": {
+     "n_sets": 92,
+     "median": 0.205,
+     "n_better": 83,
+     "n_worse": 9,
+     "wilcoxon_p": 7.417934711184106e-12,
+     "holds": true
+    },
+    "W_diff_vs_best_learned": {
+     "n_sets": 93,
+     "median": 0.2023,
+     "n_better": 89,
+     "n_worse": 4,
+     "wilcoxon_p": 4.3474122234764134e-14,
+     "holds": true
+    }
+   },
+   "gain_ratio_high_over_all": 0.8302
+  },
+  {
+   "source": "male_right",
+   "target": "flywire_right",
+   "n_mixtures_analysed": 179,
+   "all": {
+    "n_units": 1619,
+    "testable": true,
+    "ceiling": 0.991,
+    "medians": {
+     "r0_anatomical": 0.6354,
+     "W_diff": 0.8778,
+     "r1_global_gain": 0.6354,
+     "r2_gain_per_unit": 0.5454,
+     "r3_ridge_identity": 0.5259,
+     "ridge_cf": 0.6067,
+     "kernel_ridge": 0.6269
+    },
+    "best_learned": "r1_global_gain",
+    "W_diff_vs_r0": {
+     "n_sets": 93,
+     "median": 0.195,
+     "n_better": 85,
+     "n_worse": 8,
+     "wilcoxon_p": 3.598460920293571e-15,
+     "holds": true
+    },
+    "W_diff_vs_best_learned": {
+     "n_sets": 93,
+     "median": 0.195,
+     "n_better": 85,
+     "n_worse": 8,
+     "wilcoxon_p": 3.598460920293571e-15,
+     "holds": true
+    }
+   },
+   "high": {
+    "n_units": 917,
+    "testable": true,
+    "ceiling": 0.991,
+    "medians": {
+     "r0_anatomical": 0.683,
+     "W_diff": 0.8822,
+     "r1_global_gain": 0.683,
+     "r2_gain_per_unit": 0.6271,
+     "r3_ridge_identity": 0.5609,
+     "ridge_cf": 0.6583,
+     "kernel_ridge": 0.6601
+    },
+    "best_learned": "r1_global_gain",
+    "W_diff_vs_r0": {
+     "n_sets": 93,
+     "median": 0.1533,
+     "n_better": 86,
+     "n_worse": 7,
+     "wilcoxon_p": 1.6100733140228167e-13,
+     "holds": true
+    },
+    "W_diff_vs_best_learned": {
+     "n_sets": 93,
+     "median": 0.1533,
+     "n_better": 86,
+     "n_worse": 7,
+     "wilcoxon_p": 1.6100733140228167e-13,
+     "holds": true
+    }
+   },
+   "rest": {
+    "n_units": 702,
+    "testable": true,
+    "ceiling": 0.9934,
+    "medians": {
+     "r0_anatomical": 0.4796,
+     "W_diff": 0.8695,
+     "r1_global_gain": 0.4796,
+     "r2_gain_per_unit": 0.3209,
+     "r3_ridge_identity": 0.3724,
+     "ridge_cf": 0.468,
+     "kernel_ridge": 0.4969
+    },
+    "best_learned": "kernel_ridge",
+    "W_diff_vs_r0": {
+     "n_sets": 87,
+     "median": 0.3347,
+     "n_better": 80,
+     "n_worse": 7,
+     "wilcoxon_p": 1.5688447949030724e-14,
+     "holds": true
+    },
+    "W_diff_vs_best_learned": {
+     "n_sets": 92,
+     "median": 0.2842,
+     "n_better": 84,
+     "n_worse": 8,
+     "wilcoxon_p": 1.9863903480792876e-14,
+     "holds": true
+    }
+   },
+   "gain_ratio_high_over_all": 0.7862
+  }
+ ],
+ "verdict": {
+  "MT1": true,
+  "MT2": true,
+  "MT3": true
+ }
+}
