@@ -8,12 +8,12 @@ Neurons: v630 127,400, v783 138,639, 106,220 IDs in both. Eligible cell types: 5
 
 | side | units | stimuli (channel sets) | v783 trial against trial | **v630 against v783** | the same, neurons with the same ID only | **male against v783** | v630 minus male, over channel sets | share of the shortfall (R2) | relative to the ceiling |
 |---|---|---|---|---|---|---|---|---|---|
-| left | 1399 | 169 (91) | 0.993 | **0.993** | 0.994 | **0.704** | +0.283 (p = 4e-16; 88 / 0 of 88) | 0.024 | 0.000 |
-| right | 943 | 169 (91) | 0.991 | **0.992** | 0.992 | **0.626** | +0.370 (p = 1e-15; 85 / 1 of 86) | 0.029 | 0.001 |
+| left | 1390 | 169 (91) | 0.993 | **0.993** | 0.994 | **0.709** | +0.271 (p = 4e-16; 88 / 0 of 88) | 0.026 | 0.000 |
+| right | 936 | 169 (91) | 0.991 | **0.992** | 0.992 | **0.659** | +0.332 (p = 1e-15; 85 / 1 of 86) | 0.030 | 0.001 |
 
 All values are pattern correlations without any correction (r0), predicting v783; medians over stimuli. "Share of the shortfall" is (1 - recon) / (1 - animal), median over stimuli.
 
-Other direction (predicting v630 or the male brain from v783): left: v630 0.992, male 0.703, difference +0.282 (p = 4e-16; 88 / 0 of 88); right: v630 0.990, male 0.627, difference +0.371 (p = 1e-15; 85 / 1 of 86).
+Other direction (predicting v630 or the male brain from v783): left: v630 0.992, male 0.711, difference +0.268 (p = 4e-16; 88 / 0 of 88); right: v630 0.990, male 0.658, difference +0.331 (p = 1e-15; 85 / 1 of 86).
 
 R3 (no prediction), the wiring correction from v630 to v783 against no correction: left: W-diff 0.993, difference +0.000 (p = 0.2; 50 / 37 of 88); right: W-diff 0.991, difference +0.000 (p = 0.1; 53 / 34 of 89). The v630 group wiring leaves out the neurons that have no cell type there, so this is not a fair use of the correction.
 
