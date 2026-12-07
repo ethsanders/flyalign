@@ -11,5 +11,6 @@ export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8
 case "${1:-}" in
 dry)     python scripts/xa_sexpred.py --out results/sexpred_dry --dry && echo "DRY OK" ;;
 analyze) python scripts/xa_sexpred.py --out results/sexpred && echo "ANALYZE DONE" ;;
-*) echo "usage: job_sexpred.sbatch dry | analyze"; exit 2 ;;
+silent)  python scripts/xa_silent_check.py && echo "SILENT OK" ;;
+*) echo "usage: job_sexpred.sbatch dry | analyze | silent"; exit 2 ;;
 esac
