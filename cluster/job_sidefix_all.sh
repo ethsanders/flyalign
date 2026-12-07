@@ -4,13 +4,14 @@
 # in place for comparison.  Same simulations (copied), analysis only.  Submit from inside ~/flyalign_sf:
 #   sbatch -p general --nodelist=$CPU_NODE -c 16 --mem=96G -t 600 -o logs/sfall-%j.out cluster/job_sidefix_all.sh
 set -u
-cd "${SLURM_SUBMIT_DIR:-.}"; source cluster/site.env; source "$VENV/bin/activate"
+cd "${SLURM_SUBMIT_DIR:-.}"; set -a; source cluster/site.env; set +a; source "$VENV/bin/activate"
 export FLYALIGN_FW_DATA="$DATA/Drosophila_brain_model"
 export FLYALIGN_FW_ANNOT="$DATA/flywire_annotations/supplemental_files/Supplemental_file1_neuron_annotations.tsv"
 export FLYALIGN_MALE="$DATA/malecns_prebuilt" FLYALIGN_MALE_RAW="$DATA/malecns_raw" FLYALIGN_MALE_SOURCE=official
 export FLYALIGN_MALE_SIDE_RULE=wiring_matched CPU_NODE=nvidia-l40s GPU_REQUEST=gpu:l40s:1
 case "$(pwd)" in *flyalign_sf*) ;; *) echo "refusing to run outside ~/flyalign_sf"; exit 2 ;; esac
-st() { echo "== $1 $(date +%T)"; shift; "$@" > logs/sf_stage.log 2>&1; r=$?; tail -n 4 logs/sf_stage.log | cut -c1-300; [ $r = 0 ] && echo "   ok" || echo "   FAILED ($r)"; cp logs/sf_stage.log "logs/sf_$(date +%s).log"; }
+ONLY="${1:-}"
+st() { if [ -n "$ONLY" ] && ! echo " $ONLY " | grep -q " $1 "; then return; fi; echo "== $1 $(date +%T)"; shift; "$@" > logs/sf_stage.log 2>&1; r=$?; tail -n 4 logs/sf_stage.log | cut -c1-300; [ $r = 0 ] && echo "   ok" || echo "   FAILED ($r)"; cp logs/sf_stage.log "logs/sf_$(date +%s).log"; }
 O=results/crossanimal_official
 export OMP_NUM_THREADS=16 MKL_NUM_THREADS=16 OPENBLAS_NUM_THREADS=16
 st main       python scripts/xa_analyze.py --res $O
