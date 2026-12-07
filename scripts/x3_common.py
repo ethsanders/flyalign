@@ -26,6 +26,9 @@ def load3(which=ANIMALS, rule=None):
     B = X.load('both' if 'male' in which else 'flywire', male_source='official'); fw = B['flywire']
     if 'banc' in which:
         b = Brain.banc(BANC_RAW); b.calibrate_to(fw, shared_types(fw, b)); B['banc'] = b
+        if X.SIDE_RULE == 'wiring_matched':                              # docs/analysis_plan_sidefix.md, addendum on BANC
+            ft = [r['type'] for r in json.load(open(os.environ.get('FLYALIGN_SIDEFLIP_BANC', 'results/sideflip_banc/results.json')))['flipped']]
+            m = np.isin(b.cell_type, ft) & (b.side >= 0); b.side = b.side.copy(); b.side[m] = 1 - b.side[m]; b.info['side_relabelled'] = int(m.sum())
     apply_rule(B, RULE if rule is None else rule)
     return {k: B[k] for k in ANIMALS if k in which or k == 'flywire'}
 

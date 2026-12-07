@@ -52,3 +52,13 @@ The flip list comes from a correlation threshold chosen here (0.1). 22 types rem
 central study drove three ascending types as channels (AN_AVLP_51, AN_AVLP_53, AN_IPS_GNG_6); AN_AVLP_51 is on the
 flip list, so in that study its male stimulation was applied on the side opposite to FlyWire's. That study needs new
 simulations to repair and is not rerun here.
+
+## Addendum, FROZEN 2026-12-06 before any rerun with it: BANC
+
+The same check against BANC (`results/sideflip_banc/results.json`, exploratory, `scripts/xa_sideflip.py banc`)
+flags 75 of 5958 types judged (71 of the 210 ascending-neuron types; 194 FlyWire and 230 BANC neurons). BANC, like
+the male CNS, contains the nerve cord. The same rule is applied: the BANC side labels of the flagged types are
+exchanged (`x3_common.load3`, when the side rule is `wiring_matched`). The two three-connectome analyses
+(`job_threeanimal2.sbatch analyze`, `job_threeanimal2_sensory.sh`) are rerun with it, the earlier outputs archived;
+the relabelled versions replace them, as for the male CNS. No prediction is added: the plans of those analyses
+decide what holds.
