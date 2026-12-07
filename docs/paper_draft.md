@@ -235,7 +235,7 @@ What this does not show: that learned maps cannot generalise across stimuli. Six
 channels of two senses are a narrow test, and widening a grid shows that these learners were not held back by
 their grids, not that no learned map could do better. The widened learners were run on the main study's
 simulations only; in the later sections, "the best learned map" means the best of the main study's set. Elsewhere,
-learned alignment reaches new stimuli when the training stimuli are rich (Feilong et al. 2023; Wang et al. 2025).
+models trained on large, naturalistic stimulus sets predict responses to new stimuli (Feilong et al. 2023; Wang et al. 2025).
 The supported statement is the measured one: on these channels, with up to four times the paired data, these maps
 gain at most 0.017 where the wiring correction gains +0.155 to +0.195 (medians over channel sets).
 
@@ -788,8 +788,8 @@ connectome's response to mixtures of that channel almost to the ceiling, better 
 they were not fitted on they add at most 0.017, with tuning grids widened by a rule fixed in advance and up to four
 times the paired data (the perceptron's searches often ended at a preset bound while still improving slightly).
 On the change score the two frozen-grid maps reach 0.090 to 0.259. With 25 channels of two senses this is the
-narrow-training-set effect known from hyperalignment (Haxby et al. 2011), and richer training sets are known to
-behave differently (Feilong et al. 2023; Wang et al. 2025). What the comparison shows is that the wiring carries
+narrow-training-set effect known from hyperalignment (Haxby et al. 2011), and models trained on large, naturalistic
+stimulus sets do predict responses to new stimuli (Feilong et al. 2023; Wang et al. 2025). What the comparison shows is that the wiring carries
 information about unseen channels that paired activity on other channels does not. The comparisons with learned
 maps on the whole response were tested over channel sets only.
 

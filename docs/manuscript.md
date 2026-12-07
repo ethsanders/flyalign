@@ -414,7 +414,8 @@ The learned maps tell a narrower story than "learning fails". Fitted on a channe
 connectome's response to mixtures of that channel almost to the ceiling, better than the wiring model. On channels
 they were not fitted on they add at most 0.017, with grids widened by a rule fixed in advance and up to four times the
 paired data. With 25 channels of two senses this is the narrow-training-set effect known from hyperalignment (Haxby et
-al. 2011); richer training sets behave differently (Feilong et al. 2023; Wang et al. 2025). What the comparison shows
+al. 2011); models trained on large, naturalistic stimulus sets do predict responses to new stimuli (Feilong et al.
+2023; Wang et al. 2025). What the comparison shows
 is that the wiring carries information about unseen channels that paired activity on other channels does not.
 
 What differs between the two connectomes cannot be separated with existing data, but the two reconstruction-only pairs

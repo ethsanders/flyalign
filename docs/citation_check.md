@@ -171,3 +171,14 @@ the abstract only" at line 800 and mark Randi, Dorkenwald, Shiu and Bates/Phelps
 table; cite Buhmann et al. 2021 and Yu et al. 2025 where the two synapse builds are first named (lines 490-492);
 note in Methods that Shiu et al. used FlyWire v630 and the repository now ships v783; name the baseline of the
 Peng and Li shuffle comparison.
+
+2026-12-07 follow-up: both Feilong sentences reworded to what the abstracts of Feilong et al. and Wang et al. state
+(models trained on large, naturalistic stimulus sets predict responses to new stimuli); the unverified contrast between
+rich and narrow training sets is no longer attributed to them.
+
+2026-12-07 follow-up: Peng and Li protocol (line 76) now SUPPORTED. Read from the public repository
+(raw.githubusercontent.com/ParaRose/drosophila-feeding-model-data/main/docs/MN9_PORTABILITY_PROTOCOL_zh.md), section 1,
+item 3 ("attribution restraint rule"): with one connectome per modality and sex, individual, sex, EM modality, synapse
+detector, proofreading completeness and laboratory are "fully collinear", so cross-modality or cross-sex causal wording
+is removed. Berg et al. line 1027 stays a data-source citation (file details checked against the downloaded files).
+Remaining CANNOT CHECK: none that carries a claim.
