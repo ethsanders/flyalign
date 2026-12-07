@@ -1,6 +1,6 @@
 # Analysis plan: pre-registered predictions of female-versus-male response differences
 
-Frozen before the script is run on real (not reassigned) male activity. Analysis only, on existing simulations; no
+**FROZEN 2026-12-06** before the script is run on real (not reassigned) male activity. Analysis only, on existing simulations; no
 new simulation. Script `scripts/xa_sexpred.py`, job `cluster/job_sexpred.sbatch`. Output `results/sexpred/` and
 `docs/sexpred_predictions.md`.
 
@@ -35,21 +35,54 @@ stimulation) of the main study.
   synapses).
 - **P4, explained by wiring.** The W-diff prediction from the female to the male connectome, fitted on the folds
   that do not contain c, gives the same sign in both instances.
+- **P5, specific to the channel.** In both main instances, d for (c, g) minus the median d of g over the other
+  channels is at least ln 2 in size, with the same sign as d. A (c, g) passing P1 to P4 but not P5 is reported as
+  **cell-type-wide**: g differs between the connectomes whatever the stimulus, which may be a real difference or a
+  cell-type matching problem, and is not a stimulus prediction.
+- **P6, reachable in both.** In both main instances, g fires at 2 Hz or more for some channel in each connectome. A
+  (c, g) passing P1 to P4 where g is silent for every channel in one connectome is reported as **silent in one
+  connectome**: the first thing to check for those is whether the cell type is matched correctly, before any
+  experiment.
 
 For each positive prediction the three presynaptic groups whose change in input (female rate times the change in
 per-neuron weight) moves the drive most in the predicted direction are listed, as a candidate mechanism.
 
-**A null prediction** has |d| below ln 1.25 in both main instances and in every further library, and a
-reconstruction floor below ln 1.25. Null predictions are controls for an experiment: if real flies differ as much
+**A null prediction** has |d| below ln 1.25 in both main instances and in at least 80 % of the values from the
+further libraries, and a reconstruction floor below ln 1.5. Null predictions are controls for an experiment: if real flies differ as much
 in those as in the positives, the positives say nothing.
 
 Positives are ranked by the smallest |d| over the main instances and the further libraries.
 
-## Dry run
+## Negative control: the screen on two female-versus-female pairs
 
-`--dry` reassigns the male responses to other stimuli (one permutation per source, not applied to the two
-reconstruction floors). It is run before freezing; with no real correspondence between stimuli, the number of
-positives should be a small fraction of the real count. Its counts are recorded below before the real run.
+The single-simulation part of the criteria (activity, P1, P5, P6, on the main library) is also applied to two pairs
+of simulations of the same female brain, where no sex difference exists: FlyWire v630 against v783 (reconstruction)
+and Princeton against Buhmann synapses (detector). Their counts were computed before the real run (below) and do not
+involve male activity. Rule, fixed now: if the female-versus-male screen count is less than twice the larger
+control count, the report states that a single simulation pair does not separate sex from reconstruction or detector
+differences, and that the positives rest on P2 (d) and P3. Either way the control counts are reported beside the
+real one.
+
+## Dry runs (before freezing; male responses reassigned to other stimuli, one permutation per source)
+
+The first draft expected few positives on reassigned data. That expectation was wrong, and is recorded as such:
+reassigning stimuli does not remove differences, it creates them, since a male response to one channel set against a
+female response to another differs whenever the cell type is selective. The dry runs therefore check that the
+pipeline runs and show which kinds of (c, g) survive mismatching; they are not a false-positive rate.
+
+| dry run | change before it | candidates | positive | cell-type-wide | silent in one | null |
+|---|---|---|---|---|---|---|
+| 1 | first draft (P1 to P4) | 857 | 72 | not defined | not defined | 0 |
+| 2 | P5 added; null rule relaxed from "every library" and floor below ln 1.25 | 857 | 72 | 0 | not defined | 0 |
+| 3 | P6 added | 857 | 29 | 0 | 43 (36 groups) | 0 |
+
+In dry runs 1 and 2 every positive was a cell type silent in the male for all channels (for example AN_AVLP_GNG_4,
+about 110 to 127 Hz in the female for BM_InOm, 0 Hz in the male); a constant response cannot be scrambled, which is
+why P6 separates them. The 29 left in dry run 3 are cell types that respond strongly to one channel in the female
+and weakly to all channels in the male, which reassignment cannot remove either. Screen counts, dry run 4 (same
+criteria as run 3): reassigned female-versus-male 383; v630 against v783 **0**; Princeton against Buhmann synapses
+**150** (25 and 24 channels). The detector alone produces many twofold, channel-specific differences on a single
+pair; this is why P2 (d) and P3 are required.
 
 ## Limits known in advance
 
@@ -57,4 +90,6 @@ Simulated activity only; sex is confounded with individual, imaging and reconstr
 reconstruction floors measure only two of those factors. The model drives sensory neurons as Poisson inputs at
 fixed rates; real tastants and touch do not. Firing rates of cell types are not what calcium imaging measures.
 Whether a driver line exists for a cell type is not checked here; that is for the laboratory. Thresholds (2 Hz,
-twofold, 80 %, three of four) are choices made here, not derived.
+twofold, 80 %, three of four, ln 1.25, ln 1.5) are choices made here, not derived. The candidate set is the 25 main
+channels; the predictions are many and correlated (one channel, many downstream groups), so the count of positives
+is not a number of independent findings.
