@@ -9,6 +9,7 @@ draft = Path(sys.argv[2] if len(sys.argv) > 2 else 'docs/paper_draft.md').read_t
 NUM = re.compile(r'(?<![\w.])[+\-−]?\d[\d,]*(?:\.\d+)?(?:e[+\-]?\d+)?(?![\w])')
 def nums(t):
     t = re.sub(r'<!--.*?-->', '', t, flags=re.S)
+    t = re.sub(r'^## References.*?(?=^## |\Z)', '', t, flags=re.S | re.M)   # bibliographic numbers are checked in docs/references.md
     return [m.group(0) for m in NUM.finditer(t)]
 have = set(nums(draft)) | set(n.lstrip('+-−') for n in nums(draft))
 trivial = lambda n: re.fullmatch(r'\d', n.lstrip('+-−')) is not None or re.fullmatch(r'(19|20)\d\d', n) is not None
