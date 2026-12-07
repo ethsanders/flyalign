@@ -1431,6 +1431,9 @@ added later; robustness, reconstruction and limits are now 5, 6 and 7).
 
 ## References, with how far each was read
 
+The formal reference list, each entry verified against a public bibliographic source (Crossref, PubMed, arXiv, eLife),
+is `docs/references.md` (36 entries, 2026-12-07); the table below records how far each work was read.
+
 Status as recorded in `docs/related_work.md`, `docs/related_work_closest.md`, `docs/recorded_activity_datasets.md`
 and `docs/synapse_detector_pair_sources.md`. "Summary" means only a search-result summary was seen. Entries not
 read in full are to be read before submission.
@@ -1456,7 +1459,7 @@ read in full are to be read before submission.
 | Issue 11, github.com/philshiu/Drosophila_brain_model | read |
 | Pacheco, Thiberge, Pnevmatikakis and Murthy 2021, Nat. Neurosci. 24:93 | full text read for methods; data file read for structure, then analysed under the plan |
 | Yu, Bae, Matsliah et al. 2025, bioRxiv 10.1101/2025.07.11.664377 (Princeton synapses) | not read |
-| Buhmann et al. 2021 (synapse detection) | [CHECK: full reference; named in `docs/synapse_detector_pair_sources.md` without one] |
+| Buhmann et al. 2021, Nat. Methods 18:771-774 (synapse detection) | full reference verified against Crossref (`docs/references.md`); paper not read |
 
 ## Checks outstanding (collected from the text; items 7 and 8 updated after the revision around the shuffle control and the change score (sections 3 and 4); item 9 added after the non-sensory-drive study (section 5); items 5, 7 and 8 updated and item 10 added after the coarse corrections (section 3); item 11 added in a later round on 2026-12-06)
 
