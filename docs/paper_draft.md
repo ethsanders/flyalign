@@ -49,6 +49,17 @@ that difference: can it be predicted from the difference in wiring at the level 
 were not used to fit anything? The answer says how much of the model's between-connectome variation a coarse
 description of the wiring carries, and which checks such a statement needs before it is relied on.
 
+The question matters for anyone who runs a model on more than one connectome. Simulations built on FlyWire are
+now used to propose circuit mechanisms and to choose neurons for experiments (Shiu et al. 2024), and each new
+connectome invites the question of whether such a result carries over. Rerunning every study on every connectome
+is possible but says nothing about why results differ. A prediction from wiring does: where it succeeds, a
+difference between two connectome models is accounted for by identifiable cell-type connections, and a result
+found in one can be translated to the other without being rediscovered; where it fails, the difference lies in
+something the cell-type description leaves out, such as recurrence, reconstruction method or model parameters.
+The same question will matter more when connectomes of several individuals of one sex exist and the variation
+between flies, rather than between datasets, can be asked about. This paper cannot answer that question, for the
+reasons below, but it builds and tests the comparisons it will need.
+
 The question is about connectome datasets, not about individual flies. FlyWire and the male CNS differ in animal,
 sex, imaging method, segmentation and synapse detection at once. Earlier work states this limit in its own words
 (Muñoz Arias 2026; the protocol of Peng and Li) and shows that reconstruction choices alone change wiring by an
@@ -979,6 +990,23 @@ had fixed, and its response stayed near the periphery while recorded responses w
 does not fix dynamics when cell parameters are unknown (Beiran and Litwin-Kumar 2025), and measured signal
 propagation in *C. elegans* departs from anatomy-based predictions (Randi et al. 2023, of which we have read the
 abstract only). Nothing here predicts anything for an individual fly.
+
+**What the result is useful for.** Three uses follow from the Results, each within the limits above. First, a
+modeller who moves a result from FlyWire to the male CNS, or the reverse, can predict much of how the simulated
+response will change from the two wirings at the level of cell types, with two parameters fitted on the source
+connectome alone, and can see which cell types carry the change. Where the prediction fails, as for smell and for
+the third connectome, that failure is itself a warning that the result does not transfer for reasons the wiring
+model does not capture. Second, the reconstruction pairs give practical guidance on which build to simulate:
+proofreading stage changed the model's response hardly at all (v630 predicts v783 at the trial-to-trial
+ceiling), while a change of synapse detector moved it by a large fraction of the difference between connectomes
+(section 10), and the weight calibration has a range within which the result holds (section 11). Third, the
+checks used here can be reused by anyone who claims that two connectome models differ in function: test on stimuli
+held out from all fitting, score the difference itself and not only the whole response, compare with maps learned
+from paired activity, and give the model wrong and coarse versions of the wiring. In our hands each of these checks
+changed what we could claim. FlyWire and the male CNS also differ in sex, so the wiring model gives, for each
+stimulus channel, a prediction of how a female and a male connectome differ in the model's response. These are
+predictions about connectome models, with sex confounded with individual and reconstruction; whether any of them
+holds in flies is an experimental question that this paper does not address.
 
 What would change the picture: recorded activity from flies that also have connectomes; a second pair of
 connectomes in which the result passes or clearly fails; sensory stimuli beyond touch and taste (section 16
