@@ -621,7 +621,7 @@ wiring-only estimate gives 0.1594 mV per synapse against our 0.154 mV (Peng and 
 0.18 mV (Muñoz Arias 2026). The sensitivity analysis covers a range around our value (Results, section 5), not
 other rules.
 
-<!-- sources: syndet_results.md (secondary); claim.md (0.275 x 0.558 = 0.154 mV); related_work_closest.md (Peng and Li: 0.1594 mV; Muñoz Arias: 0.18 mV) -->
+<!-- sources: syndet_results.md (secondary); claim.md (0.275 x 0.558 = 0.154 mV); related_work_closest.md and citation_check.md (Peng and Li: S2B 0.773 shuffled, 0.891 full, 0.60 primary; 0.1594 mV; Muñoz Arias: 0.18 mV) -->
 
 The same wiring generates the activity and enters the prediction, all of it in one model family with shared
 parameters. The mismatched-model and model-class tests bound this circularity and do not remove it: every class is
@@ -1180,8 +1180,8 @@ no correction, in 28 of 40 learner, direction and size cases, by these small amo
 
 This note gives the design, the full results and the cautions of the shuffle control summarised in Results
 section 3. The closest prior work rescales one connectome's inputs by the synapse counts of matched neurons in
-another and reports that much of the gain in agreement remains when the matches are shuffled (0.77 against 0.89;
-Peng and Li). Part of that correction's effect is therefore normalisation as such and not the specific matching.
+another and reports that much of the gain in agreement remains when the matches are shuffled (Spearman agreement 0.77 with shuffled matches against
+0.89 with the true ones, from 0.60 without rescaling; Peng and Li). Part of that correction's effect is therefore normalisation as such and not the specific matching.
 Results section 3 contains one such shuffle of ours (the restricted permutation), with one seed. A planned analysis
 on the main study's simulations repeated it
 with more seeds and with shuffles that keep coarse properties of a cell type. In each, the target's wiring is
