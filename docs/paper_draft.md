@@ -118,8 +118,8 @@ these types is not a physiological stimulus, and they are one draw of 40 (sectio
 on a weight calibration (sections 5 and 6), it did not pass with a third connectome, and a comparison with
 recorded auditory activity did not pass (Limits).
 
-Two cautions frame everything below. A connectome does not fix a network's dynamics when cell parameters are
-unknown (Beiran and Litwin-Kumar 2025), and measured signal propagation in *C. elegans* departs from predictions
+Two cautions frame everything below. A connectome often does not substantially constrain a recurrent network's dynamics when cell parameters
+are unknown, unless some of its neurons are also recorded (Beiran and Litwin-Kumar 2025), and measured signal propagation in *C. elegans* departs from predictions
 based on anatomy (Randi et al. 2023). The prediction studied here works in a setting where both connectomes share
 one known neuron model. Every analysis followed a plan written and committed before the simulation or analysis it
 describes; exploratory and post hoc analyses are labelled where they appear.
@@ -488,8 +488,8 @@ proofreading only: both versions use the same synapse detector.
 <!-- sources: recon_results.md (neuron and type counts; table; stimuli line; limits) -->
 
 A second pair changes the synapse detector. The FlyWire file the model ships with is exactly the Buhmann synapse
-table with no minimum count (15,091,983 connected pairs, 54,492,922 synapses). We built a second FlyWire from the
-Princeton synapses on the same 138,639 neurons by the same rule (19,770,562 pairs, 76,923,585 synapses), keeping
+table (Buhmann et al. 2021) with no minimum count (15,091,983 connected pairs, 54,492,922 synapses). We built a second FlyWire from the
+Princeton synapses (Yu et al. 2025) on the same 138,639 neurons by the same rule (19,770,562 pairs, 76,923,585 synapses), keeping
 neurons, cell types, sides, signs and stimulated neurons, and gave it the weight calibration the male CNS gets
 (scale 0.7284). This was the primary analysis of a plan frozen after a look at the two tables' structure and before
 any simulation of the second build.
@@ -796,9 +796,8 @@ hoc correction of our analysis. Stimulation chosen from the wiring did not bring
 connectome's undriven cells closer to the other's. Where the model could be set against recordings, at the level
 of neuropils and for sound, its placement of activity was not supported beyond neuropil size at the threshold we
 had fixed, and its response stayed near the periphery while recorded responses were widespread. A connectome alone
-does not fix dynamics when cell parameters are unknown (Beiran and Litwin-Kumar 2025), and measured signal
-propagation in *C. elegans* departs from anatomy-based predictions (Randi et al. 2023, of which we have read the
-abstract only). Nothing here predicts anything for an individual fly.
+often does not substantially constrain dynamics when cell parameters are unknown (Beiran and Litwin-Kumar 2025), and measured signal
+propagation in *C. elegans* departs from anatomy-based predictions (Randi et al. 2023). Nothing here predicts anything for an individual fly.
 
 Three uses follow from the Results, each within the limits above. First, a modeller who moves a result from
 FlyWire to the male CNS, or the reverse, can predict much of how the simulated response will change from the two
@@ -854,7 +853,8 @@ study's spike counts in all four instances.
 
 ### Connectomes and builds
 
-- **FlyWire v783**, from the files released with the model, cell types and sides from Schlegel et al. (2024):
+- **FlyWire v783**, from the files released with the model (Shiu et al. 2024 used v630; the released repository now
+  ships v783), cell types and sides from Schlegel et al. (2024):
   138,639 neurons, 15,091,983 connected pairs, 54,492,922 synapses. This file equals the Buhmann synapse table
   with no minimum count. Signs as released (from predicted transmitters).
 - **Male CNS v1.0**, from the official flat files, nerve-cord neurons removed: 146,221 neurons, 21,884,935
@@ -1440,11 +1440,11 @@ read in full are to be read before submission.
 
 | Work | Status |
 |---|---|
-| Shiu et al. 2024, Nature 634:210-219 | read (through a summarising tool, first part of the page) |
-| Dorkenwald et al. 2024, Nature 634:124-138 | summary |
+| Shiu et al. 2024, Nature 634:210-219 | full text read; parameters and the 80 % rule checked (2026-12-07, `docs/citation_check.md`) |
+| Dorkenwald et al. 2024, Nature 634:124-138 | full text read for the cited claims (2026-12-07, `docs/citation_check.md`) |
 | Schlegel et al. 2024, Nature 634:139-152 | read |
 | Berg et al. 2026, Cell, doi 10.1016/j.cell.2026.08.015 | journal version: summary; preprint: first part read |
-| Bates, Phelps et al. 2026, Nature, doi 10.1038/s41586-026-10735-w | journal version: summary; preprint: first part read |
+| Bates, Phelps et al. 2026, Nature 656:957-970 | full text read for the cited claims (2026-12-07, `docs/citation_check.md`) |
 | Yad and Nabila 2026, arXiv 2610.29205 (preprint) | full text read |
 | Muñoz Arias 2026, arXiv 2611.31644 (preprint) | full text read; figures by caption only |
 | Peng and Li, repository github.com/ParaRose/drosophila-feeding-model-data (unreviewed) | supplements, protocol and parts of the code read; manuscript not obtained |
@@ -1454,7 +1454,7 @@ read in full are to be read before submission.
 | Feilong et al. 2023, Imaging Neuroscience | summary |
 | Wang et al. 2025, Nature 640:470-477 | read |
 | Beiran and Litwin-Kumar 2025, Nature Neuroscience 28:2561-2574 | journal record read; content from summary |
-| Randi et al. 2023, Nature 623:406-414 | abstract read |
+| Randi et al. 2023, Nature 623:406-414 | full text read for the cited claim (2026-12-07, `docs/citation_check.md`) |
 | Eckstein et al. 2024, Cell | summary |
 | Issue 11, github.com/philshiu/Drosophila_brain_model | read |
 | Pacheco, Thiberge, Pnevmatikakis and Murthy 2021, Nat. Neurosci. 24:93 | full text read for methods; data file read for structure, then analysed under the plan |

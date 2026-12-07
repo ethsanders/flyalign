@@ -64,8 +64,8 @@ survives changes of model class, stimuli and calibration, and holds with a small
 are driven (section 5). Synapse detection, not proofreading, accounts for part of the difference between the
 connectomes (section 6). The result did not pass with a third connectome or against recorded activity (Limits).
 
-Two cautions frame everything below. A connectome does not fix a network's dynamics when cell parameters are unknown
-(Beiran and Litwin-Kumar 2025), and measured signal propagation in *C. elegans* departs from predictions based on
+Two cautions frame everything below. A connectome often does not substantially constrain a recurrent network's dynamics when cell parameters are
+unknown, unless some of its neurons are also recorded (Beiran and Litwin-Kumar 2025), and measured signal propagation in *C. elegans* departs from predictions based on
 anatomy (Randi et al. 2023). The prediction studied here works in a setting where both connectomes share one known
 neuron model. Every analysis followed a plan written and committed before the simulation or analysis it describes;
 exploratory and post hoc analyses are labelled where they appear.
@@ -284,8 +284,8 @@ smaller; planned, held). Proofreading alone produces 0.026 and 0.030 of the betw
 The comparison runs on fewer cell types (5,556 of 6,949) because cell types are annotated for v783 neuron IDs only,
 and it bounds proofreading only.
 
-A second pair changes the synapse detector. The model's FlyWire file is the Buhmann synapse table with no minimum
-count; we built a second FlyWire from the Princeton synapses on the same neurons by the same rule, keeping cell types,
+A second pair changes the synapse detector. The model's FlyWire file is the Buhmann synapse table (Buhmann et al. 2021) with no minimum
+count; we built a second FlyWire from the Princeton synapses (Yu et al. 2025) on the same neurons by the same rule, keeping cell types,
 sides, signs and stimulated neurons, and calibrated it as the male CNS is (scale 0.7284). The Princeton build predicts
 the Buhmann build at 0.925 and 0.848 without correction, where the male CNS predicts it at 0.693 and 0.634. A detector
 change therefore moves simulated activity less than a change of connectome (planned, held), but its shortfall is 0.292
