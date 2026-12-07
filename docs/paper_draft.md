@@ -476,9 +476,9 @@ wiring-only value for this pair.
 FlyWire v630 and v783 are the same brain and the same synapse detection at two stages of proofreading. Simulated
 with the same model and stimuli and compared without any correction, v630 predicts v783 at 0.993 (left) and 0.992
 (right), which is the trial-to-trial ceiling of v783 (0.993 and 0.991). On the same units and stimuli the male CNS
-predicts v783 at 0.704 and 0.626. The difference over channel sets is +0.283 and +0.370 (p of 1e-15 or smaller;
-planned prediction, held). Proofreading alone produces 0.024 and 0.029 of the between-connectome shortfall
-(Figure 6). The comparison runs on fewer cell types than the main study (5,556 of 6,949, 1,399 and 943 units, 169
+predicts v783 at 0.709 and 0.659. The difference over channel sets is +0.271 and +0.332 (p of 1e-15 or smaller;
+planned prediction, held). Proofreading alone produces 0.026 and 0.030 of the between-connectome shortfall
+(Figure 6). The comparison runs on fewer cell types than the main study (5,556 of 6,949, 1,390 and 936 units, 169
 stimuli) because cell types are annotated for v783 neuron IDs only, so 21,180 v630 neurons have none; that gap
 counts against the prediction. Eleven stimuli containing one channel were not run in v630. The pair bounds
 proofreading only: both versions use the same synapse detector.

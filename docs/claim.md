@@ -219,7 +219,7 @@ model-class test, that is said plainly and the claim stays model-specific.
    A full answer needs recorded activity from two animals.
 3. Reconstruction differences, not individuality (arXiv 2610.29205): partly answered. Proofreading stage is ruled
    out (`docs/recon_results.md`, 2026-12-02: FlyWire v630 against v783 agree at 0.993 and 0.992, the trial-to-trial
-   ceiling, where the male brain against v783 gives 0.704 and 0.626 on the same units and stimuli, original side labels; R1 held). Synapse
+   ceiling, where the male brain against v783 gives 0.709 and 0.659 on the same units and stimuli; R1 held). Synapse
    detection (`docs/syndet_results.md`, 2026-12-02): with the weight calibration, a change of detector on the same
    neurons gives 0.925 and 0.848 where the male brain gives 0.693 and 0.634, and the main result holds with either
    detector (D1, D3, D4 held); without the calibration a change of detector is as large as the between-connectome
