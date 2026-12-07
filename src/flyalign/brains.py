@@ -126,7 +126,8 @@ class Brain:
         con = Connectome(ids=ids[ki], counts=C, provenance=prov)
         side = nodes["somaSide"].combine_first(nodes["rootSide"]).map({"L": 0, "R": 1}).fillna(-1).astype(int).to_numpy()[ki]
         ct = nodes["flywireType"].combine_first(nodes["type"]).fillna("").astype(str).to_numpy(dtype=str)[ki]
-        info = dict(dataset="MaleCNS v1.0 (Berg et al. 2026), official flat files", superclass=sc[ki])
+        root_side = nodes["rootSide"].map({"L": 0, "R": 1}).fillna(-1).astype(int).to_numpy()[ki]
+        info = dict(dataset="MaleCNS v1.0 (Berg et al. 2026), official flat files", superclass=sc[ki], root_side=root_side)
         return cls("malecns1.0", con, ct, side, np.char.find(sc[ki], "sensory") >= 0, 1.0, info)
 
     @classmethod
