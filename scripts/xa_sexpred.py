@@ -48,7 +48,7 @@ SRC = {}                                                                        
 def add(name, folder_f, tag_f, pf, folder_m, tag_m, pm, libpath, perm=True):
     lib = json.load(open(libpath)); SRC[name] = {s: pair_d((folder_f, tag_f, pf), (folder_m, tag_m, pm), lib, s, perm) for s in X.SIDES}
 add('main', OFF, 'flywire', 'fw', OFF, 'male', 'ma', OFF / 'library.json')
-for s in sorted(Path('results/replib').glob('s*')): add(f'replib_{s.name}', s, 'flywire', 'fw', s, 'male', 'ma', s / 'library.json')
+for s in sorted(p for p in Path('results/replib').glob('s*') if p.is_dir()): add(f'replib_{s.name}', s, 'flywire', 'fw', s, 'male', 'ma', s / 'library.json')
 for c in ('het', 'het_indep', 'cond', 'rate'): add(f'modelclass_{c}', f'results/modelclass_{c}', 'flywire', 'fw', f'results/modelclass_{c}', 'male', 'ma', f'results/modelclass_{c}/library.json')
 for x in ('0.85', '1.2'): add(f'calib_{x}', OFF, 'flywire', 'fw', f'results/calib/sim_m{x}', 'male', 'ma', OFF / 'library.json')
 add('same_detector', 'results/syndet', 'fwP1', 'fw', 'results/syndet', 'maleP', 'ma', OFF / 'library.json')
