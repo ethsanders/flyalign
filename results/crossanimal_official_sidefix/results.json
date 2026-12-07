@@ -1,0 +1,4591 @@
+{
+ "plan": "docs/analysis_plan_crossanimal.md",
+ "n_types_universe": 10254,
+ "n_types_eligible": 6949,
+ "male_w_scale": 0.5583333333333333,
+ "calibration": {
+  "reference": "flywire783",
+  "n_types": 6949,
+  "w_scale": 0.5583333333333333,
+  "iqr": [
+   0.42087737078326337,
+   0.7000726216412491
+  ]
+ },
+ "instances": {
+  "flywire_left": {
+   "n_ignited": 0,
+   "total_spikes": 1411913
+  },
+  "flywire_right": {
+   "n_ignited": 0,
+   "total_spikes": 1236349
+  },
+  "male_left": {
+   "n_ignited": 2,
+   "total_spikes": 1273104
+  },
+  "male_right": {
+   "n_ignited": 1,
+   "total_spikes": 1147878
+  }
+ },
+ "within_animal": [
+  {
+   "source": "flywire_left",
+   "target": "flywire_right",
+   "n_units": 1002,
+   "n_mixtures_analysed": 180,
+   "n_excluded_ignition": 0,
+   "frac_units_same_type_size": 0.8932,
+   "frac_units_single_neuron": 0.7954,
+   "noise_ceiling": {
+    "new": 0.991,
+    "known": 0.9901
+   },
+   "new_channels": {
+    "r0_anatomical": {
+     "n": 169,
+     "median": 0.8137,
+     "ci95": [
+      0.7775,
+      0.8521
+     ],
+     "median_fraction_of_ceiling": 0.8236
+    },
+    "r1_global_gain": {
+     "n": 169,
+     "median": 0.8137,
+     "ci95": [
+      0.7775,
+      0.8521
+     ],
+     "median_fraction_of_ceiling": 0.8236,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.28416098512321053,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "r2_gain_per_unit": {
+     "n": 169,
+     "median": 0.6933,
+     "ci95": [
+      0.6419,
+      0.7387
+     ],
+     "median_fraction_of_ceiling": 0.7017,
+     "median_gain": -0.0767,
+     "wilcoxon_p": 4.050991714757138e-17,
+     "n_better": 33,
+     "n_worse": 133
+    },
+    "r3_ridge_identity": {
+     "n": 169,
+     "median": 0.6902,
+     "ci95": [
+      0.6615,
+      0.7247
+     ],
+     "median_fraction_of_ceiling": 0.6963,
+     "median_gain": -0.0747,
+     "wilcoxon_p": 2.814073704415763e-17,
+     "n_better": 31,
+     "n_worse": 138
+    },
+    "W_diff": {
+     "n": 172,
+     "median": 0.9234,
+     "ci95": [
+      0.9009,
+      0.933
+     ],
+     "median_fraction_of_ceiling": 0.934,
+     "median_gain": 0.0616,
+     "wilcoxon_p": 1.1059122591177607e-17,
+     "n_better": 152,
+     "n_worse": 17
+    },
+    "W_diff_0pass": {
+     "n": 172,
+     "median": 0.8954,
+     "ci95": [
+      0.86,
+      0.9149
+     ],
+     "median_fraction_of_ceiling": 0.9107,
+     "median_gain": 0.0441,
+     "wilcoxon_p": 2.327362323580187e-13,
+     "n_better": 145,
+     "n_worse": 24
+    },
+    "W_forward": {
+     "n": 172,
+     "median": 0.8869,
+     "ci95": [
+      0.866,
+      0.8964
+     ],
+     "median_fraction_of_ceiling": 0.8957,
+     "median_gain": 0.0436,
+     "wilcoxon_p": 2.852702995297117e-10,
+     "n_better": 117,
+     "n_worse": 52
+    },
+    "control_same": {
+     "n": 169,
+     "median": 0.8137,
+     "ci95": [
+      0.7775,
+      0.8521
+     ],
+     "median_fraction_of_ceiling": 0.8236,
+     "median_gain": -0.0,
+     "wilcoxon_p": 0.875878881995162,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "control_permuted": {
+     "n": 170,
+     "median": 0.6799,
+     "ci95": [
+      0.594,
+      0.746
+     ],
+     "median_fraction_of_ceiling": 0.6875,
+     "median_gain": -0.0953,
+     "wilcoxon_p": 8.130416513454531e-27,
+     "n_better": 14,
+     "n_worse": 155
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "r1_global_gain",
+     "median_gain": 0.0601,
+     "wilcoxon_p": 8.47738442592873e-18,
+     "n_better": 153,
+     "n_worse": 17
+    }
+   },
+   "known_channels": {
+    "r0_anatomical": {
+     "n": 29,
+     "median": 0.8152,
+     "ci95": [
+      0.7238,
+      0.894
+     ],
+     "median_fraction_of_ceiling": 0.8236
+    },
+    "r1_global_gain": {
+     "n": 29,
+     "median": 0.8152,
+     "ci95": [
+      0.7238,
+      0.894
+     ],
+     "median_fraction_of_ceiling": 0.8236,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.08031618877890205,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "r2_gain_per_unit": {
+     "n": 29,
+     "median": 0.9076,
+     "ci95": [
+      0.8833,
+      0.9518
+     ],
+     "median_fraction_of_ceiling": 0.9195,
+     "median_gain": 0.0443,
+     "wilcoxon_p": 9.424984455108643e-07,
+     "n_better": 26,
+     "n_worse": 3
+    },
+    "r3_ridge_identity": {
+     "n": 29,
+     "median": 0.9795,
+     "ci95": [
+      0.9633,
+      0.9847
+     ],
+     "median_fraction_of_ceiling": 0.988,
+     "median_gain": 0.1509,
+     "wilcoxon_p": 7.450580596923828e-09,
+     "n_better": 28,
+     "n_worse": 1
+    },
+    "W_diff": {
+     "n": 29,
+     "median": 0.9313,
+     "ci95": [
+      0.9053,
+      0.944
+     ],
+     "median_fraction_of_ceiling": 0.9374,
+     "median_gain": 0.0732,
+     "wilcoxon_p": 4.697591066360474e-06,
+     "n_better": 28,
+     "n_worse": 1
+    },
+    "W_diff_0pass": {
+     "n": 29,
+     "median": 0.9159,
+     "ci95": [
+      0.8614,
+      0.9321
+     ],
+     "median_fraction_of_ceiling": 0.9188,
+     "median_gain": 0.0754,
+     "wilcoxon_p": 9.822472929954529e-05,
+     "n_better": 26,
+     "n_worse": 3
+    },
+    "W_forward": {
+     "n": 29,
+     "median": 0.8648,
+     "ci95": [
+      0.8356,
+      0.9023
+     ],
+     "median_fraction_of_ceiling": 0.8707,
+     "median_gain": 0.0316,
+     "wilcoxon_p": 0.012943167239427567,
+     "n_better": 19,
+     "n_worse": 10
+    },
+    "control_same": {
+     "n": 29,
+     "median": 0.8152,
+     "ci95": [
+      0.7238,
+      0.894
+     ],
+     "median_fraction_of_ceiling": 0.8236,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.2893271653833276,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "control_permuted": {
+     "n": 29,
+     "median": 0.7114,
+     "ci95": [
+      0.5614,
+      0.7877
+     ],
+     "median_fraction_of_ceiling": 0.7387,
+     "median_gain": -0.0704,
+     "wilcoxon_p": 7.078051567077637e-08,
+     "n_better": 2,
+     "n_worse": 27
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "r3_ridge_identity",
+     "median_gain": -0.0407,
+     "wilcoxon_p": 6.0480087995529175e-05,
+     "n_better": 3,
+     "n_worse": 26
+    }
+   },
+   "W_diff_minus_r0_by_fold": [
+    0.0383,
+    0.0761,
+    0.1646,
+    0.0438,
+    0.0365
+   ],
+   "channel_level": {
+    "n_channels": 21,
+    "median_gain": 0.036,
+    "n_better": 19,
+    "n_worse": 2,
+    "wilcoxon_p": 0.0024824142456054688
+   },
+   "spearman_logratio": 0.6313,
+   "exploratory_unit_split": {
+    "single_neuron_units": {
+     "n_units": 797,
+     "r0": {
+      "n": 164,
+      "median": 0.82,
+      "ci95": [
+       0.785,
+       0.8622
+      ],
+      "median_fraction_of_ceiling": 0.8401
+     },
+     "W_diff": {
+      "n": 170,
+      "median": 0.9292,
+      "ci95": [
+       0.9067,
+       0.9376
+      ],
+      "median_fraction_of_ceiling": 0.9382,
+      "median_gain": 0.0539,
+      "wilcoxon_p": 3.167938946009256e-16,
+      "n_better": 147,
+      "n_worse": 17
+     }
+    },
+    "multi_neuron_units": {
+     "n_units": 205,
+     "r0": {
+      "n": 150,
+      "median": 0.7356,
+      "ci95": [
+       0.6502,
+       0.8006
+      ],
+      "median_fraction_of_ceiling": 0.7385
+     },
+     "W_diff": {
+      "n": 153,
+      "median": 0.858,
+      "ci95": [
+       0.7758,
+       0.906
+      ],
+      "median_fraction_of_ceiling": 0.8682,
+      "median_gain": 0.114,
+      "wilcoxon_p": 4.963609445276114e-19,
+      "n_better": 133,
+      "n_worse": 17
+     }
+    }
+   },
+   "hyper_per_fold": [
+    {
+     "lam_gain": 0.01,
+     "lam_ridge": 1,
+     "theta": 447.8264,
+     "slope": 0.0028
+    },
+    {
+     "lam_gain": 0.01,
+     "lam_ridge": 1,
+     "theta": 0.0,
+     "slope": 0.0025
+    },
+    {
+     "lam_gain": 1,
+     "lam_ridge": 1,
+     "theta": 57.9535,
+     "slope": 0.0026
+    },
+    {
+     "lam_gain": 1,
+     "lam_ridge": 1,
+     "theta": 4.0,
+     "slope": 0.0025
+    },
+    {
+     "lam_gain": 0.01,
+     "lam_ridge": 1,
+     "theta": 257.0,
+     "slope": 0.0025
+    }
+   ],
+   "hyper_known": {
+    "lam_gain": 0.1,
+    "lam_ridge": 1,
+    "theta": 118.0,
+    "slope": 0.0026
+   }
+  },
+  {
+   "source": "flywire_right",
+   "target": "flywire_left",
+   "n_units": 1002,
+   "n_mixtures_analysed": 180,
+   "n_excluded_ignition": 0,
+   "frac_units_same_type_size": 0.8932,
+   "frac_units_single_neuron": 0.7954,
+   "noise_ceiling": {
+    "new": 0.9932,
+    "known": 0.9932
+   },
+   "new_channels": {
+    "r0_anatomical": {
+     "n": 167,
+     "median": 0.8141,
+     "ci95": [
+      0.7781,
+      0.8555
+     ],
+     "median_fraction_of_ceiling": 0.8239
+    },
+    "r1_global_gain": {
+     "n": 167,
+     "median": 0.8141,
+     "ci95": [
+      0.7781,
+      0.8555
+     ],
+     "median_fraction_of_ceiling": 0.8239,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.36516470962948244,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "r2_gain_per_unit": {
+     "n": 167,
+     "median": 0.7005,
+     "ci95": [
+      0.669,
+      0.7428
+     ],
+     "median_fraction_of_ceiling": 0.7092,
+     "median_gain": -0.0764,
+     "wilcoxon_p": 5.004191139064492e-19,
+     "n_better": 27,
+     "n_worse": 136
+    },
+    "r3_ridge_identity": {
+     "n": 167,
+     "median": 0.6476,
+     "ci95": [
+      0.6238,
+      0.6618
+     ],
+     "median_fraction_of_ceiling": 0.6572,
+     "median_gain": -0.1452,
+     "wilcoxon_p": 9.397241857102614e-28,
+     "n_better": 6,
+     "n_worse": 158
+    },
+    "W_diff": {
+     "n": 171,
+     "median": 0.9337,
+     "ci95": [
+      0.925,
+      0.9444
+     ],
+     "median_fraction_of_ceiling": 0.9427,
+     "median_gain": 0.1134,
+     "wilcoxon_p": 2.97094487311856e-27,
+     "n_better": 160,
+     "n_worse": 7
+    },
+    "W_diff_0pass": {
+     "n": 171,
+     "median": 0.9166,
+     "ci95": [
+      0.8894,
+      0.9298
+     ],
+     "median_fraction_of_ceiling": 0.9251,
+     "median_gain": 0.0717,
+     "wilcoxon_p": 8.127672528303772e-27,
+     "n_better": 159,
+     "n_worse": 8
+    },
+    "W_forward": {
+     "n": 171,
+     "median": 0.899,
+     "ci95": [
+      0.8843,
+      0.9097
+     ],
+     "median_fraction_of_ceiling": 0.9082,
+     "median_gain": 0.1024,
+     "wilcoxon_p": 3.616379092784376e-13,
+     "n_better": 124,
+     "n_worse": 43
+    },
+    "control_same": {
+     "n": 167,
+     "median": 0.8141,
+     "ci95": [
+      0.7781,
+      0.8555
+     ],
+     "median_fraction_of_ceiling": 0.8239,
+     "median_gain": -0.0,
+     "wilcoxon_p": 0.9426732744851967,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "control_permuted": {
+     "n": 168,
+     "median": 0.6226,
+     "ci95": [
+      0.5333,
+      0.6807
+     ],
+     "median_fraction_of_ceiling": 0.6269,
+     "median_gain": -0.1072,
+     "wilcoxon_p": 3.7164990730030134e-29,
+     "n_better": 0,
+     "n_worse": 167
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "r1_global_gain",
+     "median_gain": 0.1087,
+     "wilcoxon_p": 1.45134425798799e-26,
+     "n_better": 162,
+     "n_worse": 8
+    }
+   },
+   "known_channels": {
+    "r0_anatomical": {
+     "n": 29,
+     "median": 0.8141,
+     "ci95": [
+      0.7231,
+      0.8936
+     ],
+     "median_fraction_of_ceiling": 0.8239
+    },
+    "r1_global_gain": {
+     "n": 29,
+     "median": 0.8141,
+     "ci95": [
+      0.7231,
+      0.8936
+     ],
+     "median_fraction_of_ceiling": 0.8239,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.5536026755184975,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "r2_gain_per_unit": {
+     "n": 29,
+     "median": 0.9166,
+     "ci95": [
+      0.8944,
+      0.9342
+     ],
+     "median_fraction_of_ceiling": 0.9222,
+     "median_gain": 0.0439,
+     "wilcoxon_p": 7.450580596923828e-09,
+     "n_better": 28,
+     "n_worse": 1
+    },
+    "r3_ridge_identity": {
+     "n": 29,
+     "median": 0.9849,
+     "ci95": [
+      0.9784,
+      0.9879
+     ],
+     "median_fraction_of_ceiling": 0.9921,
+     "median_gain": 0.1551,
+     "wilcoxon_p": 7.450580596923828e-09,
+     "n_better": 28,
+     "n_worse": 1
+    },
+    "W_diff": {
+     "n": 30,
+     "median": 0.9468,
+     "ci95": [
+      0.9277,
+      0.9666
+     ],
+     "median_fraction_of_ceiling": 0.9529,
+     "median_gain": 0.1006,
+     "wilcoxon_p": 7.450580596923828e-09,
+     "n_better": 28,
+     "n_worse": 1
+    },
+    "W_diff_0pass": {
+     "n": 30,
+     "median": 0.9356,
+     "ci95": [
+      0.901,
+      0.9593
+     ],
+     "median_fraction_of_ceiling": 0.9425,
+     "median_gain": 0.0902,
+     "wilcoxon_p": 7.450580596923828e-09,
+     "n_better": 28,
+     "n_worse": 1
+    },
+    "W_forward": {
+     "n": 30,
+     "median": 0.9133,
+     "ci95": [
+      0.8653,
+      0.9268
+     ],
+     "median_fraction_of_ceiling": 0.9152,
+     "median_gain": 0.1073,
+     "wilcoxon_p": 0.001068316400051117,
+     "n_better": 21,
+     "n_worse": 8
+    },
+    "control_same": {
+     "n": 29,
+     "median": 0.8141,
+     "ci95": [
+      0.7231,
+      0.8936
+     ],
+     "median_fraction_of_ceiling": 0.8239,
+     "median_gain": -0.0,
+     "wilcoxon_p": 0.07442915281686206,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "control_permuted": {
+     "n": 30,
+     "median": 0.6448,
+     "ci95": [
+      0.535,
+      0.7362
+     ],
+     "median_fraction_of_ceiling": 0.6478,
+     "median_gain": -0.144,
+     "wilcoxon_p": 3.725290298461914e-09,
+     "n_better": 0,
+     "n_worse": 29
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "r3_ridge_identity",
+     "median_gain": -0.0222,
+     "wilcoxon_p": 9.822472929954529e-05,
+     "n_better": 3,
+     "n_worse": 26
+    }
+   },
+   "W_diff_minus_r0_by_fold": [
+    0.0345,
+    0.1343,
+    0.3597,
+    0.042,
+    0.1879
+   ],
+   "channel_level": {
+    "n_channels": 21,
+    "median_gain": 0.0613,
+    "n_better": 18,
+    "n_worse": 3,
+    "wilcoxon_p": 0.0005102157592773438
+   },
+   "spearman_logratio": 0.6695,
+   "exploratory_unit_split": {
+    "single_neuron_units": {
+     "n_units": 797,
+     "r0": {
+      "n": 164,
+      "median": 0.8206,
+      "ci95": [
+       0.7845,
+       0.8615
+      ],
+      "median_fraction_of_ceiling": 0.8312
+     },
+     "W_diff": {
+      "n": 170,
+      "median": 0.9366,
+      "ci95": [
+       0.9279,
+       0.9477
+      ],
+      "median_fraction_of_ceiling": 0.9485,
+      "median_gain": 0.1106,
+      "wilcoxon_p": 3.8749294118714205e-26,
+      "n_better": 157,
+      "n_worse": 7
+     }
+    },
+    "multi_neuron_units": {
+     "n_units": 205,
+     "r0": {
+      "n": 150,
+      "median": 0.7366,
+      "ci95": [
+       0.6528,
+       0.8013
+      ],
+      "median_fraction_of_ceiling": 0.7406
+     },
+     "W_diff": {
+      "n": 162,
+      "median": 0.9034,
+      "ci95": [
+       0.8653,
+       0.9162
+      ],
+      "median_fraction_of_ceiling": 0.9082,
+      "median_gain": 0.1284,
+      "wilcoxon_p": 2.2627759608498277e-22,
+      "n_better": 131,
+      "n_worse": 18
+     }
+    }
+   },
+   "hyper_per_fold": [
+    {
+     "lam_gain": 1,
+     "lam_ridge": 1,
+     "theta": 1361.2595,
+     "slope": 0.0038
+    },
+    {
+     "lam_gain": 0.1,
+     "lam_ridge": 1,
+     "theta": 303.1111,
+     "slope": 0.0026
+    },
+    {
+     "lam_gain": 0.01,
+     "lam_ridge": 1,
+     "theta": 282.0,
+     "slope": 0.0026
+    },
+    {
+     "lam_gain": 10.0,
+     "lam_ridge": 1,
+     "theta": 284.0,
+     "slope": 0.0026
+    },
+    {
+     "lam_gain": 1,
+     "lam_ridge": 1,
+     "theta": 200.0,
+     "slope": 0.0025
+    }
+   ],
+   "hyper_known": {
+    "lam_gain": 1,
+    "lam_ridge": 1,
+    "theta": 365.0,
+    "slope": 0.0026
+   }
+  },
+  {
+   "source": "male_left",
+   "target": "male_right",
+   "n_units": 2199,
+   "n_mixtures_analysed": 177,
+   "n_excluded_ignition": 3,
+   "frac_units_same_type_size": 0.8845,
+   "frac_units_single_neuron": 0.7749,
+   "noise_ceiling": {
+    "new": 0.9894,
+    "known": 0.9898
+   },
+   "new_channels": {
+    "r0_anatomical": {
+     "n": 162,
+     "median": 0.762,
+     "ci95": [
+      0.7384,
+      0.7903
+     ],
+     "median_fraction_of_ceiling": 0.7778
+    },
+    "r1_global_gain": {
+     "n": 162,
+     "median": 0.762,
+     "ci95": [
+      0.7384,
+      0.7903
+     ],
+     "median_fraction_of_ceiling": 0.7778,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.6004098952517414,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "r2_gain_per_unit": {
+     "n": 162,
+     "median": 0.6413,
+     "ci95": [
+      0.6169,
+      0.6719
+     ],
+     "median_fraction_of_ceiling": 0.657,
+     "median_gain": -0.0765,
+     "wilcoxon_p": 3.139878232362506e-08,
+     "n_better": 50,
+     "n_worse": 110
+    },
+    "r3_ridge_identity": {
+     "n": 162,
+     "median": 0.5802,
+     "ci95": [
+      0.5426,
+      0.6262
+     ],
+     "median_fraction_of_ceiling": 0.5907,
+     "median_gain": -0.119,
+     "wilcoxon_p": 1.7444396299395359e-25,
+     "n_better": 14,
+     "n_worse": 147
+    },
+    "W_diff": {
+     "n": 162,
+     "median": 0.8922,
+     "ci95": [
+      0.8782,
+      0.9053
+     ],
+     "median_fraction_of_ceiling": 0.9085,
+     "median_gain": 0.0991,
+     "wilcoxon_p": 9.281209594445131e-21,
+     "n_better": 142,
+     "n_worse": 20
+    },
+    "W_diff_0pass": {
+     "n": 162,
+     "median": 0.8472,
+     "ci95": [
+      0.8197,
+      0.8621
+     ],
+     "median_fraction_of_ceiling": 0.8662,
+     "median_gain": 0.0691,
+     "wilcoxon_p": 8.883848856871092e-17,
+     "n_better": 134,
+     "n_worse": 28
+    },
+    "W_forward": {
+     "n": 162,
+     "median": 0.894,
+     "ci95": [
+      0.8846,
+      0.9052
+     ],
+     "median_fraction_of_ceiling": 0.9076,
+     "median_gain": 0.1033,
+     "wilcoxon_p": 1.580470624511595e-16,
+     "n_better": 126,
+     "n_worse": 36
+    },
+    "control_same": {
+     "n": 162,
+     "median": 0.762,
+     "ci95": [
+      0.7384,
+      0.7903
+     ],
+     "median_fraction_of_ceiling": 0.7778,
+     "median_gain": -0.0,
+     "wilcoxon_p": 0.70161245029868,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "control_permuted": {
+     "n": 161,
+     "median": 0.5851,
+     "ci95": [
+      0.5456,
+      0.6129
+     ],
+     "median_fraction_of_ceiling": 0.605,
+     "median_gain": -0.0853,
+     "wilcoxon_p": 2.7067978252424637e-26,
+     "n_better": 13,
+     "n_worse": 148
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "r1_global_gain",
+     "median_gain": 0.1004,
+     "wilcoxon_p": 2.9745988139767683e-21,
+     "n_better": 145,
+     "n_worse": 20
+    }
+   },
+   "known_channels": {
+    "r0_anatomical": {
+     "n": 27,
+     "median": 0.7323,
+     "ci95": [
+      0.6721,
+      0.7924
+     ],
+     "median_fraction_of_ceiling": 0.7501
+    },
+    "r1_global_gain": {
+     "n": 27,
+     "median": 0.7323,
+     "ci95": [
+      0.6721,
+      0.7924
+     ],
+     "median_fraction_of_ceiling": 0.7501,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.39420695046793186,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "r2_gain_per_unit": {
+     "n": 27,
+     "median": 0.8778,
+     "ci95": [
+      0.8233,
+      0.9267
+     ],
+     "median_fraction_of_ceiling": 0.9104,
+     "median_gain": 0.1169,
+     "wilcoxon_p": 1.4901161193847656e-08,
+     "n_better": 27,
+     "n_worse": 0
+    },
+    "r3_ridge_identity": {
+     "n": 27,
+     "median": 0.9697,
+     "ci95": [
+      0.9486,
+      0.9847
+     ],
+     "median_fraction_of_ceiling": 0.9892,
+     "median_gain": 0.1989,
+     "wilcoxon_p": 1.4901161193847656e-08,
+     "n_better": 27,
+     "n_worse": 0
+    },
+    "W_diff": {
+     "n": 27,
+     "median": 0.9097,
+     "ci95": [
+      0.8713,
+      0.9237
+     ],
+     "median_fraction_of_ceiling": 0.919,
+     "median_gain": 0.1663,
+     "wilcoxon_p": 2.8312206268310547e-07,
+     "n_better": 25,
+     "n_worse": 2
+    },
+    "W_diff_0pass": {
+     "n": 27,
+     "median": 0.8658,
+     "ci95": [
+      0.8025,
+      0.8834
+     ],
+     "median_fraction_of_ceiling": 0.8759,
+     "median_gain": 0.0907,
+     "wilcoxon_p": 2.518296241760254e-06,
+     "n_better": 24,
+     "n_worse": 3
+    },
+    "W_forward": {
+     "n": 27,
+     "median": 0.906,
+     "ci95": [
+      0.8607,
+      0.9246
+     ],
+     "median_fraction_of_ceiling": 0.9125,
+     "median_gain": 0.1888,
+     "wilcoxon_p": 2.041459083557129e-06,
+     "n_better": 25,
+     "n_worse": 2
+    },
+    "control_same": {
+     "n": 27,
+     "median": 0.7323,
+     "ci95": [
+      0.6721,
+      0.7924
+     ],
+     "median_fraction_of_ceiling": 0.7501,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.7495975196361542,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "control_permuted": {
+     "n": 27,
+     "median": 0.6203,
+     "ci95": [
+      0.5264,
+      0.6886
+     ],
+     "median_fraction_of_ceiling": 0.6337,
+     "median_gain": -0.07,
+     "wilcoxon_p": 3.725290298461914e-07,
+     "n_better": 2,
+     "n_worse": 25
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "r3_ridge_identity",
+     "median_gain": -0.0607,
+     "wilcoxon_p": 0.0056031495332717896,
+     "n_better": 4,
+     "n_worse": 24
+    }
+   },
+   "W_diff_minus_r0_by_fold": [
+    0.0339,
+    0.1004,
+    0.0836,
+    0.2112,
+    0.1249
+   ],
+   "channel_level": {
+    "n_channels": 22,
+    "median_gain": 0.0786,
+    "n_better": 19,
+    "n_worse": 3,
+    "wilcoxon_p": 0.0036711692810058594
+   },
+   "spearman_logratio": 0.5252,
+   "exploratory_unit_split": {
+    "single_neuron_units": {
+     "n_units": 1704,
+     "r0": {
+      "n": 159,
+      "median": 0.7766,
+      "ci95": [
+       0.7502,
+       0.7987
+      ],
+      "median_fraction_of_ceiling": 0.7875
+     },
+     "W_diff": {
+      "n": 159,
+      "median": 0.8969,
+      "ci95": [
+       0.8789,
+       0.9071
+      ],
+      "median_fraction_of_ceiling": 0.9119,
+      "median_gain": 0.0847,
+      "wilcoxon_p": 2.853174544819883e-18,
+      "n_better": 135,
+      "n_worse": 24
+     }
+    },
+    "multi_neuron_units": {
+     "n_units": 495,
+     "r0": {
+      "n": 142,
+      "median": 0.8001,
+      "ci95": [
+       0.7599,
+       0.821
+      ],
+      "median_fraction_of_ceiling": 0.813
+     },
+     "W_diff": {
+      "n": 143,
+      "median": 0.8965,
+      "ci95": [
+       0.8749,
+       0.9172
+      ],
+      "median_fraction_of_ceiling": 0.919,
+      "median_gain": 0.0816,
+      "wilcoxon_p": 1.8127241314696363e-21,
+      "n_better": 126,
+      "n_worse": 15
+     }
+    }
+   },
+   "hyper_per_fold": [
+    {
+     "lam_gain": 1,
+     "lam_ridge": 1,
+     "theta": 1323.1104,
+     "slope": 0.0037
+    },
+    {
+     "lam_gain": 1,
+     "lam_ridge": 1,
+     "theta": 330.0122,
+     "slope": 0.0028
+    },
+    {
+     "lam_gain": 1,
+     "lam_ridge": 1,
+     "theta": 330.5906,
+     "slope": 0.0028
+    },
+    {
+     "lam_gain": 1,
+     "lam_ridge": 1,
+     "theta": 383.575,
+     "slope": 0.0028
+    },
+    {
+     "lam_gain": 0.01,
+     "lam_ridge": 1,
+     "theta": 250.1333,
+     "slope": 0.0027
+    }
+   ],
+   "hyper_known": {
+    "lam_gain": 1,
+    "lam_ridge": 1,
+    "theta": 424.5334,
+    "slope": 0.0029
+   }
+  },
+  {
+   "source": "male_right",
+   "target": "male_left",
+   "n_units": 2199,
+   "n_mixtures_analysed": 177,
+   "n_excluded_ignition": 3,
+   "frac_units_same_type_size": 0.8845,
+   "frac_units_single_neuron": 0.7749,
+   "noise_ceiling": {
+    "new": 0.9927,
+    "known": 0.9928
+   },
+   "new_channels": {
+    "r0_anatomical": {
+     "n": 164,
+     "median": 0.7671,
+     "ci95": [
+      0.7368,
+      0.7928
+     ],
+     "median_fraction_of_ceiling": 0.7747
+    },
+    "r1_global_gain": {
+     "n": 164,
+     "median": 0.7671,
+     "ci95": [
+      0.7368,
+      0.7928
+     ],
+     "median_fraction_of_ceiling": 0.7747,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.7235686303148743,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "r2_gain_per_unit": {
+     "n": 164,
+     "median": 0.6241,
+     "ci95": [
+      0.5914,
+      0.6619
+     ],
+     "median_fraction_of_ceiling": 0.6364,
+     "median_gain": -0.0854,
+     "wilcoxon_p": 2.6849872033596733e-18,
+     "n_better": 26,
+     "n_worse": 131
+    },
+    "r3_ridge_identity": {
+     "n": 164,
+     "median": 0.6037,
+     "ci95": [
+      0.5703,
+      0.639
+     ],
+     "median_fraction_of_ceiling": 0.6092,
+     "median_gain": -0.1154,
+     "wilcoxon_p": 3.840044863466891e-26,
+     "n_better": 8,
+     "n_worse": 152
+    },
+    "W_diff": {
+     "n": 175,
+     "median": 0.9256,
+     "ci95": [
+      0.9193,
+      0.9339
+     ],
+     "median_fraction_of_ceiling": 0.9375,
+     "median_gain": 0.1427,
+     "wilcoxon_p": 1.2772636500620884e-27,
+     "n_better": 160,
+     "n_worse": 4
+    },
+    "W_diff_0pass": {
+     "n": 175,
+     "median": 0.9023,
+     "ci95": [
+      0.896,
+      0.9097
+     ],
+     "median_fraction_of_ceiling": 0.9121,
+     "median_gain": 0.1238,
+     "wilcoxon_p": 2.8258300217070155e-26,
+     "n_better": 156,
+     "n_worse": 8
+    },
+    "W_forward": {
+     "n": 175,
+     "median": 0.9193,
+     "ci95": [
+      0.9123,
+      0.9297
+     ],
+     "median_fraction_of_ceiling": 0.9323,
+     "median_gain": 0.1515,
+     "wilcoxon_p": 3.1811393274398293e-23,
+     "n_better": 143,
+     "n_worse": 21
+    },
+    "control_same": {
+     "n": 164,
+     "median": 0.7671,
+     "ci95": [
+      0.7368,
+      0.7928
+     ],
+     "median_fraction_of_ceiling": 0.7747,
+     "median_gain": -0.0,
+     "wilcoxon_p": 0.9254362166214642,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "control_permuted": {
+     "n": 155,
+     "median": 0.5889,
+     "ci95": [
+      0.537,
+      0.6231
+     ],
+     "median_fraction_of_ceiling": 0.6068,
+     "median_gain": -0.1453,
+     "wilcoxon_p": 5.021108153863903e-26,
+     "n_better": 8,
+     "n_worse": 144
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "r1_global_gain",
+     "median_gain": 0.1426,
+     "wilcoxon_p": 8.942405294781547e-28,
+     "n_better": 161,
+     "n_worse": 4
+    }
+   },
+   "known_channels": {
+    "r0_anatomical": {
+     "n": 28,
+     "median": 0.7397,
+     "ci95": [
+      0.6865,
+      0.7932
+     ],
+     "median_fraction_of_ceiling": 0.7431
+    },
+    "r1_global_gain": {
+     "n": 28,
+     "median": 0.7397,
+     "ci95": [
+      0.6865,
+      0.7932
+     ],
+     "median_fraction_of_ceiling": 0.7431,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.16556419131378952,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "r2_gain_per_unit": {
+     "n": 28,
+     "median": 0.7891,
+     "ci95": [
+      0.7496,
+      0.8734
+     ],
+     "median_fraction_of_ceiling": 0.8082,
+     "median_gain": 0.0713,
+     "wilcoxon_p": 2.380460500717163e-05,
+     "n_better": 23,
+     "n_worse": 5
+    },
+    "r3_ridge_identity": {
+     "n": 28,
+     "median": 0.9564,
+     "ci95": [
+      0.9317,
+      0.9794
+     ],
+     "median_fraction_of_ceiling": 0.9682,
+     "median_gain": 0.1926,
+     "wilcoxon_p": 7.450580596923828e-09,
+     "n_better": 28,
+     "n_worse": 0
+    },
+    "W_diff": {
+     "n": 29,
+     "median": 0.9192,
+     "ci95": [
+      0.898,
+      0.936
+     ],
+     "median_fraction_of_ceiling": 0.9323,
+     "median_gain": 0.1805,
+     "wilcoxon_p": 1.4901161193847656e-08,
+     "n_better": 27,
+     "n_worse": 1
+    },
+    "W_diff_0pass": {
+     "n": 29,
+     "median": 0.8846,
+     "ci95": [
+      0.8573,
+      0.9067
+     ],
+     "median_fraction_of_ceiling": 0.8956,
+     "median_gain": 0.1489,
+     "wilcoxon_p": 2.4586915969848633e-07,
+     "n_better": 26,
+     "n_worse": 2
+    },
+    "W_forward": {
+     "n": 29,
+     "median": 0.9182,
+     "ci95": [
+      0.9005,
+      0.9405
+     ],
+     "median_fraction_of_ceiling": 0.9238,
+     "median_gain": 0.1904,
+     "wilcoxon_p": 2.4586915969848633e-07,
+     "n_better": 26,
+     "n_worse": 2
+    },
+    "control_same": {
+     "n": 28,
+     "median": 0.7397,
+     "ci95": [
+      0.6865,
+      0.7932
+     ],
+     "median_fraction_of_ceiling": 0.7431,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.18280385805440347,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "control_permuted": {
+     "n": 27,
+     "median": 0.6115,
+     "ci95": [
+      0.4318,
+      0.6312
+     ],
+     "median_fraction_of_ceiling": 0.6137,
+     "median_gain": -0.1431,
+     "wilcoxon_p": 1.4901161193847656e-08,
+     "n_better": 0,
+     "n_worse": 27
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "r3_ridge_identity",
+     "median_gain": -0.0322,
+     "wilcoxon_p": 0.4117337390780449,
+     "n_better": 10,
+     "n_worse": 18
+    }
+   },
+   "W_diff_minus_r0_by_fold": [
+    0.0566,
+    0.1731,
+    0.1684,
+    0.2283,
+    0.1457
+   ],
+   "channel_level": {
+    "n_channels": 22,
+    "median_gain": 0.0759,
+    "n_better": 20,
+    "n_worse": 2,
+    "wilcoxon_p": 2.384185791015625e-06
+   },
+   "spearman_logratio": 0.5692,
+   "exploratory_unit_split": {
+    "single_neuron_units": {
+     "n_units": 1704,
+     "r0": {
+      "n": 160,
+      "median": 0.7792,
+      "ci95": [
+       0.7516,
+       0.7975
+      ],
+      "median_fraction_of_ceiling": 0.7922
+     },
+     "W_diff": {
+      "n": 173,
+      "median": 0.9303,
+      "ci95": [
+       0.9222,
+       0.9381
+      ],
+      "median_fraction_of_ceiling": 0.9395,
+      "median_gain": 0.136,
+      "wilcoxon_p": 1.8859090612664168e-26,
+      "n_better": 157,
+      "n_worse": 3
+     }
+    },
+    "multi_neuron_units": {
+     "n_units": 495,
+     "r0": {
+      "n": 148,
+      "median": 0.7973,
+      "ci95": [
+       0.755,
+       0.8265
+      ],
+      "median_fraction_of_ceiling": 0.813
+     },
+     "W_diff": {
+      "n": 163,
+      "median": 0.911,
+      "ci95": [
+       0.8991,
+       0.9221
+      ],
+      "median_fraction_of_ceiling": 0.9279,
+      "median_gain": 0.1174,
+      "wilcoxon_p": 1.0200534280538363e-19,
+      "n_better": 127,
+      "n_worse": 20
+     }
+    }
+   },
+   "hyper_per_fold": [
+    {
+     "lam_gain": 1,
+     "lam_ridge": 10.0,
+     "theta": 1360.6583,
+     "slope": 0.0038
+    },
+    {
+     "lam_gain": 0.1,
+     "lam_ridge": 10.0,
+     "theta": 467.8833,
+     "slope": 0.0029
+    },
+    {
+     "lam_gain": 1,
+     "lam_ridge": 10.0,
+     "theta": 446.9458,
+     "slope": 0.0029
+    },
+    {
+     "lam_gain": 0.01,
+     "lam_ridge": 1,
+     "theta": 375.2,
+     "slope": 0.0029
+    },
+    {
+     "lam_gain": 10.0,
+     "lam_ridge": 1,
+     "theta": 368.3181,
+     "slope": 0.0028
+    }
+   ],
+   "hyper_known": {
+    "lam_gain": 1,
+    "lam_ridge": 1,
+    "theta": 424.1167,
+    "slope": 0.0029
+   }
+  }
+ ],
+ "across_primary": [
+  {
+   "source": "flywire_left",
+   "target": "male_left",
+   "n_units": 2260,
+   "n_mixtures_analysed": 178,
+   "n_excluded_ignition": 2,
+   "frac_units_same_type_size": 0.8841,
+   "frac_units_single_neuron": 0.7735,
+   "noise_ceiling": {
+    "new": 0.9928,
+    "known": 0.9932
+   },
+   "new_channels": {
+    "r0_anatomical": {
+     "n": 173,
+     "median": 0.6909,
+     "ci95": [
+      0.6624,
+      0.7343
+     ],
+     "median_fraction_of_ceiling": 0.7001
+    },
+    "r1_global_gain": {
+     "n": 173,
+     "median": 0.6909,
+     "ci95": [
+      0.6624,
+      0.7343
+     ],
+     "median_fraction_of_ceiling": 0.7001,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.36525143025159024,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "r2_gain_per_unit": {
+     "n": 173,
+     "median": 0.6246,
+     "ci95": [
+      0.5991,
+      0.6491
+     ],
+     "median_fraction_of_ceiling": 0.6402,
+     "median_gain": -0.0479,
+     "wilcoxon_p": 4.081594962903371e-09,
+     "n_better": 45,
+     "n_worse": 123
+    },
+    "r3_ridge_identity": {
+     "n": 173,
+     "median": 0.6139,
+     "ci95": [
+      0.5486,
+      0.6381
+     ],
+     "median_fraction_of_ceiling": 0.6225,
+     "median_gain": -0.0323,
+     "wilcoxon_p": 1.3318690540812834e-14,
+     "n_better": 32,
+     "n_worse": 139
+    },
+    "W_diff": {
+     "n": 176,
+     "median": 0.8811,
+     "ci95": [
+      0.8507,
+      0.8968
+     ],
+     "median_fraction_of_ceiling": 0.8992,
+     "median_gain": 0.1511,
+     "wilcoxon_p": 4.664204669351837e-27,
+     "n_better": 158,
+     "n_worse": 15
+    },
+    "W_diff_0pass": {
+     "n": 176,
+     "median": 0.8471,
+     "ci95": [
+      0.8059,
+      0.8815
+     ],
+     "median_fraction_of_ceiling": 0.8721,
+     "median_gain": 0.1159,
+     "wilcoxon_p": 1.548572863939668e-20,
+     "n_better": 153,
+     "n_worse": 20
+    },
+    "W_forward": {
+     "n": 176,
+     "median": 0.8803,
+     "ci95": [
+      0.8685,
+      0.8947
+     ],
+     "median_fraction_of_ceiling": 0.8966,
+     "median_gain": 0.1748,
+     "wilcoxon_p": 3.524200318520948e-27,
+     "n_better": 160,
+     "n_worse": 13
+    },
+    "control_same": {
+     "n": 173,
+     "median": 0.6909,
+     "ci95": [
+      0.6624,
+      0.7343
+     ],
+     "median_fraction_of_ceiling": 0.7001,
+     "median_gain": -0.0,
+     "wilcoxon_p": 0.42301346421452635,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "control_permuted": {
+     "n": 168,
+     "median": 0.4917,
+     "ci95": [
+      0.4247,
+      0.5986
+     ],
+     "median_fraction_of_ceiling": 0.5079,
+     "median_gain": -0.1136,
+     "wilcoxon_p": 5.217724474921902e-28,
+     "n_better": 7,
+     "n_worse": 158
+    },
+    "W_diff_uncalibrated": {
+     "n": 176,
+     "median": 0.7951,
+     "ci95": [
+      0.7867,
+      0.822
+     ],
+     "median_fraction_of_ceiling": 0.8139,
+     "median_gain": 0.1128,
+     "wilcoxon_p": 3.1889019738934345e-21,
+     "n_better": 146,
+     "n_worse": 27
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "r1_global_gain",
+     "median_gain": 0.1507,
+     "wilcoxon_p": 3.337556499586621e-27,
+     "n_better": 159,
+     "n_worse": 15
+    }
+   },
+   "known_channels": {
+    "r0_anatomical": {
+     "n": 30,
+     "median": 0.6373,
+     "ci95": [
+      0.4968,
+      0.7214
+     ],
+     "median_fraction_of_ceiling": 0.6417
+    },
+    "r1_global_gain": {
+     "n": 30,
+     "median": 0.6373,
+     "ci95": [
+      0.4968,
+      0.7214
+     ],
+     "median_fraction_of_ceiling": 0.6417,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.6888651291780141,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "r2_gain_per_unit": {
+     "n": 30,
+     "median": 0.7317,
+     "ci95": [
+      0.6442,
+      0.8601
+     ],
+     "median_fraction_of_ceiling": 0.7434,
+     "median_gain": 0.0981,
+     "wilcoxon_p": 3.5390257835388184e-08,
+     "n_better": 28,
+     "n_worse": 2
+    },
+    "r3_ridge_identity": {
+     "n": 30,
+     "median": 0.9686,
+     "ci95": [
+      0.9497,
+      0.9822
+     ],
+     "median_fraction_of_ceiling": 0.9734,
+     "median_gain": 0.2948,
+     "wilcoxon_p": 1.862645149230957e-09,
+     "n_better": 30,
+     "n_worse": 0
+    },
+    "W_diff": {
+     "n": 30,
+     "median": 0.8479,
+     "ci95": [
+      0.7961,
+      0.9077
+     ],
+     "median_fraction_of_ceiling": 0.8644,
+     "median_gain": 0.2086,
+     "wilcoxon_p": 5.587935447692871e-09,
+     "n_better": 29,
+     "n_worse": 1
+    },
+    "W_diff_0pass": {
+     "n": 30,
+     "median": 0.8076,
+     "ci95": [
+      0.7524,
+      0.8876
+     ],
+     "median_fraction_of_ceiling": 0.8211,
+     "median_gain": 0.1471,
+     "wilcoxon_p": 3.1478703022003174e-07,
+     "n_better": 28,
+     "n_worse": 2
+    },
+    "W_forward": {
+     "n": 30,
+     "median": 0.8653,
+     "ci95": [
+      0.817,
+      0.9083
+     ],
+     "median_fraction_of_ceiling": 0.8726,
+     "median_gain": 0.2172,
+     "wilcoxon_p": 1.30385160446167e-08,
+     "n_better": 28,
+     "n_worse": 2
+    },
+    "control_same": {
+     "n": 30,
+     "median": 0.6373,
+     "ci95": [
+      0.4968,
+      0.7214
+     ],
+     "median_fraction_of_ceiling": 0.6417,
+     "median_gain": -0.0,
+     "wilcoxon_p": 0.813011998606235,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "control_permuted": {
+     "n": 30,
+     "median": 0.4824,
+     "ci95": [
+      0.2963,
+      0.6318
+     ],
+     "median_fraction_of_ceiling": 0.4913,
+     "median_gain": -0.1175,
+     "wilcoxon_p": 9.313225746154785e-09,
+     "n_better": 2,
+     "n_worse": 28
+    },
+    "W_diff_uncalibrated": {
+     "n": 30,
+     "median": 0.8023,
+     "ci95": [
+      0.7537,
+      0.8587
+     ],
+     "median_fraction_of_ceiling": 0.805,
+     "median_gain": 0.179,
+     "wilcoxon_p": 1.6391277313232422e-07,
+     "n_better": 26,
+     "n_worse": 4
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "r3_ridge_identity",
+     "median_gain": -0.0677,
+     "wilcoxon_p": 0.0029870010912418365,
+     "n_better": 8,
+     "n_worse": 22
+    }
+   },
+   "W_diff_minus_r0_by_fold": [
+    0.2219,
+    0.1431,
+    0.1215,
+    0.2251,
+    0.1021
+   ],
+   "channel_level": {
+    "n_channels": 23,
+    "median_gain": 0.1224,
+    "n_better": 19,
+    "n_worse": 4,
+    "wilcoxon_p": 4.935264587402344e-05
+   },
+   "spearman_logratio": 0.6795,
+   "exploratory_unit_split": {
+    "single_neuron_units": {
+     "n_units": 1748,
+     "r0": {
+      "n": 169,
+      "median": 0.7168,
+      "ci95": [
+       0.6888,
+       0.7396
+      ],
+      "median_fraction_of_ceiling": 0.7266
+     },
+     "W_diff": {
+      "n": 174,
+      "median": 0.8839,
+      "ci95": [
+       0.8461,
+       0.9082
+      ],
+      "median_fraction_of_ceiling": 0.9029,
+      "median_gain": 0.1444,
+      "wilcoxon_p": 1.2518448045709892e-25,
+      "n_better": 153,
+      "n_worse": 16
+     }
+    },
+    "multi_neuron_units": {
+     "n_units": 512,
+     "r0": {
+      "n": 159,
+      "median": 0.4043,
+      "ci95": [
+       0.3244,
+       0.5249
+      ],
+      "median_fraction_of_ceiling": 0.4133
+     },
+     "W_diff": {
+      "n": 165,
+      "median": 0.8242,
+      "ci95": [
+       0.7737,
+       0.883
+      ],
+      "median_fraction_of_ceiling": 0.8686,
+      "median_gain": 0.3093,
+      "wilcoxon_p": 1.0460135726803666e-22,
+      "n_better": 147,
+      "n_worse": 12
+     }
+    }
+   },
+   "hyper_per_fold": [
+    {
+     "lam_gain": 10.0,
+     "lam_ridge": 10.0,
+     "theta": 541.0615,
+     "slope": 0.0028
+    },
+    {
+     "lam_gain": 0.1,
+     "lam_ridge": 10.0,
+     "theta": 77.75,
+     "slope": 0.0025
+    },
+    {
+     "lam_gain": 1,
+     "lam_ridge": 10.0,
+     "theta": 151.4082,
+     "slope": 0.0026
+    },
+    {
+     "lam_gain": 1,
+     "lam_ridge": 10.0,
+     "theta": 109.0,
+     "slope": 0.0025
+    },
+    {
+     "lam_gain": 100.0,
+     "lam_ridge": 10.0,
+     "theta": 335.0188,
+     "slope": 0.0025
+    }
+   ],
+   "hyper_known": {
+    "lam_gain": 10.0,
+    "lam_ridge": 10.0,
+    "theta": 201.7839,
+    "slope": 0.0026
+   }
+  },
+  {
+   "source": "flywire_right",
+   "target": "male_right",
+   "n_units": 1619,
+   "n_mixtures_analysed": 179,
+   "n_excluded_ignition": 1,
+   "frac_units_same_type_size": 0.8839,
+   "frac_units_single_neuron": 0.7881,
+   "noise_ceiling": {
+    "new": 0.9892,
+    "known": 0.9898
+   },
+   "new_channels": {
+    "r0_anatomical": {
+     "n": 162,
+     "median": 0.6328,
+     "ci95": [
+      0.59,
+      0.684
+     ],
+     "median_fraction_of_ceiling": 0.6537
+    },
+    "r1_global_gain": {
+     "n": 162,
+     "median": 0.6328,
+     "ci95": [
+      0.59,
+      0.684
+     ],
+     "median_fraction_of_ceiling": 0.6537,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.5449780736108378,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "r2_gain_per_unit": {
+     "n": 162,
+     "median": 0.6212,
+     "ci95": [
+      0.572,
+      0.6476
+     ],
+     "median_fraction_of_ceiling": 0.6349,
+     "median_gain": -0.0062,
+     "wilcoxon_p": 0.01613466940647776,
+     "n_better": 70,
+     "n_worse": 89
+    },
+    "r3_ridge_identity": {
+     "n": 162,
+     "median": 0.4352,
+     "ci95": [
+      0.3574,
+      0.4994
+     ],
+     "median_fraction_of_ceiling": 0.448,
+     "median_gain": -0.1134,
+     "wilcoxon_p": 1.1925830185218417e-25,
+     "n_better": 10,
+     "n_worse": 149
+    },
+    "W_diff": {
+     "n": 164,
+     "median": 0.8463,
+     "ci95": [
+      0.821,
+      0.8675
+     ],
+     "median_fraction_of_ceiling": 0.8658,
+     "median_gain": 0.1753,
+     "wilcoxon_p": 5.16723183590325e-28,
+     "n_better": 157,
+     "n_worse": 5
+    },
+    "W_diff_0pass": {
+     "n": 164,
+     "median": 0.7956,
+     "ci95": [
+      0.7721,
+      0.8189
+     ],
+     "median_fraction_of_ceiling": 0.8244,
+     "median_gain": 0.1346,
+     "wilcoxon_p": 2.0493055334557754e-26,
+     "n_better": 152,
+     "n_worse": 10
+    },
+    "W_forward": {
+     "n": 164,
+     "median": 0.8605,
+     "ci95": [
+      0.8433,
+      0.8954
+     ],
+     "median_fraction_of_ceiling": 0.8932,
+     "median_gain": 0.2143,
+     "wilcoxon_p": 1.3801113657072647e-26,
+     "n_better": 153,
+     "n_worse": 9
+    },
+    "control_same": {
+     "n": 162,
+     "median": 0.6328,
+     "ci95": [
+      0.59,
+      0.684
+     ],
+     "median_fraction_of_ceiling": 0.6537,
+     "median_gain": -0.0,
+     "wilcoxon_p": 0.2357305250429892,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "control_permuted": {
+     "n": 159,
+     "median": 0.4937,
+     "ci95": [
+      0.4452,
+      0.5686
+     ],
+     "median_fraction_of_ceiling": 0.5092,
+     "median_gain": -0.0946,
+     "wilcoxon_p": 6.3972678276168456e-27,
+     "n_better": 7,
+     "n_worse": 152
+    },
+    "W_diff_uncalibrated": {
+     "n": 164,
+     "median": 0.7779,
+     "ci95": [
+      0.7554,
+      0.805
+     ],
+     "median_fraction_of_ceiling": 0.7967,
+     "median_gain": 0.1397,
+     "wilcoxon_p": 2.773814555341168e-22,
+     "n_better": 142,
+     "n_worse": 20
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "r1_global_gain",
+     "median_gain": 0.1736,
+     "wilcoxon_p": 5.8682815678784015e-28,
+     "n_better": 158,
+     "n_worse": 6
+    }
+   },
+   "known_channels": {
+    "r0_anatomical": {
+     "n": 27,
+     "median": 0.5867,
+     "ci95": [
+      0.5111,
+      0.677
+     ],
+     "median_fraction_of_ceiling": 0.6004
+    },
+    "r1_global_gain": {
+     "n": 27,
+     "median": 0.5867,
+     "ci95": [
+      0.5111,
+      0.677
+     ],
+     "median_fraction_of_ceiling": 0.6004,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.14648918393520854,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "r2_gain_per_unit": {
+     "n": 27,
+     "median": 0.7835,
+     "ci95": [
+      0.7413,
+      0.8292
+     ],
+     "median_fraction_of_ceiling": 0.8005,
+     "median_gain": 0.1225,
+     "wilcoxon_p": 4.470348358154297e-08,
+     "n_better": 26,
+     "n_worse": 1
+    },
+    "r3_ridge_identity": {
+     "n": 27,
+     "median": 0.9719,
+     "ci95": [
+      0.9601,
+      0.9827
+     ],
+     "median_fraction_of_ceiling": 0.9873,
+     "median_gain": 0.3727,
+     "wilcoxon_p": 1.4901161193847656e-08,
+     "n_better": 27,
+     "n_worse": 0
+    },
+    "W_diff": {
+     "n": 27,
+     "median": 0.8275,
+     "ci95": [
+      0.7763,
+      0.8961
+     ],
+     "median_fraction_of_ceiling": 0.8616,
+     "median_gain": 0.1861,
+     "wilcoxon_p": 1.4901161193847656e-08,
+     "n_better": 27,
+     "n_worse": 0
+    },
+    "W_diff_0pass": {
+     "n": 27,
+     "median": 0.7647,
+     "ci95": [
+      0.7353,
+      0.8579
+     ],
+     "median_fraction_of_ceiling": 0.7834,
+     "median_gain": 0.1647,
+     "wilcoxon_p": 1.4901161193847656e-08,
+     "n_better": 27,
+     "n_worse": 0
+    },
+    "W_forward": {
+     "n": 27,
+     "median": 0.8809,
+     "ci95": [
+      0.8077,
+      0.9246
+     ],
+     "median_fraction_of_ceiling": 0.9144,
+     "median_gain": 0.2344,
+     "wilcoxon_p": 7.450580596923828e-08,
+     "n_better": 25,
+     "n_worse": 2
+    },
+    "control_same": {
+     "n": 27,
+     "median": 0.5867,
+     "ci95": [
+      0.5111,
+      0.677
+     ],
+     "median_fraction_of_ceiling": 0.6004,
+     "median_gain": -0.0,
+     "wilcoxon_p": 0.08802706951614887,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "control_permuted": {
+     "n": 27,
+     "median": 0.4749,
+     "ci95": [
+      0.3986,
+      0.5534
+     ],
+     "median_fraction_of_ceiling": 0.5003,
+     "median_gain": -0.113,
+     "wilcoxon_p": 1.4901161193847656e-08,
+     "n_better": 0,
+     "n_worse": 27
+    },
+    "W_diff_uncalibrated": {
+     "n": 27,
+     "median": 0.759,
+     "ci95": [
+      0.7147,
+      0.826
+     ],
+     "median_fraction_of_ceiling": 0.7729,
+     "median_gain": 0.1652,
+     "wilcoxon_p": 1.4901161193847656e-07,
+     "n_better": 25,
+     "n_worse": 2
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "r3_ridge_identity",
+     "median_gain": -0.0967,
+     "wilcoxon_p": 5.677342414855957e-06,
+     "n_better": 2,
+     "n_worse": 26
+    }
+   },
+   "W_diff_minus_r0_by_fold": [
+    0.2614,
+    0.2414,
+    0.1823,
+    0.149,
+    0.1588
+   ],
+   "channel_level": {
+    "n_channels": 21,
+    "median_gain": 0.1438,
+    "n_better": 20,
+    "n_worse": 1,
+    "wilcoxon_p": 2.86102294921875e-06
+   },
+   "spearman_logratio": 0.5555,
+   "exploratory_unit_split": {
+    "single_neuron_units": {
+     "n_units": 1276,
+     "r0": {
+      "n": 159,
+      "median": 0.6593,
+      "ci95": [
+       0.6073,
+       0.7066
+      ],
+      "median_fraction_of_ceiling": 0.6862
+     },
+     "W_diff": {
+      "n": 161,
+      "median": 0.8416,
+      "ci95": [
+       0.822,
+       0.8626
+      ],
+      "median_fraction_of_ceiling": 0.8637,
+      "median_gain": 0.1602,
+      "wilcoxon_p": 9.109791602568437e-27,
+      "n_better": 151,
+      "n_worse": 8
+     }
+    },
+    "multi_neuron_units": {
+     "n_units": 343,
+     "r0": {
+      "n": 136,
+      "median": 0.2914,
+      "ci95": [
+       0.1613,
+       0.4012
+      ],
+      "median_fraction_of_ceiling": 0.3194
+     },
+     "W_diff": {
+      "n": 145,
+      "median": 0.8516,
+      "ci95": [
+       0.8149,
+       0.8841
+      ],
+      "median_fraction_of_ceiling": 0.8744,
+      "median_gain": 0.3692,
+      "wilcoxon_p": 5.998507204549207e-24,
+      "n_better": 132,
+      "n_worse": 4
+     }
+    }
+   },
+   "hyper_per_fold": [
+    {
+     "lam_gain": 0.01,
+     "lam_ridge": 1,
+     "theta": 1481.4619,
+     "slope": 0.0039
+    },
+    {
+     "lam_gain": 1,
+     "lam_ridge": 10.0,
+     "theta": 351.9171,
+     "slope": 0.0026
+    },
+    {
+     "lam_gain": 0.01,
+     "lam_ridge": 1,
+     "theta": 325.2833,
+     "slope": 0.0026
+    },
+    {
+     "lam_gain": 10.0,
+     "lam_ridge": 10.0,
+     "theta": 340.0,
+     "slope": 0.0026
+    },
+    {
+     "lam_gain": 0.01,
+     "lam_ridge": 1,
+     "theta": 259.3167,
+     "slope": 0.0025
+    }
+   ],
+   "hyper_known": {
+    "lam_gain": 1,
+    "lam_ridge": 1,
+    "theta": 437.3186,
+    "slope": 0.0026
+   }
+  },
+  {
+   "source": "male_left",
+   "target": "flywire_left",
+   "n_units": 2260,
+   "n_mixtures_analysed": 178,
+   "n_excluded_ignition": 2,
+   "frac_units_same_type_size": 0.8841,
+   "frac_units_single_neuron": 0.7735,
+   "noise_ceiling": {
+    "new": 0.9934,
+    "known": 0.9935
+   },
+   "new_channels": {
+    "r0_anatomical": {
+     "n": 169,
+     "median": 0.6955,
+     "ci95": [
+      0.6722,
+      0.739
+     ],
+     "median_fraction_of_ceiling": 0.7021
+    },
+    "r1_global_gain": {
+     "n": 169,
+     "median": 0.6955,
+     "ci95": [
+      0.6722,
+      0.739
+     ],
+     "median_fraction_of_ceiling": 0.7021,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.846553638306499,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "r2_gain_per_unit": {
+     "n": 169,
+     "median": 0.5966,
+     "ci95": [
+      0.5698,
+      0.6282
+     ],
+     "median_fraction_of_ceiling": 0.5999,
+     "median_gain": -0.0833,
+     "wilcoxon_p": 2.6592977110915124e-08,
+     "n_better": 63,
+     "n_worse": 105
+    },
+    "r3_ridge_identity": {
+     "n": 169,
+     "median": 0.5922,
+     "ci95": [
+      0.5816,
+      0.6063
+     ],
+     "median_fraction_of_ceiling": 0.5994,
+     "median_gain": -0.0994,
+     "wilcoxon_p": 1.5350536797332992e-11,
+     "n_better": 40,
+     "n_worse": 129
+    },
+    "W_diff": {
+     "n": 169,
+     "median": 0.9097,
+     "ci95": [
+      0.8982,
+      0.9163
+     ],
+     "median_fraction_of_ceiling": 0.9178,
+     "median_gain": 0.1624,
+     "wilcoxon_p": 5.939997713383202e-24,
+     "n_better": 158,
+     "n_worse": 11
+    },
+    "W_diff_0pass": {
+     "n": 169,
+     "median": 0.8662,
+     "ci95": [
+      0.8515,
+      0.8733
+     ],
+     "median_fraction_of_ceiling": 0.876,
+     "median_gain": 0.1322,
+     "wilcoxon_p": 1.2634767612337647e-22,
+     "n_better": 156,
+     "n_worse": 13
+    },
+    "W_forward": {
+     "n": 169,
+     "median": 0.8987,
+     "ci95": [
+      0.8802,
+      0.9137
+     ],
+     "median_fraction_of_ceiling": 0.9166,
+     "median_gain": 0.1749,
+     "wilcoxon_p": 1.1332895594738301e-25,
+     "n_better": 153,
+     "n_worse": 16
+    },
+    "control_same": {
+     "n": 169,
+     "median": 0.6955,
+     "ci95": [
+      0.6722,
+      0.739
+     ],
+     "median_fraction_of_ceiling": 0.7021,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.0850579394970467,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "control_permuted": {
+     "n": 168,
+     "median": 0.5764,
+     "ci95": [
+      0.5132,
+      0.6059
+     ],
+     "median_fraction_of_ceiling": 0.5795,
+     "median_gain": -0.0926,
+     "wilcoxon_p": 9.542986939398569e-29,
+     "n_better": 4,
+     "n_worse": 164
+    },
+    "W_diff_uncalibrated": {
+     "n": 169,
+     "median": 0.8212,
+     "ci95": [
+      0.796,
+      0.8368
+     ],
+     "median_fraction_of_ceiling": 0.8301,
+     "median_gain": 0.1055,
+     "wilcoxon_p": 0.0004337401585069546,
+     "n_better": 117,
+     "n_worse": 52
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "r1_global_gain",
+     "median_gain": 0.1586,
+     "wilcoxon_p": 3.4875245215376994e-23,
+     "n_better": 161,
+     "n_worse": 13
+    }
+   },
+   "known_channels": {
+    "r0_anatomical": {
+     "n": 30,
+     "median": 0.6357,
+     "ci95": [
+      0.4963,
+      0.7224
+     ],
+     "median_fraction_of_ceiling": 0.6428
+    },
+    "r1_global_gain": {
+     "n": 30,
+     "median": 0.6357,
+     "ci95": [
+      0.4963,
+      0.7224
+     ],
+     "median_fraction_of_ceiling": 0.6428,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.08733868433425923,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "r2_gain_per_unit": {
+     "n": 30,
+     "median": 0.8792,
+     "ci95": [
+      0.7571,
+      0.9235
+     ],
+     "median_fraction_of_ceiling": 0.8834,
+     "median_gain": 0.1499,
+     "wilcoxon_p": 2.551823854446411e-07,
+     "n_better": 28,
+     "n_worse": 2
+    },
+    "r3_ridge_identity": {
+     "n": 30,
+     "median": 0.9841,
+     "ci95": [
+      0.958,
+      0.9892
+     ],
+     "median_fraction_of_ceiling": 0.9908,
+     "median_gain": 0.2623,
+     "wilcoxon_p": 6.910413503646851e-07,
+     "n_better": 29,
+     "n_worse": 1
+    },
+    "W_diff": {
+     "n": 30,
+     "median": 0.9026,
+     "ci95": [
+      0.8811,
+      0.9309
+     ],
+     "median_fraction_of_ceiling": 0.9122,
+     "median_gain": 0.2432,
+     "wilcoxon_p": 1.862645149230957e-09,
+     "n_better": 30,
+     "n_worse": 0
+    },
+    "W_diff_0pass": {
+     "n": 30,
+     "median": 0.8659,
+     "ci95": [
+      0.773,
+      0.8859
+     ],
+     "median_fraction_of_ceiling": 0.8777,
+     "median_gain": 0.2025,
+     "wilcoxon_p": 1.0244548320770264e-07,
+     "n_better": 29,
+     "n_worse": 1
+    },
+    "W_forward": {
+     "n": 30,
+     "median": 0.9015,
+     "ci95": [
+      0.8698,
+      0.9281
+     ],
+     "median_fraction_of_ceiling": 0.9138,
+     "median_gain": 0.2684,
+     "wilcoxon_p": 3.725290298461914e-09,
+     "n_better": 29,
+     "n_worse": 1
+    },
+    "control_same": {
+     "n": 30,
+     "median": 0.6357,
+     "ci95": [
+      0.4963,
+      0.7224
+     ],
+     "median_fraction_of_ceiling": 0.6428,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.09165381303978114,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "control_permuted": {
+     "n": 30,
+     "median": 0.5441,
+     "ci95": [
+      0.2936,
+      0.6306
+     ],
+     "median_fraction_of_ceiling": 0.5512,
+     "median_gain": -0.0752,
+     "wilcoxon_p": 1.862645149230957e-09,
+     "n_better": 0,
+     "n_worse": 30
+    },
+    "W_diff_uncalibrated": {
+     "n": 30,
+     "median": 0.8236,
+     "ci95": [
+      0.7925,
+      0.8755
+     ],
+     "median_fraction_of_ceiling": 0.8362,
+     "median_gain": 0.19,
+     "wilcoxon_p": 1.8244609236717224e-05,
+     "n_better": 24,
+     "n_worse": 6
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "r3_ridge_identity",
+     "median_gain": -0.0523,
+     "wilcoxon_p": 0.0018640067428350449,
+     "n_better": 4,
+     "n_worse": 26
+    }
+   },
+   "W_diff_minus_r0_by_fold": [
+    0.1499,
+    0.1637,
+    0.1106,
+    0.1877,
+    0.2207
+   ],
+   "channel_level": {
+    "n_channels": 23,
+    "median_gain": 0.0996,
+    "n_better": 19,
+    "n_worse": 4,
+    "wilcoxon_p": 0.012294530868530273
+   },
+   "spearman_logratio": 0.6861,
+   "exploratory_unit_split": {
+    "single_neuron_units": {
+     "n_units": 1748,
+     "r0": {
+      "n": 168,
+      "median": 0.7177,
+      "ci95": [
+       0.6904,
+       0.7436
+      ],
+      "median_fraction_of_ceiling": 0.7239
+     },
+     "W_diff": {
+      "n": 168,
+      "median": 0.9105,
+      "ci95": [
+       0.899,
+       0.9206
+      ],
+      "median_fraction_of_ceiling": 0.9204,
+      "median_gain": 0.1628,
+      "wilcoxon_p": 5.1051443863694505e-23,
+      "n_better": 155,
+      "n_worse": 13
+     }
+    },
+    "multi_neuron_units": {
+     "n_units": 512,
+     "r0": {
+      "n": 154,
+      "median": 0.4094,
+      "ci95": [
+       0.3371,
+       0.6037
+      ],
+      "median_fraction_of_ceiling": 0.4162
+     },
+     "W_diff": {
+      "n": 160,
+      "median": 0.8188,
+      "ci95": [
+       0.7912,
+       0.8432
+      ],
+      "median_fraction_of_ceiling": 0.8289,
+      "median_gain": 0.2005,
+      "wilcoxon_p": 3.446845439885893e-19,
+      "n_better": 134,
+      "n_worse": 19
+     }
+    }
+   },
+   "hyper_per_fold": [
+    {
+     "lam_gain": 100.0,
+     "lam_ridge": 1,
+     "theta": 1277.6082,
+     "slope": 0.0037
+    },
+    {
+     "lam_gain": 10.0,
+     "lam_ridge": 1,
+     "theta": 308.7583,
+     "slope": 0.0028
+    },
+    {
+     "lam_gain": 1,
+     "lam_ridge": 1,
+     "theta": 313.225,
+     "slope": 0.0028
+    },
+    {
+     "lam_gain": 10.0,
+     "lam_ridge": 1,
+     "theta": 363.2768,
+     "slope": 0.0028
+    },
+    {
+     "lam_gain": 0.01,
+     "lam_ridge": 1,
+     "theta": 236.9787,
+     "slope": 0.0027
+    }
+   ],
+   "hyper_known": {
+    "lam_gain": 0.01,
+    "lam_ridge": 1,
+    "theta": 402.5072,
+    "slope": 0.0029
+   }
+  },
+  {
+   "source": "male_right",
+   "target": "flywire_right",
+   "n_units": 1619,
+   "n_mixtures_analysed": 179,
+   "n_excluded_ignition": 1,
+   "frac_units_same_type_size": 0.8839,
+   "frac_units_single_neuron": 0.7881,
+   "noise_ceiling": {
+    "new": 0.991,
+    "known": 0.99
+   },
+   "new_channels": {
+    "r0_anatomical": {
+     "n": 163,
+     "median": 0.6354,
+     "ci95": [
+      0.5913,
+      0.6965
+     ],
+     "median_fraction_of_ceiling": 0.639
+    },
+    "r1_global_gain": {
+     "n": 163,
+     "median": 0.6354,
+     "ci95": [
+      0.5913,
+      0.6965
+     ],
+     "median_fraction_of_ceiling": 0.639,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.38096598569887774,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "r2_gain_per_unit": {
+     "n": 163,
+     "median": 0.5454,
+     "ci95": [
+      0.5101,
+      0.5701
+     ],
+     "median_fraction_of_ceiling": 0.5565,
+     "median_gain": -0.0696,
+     "wilcoxon_p": 5.45200949771582e-15,
+     "n_better": 34,
+     "n_worse": 123
+    },
+    "r3_ridge_identity": {
+     "n": 163,
+     "median": 0.5259,
+     "ci95": [
+      0.4738,
+      0.5635
+     ],
+     "median_fraction_of_ceiling": 0.5438,
+     "median_gain": -0.0774,
+     "wilcoxon_p": 2.10127542067829e-14,
+     "n_better": 35,
+     "n_worse": 125
+    },
+    "W_diff": {
+     "n": 171,
+     "median": 0.8778,
+     "ci95": [
+      0.8605,
+      0.8841
+     ],
+     "median_fraction_of_ceiling": 0.8856,
+     "median_gain": 0.2115,
+     "wilcoxon_p": 2.172831608474778e-26,
+     "n_better": 153,
+     "n_worse": 10
+    },
+    "W_diff_0pass": {
+     "n": 171,
+     "median": 0.8074,
+     "ci95": [
+      0.7743,
+      0.8235
+     ],
+     "median_fraction_of_ceiling": 0.8218,
+     "median_gain": 0.155,
+     "wilcoxon_p": 1.4689079202979166e-26,
+     "n_better": 154,
+     "n_worse": 9
+    },
+    "W_forward": {
+     "n": 171,
+     "median": 0.8867,
+     "ci95": [
+      0.8685,
+      0.898
+     ],
+     "median_fraction_of_ceiling": 0.897,
+     "median_gain": 0.2105,
+     "wilcoxon_p": 3.134407338003359e-25,
+     "n_better": 148,
+     "n_worse": 15
+    },
+    "control_same": {
+     "n": 163,
+     "median": 0.6354,
+     "ci95": [
+      0.5913,
+      0.6965
+     ],
+     "median_fraction_of_ceiling": 0.639,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.7148364960826258,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "control_permuted": {
+     "n": 167,
+     "median": 0.4492,
+     "ci95": [
+      0.4047,
+      0.4969
+     ],
+     "median_fraction_of_ceiling": 0.4531,
+     "median_gain": -0.1276,
+     "wilcoxon_p": 2.2765270030191645e-25,
+     "n_better": 13,
+     "n_worse": 148
+    },
+    "W_diff_uncalibrated": {
+     "n": 170,
+     "median": 0.7644,
+     "ci95": [
+      0.6959,
+      0.7992
+     ],
+     "median_fraction_of_ceiling": 0.7755,
+     "median_gain": 0.0736,
+     "wilcoxon_p": 0.00048743289247616696,
+     "n_better": 103,
+     "n_worse": 59
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "r1_global_gain",
+     "median_gain": 0.2072,
+     "wilcoxon_p": 2.728271025363394e-26,
+     "n_better": 153,
+     "n_worse": 11
+    }
+   },
+   "known_channels": {
+    "r0_anatomical": {
+     "n": 28,
+     "median": 0.5847,
+     "ci95": [
+      0.4976,
+      0.6738
+     ],
+     "median_fraction_of_ceiling": 0.5958
+    },
+    "r1_global_gain": {
+     "n": 28,
+     "median": 0.5847,
+     "ci95": [
+      0.4976,
+      0.6738
+     ],
+     "median_fraction_of_ceiling": 0.5958,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.2624959469742112,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "r2_gain_per_unit": {
+     "n": 28,
+     "median": 0.7921,
+     "ci95": [
+      0.7009,
+      0.8616
+     ],
+     "median_fraction_of_ceiling": 0.8022,
+     "median_gain": 0.1565,
+     "wilcoxon_p": 2.2351741790771484e-08,
+     "n_better": 27,
+     "n_worse": 1
+    },
+    "r3_ridge_identity": {
+     "n": 28,
+     "median": 0.9734,
+     "ci95": [
+      0.9151,
+      0.981
+     ],
+     "median_fraction_of_ceiling": 0.9829,
+     "median_gain": 0.3154,
+     "wilcoxon_p": 1.4901161193847656e-08,
+     "n_better": 27,
+     "n_worse": 1
+    },
+    "W_diff": {
+     "n": 28,
+     "median": 0.8937,
+     "ci95": [
+      0.8456,
+      0.9017
+     ],
+     "median_fraction_of_ceiling": 0.9004,
+     "median_gain": 0.2793,
+     "wilcoxon_p": 1.4901161193847656e-08,
+     "n_better": 27,
+     "n_worse": 1
+    },
+    "W_diff_0pass": {
+     "n": 28,
+     "median": 0.8083,
+     "ci95": [
+      0.7456,
+      0.8599
+     ],
+     "median_fraction_of_ceiling": 0.8347,
+     "median_gain": 0.1962,
+     "wilcoxon_p": 2.2351741790771484e-08,
+     "n_better": 27,
+     "n_worse": 1
+    },
+    "W_forward": {
+     "n": 28,
+     "median": 0.8932,
+     "ci95": [
+      0.8591,
+      0.9105
+     ],
+     "median_fraction_of_ceiling": 0.9005,
+     "median_gain": 0.3173,
+     "wilcoxon_p": 7.450580596923828e-08,
+     "n_better": 26,
+     "n_worse": 2
+    },
+    "control_same": {
+     "n": 28,
+     "median": 0.5847,
+     "ci95": [
+      0.4976,
+      0.6738
+     ],
+     "median_fraction_of_ceiling": 0.5958,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.909348134838074,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "control_permuted": {
+     "n": 28,
+     "median": 0.4512,
+     "ci95": [
+      0.369,
+      0.5467
+     ],
+     "median_fraction_of_ceiling": 0.4557,
+     "median_gain": -0.0715,
+     "wilcoxon_p": 1.4901161193847656e-08,
+     "n_better": 1,
+     "n_worse": 27
+    },
+    "W_diff_uncalibrated": {
+     "n": 28,
+     "median": 0.7626,
+     "ci95": [
+      0.6047,
+      0.8193
+     ],
+     "median_fraction_of_ceiling": 0.7782,
+     "median_gain": 0.0969,
+     "wilcoxon_p": 0.03170907497406006,
+     "n_better": 18,
+     "n_worse": 10
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "r3_ridge_identity",
+     "median_gain": -0.0718,
+     "wilcoxon_p": 0.0056031495332717896,
+     "n_better": 7,
+     "n_worse": 21
+    }
+   },
+   "W_diff_minus_r0_by_fold": [
+    0.2931,
+    0.2891,
+    0.1947,
+    0.1651,
+    0.1774
+   ],
+   "channel_level": {
+    "n_channels": 21,
+    "median_gain": 0.18,
+    "n_better": 20,
+    "n_worse": 1,
+    "wilcoxon_p": 1.33514404296875e-05
+   },
+   "spearman_logratio": 0.6161,
+   "exploratory_unit_split": {
+    "single_neuron_units": {
+     "n_units": 1276,
+     "r0": {
+      "n": 161,
+      "median": 0.6602,
+      "ci95": [
+       0.6054,
+       0.6962
+      ],
+      "median_fraction_of_ceiling": 0.6808
+     },
+     "W_diff": {
+      "n": 169,
+      "median": 0.8785,
+      "ci95": [
+       0.8599,
+       0.8941
+      ],
+      "median_fraction_of_ceiling": 0.887,
+      "median_gain": 0.1789,
+      "wilcoxon_p": 7.038355695692605e-25,
+      "n_better": 149,
+      "n_worse": 12
+     }
+    },
+    "multi_neuron_units": {
+     "n_units": 343,
+     "r0": {
+      "n": 137,
+      "median": 0.2895,
+      "ci95": [
+       0.1141,
+       0.3998
+      ],
+      "median_fraction_of_ceiling": 0.3013
+     },
+     "W_diff": {
+      "n": 152,
+      "median": 0.8237,
+      "ci95": [
+       0.7804,
+       0.8537
+      ],
+      "median_fraction_of_ceiling": 0.8351,
+      "median_gain": 0.255,
+      "wilcoxon_p": 2.020195329548482e-21,
+      "n_better": 124,
+      "n_worse": 12
+     }
+    }
+   },
+   "hyper_per_fold": [
+    {
+     "lam_gain": 1,
+     "lam_ridge": 10.0,
+     "theta": 1136.6846,
+     "slope": 0.0037
+    },
+    {
+     "lam_gain": 0.01,
+     "lam_ridge": 10.0,
+     "theta": 309.5958,
+     "slope": 0.0029
+    },
+    {
+     "lam_gain": 0.01,
+     "lam_ridge": 1,
+     "theta": 426.2875,
+     "slope": 0.0029
+    },
+    {
+     "lam_gain": 1,
+     "lam_ridge": 1,
+     "theta": 370.175,
+     "slope": 0.0029
+    },
+    {
+     "lam_gain": 0.01,
+     "lam_ridge": 1,
+     "theta": 337.7917,
+     "slope": 0.0028
+    }
+   ],
+   "hyper_known": {
+    "lam_gain": 1,
+    "lam_ridge": 10.0,
+    "theta": 400.325,
+    "slope": 0.0029
+   }
+  }
+ ],
+ "across_secondary": [
+  {
+   "source": "flywire_left",
+   "target": "male_right",
+   "n_units": 1649,
+   "n_mixtures_analysed": 179,
+   "n_excluded_ignition": 1,
+   "frac_units_same_type_size": 0.8836,
+   "frac_units_single_neuron": 0.7871,
+   "noise_ceiling": {
+    "new": 0.9892,
+    "known": 0.9898
+   },
+   "new_channels": {
+    "r0_anatomical": {
+     "n": 164,
+     "median": 0.6681,
+     "ci95": [
+      0.6426,
+      0.7153
+     ],
+     "median_fraction_of_ceiling": 0.6917
+    },
+    "r1_global_gain": {
+     "n": 164,
+     "median": 0.6681,
+     "ci95": [
+      0.6426,
+      0.7153
+     ],
+     "median_fraction_of_ceiling": 0.6917,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.40112128323740526,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "r2_gain_per_unit": {
+     "n": 164,
+     "median": 0.5972,
+     "ci95": [
+      0.532,
+      0.6428
+     ],
+     "median_fraction_of_ceiling": 0.6124,
+     "median_gain": -0.0596,
+     "wilcoxon_p": 1.7780198653638194e-17,
+     "n_better": 34,
+     "n_worse": 128
+    },
+    "r3_ridge_identity": {
+     "n": 164,
+     "median": 0.5746,
+     "ci95": [
+      0.5276,
+      0.62
+     ],
+     "median_fraction_of_ceiling": 0.5993,
+     "median_gain": -0.0368,
+     "wilcoxon_p": 3.2875942860101936e-23,
+     "n_better": 14,
+     "n_worse": 150
+    },
+    "W_diff": {
+     "n": 164,
+     "median": 0.81,
+     "ci95": [
+      0.7897,
+      0.8522
+     ],
+     "median_fraction_of_ceiling": 0.8397,
+     "median_gain": 0.1207,
+     "wilcoxon_p": 7.975397521843304e-25,
+     "n_better": 153,
+     "n_worse": 11
+    },
+    "W_diff_0pass": {
+     "n": 164,
+     "median": 0.7751,
+     "ci95": [
+      0.7426,
+      0.8183
+     ],
+     "median_fraction_of_ceiling": 0.796,
+     "median_gain": 0.0855,
+     "wilcoxon_p": 1.1170823064589731e-13,
+     "n_better": 139,
+     "n_worse": 25
+    },
+    "W_forward": {
+     "n": 164,
+     "median": 0.8311,
+     "ci95": [
+      0.8146,
+      0.8644
+     ],
+     "median_fraction_of_ceiling": 0.8573,
+     "median_gain": 0.1657,
+     "wilcoxon_p": 1.8833354173121022e-22,
+     "n_better": 145,
+     "n_worse": 19
+    },
+    "control_same": {
+     "n": 164,
+     "median": 0.6681,
+     "ci95": [
+      0.6426,
+      0.7153
+     ],
+     "median_fraction_of_ceiling": 0.6917,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.3757210599331028,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "control_permuted": {
+     "n": 161,
+     "median": 0.5633,
+     "ci95": [
+      0.4771,
+      0.6269
+     ],
+     "median_fraction_of_ceiling": 0.5843,
+     "median_gain": -0.103,
+     "wilcoxon_p": 3.4529287864009196e-27,
+     "n_better": 6,
+     "n_worse": 155
+    },
+    "W_diff_uncalibrated": {
+     "n": 164,
+     "median": 0.782,
+     "ci95": [
+      0.7563,
+      0.7968
+     ],
+     "median_fraction_of_ceiling": 0.7906,
+     "median_gain": 0.0969,
+     "wilcoxon_p": 4.916219183393104e-13,
+     "n_better": 121,
+     "n_worse": 43
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "r1_global_gain",
+     "median_gain": 0.1191,
+     "wilcoxon_p": 1.7690545734505817e-24,
+     "n_better": 154,
+     "n_worse": 13
+    }
+   },
+   "known_channels": {
+    "r0_anatomical": {
+     "n": 27,
+     "median": 0.7036,
+     "ci95": [
+      0.6088,
+      0.8001
+     ],
+     "median_fraction_of_ceiling": 0.7648
+    },
+    "r1_global_gain": {
+     "n": 27,
+     "median": 0.7036,
+     "ci95": [
+      0.6088,
+      0.8001
+     ],
+     "median_fraction_of_ceiling": 0.7648,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.8858229490911618,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "r2_gain_per_unit": {
+     "n": 27,
+     "median": 0.8281,
+     "ci95": [
+      0.7445,
+      0.8605
+     ],
+     "median_fraction_of_ceiling": 0.8384,
+     "median_gain": 0.0526,
+     "wilcoxon_p": 7.987022399902344e-06,
+     "n_better": 25,
+     "n_worse": 2
+    },
+    "r3_ridge_identity": {
+     "n": 27,
+     "median": 0.9788,
+     "ci95": [
+      0.9558,
+      0.9852
+     ],
+     "median_fraction_of_ceiling": 0.99,
+     "median_gain": 0.2298,
+     "wilcoxon_p": 1.4901161193847656e-08,
+     "n_better": 27,
+     "n_worse": 0
+    },
+    "W_diff": {
+     "n": 27,
+     "median": 0.8344,
+     "ci95": [
+      0.7323,
+      0.9284
+     ],
+     "median_fraction_of_ceiling": 0.8786,
+     "median_gain": 0.1237,
+     "wilcoxon_p": 1.043081283569336e-06,
+     "n_better": 25,
+     "n_worse": 2
+    },
+    "W_diff_0pass": {
+     "n": 27,
+     "median": 0.798,
+     "ci95": [
+      0.654,
+      0.892
+     ],
+     "median_fraction_of_ceiling": 0.8484,
+     "median_gain": 0.0639,
+     "wilcoxon_p": 0.0002668797969818115,
+     "n_better": 24,
+     "n_worse": 3
+    },
+    "W_forward": {
+     "n": 27,
+     "median": 0.8614,
+     "ci95": [
+      0.7883,
+      0.9112
+     ],
+     "median_fraction_of_ceiling": 0.8867,
+     "median_gain": 0.1329,
+     "wilcoxon_p": 7.987022399902344e-06,
+     "n_better": 23,
+     "n_worse": 4
+    },
+    "control_same": {
+     "n": 27,
+     "median": 0.7036,
+     "ci95": [
+      0.6088,
+      0.8001
+     ],
+     "median_fraction_of_ceiling": 0.7648,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.8475746890044573,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "control_permuted": {
+     "n": 27,
+     "median": 0.6317,
+     "ci95": [
+      0.464,
+      0.6945
+     ],
+     "median_fraction_of_ceiling": 0.6485,
+     "median_gain": -0.1092,
+     "wilcoxon_p": 2.086162567138672e-07,
+     "n_better": 1,
+     "n_worse": 26
+    },
+    "W_diff_uncalibrated": {
+     "n": 27,
+     "median": 0.7894,
+     "ci95": [
+      0.7023,
+      0.8629
+     ],
+     "median_fraction_of_ceiling": 0.8045,
+     "median_gain": 0.0892,
+     "wilcoxon_p": 0.0029667913913726807,
+     "n_better": 20,
+     "n_worse": 7
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "r3_ridge_identity",
+     "median_gain": -0.0893,
+     "wilcoxon_p": 1.4901161193847656e-08,
+     "n_better": 1,
+     "n_worse": 27
+    }
+   },
+   "W_diff_minus_r0_by_fold": [
+    0.1662,
+    0.1419,
+    0.1191,
+    0.103,
+    0.097
+   ],
+   "channel_level": {
+    "n_channels": 22,
+    "median_gain": 0.0842,
+    "n_better": 18,
+    "n_worse": 4,
+    "wilcoxon_p": 0.0009412765502929688
+   },
+   "spearman_logratio": 0.5684,
+   "exploratory_unit_split": {
+    "single_neuron_units": {
+     "n_units": 1298,
+     "r0": {
+      "n": 158,
+      "median": 0.6808,
+      "ci95": [
+       0.6515,
+       0.7232
+      ],
+      "median_fraction_of_ceiling": 0.7093
+     },
+     "W_diff": {
+      "n": 161,
+      "median": 0.8201,
+      "ci95": [
+       0.7912,
+       0.8561
+      ],
+      "median_fraction_of_ceiling": 0.841,
+      "median_gain": 0.1078,
+      "wilcoxon_p": 4.1107570021832514e-23,
+      "n_better": 145,
+      "n_worse": 13
+     }
+    },
+    "multi_neuron_units": {
+     "n_units": 351,
+     "r0": {
+      "n": 143,
+      "median": 0.5146,
+      "ci95": [
+       0.4071,
+       0.6829
+      ],
+      "median_fraction_of_ceiling": 0.5442
+     },
+     "W_diff": {
+      "n": 145,
+      "median": 0.8032,
+      "ci95": [
+       0.7587,
+       0.861
+      ],
+      "median_fraction_of_ceiling": 0.85,
+      "median_gain": 0.1628,
+      "wilcoxon_p": 2.0667405709596547e-21,
+      "n_better": 129,
+      "n_worse": 14
+     }
+    }
+   },
+   "hyper_per_fold": [
+    {
+     "lam_gain": 1,
+     "lam_ridge": 1,
+     "theta": 518.0,
+     "slope": 0.0028
+    },
+    {
+     "lam_gain": 0.01,
+     "lam_ridge": 10.0,
+     "theta": 32.7431,
+     "slope": 0.0025
+    },
+    {
+     "lam_gain": 0.01,
+     "lam_ridge": 10.0,
+     "theta": 148.0,
+     "slope": 0.0026
+    },
+    {
+     "lam_gain": 0.1,
+     "lam_ridge": 10.0,
+     "theta": 75.0,
+     "slope": 0.0025
+    },
+    {
+     "lam_gain": 0.01,
+     "lam_ridge": 10.0,
+     "theta": 314.1867,
+     "slope": 0.0025
+    }
+   ],
+   "hyper_known": {
+    "lam_gain": 0.01,
+    "lam_ridge": 10.0,
+    "theta": 140.0,
+    "slope": 0.0026
+   }
+  },
+  {
+   "source": "flywire_right",
+   "target": "male_left",
+   "n_units": 2224,
+   "n_mixtures_analysed": 178,
+   "n_excluded_ignition": 2,
+   "frac_units_same_type_size": 0.8835,
+   "frac_units_single_neuron": 0.7743,
+   "noise_ceiling": {
+    "new": 0.9928,
+    "known": 0.9932
+   },
+   "new_channels": {
+    "r0_anatomical": {
+     "n": 169,
+     "median": 0.681,
+     "ci95": [
+      0.6515,
+      0.7152
+     ],
+     "median_fraction_of_ceiling": 0.6932
+    },
+    "r1_global_gain": {
+     "n": 169,
+     "median": 0.681,
+     "ci95": [
+      0.6515,
+      0.7152
+     ],
+     "median_fraction_of_ceiling": 0.6932,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.6685005503315523,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "r2_gain_per_unit": {
+     "n": 169,
+     "median": 0.6242,
+     "ci95": [
+      0.587,
+      0.6547
+     ],
+     "median_fraction_of_ceiling": 0.6394,
+     "median_gain": -0.0351,
+     "wilcoxon_p": 1.3349937483279492e-09,
+     "n_better": 51,
+     "n_worse": 113
+    },
+    "r3_ridge_identity": {
+     "n": 169,
+     "median": 0.4715,
+     "ci95": [
+      0.4416,
+      0.4973
+     ],
+     "median_fraction_of_ceiling": 0.4745,
+     "median_gain": -0.0924,
+     "wilcoxon_p": 1.6420377262566266e-27,
+     "n_better": 6,
+     "n_worse": 159
+    },
+    "W_diff": {
+     "n": 176,
+     "median": 0.9025,
+     "ci95": [
+      0.8867,
+      0.9148
+     ],
+     "median_fraction_of_ceiling": 0.9163,
+     "median_gain": 0.1888,
+     "wilcoxon_p": 1.745307981174729e-29,
+     "n_better": 169,
+     "n_worse": 0
+    },
+    "W_diff_0pass": {
+     "n": 176,
+     "median": 0.8884,
+     "ci95": [
+      0.8643,
+      0.9002
+     ],
+     "median_fraction_of_ceiling": 0.9015,
+     "median_gain": 0.1513,
+     "wilcoxon_p": 2.2003037302299194e-29,
+     "n_better": 168,
+     "n_worse": 1
+    },
+    "W_forward": {
+     "n": 176,
+     "median": 0.903,
+     "ci95": [
+      0.8882,
+      0.9135
+     ],
+     "median_fraction_of_ceiling": 0.914,
+     "median_gain": 0.1956,
+     "wilcoxon_p": 4.320617994036749e-29,
+     "n_better": 161,
+     "n_worse": 8
+    },
+    "control_same": {
+     "n": 169,
+     "median": 0.681,
+     "ci95": [
+      0.6515,
+      0.7152
+     ],
+     "median_fraction_of_ceiling": 0.6932,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.18184084126358735,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "control_permuted": {
+     "n": 166,
+     "median": 0.5586,
+     "ci95": [
+      0.4373,
+      0.6161
+     ],
+     "median_fraction_of_ceiling": 0.5638,
+     "median_gain": -0.1096,
+     "wilcoxon_p": 1.8966386908283662e-28,
+     "n_better": 2,
+     "n_worse": 163
+    },
+    "W_diff_uncalibrated": {
+     "n": 176,
+     "median": 0.8251,
+     "ci95": [
+      0.7999,
+      0.8492
+     ],
+     "median_fraction_of_ceiling": 0.8409,
+     "median_gain": 0.1324,
+     "wilcoxon_p": 2.455242410395824e-24,
+     "n_better": 149,
+     "n_worse": 20
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "r1_global_gain",
+     "median_gain": 0.1887,
+     "wilcoxon_p": 1.1960577973779531e-29,
+     "n_better": 170,
+     "n_worse": 0
+    }
+   },
+   "known_channels": {
+    "r0_anatomical": {
+     "n": 29,
+     "median": 0.6524,
+     "ci95": [
+      0.5553,
+      0.696
+     ],
+     "median_fraction_of_ceiling": 0.657
+    },
+    "r1_global_gain": {
+     "n": 29,
+     "median": 0.6524,
+     "ci95": [
+      0.5553,
+      0.696
+     ],
+     "median_fraction_of_ceiling": 0.657,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.2003985593132841,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "r2_gain_per_unit": {
+     "n": 29,
+     "median": 0.702,
+     "ci95": [
+      0.6548,
+      0.8307
+     ],
+     "median_fraction_of_ceiling": 0.7093,
+     "median_gain": 0.1014,
+     "wilcoxon_p": 3.725290298461914e-09,
+     "n_better": 29,
+     "n_worse": 0
+    },
+    "r3_ridge_identity": {
+     "n": 29,
+     "median": 0.9729,
+     "ci95": [
+      0.9182,
+      0.9818
+     ],
+     "median_fraction_of_ceiling": 0.9772,
+     "median_gain": 0.2829,
+     "wilcoxon_p": 5.103647708892822e-07,
+     "n_better": 28,
+     "n_worse": 1
+    },
+    "W_diff": {
+     "n": 30,
+     "median": 0.8724,
+     "ci95": [
+      0.8388,
+      0.9175
+     ],
+     "median_fraction_of_ceiling": 0.882,
+     "median_gain": 0.203,
+     "wilcoxon_p": 3.725290298461914e-09,
+     "n_better": 29,
+     "n_worse": 0
+    },
+    "W_diff_0pass": {
+     "n": 30,
+     "median": 0.8417,
+     "ci95": [
+      0.795,
+      0.9097
+     ],
+     "median_fraction_of_ceiling": 0.8499,
+     "median_gain": 0.1485,
+     "wilcoxon_p": 3.725290298461914e-09,
+     "n_better": 29,
+     "n_worse": 0
+    },
+    "W_forward": {
+     "n": 30,
+     "median": 0.8799,
+     "ci95": [
+      0.8315,
+      0.9229
+     ],
+     "median_fraction_of_ceiling": 0.8893,
+     "median_gain": 0.199,
+     "wilcoxon_p": 7.450580596923828e-09,
+     "n_better": 28,
+     "n_worse": 1
+    },
+    "control_same": {
+     "n": 29,
+     "median": 0.6524,
+     "ci95": [
+      0.5553,
+      0.696
+     ],
+     "median_fraction_of_ceiling": 0.657,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.13010998477457503,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "control_permuted": {
+     "n": 29,
+     "median": 0.4214,
+     "ci95": [
+      0.2751,
+      0.6104
+     ],
+     "median_fraction_of_ceiling": 0.4321,
+     "median_gain": -0.1031,
+     "wilcoxon_p": 3.725290298461914e-09,
+     "n_better": 0,
+     "n_worse": 29
+    },
+    "W_diff_uncalibrated": {
+     "n": 30,
+     "median": 0.7933,
+     "ci95": [
+      0.7759,
+      0.8697
+     ],
+     "median_fraction_of_ceiling": 0.8031,
+     "median_gain": 0.1453,
+     "wilcoxon_p": 1.862645149230957e-08,
+     "n_better": 28,
+     "n_worse": 1
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "r3_ridge_identity",
+     "median_gain": -0.0542,
+     "wilcoxon_p": 0.0027591250836849213,
+     "n_better": 7,
+     "n_worse": 22
+    }
+   },
+   "W_diff_minus_r0_by_fold": [
+    0.2236,
+    0.1577,
+    0.2564,
+    0.1886,
+    0.1768
+   ],
+   "channel_level": {
+    "n_channels": 23,
+    "median_gain": 0.1552,
+    "n_better": 23,
+    "n_worse": 0,
+    "wilcoxon_p": 2.384185791015625e-07
+   },
+   "spearman_logratio": 0.6465,
+   "exploratory_unit_split": {
+    "single_neuron_units": {
+     "n_units": 1722,
+     "r0": {
+      "n": 165,
+      "median": 0.7167,
+      "ci95": [
+       0.6926,
+       0.7394
+      ],
+      "median_fraction_of_ceiling": 0.7305
+     },
+     "W_diff": {
+      "n": 174,
+      "median": 0.9073,
+      "ci95": [
+       0.885,
+       0.9202
+      ],
+      "median_fraction_of_ceiling": 0.9217,
+      "median_gain": 0.1705,
+      "wilcoxon_p": 6.474311679222502e-28,
+      "n_better": 162,
+      "n_worse": 3
+     }
+    },
+    "multi_neuron_units": {
+     "n_units": 502,
+     "r0": {
+      "n": 151,
+      "median": 0.3879,
+      "ci95": [
+       0.2699,
+       0.4756
+      ],
+      "median_fraction_of_ceiling": 0.4259
+     },
+     "W_diff": {
+      "n": 165,
+      "median": 0.8714,
+      "ci95": [
+       0.8211,
+       0.8944
+      ],
+      "median_fraction_of_ceiling": 0.9001,
+      "median_gain": 0.3986,
+      "wilcoxon_p": 9.321558204833684e-25,
+      "n_better": 144,
+      "n_worse": 7
+     }
+    }
+   },
+   "hyper_per_fold": [
+    {
+     "lam_gain": 1,
+     "lam_ridge": 10.0,
+     "theta": 1885.28,
+     "slope": 0.0041
+    },
+    {
+     "lam_gain": 10.0,
+     "lam_ridge": 10.0,
+     "theta": 353.0,
+     "slope": 0.0026
+    },
+    {
+     "lam_gain": 1,
+     "lam_ridge": 10.0,
+     "theta": 340.5856,
+     "slope": 0.0026
+    },
+    {
+     "lam_gain": 10.0,
+     "lam_ridge": 10.0,
+     "theta": 352.5437,
+     "slope": 0.0026
+    },
+    {
+     "lam_gain": 10.0,
+     "lam_ridge": 1,
+     "theta": 290.0,
+     "slope": 0.0025
+    }
+   ],
+   "hyper_known": {
+    "lam_gain": 10.0,
+    "lam_ridge": 10.0,
+    "theta": 461.3084,
+    "slope": 0.0026
+   }
+  },
+  {
+   "source": "male_left",
+   "target": "flywire_right",
+   "n_units": 2224,
+   "n_mixtures_analysed": 178,
+   "n_excluded_ignition": 2,
+   "frac_units_same_type_size": 0.8835,
+   "frac_units_single_neuron": 0.7743,
+   "noise_ceiling": {
+    "new": 0.9911,
+    "known": 0.9902
+   },
+   "new_channels": {
+    "r0_anatomical": {
+     "n": 169,
+     "median": 0.6837,
+     "ci95": [
+      0.6521,
+      0.7146
+     ],
+     "median_fraction_of_ceiling": 0.702
+    },
+    "r1_global_gain": {
+     "n": 169,
+     "median": 0.6837,
+     "ci95": [
+      0.6521,
+      0.7146
+     ],
+     "median_fraction_of_ceiling": 0.702,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.901949988989199,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "r2_gain_per_unit": {
+     "n": 169,
+     "median": 0.5296,
+     "ci95": [
+      0.4954,
+      0.5876
+     ],
+     "median_fraction_of_ceiling": 0.5494,
+     "median_gain": -0.0643,
+     "wilcoxon_p": 3.1560393965704256e-12,
+     "n_better": 46,
+     "n_worse": 122
+    },
+    "r3_ridge_identity": {
+     "n": 169,
+     "median": 0.5174,
+     "ci95": [
+      0.4825,
+      0.5489
+     ],
+     "median_fraction_of_ceiling": 0.5274,
+     "median_gain": -0.106,
+     "wilcoxon_p": 2.825186912231549e-27,
+     "n_better": 9,
+     "n_worse": 160
+    },
+    "W_diff": {
+     "n": 170,
+     "median": 0.8677,
+     "ci95": [
+      0.8447,
+      0.8777
+     ],
+     "median_fraction_of_ceiling": 0.8773,
+     "median_gain": 0.1454,
+     "wilcoxon_p": 9.394920466812277e-28,
+     "n_better": 162,
+     "n_worse": 7
+    },
+    "W_diff_0pass": {
+     "n": 170,
+     "median": 0.7899,
+     "ci95": [
+      0.7696,
+      0.8234
+     ],
+     "median_fraction_of_ceiling": 0.8102,
+     "median_gain": 0.1187,
+     "wilcoxon_p": 2.9562624053782838e-22,
+     "n_better": 148,
+     "n_worse": 21
+    },
+    "W_forward": {
+     "n": 170,
+     "median": 0.8868,
+     "ci95": [
+      0.8694,
+      0.8985
+     ],
+     "median_fraction_of_ceiling": 0.896,
+     "median_gain": 0.1839,
+     "wilcoxon_p": 1.0430465943042703e-25,
+     "n_better": 150,
+     "n_worse": 19
+    },
+    "control_same": {
+     "n": 169,
+     "median": 0.6837,
+     "ci95": [
+      0.6521,
+      0.7146
+     ],
+     "median_fraction_of_ceiling": 0.702,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.49936765808307404,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "control_permuted": {
+     "n": 168,
+     "median": 0.5421,
+     "ci95": [
+      0.4965,
+      0.5926
+     ],
+     "median_fraction_of_ceiling": 0.5524,
+     "median_gain": -0.1064,
+     "wilcoxon_p": 5.649705890822292e-26,
+     "n_better": 12,
+     "n_worse": 156
+    },
+    "W_diff_uncalibrated": {
+     "n": 170,
+     "median": 0.6839,
+     "ci95": [
+      0.6298,
+      0.7258
+     ],
+     "median_fraction_of_ceiling": 0.7024,
+     "median_gain": -0.0014,
+     "wilcoxon_p": 0.12569095404226166,
+     "n_better": 83,
+     "n_worse": 86
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "r1_global_gain",
+     "median_gain": 0.1449,
+     "wilcoxon_p": 7.219962547287819e-28,
+     "n_better": 162,
+     "n_worse": 8
+    }
+   },
+   "known_channels": {
+    "r0_anatomical": {
+     "n": 29,
+     "median": 0.6526,
+     "ci95": [
+      0.5524,
+      0.6956
+     ],
+     "median_fraction_of_ceiling": 0.655
+    },
+    "r1_global_gain": {
+     "n": 29,
+     "median": 0.6526,
+     "ci95": [
+      0.5524,
+      0.6956
+     ],
+     "median_fraction_of_ceiling": 0.655,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.18960979307967718,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "r2_gain_per_unit": {
+     "n": 29,
+     "median": 0.8877,
+     "ci95": [
+      0.8072,
+      0.9076
+     ],
+     "median_fraction_of_ceiling": 0.8911,
+     "median_gain": 0.1886,
+     "wilcoxon_p": 7.450580596923828e-09,
+     "n_better": 28,
+     "n_worse": 1
+    },
+    "r3_ridge_identity": {
+     "n": 29,
+     "median": 0.9603,
+     "ci95": [
+      0.9424,
+      0.9773
+     ],
+     "median_fraction_of_ceiling": 0.9758,
+     "median_gain": 0.3071,
+     "wilcoxon_p": 1.601874828338623e-07,
+     "n_better": 28,
+     "n_worse": 1
+    },
+    "W_diff": {
+     "n": 29,
+     "median": 0.856,
+     "ci95": [
+      0.7984,
+      0.8945
+     ],
+     "median_fraction_of_ceiling": 0.8691,
+     "median_gain": 0.1797,
+     "wilcoxon_p": 3.725290298461914e-09,
+     "n_better": 29,
+     "n_worse": 0
+    },
+    "W_diff_0pass": {
+     "n": 29,
+     "median": 0.7824,
+     "ci95": [
+      0.7504,
+      0.8396
+     ],
+     "median_fraction_of_ceiling": 0.7903,
+     "median_gain": 0.1634,
+     "wilcoxon_p": 5.21540641784668e-08,
+     "n_better": 27,
+     "n_worse": 2
+    },
+    "W_forward": {
+     "n": 29,
+     "median": 0.8888,
+     "ci95": [
+      0.855,
+      0.9067
+     ],
+     "median_fraction_of_ceiling": 0.8958,
+     "median_gain": 0.2153,
+     "wilcoxon_p": 3.725290298461914e-09,
+     "n_better": 29,
+     "n_worse": 0
+    },
+    "control_same": {
+     "n": 29,
+     "median": 0.6526,
+     "ci95": [
+      0.5524,
+      0.6956
+     ],
+     "median_fraction_of_ceiling": 0.655,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.6575476466616961,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "control_permuted": {
+     "n": 29,
+     "median": 0.5558,
+     "ci95": [
+      0.3599,
+      0.6219
+     ],
+     "median_fraction_of_ceiling": 0.5634,
+     "median_gain": -0.0914,
+     "wilcoxon_p": 1.996755599975586e-06,
+     "n_better": 3,
+     "n_worse": 26
+    },
+    "W_diff_uncalibrated": {
+     "n": 29,
+     "median": 0.7347,
+     "ci95": [
+      0.5942,
+      0.7689
+     ],
+     "median_fraction_of_ceiling": 0.7359,
+     "median_gain": 0.0004,
+     "wilcoxon_p": 0.5503522604703903,
+     "n_better": 15,
+     "n_worse": 14
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "r3_ridge_identity",
+     "median_gain": -0.0943,
+     "wilcoxon_p": 6.4782798290252686e-06,
+     "n_better": 1,
+     "n_worse": 28
+    }
+   },
+   "W_diff_minus_r0_by_fold": [
+    0.1969,
+    0.1542,
+    0.0897,
+    0.1402,
+    0.1644
+   ],
+   "channel_level": {
+    "n_channels": 23,
+    "median_gain": 0.1224,
+    "n_better": 21,
+    "n_worse": 2,
+    "wilcoxon_p": 5.9604644775390625e-06
+   },
+   "spearman_logratio": 0.6624,
+   "exploratory_unit_split": {
+    "single_neuron_units": {
+     "n_units": 1722,
+     "r0": {
+      "n": 168,
+      "median": 0.7163,
+      "ci95": [
+       0.6876,
+       0.7394
+      ],
+      "median_fraction_of_ceiling": 0.7329
+     },
+     "W_diff": {
+      "n": 168,
+      "median": 0.8712,
+      "ci95": [
+       0.8481,
+       0.8849
+      ],
+      "median_fraction_of_ceiling": 0.8803,
+      "median_gain": 0.1326,
+      "wilcoxon_p": 2.1274866901881844e-27,
+      "n_better": 159,
+      "n_worse": 9
+     }
+    },
+    "multi_neuron_units": {
+     "n_units": 502,
+     "r0": {
+      "n": 148,
+      "median": 0.3861,
+      "ci95": [
+       0.28,
+       0.4743
+      ],
+      "median_fraction_of_ceiling": 0.4283
+     },
+     "W_diff": {
+      "n": 151,
+      "median": 0.8062,
+      "ci95": [
+       0.7486,
+       0.8395
+      ],
+      "median_fraction_of_ceiling": 0.8276,
+      "median_gain": 0.1818,
+      "wilcoxon_p": 4.923259910443272e-22,
+      "n_better": 135,
+      "n_worse": 12
+     }
+    }
+   },
+   "hyper_per_fold": [
+    {
+     "lam_gain": 10.0,
+     "lam_ridge": 10.0,
+     "theta": 1283.6865,
+     "slope": 0.0037
+    },
+    {
+     "lam_gain": 0.1,
+     "lam_ridge": 1,
+     "theta": 313.225,
+     "slope": 0.0028
+    },
+    {
+     "lam_gain": 0.1,
+     "lam_ridge": 1,
+     "theta": 318.25,
+     "slope": 0.0028
+    },
+    {
+     "lam_gain": 1,
+     "lam_ridge": 0.1,
+     "theta": 368.2947,
+     "slope": 0.0028
+    },
+    {
+     "lam_gain": 0.01,
+     "lam_ridge": 1,
+     "theta": 241.2,
+     "slope": 0.0027
+    }
+   ],
+   "hyper_known": {
+    "lam_gain": 10.0,
+    "lam_ridge": 1,
+    "theta": 407.5587,
+    "slope": 0.0029
+   }
+  },
+  {
+   "source": "male_right",
+   "target": "flywire_left",
+   "n_units": 1649,
+   "n_mixtures_analysed": 179,
+   "n_excluded_ignition": 1,
+   "frac_units_same_type_size": 0.8836,
+   "frac_units_single_neuron": 0.7871,
+   "noise_ceiling": {
+    "new": 0.9933,
+    "known": 0.9934
+   },
+   "new_channels": {
+    "r0_anatomical": {
+     "n": 164,
+     "median": 0.6692,
+     "ci95": [
+      0.6462,
+      0.7188
+     ],
+     "median_fraction_of_ceiling": 0.68
+    },
+    "r1_global_gain": {
+     "n": 164,
+     "median": 0.6692,
+     "ci95": [
+      0.6462,
+      0.7188
+     ],
+     "median_fraction_of_ceiling": 0.68,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.8210995033557411,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "r2_gain_per_unit": {
+     "n": 164,
+     "median": 0.6122,
+     "ci95": [
+      0.5813,
+      0.6323
+     ],
+     "median_fraction_of_ceiling": 0.6182,
+     "median_gain": -0.0125,
+     "wilcoxon_p": 2.066962688615356e-05,
+     "n_better": 59,
+     "n_worse": 97
+    },
+    "r3_ridge_identity": {
+     "n": 164,
+     "median": 0.5589,
+     "ci95": [
+      0.5275,
+      0.5952
+     ],
+     "median_fraction_of_ceiling": 0.5709,
+     "median_gain": -0.0741,
+     "wilcoxon_p": 2.5896060560260475e-17,
+     "n_better": 28,
+     "n_worse": 132
+    },
+    "W_diff": {
+     "n": 170,
+     "median": 0.9144,
+     "ci95": [
+      0.9036,
+      0.9227
+     ],
+     "median_fraction_of_ceiling": 0.923,
+     "median_gain": 0.2091,
+     "wilcoxon_p": 1.9947226498081326e-24,
+     "n_better": 158,
+     "n_worse": 6
+    },
+    "W_diff_0pass": {
+     "n": 170,
+     "median": 0.8594,
+     "ci95": [
+      0.8446,
+      0.8755
+     ],
+     "median_fraction_of_ceiling": 0.8684,
+     "median_gain": 0.1636,
+     "wilcoxon_p": 2.7029673355112322e-24,
+     "n_better": 152,
+     "n_worse": 12
+    },
+    "W_forward": {
+     "n": 170,
+     "median": 0.9032,
+     "ci95": [
+      0.8893,
+      0.9149
+     ],
+     "median_fraction_of_ceiling": 0.9138,
+     "median_gain": 0.2163,
+     "wilcoxon_p": 2.0716613359564847e-23,
+     "n_better": 150,
+     "n_worse": 14
+    },
+    "control_same": {
+     "n": 164,
+     "median": 0.6692,
+     "ci95": [
+      0.6462,
+      0.7188
+     ],
+     "median_fraction_of_ceiling": 0.68,
+     "median_gain": 0.0,
+     "wilcoxon_p": 0.8380267333568808,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "control_permuted": {
+     "n": 165,
+     "median": 0.46,
+     "ci95": [
+      0.412,
+      0.521
+     ],
+     "median_fraction_of_ceiling": 0.4632,
+     "median_gain": -0.1428,
+     "wilcoxon_p": 1.805985108574406e-27,
+     "n_better": 5,
+     "n_worse": 155
+    },
+    "W_diff_uncalibrated": {
+     "n": 167,
+     "median": 0.8325,
+     "ci95": [
+      0.8147,
+      0.8532
+     ],
+     "median_fraction_of_ceiling": 0.8446,
+     "median_gain": 0.1271,
+     "wilcoxon_p": 1.716598111605558e-06,
+     "n_better": 102,
+     "n_worse": 59
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "r1_global_gain",
+     "median_gain": 0.1982,
+     "wilcoxon_p": 7.486745254952601e-25,
+     "n_better": 160,
+     "n_worse": 7
+    }
+   },
+   "known_channels": {
+    "r0_anatomical": {
+     "n": 28,
+     "median": 0.6911,
+     "ci95": [
+      0.5858,
+      0.7995
+     ],
+     "median_fraction_of_ceiling": 0.7006
+    },
+    "r1_global_gain": {
+     "n": 28,
+     "median": 0.6911,
+     "ci95": [
+      0.5858,
+      0.7995
+     ],
+     "median_fraction_of_ceiling": 0.7006,
+     "median_gain": -0.0,
+     "wilcoxon_p": 0.14086626935817242,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "r2_gain_per_unit": {
+     "n": 28,
+     "median": 0.8368,
+     "ci95": [
+      0.7706,
+      0.9059
+     ],
+     "median_fraction_of_ceiling": 0.8454,
+     "median_gain": 0.0979,
+     "wilcoxon_p": 3.330409526824951e-06,
+     "n_better": 25,
+     "n_worse": 3
+    },
+    "r3_ridge_identity": {
+     "n": 28,
+     "median": 0.9842,
+     "ci95": [
+      0.9739,
+      0.9895
+     ],
+     "median_fraction_of_ceiling": 0.9894,
+     "median_gain": 0.2471,
+     "wilcoxon_p": 7.450580596923828e-09,
+     "n_better": 28,
+     "n_worse": 0
+    },
+    "W_diff": {
+     "n": 29,
+     "median": 0.9294,
+     "ci95": [
+      0.9098,
+      0.9397
+     ],
+     "median_fraction_of_ceiling": 0.9428,
+     "median_gain": 0.1947,
+     "wilcoxon_p": 7.450580596923828e-09,
+     "n_better": 28,
+     "n_worse": 0
+    },
+    "W_diff_0pass": {
+     "n": 29,
+     "median": 0.8791,
+     "ci95": [
+      0.8332,
+      0.9109
+     ],
+     "median_fraction_of_ceiling": 0.8937,
+     "median_gain": 0.1518,
+     "wilcoxon_p": 5.21540641784668e-07,
+     "n_better": 27,
+     "n_worse": 1
+    },
+    "W_forward": {
+     "n": 29,
+     "median": 0.901,
+     "ci95": [
+      0.8758,
+      0.933
+     ],
+     "median_fraction_of_ceiling": 0.9128,
+     "median_gain": 0.1979,
+     "wilcoxon_p": 1.5422701835632324e-06,
+     "n_better": 26,
+     "n_worse": 2
+    },
+    "control_same": {
+     "n": 28,
+     "median": 0.6911,
+     "ci95": [
+      0.5858,
+      0.7995
+     ],
+     "median_fraction_of_ceiling": 0.7006,
+     "median_gain": -0.0,
+     "wilcoxon_p": 0.05153236070944974,
+     "n_better": 0,
+     "n_worse": 0
+    },
+    "control_permuted": {
+     "n": 29,
+     "median": 0.5081,
+     "ci95": [
+      0.4019,
+      0.5809
+     ],
+     "median_fraction_of_ceiling": 0.5114,
+     "median_gain": -0.1116,
+     "wilcoxon_p": 3.725290298461914e-08,
+     "n_better": 1,
+     "n_worse": 27
+    },
+    "W_diff_uncalibrated": {
+     "n": 29,
+     "median": 0.8619,
+     "ci95": [
+      0.7558,
+      0.8837
+     ],
+     "median_fraction_of_ceiling": 0.8633,
+     "median_gain": 0.1207,
+     "wilcoxon_p": 0.003738619387149811,
+     "n_better": 21,
+     "n_worse": 7
+    },
+    "W_diff_vs_best_learned": {
+     "best_learned": "r3_ridge_identity",
+     "median_gain": -0.0378,
+     "wilcoxon_p": 1.765042543411255e-05,
+     "n_better": 2,
+     "n_worse": 26
+    }
+   },
+   "W_diff_minus_r0_by_fold": [
+    0.1376,
+    0.2285,
+    0.2576,
+    0.123,
+    0.2919
+   ],
+   "channel_level": {
+    "n_channels": 22,
+    "median_gain": 0.1301,
+    "n_better": 21,
+    "n_worse": 1,
+    "wilcoxon_p": 9.5367431640625e-07
+   },
+   "spearman_logratio": 0.619,
+   "exploratory_unit_split": {
+    "single_neuron_units": {
+     "n_units": 1298,
+     "r0": {
+      "n": 159,
+      "median": 0.6809,
+      "ci95": [
+       0.6456,
+       0.7238
+      ],
+      "median_fraction_of_ceiling": 0.6982
+     },
+     "W_diff": {
+      "n": 169,
+      "median": 0.9176,
+      "ci95": [
+       0.9036,
+       0.9276
+      ],
+      "median_fraction_of_ceiling": 0.9264,
+      "median_gain": 0.2143,
+      "wilcoxon_p": 9.281009545965244e-25,
+      "n_better": 154,
+      "n_worse": 5
+     }
+    },
+    "multi_neuron_units": {
+     "n_units": 351,
+     "r0": {
+      "n": 147,
+      "median": 0.5167,
+      "ci95": [
+       0.4116,
+       0.6771
+      ],
+      "median_fraction_of_ceiling": 0.5396
+     },
+     "W_diff": {
+      "n": 161,
+      "median": 0.8103,
+      "ci95": [
+       0.7984,
+       0.8525
+      ],
+      "median_fraction_of_ceiling": 0.8305,
+      "median_gain": 0.2087,
+      "wilcoxon_p": 4.527252638505561e-17,
+      "n_better": 127,
+      "n_worse": 20
+     }
+    }
+   },
+   "hyper_per_fold": [
+    {
+     "lam_gain": 10.0,
+     "lam_ridge": 1,
+     "theta": 1115.7287,
+     "slope": 0.0037
+    },
+    {
+     "lam_gain": 10.0,
+     "lam_ridge": 1,
+     "theta": 304.6586,
+     "slope": 0.0029
+    },
+    {
+     "lam_gain": 10.0,
+     "lam_ridge": 1,
+     "theta": 419.3083,
+     "slope": 0.0029
+    },
+    {
+     "lam_gain": 1,
+     "lam_ridge": 1,
+     "theta": 365.15,
+     "slope": 0.0029
+    },
+    {
+     "lam_gain": 10.0,
+     "lam_ridge": 1,
+     "theta": 331.65,
+     "slope": 0.0028
+    }
+   ],
+   "hyper_known": {
+    "lam_gain": 1,
+    "lam_ridge": 1,
+    "theta": 394.6082,
+    "slope": 0.0029
+   }
+  }
+ ]
+}
