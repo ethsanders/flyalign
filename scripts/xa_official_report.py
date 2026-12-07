@@ -9,6 +9,9 @@ from pathlib import Path
 import numpy as np, scipy.sparse as sp
 
 OLD, NEW = Path('results/crossanimal'), Path('results/crossanimal_official')
+# Since 2026-12-06 the analyses in NEW use the relabelled male side labels (docs/analysis_plan_sidefix.md); this report
+# compares two builds under the original labels, so it reads the analyses archived in results/published_soma_labels.
+ARCH = Path('results/published_soma_labels')
 CHK, REAN = Path('results/gpu_check_prebuilt'), Path('results/crossanimal_prebuilt_reanalysis')
 J = lambda p: json.load(open(p))
 N, K = 'new_channels', 'known_channels'
@@ -121,8 +124,8 @@ def numeric_diff(a, b, path=''):
 
 
 # ---- gather ------------------------------------------------------------------------------------------------------
-old, new = J(OLD / 'results.json'), J(NEW / 'results.json')
-mm_old = {v: J(Path(f'{OLD}_mismatch_{v}') / 'results.json') for v in 'AB'}; mm_new = {v: J(Path(f'{NEW}_mismatch_{v}') / 'results.json') for v in 'AB'}
+old, new = J(OLD / 'results.json'), J(ARCH / 'crossanimal_official' / 'results.json')
+mm_old = {v: J(Path(f'{OLD}_mismatch_{v}') / 'results.json') for v in 'AB'}; mm_new = {v: J(ARCH / f'crossanimal_official_mismatch_{v}' / 'results.json') for v in 'AB'}
 v_old, v_new = verdicts_main(old), verdicts_main(new)
 vm_old = {v: verdicts_mismatch(mm_old[v], old) for v in 'AB'}; vm_new = {v: verdicts_mismatch(mm_new[v], new) for v in 'AB'}
 rules_reproduce = all(v_old[k] == DOCUMENTED[k] for k in v_old) and all(vm_old[v][0] == DOCUMENTED[v] for v in 'AB')
