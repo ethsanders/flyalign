@@ -8,13 +8,13 @@ Plan: `docs/analysis_plan_calib.md` (frozen before these simulations). Written b
 
 | multiplier of the male weight scale | male stimuli tripping the guard (left, right; of 180) | stimuli analysed | no correction (r0) | **W-diff** | stimulus-only | W-diff minus r0 over channel sets; directions holding | W-diff minus best learned; directions holding | true target beats the source's other side (K1a) |
 |---|---|---|---|---|---|---|---|---|
-| 0.5 | 0, 0 | 180 to 180 | 0.545 to 0.625 | **0.756 to 0.944** | 0.867 to 0.951 | +0.153 to +0.341; 4 of 4 | +0.129 to +0.341; 4 of 4 | 4 of 4 |
-| 0.7 | 0, 0 | 180 to 180 | 0.579 to 0.690 | **0.811 to 0.939** | 0.900 to 0.950 | +0.156 to +0.290; 4 of 4 | +0.144 to +0.284; 4 of 4 | 4 of 4 |
-| 0.85 | 0, 0 | 180 to 180 | 0.598 to 0.683 | **0.854 to 0.928** | 0.900 to 0.925 | +0.167 to +0.270; 4 of 4 | +0.147 to +0.249; 4 of 4 | 4 of 4 |
-| 1 (the main study) | 2, 1 | 178 to 179 | 0.591 to 0.683 | **0.841 to 0.908** | 0.890 to 0.905 | +0.168 to +0.223; 4 of 4 | +0.157 to +0.201; 4 of 4 | 4 of 4 |
-| 1.2 | 11, 11 | 169 to 169 | 0.541 to 0.598 | **0.782 to 0.843** | 0.855 to 0.885 | +0.142 to +0.227; 4 of 4 | +0.120 to +0.191; 4 of 4 | 4 of 4 |
-| 1.4 | 45, 23 | 135 to 157 | 0.441 to 0.518 | **0.614 to 0.766** | 0.783 to 0.864 | +0.098 to +0.217; 4 of 4 | +0.007 to +0.183; 2 of 4 | 4 of 4 |
-| 2.0 | 168, 143 | analysis failed or not run |  |  |  |  |  |  |
+| 0.5 | 0, 0 | 180 to 180 | 0.625 to 0.657 | **0.773 to 0.943** | 0.867 to 0.951 | +0.130 to +0.327; 4 of 4 | +0.130 to +0.314; 4 of 4 | 4 of 4 |
+| 0.7 | 0, 0 | 180 to 180 | 0.666 to 0.706 | **0.826 to 0.940** | 0.900 to 0.951 | +0.122 to +0.258; 4 of 4 | +0.122 to +0.249; 4 of 4 | 4 of 4 |
+| 0.85 | 0, 0 | 180 to 180 | 0.657 to 0.699 | **0.858 to 0.926** | 0.900 to 0.925 | +0.138 to +0.232; 4 of 4 | +0.134 to +0.232; 4 of 4 | 4 of 4 |
+| 1 (the main study) | 2, 1 | 178 to 179 | 0.633 to 0.696 | **0.846 to 0.910** | 0.890 to 0.906 | +0.155 to +0.195; 4 of 4 | +0.145 to +0.195; 4 of 4 | 4 of 4 |
+| 1.2 | 11, 11 | 169 to 169 | 0.571 to 0.627 | **0.797 to 0.843** | 0.855 to 0.884 | +0.141 to +0.206; 4 of 4 | +0.112 to +0.199; 4 of 4 | 4 of 4 |
+| 1.4 | 45, 23 | 135 to 157 | 0.443 to 0.520 | **0.629 to 0.773** | 0.783 to 0.864 | +0.096 to +0.206; 4 of 4 | -0.005 to +0.184; 2 of 4 | 4 of 4 |
+| 2.0 | 168, 143 | 12 to 37 | 0.570 to 0.614 | **0.547 to 0.943** | 0.659 to 0.939 | -0.025 to +0.322; 2 of 4 | +0.056 to +0.322; 2 of 4 | 3 of 4 |
 
 **C2 (not told, with the scale wrong by the factor shown, the wiring correction still beats no correction in all four directions at multipliers 0.85, 1.2): held.** Testable multipliers: 0.85, 1.2.
 
@@ -22,13 +22,13 @@ Plan: `docs/analysis_plan_calib.md` (frozen before these simulations). Written b
 
 | multiplier of the male weight scale | male stimuli tripping the guard (left, right; of 180) | stimuli analysed | no correction (r0) | **W-diff** | stimulus-only | W-diff minus r0 over channel sets; directions holding | W-diff minus best learned; directions holding | true target beats the source's other side (K1a) |
 |---|---|---|---|---|---|---|---|---|
-| 0.5 | 0, 0 | 180 to 180 | 0.545 to 0.625 | **0.751 to 0.835** | 0.745 to 0.860 | +0.156 to +0.227; 4 of 4 | +0.140 to +0.233; 4 of 4 | 4 of 4 |
-| 0.7 | 0, 0 | 180 to 180 | 0.579 to 0.690 | **0.819 to 0.897** | 0.841 to 0.917 | +0.153 to +0.262; 4 of 4 | +0.130 to +0.242; 4 of 4 | 4 of 4 |
-| 0.85 | 0, 0 | 180 to 180 | 0.598 to 0.683 | **0.851 to 0.913** | 0.891 to 0.925 | +0.170 to +0.248; 4 of 4 | +0.142 to +0.225; 4 of 4 | 4 of 4 |
-| 1 (the main study) | 2, 1 | 178 to 179 | 0.591 to 0.683 | **0.841 to 0.908** | 0.890 to 0.905 | +0.168 to +0.223; 4 of 4 | +0.157 to +0.201; 4 of 4 | 4 of 4 |
-| 1.2 | 11, 11 | 169 to 169 | 0.541 to 0.598 | **0.789 to 0.857** | 0.849 to 0.874 | +0.127 to +0.200; 4 of 4 | +0.127 to +0.173; 4 of 4 | 4 of 4 |
-| 1.4 | 45, 23 | 135 to 157 | 0.441 to 0.518 | **0.631 to 0.727** | 0.772 to 0.870 | +0.102 to +0.154; 4 of 4 | +0.020 to +0.122; 0 of 4 | 4 of 4 |
-| 2.0 | 168, 143 | analysis failed or not run |  |  |  |  |  |  |
+| 0.5 | 0, 0 | 180 to 180 | 0.625 to 0.657 | **0.752 to 0.829** | 0.746 to 0.860 | +0.117 to +0.175; 4 of 4 | +0.117 to +0.159; 4 of 4 | 4 of 4 |
+| 0.7 | 0, 0 | 180 to 180 | 0.666 to 0.706 | **0.825 to 0.899** | 0.841 to 0.917 | +0.143 to +0.190; 4 of 4 | +0.134 to +0.191; 4 of 4 | 4 of 4 |
+| 0.85 | 0, 0 | 180 to 180 | 0.657 to 0.699 | **0.867 to 0.918** | 0.891 to 0.925 | +0.158 to +0.225; 4 of 4 | +0.138 to +0.225; 4 of 4 | 4 of 4 |
+| 1 (the main study) | 2, 1 | 178 to 179 | 0.633 to 0.696 | **0.846 to 0.910** | 0.890 to 0.906 | +0.155 to +0.195; 4 of 4 | +0.145 to +0.195; 4 of 4 | 4 of 4 |
+| 1.2 | 11, 11 | 169 to 169 | 0.571 to 0.627 | **0.800 to 0.859** | 0.849 to 0.874 | +0.117 to +0.189; 4 of 4 | +0.117 to +0.163; 4 of 4 | 4 of 4 |
+| 1.4 | 45, 23 | 135 to 157 | 0.443 to 0.520 | **0.641 to 0.741** | 0.772 to 0.869 | +0.087 to +0.139; 4 of 4 | +0.007 to +0.122; 0 of 4 | 4 of 4 |
+| 2.0 | 168, 143 | 12 to 37 | 0.570 to 0.614 | **0.573 to 0.822** | 0.570 to 0.830 | -0.045 to +0.238; 0 of 4 | -0.109 to +0.238; 0 of 4 | 0 of 4 |
 
 ## By the plan
 

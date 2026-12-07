@@ -9,7 +9,7 @@ Reproduction check (W-diff and no correction against `results/controls/results.j
 | | prediction | outcome |
 |---|---|---|
 | G1 | the full correction beats each coarse correction on the level score, in all four directions | **did not hold** (input totals: 3 of 4; class-and-size blocks: 4 of 4) |
-| G2 | each coarse correction keeps less than half of the full correction's gain over no correction, in every direction | **held** (fraction kept, per direction; input totals: 0.222, 0.176, 0.379, 0.340; class-and-size blocks: -0.028, 0.000, 0.104, -0.003) |
+| G2 | each coarse correction keeps less than half of the full correction's gain over no correction, in every direction | **held** (fraction kept, per direction; input totals: 0.240, 0.239, 0.378, 0.383; class-and-size blocks: -0.085, 0.004, 0.116, 0.097) |
 
 A comparison holds in a direction when it holds over distinct channel sets and over single channels, each with a positive median and Wilcoxon p < 0.01. Cells of the test table: median over channel sets (p); median over single channels (p; number of channels); **bold** where both hold.
 
@@ -19,29 +19,29 @@ Median over test stimuli of held-out channels.
 
 | | FlyWire left -> male left | FlyWire right -> male right | male left -> FlyWire left | male right -> FlyWire right |
 |---|---|---|---|---|
-| level: no correction (r0) | 0.677 | 0.591 | 0.683 | 0.591 |
-| level: W-diff, input totals | 0.708 | 0.654 | 0.755 | 0.679 |
-| level: W-diff, class-and-size blocks | 0.651 | 0.608 | 0.697 | 0.575 |
-| **level: W-diff, full target wiring** | 0.874 | 0.841 | 0.908 | 0.868 |
-| change score: W-diff, input totals | 0.347 | 0.347 | 0.480 | 0.386 |
-| change score: W-diff, class-and-size blocks | 0.172 | 0.113 | 0.216 | 0.102 |
-| **change score: W-diff, full target wiring** | 0.768 | 0.756 | 0.833 | 0.771 |
+| level: no correction (r0) | 0.691 | 0.633 | 0.696 | 0.635 |
+| level: W-diff, input totals | 0.726 | 0.711 | 0.784 | 0.739 |
+| level: W-diff, class-and-size blocks | 0.673 | 0.642 | 0.737 | 0.664 |
+| **level: W-diff, full target wiring** | 0.881 | 0.846 | 0.910 | 0.878 |
+| change score: W-diff, input totals | 0.359 | 0.380 | 0.481 | 0.447 |
+| change score: W-diff, class-and-size blocks | 0.114 | 0.071 | 0.264 | 0.240 |
+| **change score: W-diff, full target wiring** | 0.759 | 0.756 | 0.830 | 0.769 |
 
 ## Tests
 
 | | FlyWire left -> male left | FlyWire right -> male right | male left -> FlyWire left | male right -> FlyWire right | holds in |
 |---|---|---|---|---|---|
-| full minus no correction, level | **+0.168 (1.7e-15); +0.129 (1.3e-05; 23)** | **+0.206 (7.5e-17); +0.168 (1.9e-06; 21)** | **+0.171 (2.4e-13); +0.113 (0.009; 23)** | **+0.223 (3.4e-15); +0.187 (1.3e-05; 21)** | 4 of 4 |
-| G1: full minus input totals, level | **+0.133 (6.5e-16); +0.094 (1.2e-05; 25)** | **+0.171 (1.1e-16); +0.132 (1.6e-05; 22)** | +0.122 (9.3e-11); +0.045 (0.075; 23) | **+0.139 (6.6e-15); +0.113 (2.6e-05; 22)** | 3 of 4 |
-| G1: full minus class-and-size blocks, level | **+0.184 (9.6e-17); +0.144 (3.0e-07; 25)** | **+0.211 (4.3e-17); +0.173 (9.5e-07; 22)** | **+0.162 (6.5e-13); +0.133 (0.003; 23)** | **+0.252 (1.9e-15); +0.152 (1.1e-04; 23)** | 4 of 4 |
-| input totals minus no correction, level | +0.037 (2.1e-08); +0.039 (0.086; 23) | +0.036 (1.5e-07); +0.036 (0.128; 21) | **+0.065 (1.5e-16); +0.049 (1.3e-05; 23)** | **+0.076 (2.0e-12); +0.054 (4.3e-04; 21)** | 2 of 4 |
-| class-and-size blocks minus no correction, level | -0.005 (0.077); -0.016 (0.075; 23) | +0.000 (0.838); +0.001 (0.683; 21) | +0.018 (3.9e-05); +0.008 (0.345; 23) | -0.001 (0.052); -0.006 (0.495; 21) | 0 of 4 |
-| full minus input totals, change score | **+0.356 (1.8e-17); +0.288 (1.5e-06; 25)** | **+0.404 (1.3e-16); +0.350 (1.6e-05; 22)** | **+0.310 (2.5e-13); +0.264 (0.001; 22)** | **+0.293 (1.0e-16); +0.319 (1.9e-06; 21)** | 4 of 4 |
-| full minus class-and-size blocks, change score | **+0.568 (2.2e-17); +0.551 (6.0e-08; 25)** | **+0.595 (5.6e-17); +0.560 (4.8e-07; 22)** | **+0.564 (6.2e-15); +0.531 (1.5e-04; 22)** | **+0.639 (9.2e-17); +0.638 (1.6e-05; 22)** | 4 of 4 |
-| input totals: change score above zero | **+0.338 (3.0e-16); +0.364 (3.2e-05; 25)** | **+0.333 (6.3e-16); +0.399 (5.2e-05; 22)** | **+0.480 (4.1e-17); +0.410 (1.4e-06; 22)** | **+0.407 (8.2e-17); +0.380 (6.7e-06; 21)** | 4 of 4 |
-| class-and-size blocks: change score above zero | **+0.143 (6.4e-13); +0.118 (0.004; 25)** | +0.106 (5.5e-10); +0.097 (0.021; 22) | **+0.223 (4.3e-12); +0.225 (0.005; 22)** | **+0.094 (4.7e-08); +0.130 (0.006; 22)** | 3 of 4 |
+| full minus no correction, level | **+0.155 (3.5e-15); +0.122 (4.9e-05; 23)** | **+0.172 (7.5e-17); +0.144 (2.9e-06; 21)** | +0.163 (4.5e-13); +0.100 (0.012; 23) | **+0.195 (3.6e-15); +0.180 (1.3e-05; 21)** | 3 of 4 |
+| G1: full minus input totals, level | **+0.122 (1.1e-15); +0.093 (1.8e-05; 25)** | **+0.134 (1.3e-16); +0.102 (3.3e-05; 22)** | +0.102 (3.2e-10); +0.031 (0.111; 23) | **+0.114 (1.5e-14); +0.101 (4.2e-05; 22)** | 3 of 4 |
+| G1: full minus class-and-size blocks, level | **+0.166 (1.6e-16); +0.144 (4.2e-07; 25)** | **+0.170 (4.2e-17); +0.125 (9.5e-07; 22)** | **+0.143 (3.1e-12); +0.114 (0.004; 23)** | **+0.154 (7.9e-15); +0.144 (1.8e-04; 23)** | 4 of 4 |
+| input totals minus no correction, level | +0.037 (1.7e-08); +0.039 (0.086; 23) | +0.041 (4.5e-08); +0.037 (0.103; 21) | **+0.061 (2.0e-16); +0.048 (1.7e-05; 23)** | **+0.075 (1.6e-12); +0.054 (4.3e-04; 21)** | 2 of 4 |
+| class-and-size blocks minus no correction, level | -0.013 (0.002); -0.017 (0.042; 23) | +0.001 (0.405); +0.001 (0.785; 21) | +0.019 (1.1e-05); +0.002 (0.300; 23) | +0.019 (7.9e-08); +0.019 (0.082; 21) | 0 of 4 |
+| full minus input totals, change score | **+0.332 (2.5e-17); +0.288 (3.3e-06; 25)** | **+0.352 (1.3e-16); +0.309 (1.6e-05; 22)** | **+0.270 (5.7e-13); +0.200 (0.002; 22)** | **+0.283 (9.9e-17); +0.288 (1.9e-06; 21)** | 4 of 4 |
+| full minus class-and-size blocks, change score | **+0.576 (1.8e-17); +0.551 (6.0e-08; 25)** | **+0.594 (5.6e-17); +0.560 (4.8e-07; 22)** | **+0.523 (1.6e-14); +0.454 (3.0e-04; 22)** | **+0.517 (1.6e-16); +0.537 (2.1e-05; 22)** | 4 of 4 |
+| input totals: change score above zero | **+0.338 (1.4e-16); +0.400 (1.2e-05; 25)** | **+0.386 (2.8e-16); +0.422 (2.6e-05; 22)** | **+0.487 (4.1e-17); +0.465 (1.4e-06; 22)** | **+0.477 (8.2e-17); +0.403 (6.7e-06; 21)** | 4 of 4 |
+| class-and-size blocks: change score above zero | +0.099 (2.5e-06); +0.117 (0.101; 25) | +0.077 (2.0e-07); +0.088 (0.074; 22) | **+0.277 (5.2e-12); +0.268 (0.007; 22)** | **+0.236 (2.9e-13); +0.274 (4.3e-04; 22)** | 2 of 4 |
 
-Scaling factors (5th, 50th, 95th percentile over groups or blocks with input in the source), per direction: input totals: 0.00, 0.91, 3.06 / 0.00, 0.91, 3.06 / 0.00, 0.89, 1.76 / 0.00, 0.89, 1.76; class-and-size blocks: 0.00, 0.83, 5.07 / 0.00, 0.83, 5.07 / 0.00, 0.89, 4.48 / 0.00, 0.89, 4.48.
+Scaling factors (5th, 50th, 95th percentile over groups or blocks with input in the source), per direction: input totals: 0.00, 0.91, 3.05 / 0.00, 0.91, 3.05 / 0.00, 0.89, 1.76 / 0.00, 0.89, 1.76; class-and-size blocks: 0.00, 0.83, 5.00 / 0.00, 0.83, 5.00 / 0.00, 0.89, 4.38 / 0.00, 0.89, 4.38.
 
 ## By the plan
 

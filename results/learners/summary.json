@@ -8,35 +8,35 @@
  "search_settled": true,
  "fits_ending_at_the_cap": [],
  "largest_gain_over_r0_channel_sets": {
-  "gain": 0.0331,
+  "gain": 0.0168,
   "predictor": "ridge_cf__ext",
-  "size": "x4",
-  "direction": "FlyWire right -> male right"
+  "size": "x1",
+  "direction": "male left -> FlyWire left"
  },
  "largest_fraction_of_W_diff_gain": {
-  "fraction": 0.1601,
+  "fraction": 0.1034,
   "predictor": "ridge_cf__ext",
-  "size": "x4",
-  "direction": "FlyWire right -> male right"
+  "size": "x1",
+  "direction": "male left -> FlyWire left"
  },
  "largest_paired_median_gain_stimulus_level": {
-  "gain": 0.0319,
-  "predictor": "ridge_cf__ext",
+  "gain": 0.0174,
+  "predictor": "ridge_cf__frozen_clipped",
   "size": "x4",
   "direction": "FlyWire right -> male right"
  },
  "best_learned": {
   "x1": {
-   "FlyWire left -> male left": "ridge_cf__ext",
-   "FlyWire right -> male right": "kernel_ridge__frozen",
-   "male left -> FlyWire left": "ridge_cf__frozen_clipped",
+   "FlyWire left -> male left": "reduced_rank__ext",
+   "FlyWire right -> male right": "ridge_cf__frozen_clipped",
+   "male left -> FlyWire left": "ridge_cf__ext",
    "male right -> FlyWire right": "gain_cf__frozen"
   },
   "x4": {
    "FlyWire left -> male left": "ridge_cf__frozen_clipped",
-   "FlyWire right -> male right": "ridge_cf__ext",
-   "male left -> FlyWire left": "ridge_cf__frozen_clipped",
-   "male right -> FlyWire right": "gain_cf__frozen"
+   "FlyWire right -> male right": "kernel_ridge__frozen",
+   "male left -> FlyWire left": "kernel_ridge__ext",
+   "male right -> FlyWire right": "ridge_cf__frozen_clipped"
   }
  }
 }

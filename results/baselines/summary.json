@@ -24,11 +24,11 @@
   ]
  ],
  "B1_closest": {
-  "W_diff_minus_learner": 0.1475,
-  "p": 3.3554296007213795e-28,
-  "pair": "FlyWire left -> male left",
+  "W_diff_minus_learner": 0.1304,
+  "p": 0.09228515625,
+  "pair": "male left -> FlyWire left",
   "size": "x2",
-  "learner": "ridge_cf"
+  "learner": "mlp"
  },
  "B2": false,
  "directions_in_which_a_learner_beats_r0": {
@@ -38,19 +38,19 @@
   "r3_ridge_identity x2": 0,
   "r3_ridge_identity x4": 0,
   "ridge_cf x0.25": 2,
-  "ridge_cf x0.5": 3,
-  "ridge_cf x1": 4,
+  "ridge_cf x0.5": 2,
+  "ridge_cf x1": 3,
   "ridge_cf x2": 4,
   "ridge_cf x4": 4,
-  "reduced_rank x0.25": 1,
-  "reduced_rank x0.5": 4,
-  "reduced_rank x1": 4,
-  "reduced_rank x2": 3,
-  "reduced_rank x4": 4,
+  "reduced_rank x0.25": 0,
+  "reduced_rank x0.5": 1,
+  "reduced_rank x1": 2,
+  "reduced_rank x2": 2,
+  "reduced_rank x4": 1,
   "kernel_ridge x0.25": 4,
   "kernel_ridge x0.5": 4,
-  "kernel_ridge x1": 4,
-  "kernel_ridge x2": 4,
+  "kernel_ridge x1": 3,
+  "kernel_ridge x2": 3,
   "kernel_ridge x4": 4,
   "mlp x0.25": 0,
   "mlp x0.5": 0,
@@ -62,34 +62,34 @@
  "B3_detail": [
   {
    "pair": "FlyWire left -> male left",
-   "best_at_x1": "kernel_ridge",
-   "gap_at_x1": 0.1635,
+   "best_at_x1": "reduced_rank",
+   "gap_at_x1": 0.1469,
    "best_at_largest": "ridge_cf",
-   "gap_at_largest": 0.1497,
+   "gap_at_largest": 0.1431,
    "holds": true
   },
   {
    "pair": "FlyWire right -> male right",
    "best_at_x1": "kernel_ridge",
-   "gap_at_x1": 0.1848,
+   "gap_at_x1": 0.1652,
    "best_at_largest": "kernel_ridge",
-   "gap_at_largest": 0.1787,
+   "gap_at_largest": 0.1602,
    "holds": true
   },
   {
    "pair": "male left -> FlyWire left",
-   "best_at_x1": "ridge_cf",
-   "gap_at_x1": 0.1649,
+   "best_at_x1": "kernel_ridge",
+   "gap_at_x1": 0.1501,
    "best_at_largest": "kernel_ridge",
-   "gap_at_largest": 0.1659,
+   "gap_at_largest": 0.1528,
    "holds": true
   },
   {
    "pair": "male right -> FlyWire right",
-   "best_at_x1": "ridge_cf",
-   "gap_at_x1": 0.2068,
-   "best_at_largest": "reduced_rank",
-   "gap_at_largest": 0.2159,
+   "best_at_x1": "reduced_rank",
+   "gap_at_x1": 0.2092,
+   "best_at_largest": "kernel_ridge",
+   "gap_at_largest": 0.1928,
    "holds": true
   }
  ],
@@ -260,7 +260,7 @@
   "B1_with_corrected_mlp": true,
   "B1_failures_with_corrected_mlp": [],
   "corrected_mlp_beats_r0_in": {
-   "x0.25": 1,
+   "x0.25": 0,
    "x0.5": 0,
    "x1": 0,
    "x2": 0,
@@ -396,14 +396,14 @@
      16
     ],
     "FlyWire right -> male right": [
-     13,
      12,
-     28,
-     28,
+     12,
+     12,
+     17,
      14
     ],
     "male left -> FlyWire left": [
-     18,
+     34,
      9,
      9,
      10,
