@@ -915,14 +915,16 @@ correlation between the target's two trials; summaries are medians over stimuli.
 Group-level wiring: S[p, q] is the signed synapse count from cell-type group p to group q, sensory groups
 included, times the connectome's weight scale. The expected drive onto group q is d(q) = sum over p of
 S[p, q] r(p) / n(q), with r(p) the mean rate of group p and n(q) the number of neurons in q. The transfer function
-is f(d) = a max(d - theta, 0); a and theta are fitted by least squares over a grid of theta, on the source
-connectome's own drive and response, on fitting stimuli only.
+is f(d) = a max(d - theta, 0); a and theta are fitted by least squares on the source connectome's own drive and
+response, on fitting stimuli only. The grid of theta is 0 and the 5th, 10th, ..., 95th percentiles of the positive
+drives (20 values); for each theta, a is the least-squares slope. These two numbers, fitted once per fold, are the
+only parameters of the wiring model.
 
 - **r0**: the source's activity, matched by cell type.
 - **W-diff**: max(x + f(d_target) - f(d_source), 0), where x is the source's activity and the two drives are
   computed from x through the target's and the source's wiring; two further propagation passes with the sensory
-  groups held at their driven rates. The number of passes was selected in an earlier within-FlyWire study and
-  fixed thereafter. It uses no activity of the target.
+  groups held at their driven rates (three drive computations in all). The number of passes was selected in an
+  earlier within-FlyWire study and fixed thereafter. It uses no activity of the target.
 - **W-forward**: f of the drive through the target's wiring, without anchoring on x.
 - **S-forward**: stimulated groups held at the nominal rate (rate times the number of stimulated neurons of that
   type and side in the target, over group size, times one gain fitted on the source); every other group starts at
@@ -946,8 +948,10 @@ connectome's own drive and response, on fitting stimuli only.
 The primary test, used for every comparison from the controls study on, averages the per-stimulus difference
 between two predictors within each distinct channel set (stimuli that share fold and channels and differ only in
 rates) and applies a Wilcoxon signed-rank test over channel sets. A comparison holds in a direction when the
-median is positive and p < 0.01; a prediction holds when it does so in all four primary directions, which are
-reported separately and never pooled. The first studies were planned with a test over single stimuli; the audit
+median is positive and p < 0.01 (two-sided test; the sign is read from the median); a prediction holds when it
+does so in all four primary directions, which are reported separately and never pooled. No correction for
+multiple comparisons is applied: each plan fixed a small number of named predictions in advance, each must hold in
+four directions at p < 0.01, and the remaining comparisons are reported as descriptive. The first studies were planned with a test over single stimuli; the audit
 pointed out that this treats rate variants of one channel set as independent, so stimulus-level p-values are given
 as descriptive only. Channel sets are not independent of each other either: 93 to 98 sets per direction are built from 25
 channels and a channel appears in several of them, so where a test over single channels exists (the stimuli that
