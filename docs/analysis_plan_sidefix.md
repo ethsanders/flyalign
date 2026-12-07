@@ -62,3 +62,18 @@ exchanged (`x3_common.load3`, when the side rule is `wiring_matched`). The two t
 (`job_threeanimal2.sbatch analyze`, `job_threeanimal2_sensory.sh`) are rerun with it, the earlier outputs archived;
 the relabelled versions replace them, as for the male CNS. No prediction is added: the plans of those analyses
 decide what holds.
+
+## Addendum, FROZEN 2026-12-07 before any rerun with it: proofreading pair, stimulation, auditory recordings
+
+Three studies quoted in the paper still use the original male side labels: the male-against-v783 values of the
+reconstruction study (`results/recon`, `docs/recon_results.md`), the stimulation study (`results/xstim`,
+`docs/xstim_results.md`) and the auditory-recording study (`results/pacheco`, `docs/pacheco_results.md`). By the
+rule above they are rerun under `FLYALIGN_MALE_SIDE_RULE=wiring_matched` before their numbers are quoted again,
+each with its own scripts and frozen plan unchanged: recon `analyze` (the simulations are FlyWire only); xstim
+`prep`, `sim` for all four pairs and `analyze`; pacheco `sim` and `analyze`. The earlier outputs are archived in
+`results/published_soma_labels/` and `docs/published_soma_labels/`.
+
+- **S3.** Each study's planned outcomes (the verdicts its report lists) are unchanged.
+- Rule: if S3 holds, the paper quotes the rerun numbers and drops "(original side labels)" for them. If a verdict
+  changes, the paper reports the rerun verdict, the change is stated in the text, and Ethan is told.
+- The FlyWire v630-against-v783 values do not involve the male brain and are not affected.
