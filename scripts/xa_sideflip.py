@@ -8,8 +8,14 @@ from pathlib import Path
 import numpy as np
 import xa_common as X
 
-out = Path('results/sideflip' + ('' if X.SIDE_RULE == 'soma' else '_' + X.SIDE_RULE)); out.mkdir(parents=True, exist_ok=True)
-B = X.load('both'); fw, ma = B['flywire'], B['male']
+import sys
+OTHER = sys.argv[1] if len(sys.argv) > 1 else 'male'                    # 'male' or 'banc' (exploratory: does BANC share the issue?)
+if OTHER == 'banc':
+    import x3_common as C3
+    B = C3.load3(('flywire', 'banc'), rule='none'); fw, ma = B['flywire'], B['banc']; out = Path('results/sideflip_banc')
+else:
+    B = X.load('both'); fw, ma = B['flywire'], B['male']; out = Path('results/sideflip' + ('' if X.SIDE_RULE == 'soma' else '_' + X.SIDE_RULE))
+out.mkdir(parents=True, exist_ok=True)
 types = np.array(sorted((set(fw.cell_type) & set(ma.cell_type)) - {''})); T = len(types)
 W = {}; N = {}
 for k, b in (('flywire', fw), ('male', ma)):
@@ -43,7 +49,7 @@ def pref(L):
 res = dict(exploratory=True, n_types_judged=len(rows), n_flipped=len(flip), flipped_prefixes=pref(flip), judged_prefixes=pref(rows),
            flipped=sorted(flip, key=lambda r: r['r_same'] - r['r_swapped']), margin_rule='r_swapped > r_same + 0.1')
 json.dump(res, open(out / 'results.json', 'w'), indent=1)
-print('side rule', X.SIDE_RULE, '| male neurons relabelled', ma.info.get('side_relabelled'), '| superclasses', sorted(set(ma.info['superclass'].astype(str)))[:30])
+print('other', OTHER, '| side rule', X.SIDE_RULE, '| relabelled', ma.info.get('side_relabelled'))
 print('judged', len(rows), '| flipped', len(flip), '| prefixes flipped', res['flipped_prefixes'], '| judged', res['judged_prefixes'])
 print('neurons in flipped types (fw, male):', sum(sum(r['n_fw']) for r in flip), sum(sum(r['n_male']) for r in flip))
 for r in res['flipped'][:40]: print(' ', r)
