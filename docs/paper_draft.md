@@ -7,32 +7,33 @@ and five-library studies; later on 2026-12-04, section 12 rewritten, section 14 
 the rewrites listed under "Checks outstanding" carried out; then section 15 (the change score) added, the abstract,
 introduction and discussion revised around sections 14 and 15, tests over single channels put first in section 2,
 and the detail of section 12 moved to Supplementary note 1; then section 16 (central cell types) added, and the
-corrections of a further audit made (item 9 under "Checks outstanding"). Not for circulation. Built from `docs/claim.md` and
+corrections of a further audit made (item 9 under "Checks outstanding"); on 2026-12-06 section 17 (coarse
+corrections) carried into the abstract, introduction, Discussion and Limits (item 10). Not for circulation. Built from `docs/claim.md` and
 `docs/paper_skeleton.md`; every number is copied from the results document named in the comment under its
 paragraph. `[CHECK: ...]` marks a number or statement that no results document supplies or on which two documents
 differ.
 
 ## Abstract
 
-We ran two whole-brain fly connectomes, FlyWire (female) and the male CNS, through the same leaky
-integrate-and-fire model and asked whether differences in their simulated responses can be predicted from
-differences in their wiring. A two-parameter cell-type forward model, fitted on one connectome and
-given the other's wiring, predicts the other's response on unseen stimulus channels at a median pattern
-correlation of 0.84 to 0.91 (0.59 to 0.68 if matched cell types are assumed to respond alike; ceiling 0.99).
-Scored on the difference alone, with the first connectome's activity regressed out, the predicted change reaches
-0.756 to 0.833, against 0.150 to 0.364 with the wiring of the first connectome's other side and 0.105 to 0.268
-for two learned maps. The gain is lost when cell-type matches are shuffled, also within cell class and size.
-Learned maps gain at most 0.033 on unseen channels. All activity is simulated, in one pair of connectomes, for
-touch and taste channels. With central cell types driven instead (one draw of 40 types; not a physiological
-stimulus) the gain over no correction is +0.049 to +0.072, about a third as large. The first connectome's
-activity is not needed, and a difference in summed synaptic input with no fitted parameter scores 0.520 to
-0.583 on the change. The result depends on a weight calibration computed from wiring. It did not pass with a
-third connectome, stimulation chosen from wiring did not help, and a comparison with recorded auditory activity
-missed its preset threshold. Under rank correlation the wiring model is worse than no correction in one of four
-directions (-0.070). Under one planned error metric, ill-defined as we wrote it, it did not beat the learned
-maps in any direction.
+We ran the FlyWire (female) and male CNS connectomes through one leaky integrate-and-fire model and asked whether
+differences in their simulated responses can be predicted from differences in their wiring. A two-parameter
+cell-type forward model, fitted on one connectome and given the other's wiring, predicts the other's response on
+unseen channels at median pattern correlation 0.84 to 0.91 (0.59 to 0.68 assuming matched cell types respond
+alike; ceiling 0.99). On the change alone, with the first connectome's activity regressed out, it reaches 0.756 to
+0.833, against 0.150 to 0.364 with the first connectome's other-side wiring and 0.105 to 0.268 for two learned maps.
+The gain is lost when cell-type matches are shuffled, also within cell class and size. The first connectome's
+wiring rescaled to the other's input per cell type keeps 0.176 to 0.379 of the gain, and the planned prediction that
+the full wiring beats it in all four directions failed in one. Learned maps gain at most 0.033 on unseen channels.
+All activity is simulated, in one pair of connectomes, for touch and taste channels. Driving central cell types
+instead (one draw of 40; not a physiological stimulus) gives about a third of the gain over no correction. The first
+connectome's activity is not needed; a summed-input difference with no fitted parameter scores 0.520 to 0.583 on
+the change. The result depends on a weight calibration computed from wiring. It did not pass with a third
+connectome, wiring-chosen stimulation did not help, and a comparison with recorded auditory activity missed its
+preset threshold. Under rank correlation the wiring model is worse than no correction in one of four directions
+(-0.070). Under one planned error metric, ill-defined as we wrote it, it did not beat the learned maps in any
+direction.
 
-<!-- sources: official_rerun_results.md (new-channel table: r0, ceiling, W-diff); change_results.md (change scores table: W-diff, source's other side, the two learned maps, difference in summed input; tests table: the two rows of W-diff against the stimulus-only model); shuffle_results.md (H1, H2; level C); controls_results.md (K3; K0 gain); learners_results.md (largest gain +0.033); central_results.md (K0 table: W-diff minus r0); calib_results.md; syndet_results.md (secondary analysis); threeanimal2_results.md (verdict); xstim_results.md; pacheco_results.md; metrics_results.md (outcome table, M2 and M4; first per-direction table, M2 row; M4 paragraph) -->
+<!-- sources: official_rerun_results.md (new-channel table: r0, ceiling, W-diff); change_results.md (change scores table: W-diff, source's other side, the two learned maps, difference in summed input; tests table: the two rows of W-diff against the stimulus-only model); shuffle_results.md (H1, H2; level C); controls_results.md (K3; K0 gain); coarse_results.md (outcome table: G1 3 of 4 for input totals, G2 fractions kept); learners_results.md (largest gain +0.033); central_results.md (K0 table: W-diff minus r0, about a third of the K0 gain); calib_results.md; syndet_results.md (secondary analysis); threeanimal2_results.md (verdict); xstim_results.md; pacheco_results.md; metrics_results.md (outcome table, M2 and M4; first per-direction table, M2 row; M4 paragraph) -->
 
 ## Introduction
 
@@ -77,13 +78,16 @@ a narrow training set and not a general statement about learned alignment.
 
 In outline, the results are these. The wiring model predicts the second connectome's response on unseen channels
 well above the assumption that matched cell types respond alike (sections 1 and 2), where learned maps gain little
-(section 3). Two later analyses test whether that is a prediction of the difference and whether it uses the
-specific wiring. Because the two connectomes' responses are already correlated, a high score on the whole response
+(section 3). Three later analyses test whether that is a prediction of the difference, whether it uses the
+specific wiring, and how much of it coarse properties of the wiring carry. Because the two connectomes' responses are already correlated, a high score on the whole response
 does not show that the difference was predicted; scored on the change alone, with the source's activity regressed
 out, the wiring model still predicts it, needs the target's wiring to do so, and is specific to the stimulus
 (section 15). Because a correction of this kind could act through coarse normalisation, we shuffled which cell
 type is which in the wiring given to the model; the gain is lost, also when the shuffle keeps cell class and size
-(section 14). The same analyses set the limits of the result. The source's simulated activity is not needed
+(section 14). Corrections built only from coarse properties of the target keep less than half of the gain in every
+direction, but rescaling to the target's input per cell type keeps 0.176 to 0.379 of it, and the planned prediction
+that the full wiring beats both coarse corrections in all four directions failed in one (section 17). The same
+analyses set the limits of the result. The source's simulated activity is not needed
 (sections 5 and 15). A difference in summed synaptic input with no fitted parameter scores 0.520 to 0.583 on the
 change where the full model scores 0.756 to 0.833, so much of what is predicted is a shallow consequence of the
 wiring difference. With central cell types driven in place of sensory neurons the predictions hold again, with a
@@ -98,7 +102,7 @@ based on anatomy (Randi et al. 2023). The prediction studied here works in a set
 one known neuron model. Every analysis followed a plan written and committed before the simulation or analysis it
 describes; exploratory and post hoc analyses are labelled where they appear.
 
-<!-- sources: related_work.md (sections A, B, C, D and "What this means for the claim"); related_work_closest.md (all three works; "What should change in how the claim is worded"); claim.md (Prior work); analysis_plan_shuffle.md (why: Peng and Li); change_results.md (change scores table) and shuffle_results.md (H2) for the outline paragraph -->
+<!-- sources: related_work.md (sections A, B, C, D and "What this means for the claim"); related_work_closest.md (all three works; "What should change in how the claim is worded"); claim.md (Prior work); analysis_plan_shuffle.md (why: Peng and Li); change_results.md (change scores table), shuffle_results.md (H2) and coarse_results.md (outcome table: G1, G2 with fractions kept) for the outline paragraph -->
 
 ## Results
 
@@ -698,7 +702,7 @@ G2 held: neither coarse correction keeps half of the gain in any direction. Inpu
 no correction scores 0.591 to 0.683 and the full correction 0.841 to 0.908, and keeps 0.176 to 0.379 of the gain;
 class-and-size blocks scores 0.575 to 0.697 and keeps -0.028 to 0.104. G1 did not hold as planned. The full correction
 beats class-and-size blocks in 4 of 4 directions and input totals in 3 of 4. In male left to FlyWire left the full
-correction is ahead of input totals by +0.122 over channel sets (p = 9e-11) but by +0.045 over single channels with
+correction is ahead of input totals by +0.122 over channel sets (p = 9.3e-11) but by +0.045 over single channels with
 p = 0.075 (23 channels), which does not meet the rule that both levels must hold. On the change score the full
 correction is ahead of both coarse corrections in 4 of 4 directions at both levels (0.756 to 0.833 against 0.347 to
 0.480 for input totals and 0.102 to 0.216 for blocks).
@@ -824,6 +828,18 @@ four directions are not independent, and the within-connectome comparisons reuse
 
 <!-- sources: controls_results.md (limits) -->
 
+**Coarse properties.** A planned prediction failed (Results, section 17). The full wiring correction was to beat
+both coarse corrections in all four directions, over channel sets and over single channels. Against input totals
+per cell type it did so in 3 of 4: in male left to FlyWire left it is ahead by +0.122 over channel sets but by
++0.045 over single channels, with p = 0.075. Input totals alone keep 0.176 to 0.379 of the gain. The plan fixed
+that if this prediction failed, "cell-type wiring differences" in the title would not be supported beyond that
+coarse correction. We keep the title because the input each cell type receives is itself a difference in
+cell-type wiring, and we limit the claim that wiring beyond input totals matters to 3 of 4 directions on the whole
+response (4 of 4 on the change score). The two coarse corrections are two constructions among many, and both start
+from the source's own cell-type wiring.
+
+<!-- sources: coarse_results.md (outcome table; tests table, row G1 full minus input totals; "By the plan"; limits); analysis_plan_coarse.md ("What each outcome means": G1 fails); claim.md (Coarse corrections: title stands) -->
+
 **Metrics.** Two planned comparisons under other metrics failed (Results, section 7; tests over single stimuli,
 descriptive). Under rank correlation the correction is worse than no correction in one of the four primary
 directions (-0.070, p = 0.001) and in one direction between the two sides of FlyWire (-0.090, p = 3e-11). Under
@@ -864,10 +880,13 @@ weights, and the two wirings differ enough for that to matter. Second, there is 
 which sex, individual and reconstruction pipeline are confounded, and the tests that reach outside that pair did
 not pass: the third connectome and the comparison with recorded activity (Limits). Third, the shuffle control is
 a wrong-wiring control. A shuffled wiring scores 0.299 to 0.328 where no correction scores 0.591 to 0.683, so it
-shows that a wrong assignment of wiring to cell types hurts, not what class and size alone would give. Two
-corrections built only from coarse properties (section 17) keep less than half of the gain in every direction,
-but one of them, input totals per cell type, keeps 0.176 to 0.379 of it, and in one direction the full wiring is
-not shown at the single-channel level to add to it on the whole response.
+shows that a wrong assignment of wiring to cell types hurts, not what class and size alone would give. Section 17
+answers that question. Two corrections built only from coarse properties keep less than half of the gain in every
+direction, as planned. But one of them, input totals per cell type, keeps 0.176 to 0.379 of it, and the planned
+prediction that the full wiring beats it in all four directions failed: in male left to FlyWire left the full
+wiring is ahead over channel sets (+0.122) but not over single channels (+0.045, p = 0.075). So part of the gain,
+about a fifth to two fifths, is how much input each cell type receives, and wiring specific to cell types beyond
+that is shown in 3 of 4 directions on the whole response and in 4 of 4 on the change score.
 
 **What "predicts activity differences" means here.** Section 15 gives the phrase a testable content. With the
 source's activity regressed out of both sides, the change the wiring model predicts correlates with the target's
@@ -916,8 +935,14 @@ of 20 seeds and in all four directions, and it keeps none of the gain. The loss 
 shuffled 0.790 to 0.907 of the gain is kept, with 50 % -0.094 to 0.219. The caveats matter. A relabelled wiring is a
 wrong wiring, not a missing one, so the analysis shows that the gain needs the right assignment of wiring to cell
 types beyond class and size; it does not measure what a correction built only from coarse properties would
-achieve. Section 17 builds two: they keep -0.028 to 0.379 of the gain, and the planned prediction that the full
-correction beats both in every direction did not hold (7 of 8 comparisons). The comparison of true against shuffled wiring is weak taken alone, because in the dry
+achieve. Section 17 measures it with two such corrections, each giving the model the source's wiring rescaled to
+coarse quantities of the target. What held: neither keeps half of the gain in any direction; scaling by blocks of
+cell class and size keeps -0.028 to 0.104 and is not shown to beat no correction in any direction. What failed: the
+planned prediction that the full correction beats both coarse corrections in all four directions held in 7 of 8
+comparisons. Against scaling each cell type's input to the target's total, which keeps 0.176 to 0.379 of the gain,
+the full correction is not shown ahead over single channels in male left to FlyWire left (+0.045, p = 0.075). On the change score the full correction is ahead
+of both in all four directions. The answer is therefore partial: the correction is mostly not coarse normalisation
+in the sense of these two constructions, but how much input each cell type receives carries part of it. The comparison of true against shuffled wiring is weak taken alone, because in the dry
 run it favoured the true wiring even against responses reassigned to other stimuli. The strata use FlyWire's
 class annotation and neuron counts only, and the analysis was run on the main study's library alone. Coarse
 normalisation is still a condition of the result: the weight calibration is one scalar per connectome, and
@@ -959,12 +984,12 @@ What would change the picture: recorded activity from flies that also have conne
 connectomes in which the result passes or clearly fails; sensory stimuli beyond touch and taste (section 16
 drives central cell types directly, which is not a sensory stimulus, and is one draw of types); a study that
 varies the amount of recurrence, or a model regime in which activity spreads further, so that the contribution
-of recurrence can be measured; a correction built only from cell class and size, as the direct test of the
-normalisation reading; learned maps of kinds other than the six learners tried here, or trained on stimulus sets
+of recurrence can be measured; coarse corrections other than the two of section 17, in particular ones that do
+not start from the source's own cell-type wiring; learned maps of kinds other than the six learners tried here, or trained on stimulus sets
 richer than 25 channels of two senses; and a version of the model in which olfactory input gives graded
 responses (Results, section 12).
 
-<!-- sources: Table 1 and Results sections 3, 4, 5, 6, 9, 10, 11, 12, 14, 15, 16 above with their sources; controls_results.md (medians table: S-forward, W-diff with the source's other side); central_results.md (K0 table) and central_change_results.md (change scores table) for the section 16 sentences; results/central/driven_types.json (n_eligible 241); threeanimal2_results.md and threeanimal2_sensory_results.md (2 of 4 against the best learned map); change_results.md (change scores table; tests table: C1 to C3, W-diff minus difference in summed input, minus no extra passes, minus stimulus-only change, minus stimulus-only model minus source activity; limits); official_rerun_results.md (controls and secondary predictors table: W-diff, 0 extra passes); shuffle_results.md (scores table; gain table; H2); analysis_plan_shuffle.md (dry run); controls_results.md (K3, K4); calib_results.md (scores at 1.2 and 1.4 times); pacheco_results.md and claim.md (response near the periphery; about 50 of some 2,000 units); related_work_closest.md (Peng and Li, caution 5; Yad and Nabila headline numbers); related_work.md (sections B, C, D) -->
+<!-- sources: Table 1 and Results sections 3, 4, 5, 6, 9, 10, 11, 12, 14, 15, 16, 17 above with their sources; coarse_results.md (outcome table G1, G2 with fractions kept; scores table; tests table rows G1, coarse minus no correction, change score) and claim.md (Coarse corrections: about a fifth to two fifths; 3 of 4 and 4 of 4) for the section 17 sentences; controls_results.md (medians table: S-forward, W-diff with the source's other side); central_results.md (K0 table) and central_change_results.md (change scores table) for the section 16 sentences; results/central/driven_types.json (n_eligible 241); threeanimal2_results.md and threeanimal2_sensory_results.md (2 of 4 against the best learned map); change_results.md (change scores table; tests table: C1 to C3, W-diff minus difference in summed input, minus no extra passes, minus stimulus-only change, minus stimulus-only model minus source activity; limits); official_rerun_results.md (controls and secondary predictors table: W-diff, 0 extra passes); shuffle_results.md (scores table; gain table; H2); analysis_plan_shuffle.md (dry run); controls_results.md (K3, K4); calib_results.md (scores at 1.2 and 1.4 times); pacheco_results.md and claim.md (response near the periphery; about 50 of some 2,000 units); related_work_closest.md (Peng and Li, caution 5; Yad and Nabila headline numbers); related_work.md (sections B, C, D) -->
 
 ## Methods
 
@@ -1257,7 +1282,7 @@ read in full are to be read before submission.
 | Yu, Bae, Matsliah et al. 2025, bioRxiv 10.1101/2025.07.11.664377 (Princeton synapses) | not read |
 | Buhmann et al. 2021 (synapse detection) | [CHECK: full reference; named in `docs/synapse_detector_pair_sources.md` without one] |
 
-## Checks outstanding (collected from the text; items 7 and 8 updated after the revision around sections 14 and 15; item 9 added after section 16)
+## Checks outstanding (collected from the text; items 7 and 8 updated after the revision around sections 14 and 15; item 9 added after section 16; items 5, 7 and 8 updated and item 10 added after section 17)
 
 1. Methods, model: resting and reset potential, synaptic time constant and integration step are in no results
    document.
@@ -1270,7 +1295,8 @@ read in full are to be read before submission.
 5. Sections 6 to 13 compare against the best of the main study's learned maps; the widened learners were run on
    the main study's simulations only. Section 14 was run on the main study's library and simulations only, not on
    the five further libraries of section 13, and makes no comparison with learned maps. Section 15 was run on the
-   same library and simulations only, and its learned maps are the two with frozen grids.
+   same library and simulations only, and its learned maps are the two with frozen grids. Section 17 was run on the
+   same library and simulations only and makes no comparison with learned maps.
 6. The whole draft has been spot-checked against its sources, not read line by line.
 7. From the number-by-number check of 2026-12-04 (two independent readers, about 570 values; the mismatches they
    found are corrected above). The rewrites that check asked for were made later on 2026-12-04, each against its
@@ -1301,7 +1327,7 @@ read in full are to be read before submission.
      the channel-level numbers added to sections 2, 3 and 4, and the labels added for stimulus-level tests have
      not had the independent number-by-number check the rest of the draft had. An audit of sections 15 and 16,
      the abstract and the Discussion was made and answered (item 9), but it was not a check of every number.
-     Figures and captions do not yet show section 14, 15 or 16.
+     Figures and captions do not yet show section 14, 15, 16 or 17. See item 10 for section 17.
    - Done. Section 12 is cut to 40 lines; the per-cell-type detail, the four cases under the guard, the
      rate-by-rate detail and the candidate mechanisms are in Supplementary note 1, placed before "Figures".
    - Done, after an audit of those rewrites. Section 12 is now a note that pools the evidence on the runaway
@@ -1333,9 +1359,12 @@ read in full are to be read before submission.
      difference (summed input with no fitted parameter 0.520 to 0.583 and no extra passes 0.625 to 0.718 on the
      change score; no extra passes 0.794 to 0.862 on the whole response) and that the result is weakest where
      more than a shallow step is involved. Still open: recurrence was not varied directly, so that last
-     statement is a reading and not a test (section 16 drives central types but does not vary recurrence); and
-     a correction built only from cell class and size, the direct test of the normalisation reading, was not
-     run.
+     statement is a reading and not a test (section 16 drives central types but does not vary recurrence).
+   - Answered in part. Section 17 builds two corrections from coarse properties only (input totals per cell type;
+     class-and-size blocks). Neither keeps half of the gain (G2 held), but the full correction beats input totals
+     in 3 of 4 directions only (G1 did not hold). Abstract, introduction, Discussion and Limits now say so. Still
+     open: other constructions of a coarse correction, in particular ones that do not start from the source's
+     own wiring.
 9. From the audit made after section 16 was added. Each item was checked against its source before the change.
    - Done. Section 16: the two ranges on the whole response were attached to the wrong predictors. W-diff scores
      0.822 to 0.876 and the stimulus-only predictor 0.834 to 0.859 (`central_results.md`, medians table). The
@@ -1365,3 +1394,17 @@ read in full are to be read before submission.
    - Open. The comparison of the source's other side with no correction on the right side (section 4) is still
      untested. No test over single channels exists for Z0 and Z1 of section 16. Whether the higher uncorrected
      agreement under central drive explains the smaller gain was not tested.
+10. After section 17 was added (2026-12-06).
+   - Done. Section 17 checked against `coarse_results.md` and `results/coarse/results.json`; every number matched.
+     The p-value of +0.122 is now given as 9.3e-11, as in the results document.
+   - Done. Section 17 is in the abstract, the outline of the introduction, the Discussion (the sceptical-reader
+     paragraph and the paragraph on coarse normalisation) and a "Coarse properties" paragraph under Limits, each
+     with the failure of G1 in male left to FlyWire left. The statements that no correction built only from
+     coarse properties was made are removed from the Discussion ("What would change the picture") and from item 8.
+   - Done. The abstract was tightened to make room (no limit dropped); the range +0.049 to +0.072 for central
+     drive now appears in the introduction, section 16 and the Discussion only, and the abstract says "about a
+     third of the gain".
+   - Open. The plan says that if G1 fails the title is reworded; the title is kept, by the decision recorded in
+     `claim.md` ("Coarse corrections"), and Limits says why. A reader may disagree.
+   - Open. Sections 16 and 17 and the edits of 2026-12-06 (abstract, introduction, Discussion, Limits) have not
+     had an independent number-by-number check.
