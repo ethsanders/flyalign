@@ -51,6 +51,11 @@ def load(which, fw_data=FW_DATA, fw_annot=FW_ANNOT, male=MALE, calibrate=True, m
         wm = float(os.environ.get('FLYALIGN_MALE_WMULT', '1'))
         if wm != 1.0:
             ma.w_scale *= wm; ma.info['w_mult_analysis'] = wm
+    if SIDE_RULE == 'wiring_matched':
+        # Side-label study only (docs/analysis_plan_sidefix.md): the male labels of the cell types listed in
+        # results/sideflip/results.json (input pattern matches FlyWire only with left and right exchanged; wiring only) are exchanged.
+        ft = [r['type'] for r in json.load(open(os.environ.get('FLYALIGN_SIDEFLIP', 'results/sideflip/results.json')))['flipped']]
+        m = np.isin(ma.cell_type, ft) & (ma.side >= 0); ma.side = ma.side.copy(); ma.side[m] = 1 - ma.side[m]; ma.info['side_relabelled'] = int(m.sum())
     if SIDE_RULE == 'root_for_ascending':
         # Side-label study only (docs/analysis_plan_sidefix.md): FlyWire is a brain volume, so an ascending neuron's side there is
         # where it enters the brain; the male CNS labels it by soma side, in the nerve cord, which is the opposite side for
