@@ -13,7 +13,8 @@ What the converter does
     fenced code, block quotes, pipe tables (booktabs; wrapped with tabularx or longtable and a
     smaller font when they would be wider than the page), unicode symbols;
   * figures: files figN_*.pdf in the figure folder, captions from captions.md
-    ("**Figure N. Title.** text"); a figure is placed after the block that first mentions
+    ("**Figure N. Title.** text") and from figN_caption.md next to this file (these win);
+    Figure 1 is drawn by fig1_schema.tex here (tectonic -o ..\docs\figures fig1_schema.tex); a figure is placed after the block that first mentions
     "Figure N", else at the section whose heading matches its title in the draft's "Figures"
     list, else before the references. A figure with no file gets a placeholder box;
   * left out unless --internal: HTML comments, text between the title and the first section,
@@ -1070,6 +1071,11 @@ def main():
     geom = read_geometry(template)
     geom['figsrc'] = args.figdir
     captions = read_captions(args.captions or os.path.join(args.figdir, 'captions.md'))
+    # captions kept next to this file (figN_caption.md, e.g. for the schematic Figure 1, which is drawn in
+    # TikZ from figN_*.tex here rather than by scripts/make_figures.py); they override the figure folder's
+    for name in sorted(os.listdir(HERE)):
+        if re.match(r'^fig\d+_caption\.md$', name, re.I):
+            captions.update(read_captions(os.path.join(HERE, name)))
     figfiles = find_figure_files(args.figdir)
 
     title_tex, title_plain, front_tex, abstract_tex, body_tex, info = convert(md, captions, figfiles, geom, args)
