@@ -13,5 +13,6 @@ dry)     python scripts/xa_sexpred.py --out results/sexpred_dry --dry && echo "D
 analyze) python scripts/xa_sexpred.py --out results/sexpred && echo "ANALYZE DONE" ;;
 silent)  python scripts/xa_silent_check.py && echo "SILENT OK" ;;
 sideflip) python scripts/xa_sideflip.py && FLYALIGN_MALE_SIDE_RULE=root_for_ascending python scripts/xa_sideflip.py && echo "SIDEFLIP OK" ;;
+sidecheck) FLYALIGN_MALE_SIDE_RULE=wiring_matched python scripts/xa_sideflip.py && echo "SIDECHECK OK" ;;
 *) echo "usage: job_sexpred.sbatch dry | analyze | silent"; exit 2 ;;
 esac
