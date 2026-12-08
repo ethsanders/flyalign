@@ -282,6 +282,27 @@ on dry-run data in which target responses were reassigned to other stimuli, with
 the real ones are 0.169 to 0.639; this was found after the results and is reported, not used to change a verdict. The
 male CNS is shared with the brain pair, the stimuli are mostly mechanosensory, and median activity is sparse.
 
+### 8. A same-sex pair: the hemibrain against FlyWire
+
+To separate sex from individual and pipeline we paired FlyWire with the hemibrain (Scheffer et al. 2020), also a
+female, from the public v1.2 files. The hemibrain covers most of one side of the central brain and cuts neurons at its
+boundary; a cut neuron keeps only its synapses inside the volume, and only cell types wholly inside it served as units
+or channels. With few sensory types in the volume, 34 central cell types were driven, as in the non-sensory study
+(879 units, 190 stimuli; plan frozen before the stimulus library was simulated; `docs/hemibrain_results.md`). The
+wiring correction beat no correction and the best learned map, needed the target's wiring, and predicted the change in
+all four directions, all as planned: it scores 0.740 to 0.838 where no correction scores 0.501 to 0.554. The planned
+transfer loss of the reduction failed in one direction (+0.050 from hemibrain to FlyWire left, against the threshold
+0.03); the reduction fitted on the truncated hemibrain describes the hemibrain itself less well (0.686) than the
+reduction fitted on FlyWire does (0.796 to 0.837). The comparison of interest came out the other way from a simple
+reading of sex: on the same units and channels the two female connectomes agree less than FlyWire and the male CNS do
+(no correction 0.501 to 0.554 against 0.759 to 0.779, lower in all four directions). By the plan this cannot rank sex
+against truncation, which is the most likely cause; what it does show is that a same-sex pair is no guarantee of
+similar simulated activity. The planned dry check of the change score failed: with target responses reassigned at random,
+the change-score comparisons still held, mostly because many reassigned stimuli share a channel with the true one. A
+post hoc diagnostic that reassigns only to stimuli sharing no channel removes most of this, but a small change common
+to all stimuli remains in some directions (dry channel medians up to 0.051, against 0.528 or more on real data). The
+change-score results of this pair are reported with that caveat.
+
 ## Limits and negative results
 
 **A third connectome.** A first planned attempt with BANC was not testable: under the wiring-only calibration BANC
