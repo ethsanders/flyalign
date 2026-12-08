@@ -326,7 +326,10 @@ def study_calib():
     def make(s):
         m, reading = s[1:].split('_'); d = base / s
         C = Ctx(B, lib, ('flywire', 'male'), dict(flywire=(OFF, 'flywire'), male=(base / f'sim_m{m}', 'male')), male_mult=dict(male=float(m)) if reading == 'informed' else None)
-        return C, ctl_keys(ctl_ref(d / 'controls/results.json')), KEYS4
+        if (d / 'controls/results.json').exists(): return C, ctl_keys(ctl_ref(d / 'controls/results.json')), KEYS4
+        # multiplier 2.0: the original controls analysis never ran (xa_analyze.py stopped while printing, after writing its
+        # results; results/calib/m2.0_*/FAILED), so the check is against xa_analyze.py's new-channel medians of r0 and W-diff
+        return C, an_ref(d / 'results.json'), ('r0_anatomical', 'W_diff')
     return study_list([f'm{m}_{r}' for r in ('nominal', 'informed') for m in mults], make)
 
 
