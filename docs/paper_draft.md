@@ -36,7 +36,8 @@ on channels never used for fitting. A cell-type-level forward model with two par
 and given the other's wiring, scores 0.85 to 0.91, against 0.63 to 0.70 when matched cell types are taken to
 respond alike and 0.99 between repeated trials. Scored on the difference alone, with the first connectome's
 activity regressed out, it scores 0.756 to 0.830. The gain is lost when cell-type matches are shuffled, also within
-cell class and size, and maps learned from paired activity gain at most 0.017. With 37 non-sensory cell types
+cell class and size, and survives restriction to the 2,524 most reliably matched cell types; maps learned from
+paired activity gain at most 0.017. With 37 non-sensory cell types
 driven instead (forced firing, not a physiological stimulus), the result held, with a gain about a third as large.
 All activity is simulated, in one pair of connectomes in which sex, individual and reconstruction are confounded,
 under a weight calibration computed from wiring; a predictor that ignores the first connectome's activity does as
@@ -44,7 +45,7 @@ well. Part of the gain is the input each cell type receives, and the planned tes
 to it failed in one of four directions. Tests with a third connectome and against recorded auditory activity did
 not pass.
 
-<!-- sources: results/crossanimal_official/results.json (across_primary: new_channels r0_anatomical and W_diff medians, noise_ceiling.new); change_results.md (change scores table: W-diff; tests table: W-diff minus (stimulus-only model minus source activity), 0 of 4); controls_results.md (medians table S-forward; K3); shuffle_results.md (H1, H2; level C); learners_results.md ("Size of the learned gain": +0.017); central_results.md (K0 table: W-diff minus r0, about a third of the K0 gain of controls_results.md); results/central/library.json (37 channels); calib_results.md and syndet_results.md (calibration a condition); coarse_results.md (outcome table: G1 3 of 4 for input totals, G2 fractions kept); threeanimal2_results.md (verdict); pacheco_results.md (verdict) -->
+<!-- sources: results/crossanimal_official/results.json (across_primary: new_channels r0_anatomical and W_diff medians, noise_ceiling.new); change_results.md (change scores table: W-diff; tests table: W-diff minus (stimulus-only model minus source activity), 0 of 4); controls_results.md (medians table S-forward; K3); shuffle_results.md (H1, H2; level C); learners_results.md ("Size of the learned gain": +0.017); central_results.md (K0 table: W-diff minus r0, about a third of the K0 gain of controls_results.md); results/central/library.json (37 channels); calib_results.md and syndet_results.md (calibration a condition); coarse_results.md (outcome table: G1 3 of 4 for input totals, G2 fractions kept); threeanimal2_results.md (verdict); pacheco_results.md (verdict); matching_results.md (2,524 types; MT1-MT3) -->
 
 ## Introduction
 
