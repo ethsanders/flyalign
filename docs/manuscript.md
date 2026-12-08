@@ -464,7 +464,7 @@ divided by the connectome's own; for the male CNS 0.5583 over 6,949 types (inter
 0.42 to 0.70). No activity is used. For the 132 cell types whose input pattern matches FlyWire only with left and
 right exchanged (127 of them ascending; correlation margin fixed in advance), the male side labels are exchanged,
 using wiring only; the same rule flagged 75 BANC types. The main analyses were rerun after this relabelling under a
-frozen plan (main study, controls, reconstruction, stimulation and comparison with recorded data); every planned
+frozen plan (every analysis that uses the male CNS or BANC side labels); every planned
 outcome is unchanged except one in the stimulation study (2 of 4 directions instead of 0 of 4). FlyWire v630 is used at weight scale 1. The Princeton build keeps
 rows between the model's neurons, drops autapses, sums counts over neuropils and keeps every pair; it is calibrated to
 the released FlyWire (0.7284). BANC v888 has calibration 2.0857. An *instance* is a connectome and a stimulated side.
