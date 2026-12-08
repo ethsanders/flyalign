@@ -38,8 +38,21 @@ def _sensory_sign(brains):
     return brains
 
 
+def _dra_split(brains):
+    """Vision study only (docs/analysis_plan_vision.md): FLYALIGN_VIS_DRA=1 gives the dorsal-rim-area photoreceptors their
+    own channels, R7_DRA and R8_DRA: FlyWire R7/R8 with cell_sub_class 'DRA'; male CNS R7d/R8d (raw type, official
+    files).  All other R7 and R8 neurons keep their type (including the male's R7_unclear / R8_unclear).  Unset elsewhere."""
+    if os.environ.get('FLYALIGN_VIS_DRA', '') != '1': return brains
+    for name, b in brains.items():
+        ct = np.asarray(b.cell_type).astype(object).copy()
+        if name == 'flywire': dra = (np.asarray(b.info['cell_sub_class']) == 'DRA') & np.isin(ct, ['R7', 'R8']) & b.sensory
+        else: dra = np.isin(np.asarray(b.info['raw_type']), ['R7d', 'R8d']) & np.isin(ct, ['R7', 'R8']) & b.sensory
+        ct[dra] = ct[dra] + '_DRA'; b.cell_type = ct.astype(str); b.info['dra_relabelled'] = int(dra.sum())
+    return brains
+
+
 def _mark_driven(brains):
-    brains = _sensory_sign(brains)
+    brains = _sensory_sign(_dra_split(brains))
     if not DRIVEN: return brains
     types = json.load(open(DRIVEN))['types']
     for b in brains.values():

@@ -45,7 +45,8 @@ class Brain:
         con = Connectome.from_shiu_files(d / files[0], d / files[1])
         ann = Annotations.load(annot_tsv, con); t = ann.table
         ct = t["cell_type"].fillna("").astype(str).values
-        info = dict(dataset=f"FlyWire v{version} (Shiu et al. files), annotations Schlegel et al.", cell_class=t["cell_class"].fillna("").astype(str).values)
+        info = dict(dataset=f"FlyWire v{version} (Shiu et al. files), annotations Schlegel et al.", cell_class=t["cell_class"].fillna("").astype(str).values,
+                    cell_sub_class=t["cell_sub_class"].fillna("").astype(str).values)
         return cls(f"flywire{version}", con, ct, ann.side(), (t["super_class"] == "sensory").values, 1.0, info)
 
     @classmethod
@@ -127,7 +128,8 @@ class Brain:
         side = nodes["somaSide"].combine_first(nodes["rootSide"]).map({"L": 0, "R": 1}).fillna(-1).astype(int).to_numpy()[ki]
         ct = nodes["flywireType"].combine_first(nodes["type"]).fillna("").astype(str).to_numpy(dtype=str)[ki]
         root_side = nodes["rootSide"].map({"L": 0, "R": 1}).fillna(-1).astype(int).to_numpy()[ki]
-        info = dict(dataset="MaleCNS v1.0 (Berg et al. 2026), official flat files", superclass=sc[ki], root_side=root_side)
+        info = dict(dataset="MaleCNS v1.0 (Berg et al. 2026), official flat files", superclass=sc[ki], root_side=root_side,
+                    raw_type=nodes["type"].fillna("").astype(str).to_numpy(dtype=str)[ki])
         return cls("malecns1.0", con, ct, side, np.char.find(sc[ki], "sensory") >= 0, 1.0, info)
 
     @classmethod
