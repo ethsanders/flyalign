@@ -35,6 +35,8 @@ MK = dict(                                                 # one marker per kind
     wfwd=dict(marker='D', ms=5.0, mfc=BLUE, mec='white', mew=0.7),
     wfwd_open=dict(marker='D', ms=4.2, mfc='white', mec=BLUE, mew=1.2),
     sfwd=dict(marker='s', ms=5.2, mfc=AQUA, mec='white', mew=0.7),
+    sfwd_open=dict(marker='s', ms=4.4, mfc='white', mec=AQUA, mew=1.2),
+    sfwd_grey=dict(marker='s', ms=4.4, mfc='white', mec=GREY, mew=1.2),
     same=dict(marker='o', ms=5.6, mfc=INK, mec='white', mew=0.7),
     other=dict(marker='s', ms=5.0, mfc='white', mec=INK2, mew=1.2),
     d_r0=dict(marker='o', ms=5.0, mfc=GREY, mec='white', mew=0.7),
@@ -105,50 +107,78 @@ def primary():
 
 
 # ---------------------------------------------------------------------------------------------------------------- figure 2
+def chan_txt(t):
+    """A channel-level test (a) of results/revision2_stats/results.json, as caption text."""
+    a = need(t, 'a'); return f"{a['median']:+.3f} [{a['ci95'][0]:+.3f}, {a['ci95'][1]:+.3f}], {a['n_better']} of {a['n_channels']} channels better, p = {a['wilcoxon_p']:.1g}, {t['folds_positive']} of {t['n_folds']} folds positive"
+def chan_sum(T, k):
+    ts = [need(need(t, 'tests'), k, where='revision2_stats part5') for t in T]
+    return (f"median over channels {srng([t['a']['median'] for t in ts])}, holding (median > 0, Wilcoxon p < 0.01 over channels) in {sum(bool(t['a']['holds']) for t in ts)} of 4 directions, "
+            f"folds positive {', '.join(str(t['folds_positive']) for t in ts)} of {ts[0]['n_folds']}")
+
+
 def fig2_main(out):
     C, AP = primary(); O = J('results/crossanimal_official/results.json'); OP = {(r['source'], r['target']): r for r in need(O, 'across_primary', where='official')}
+    R2 = Path('results/revision2_stats/results.json'); has_r2 = R2.exists()
+    P5 = need(J(R2), 'part5_figure2', where='revision2_stats') if has_r2 else None
     rows = [('r0_anatomical', 'No correction (matched cell types)', 'r0'), ('r1_global_gain', 'Learned map: global gain', 'learned'),
             ('r2_gain_per_unit', 'Learned map: gain per unit', 'learned'), ('r3_ridge_identity', 'Learned map: ridge', 'learned'),
             ('ridge_cf', 'Learned map: ridge, tuned on channel folds', 'learned'), ('kernel_ridge', 'Learned map: kernel ridge', 'learned'),
-            ('W_diff', 'Wiring model (W-diff)', 'wdiff'), ('S_forward', 'Stimulus and target wiring only', 'sfwd')]
+            ('W_diff', 'W-diff (anchored at the source)', 'wdiff'), ('S_forward', 'Reduction (S-forward), fitted on source', 'sfwd')]
+    if has_r2: rows += [('S_within_target', 'Reduction fitted on the target', 'sfwd_open'), ('S_source_wiring_on_target', 'Reduction, source\'s wiring', 'sfwd_grey')]
     # the best learned map of the widened-grid study (results/learners), when that study has been run: its own row, under the learned maps of the main study
     LP = [Path(f"results/learners/pair_{r['source']}__{r['target']}.json") for r in AP]; has_l = all(p.exists() for p in LP); BEST = '__best_widened'
     LB = [need(need(need(J(p), 'sizes', where='learners'), 'x1', where='learners sizes'), 'best_learned', where='learners x1') for p in LP] if has_l else []
     if has_l: rows.insert(6, (BEST, 'Learned map: best of the widened-grid study', 'learned'))
-    med = lambda j, r, k: need(LB[j], 'test_median', where='learners best_learned') if k == BEST else need(need(r, 'medians'), k, where='controls medians')
-    allv = [med(j, r, k) for j, r in enumerate(AP) for k, _, _ in rows]; xlim = (floor_to(min(allv) - 0.03, 0.1), 1.0)
-    fig, axes = plt.subplots(1, 4, figsize=(W2, 2.8 if has_l else 2.55), sharex=True, layout='constrained'); ceil = []
+    tag = lambda r: f"{r['source']}__{r['target']}"
+    def med(j, r, k):
+        if k == BEST: return need(LB[j], 'test_median', where='learners best_learned')
+        if has_r2: return need(need(need(P5, tag(r)), 'rows'), k, where='part5 rows')['median']
+        return need(need(r, 'medians'), k, where='controls medians')
+    def ci(j, r, k):
+        if k == BEST or not has_r2: return None
+        return need(P5[tag(r)]['rows'], k)['ci95_channel_cluster']
+    allv = [med(j, r, k) for j, r in enumerate(AP) for k, _, _ in rows] + [c[0] for j, r in enumerate(AP) for k, _, _ in rows if (c := ci(j, r, k))]
+    xlim = (floor_to(min(allv) - 0.03, 0.1), 1.0)
+    fig, axes = plt.subplots(1, 4, figsize=(W2, 2.55 + 0.13 * (len(rows) - 8)), sharex=True, layout='constrained'); ceil = []
     for j, (ax, r) in enumerate(zip(axes, AP)):
         o = OP[(r['source'], r['target'])]; c = need(need(o, 'noise_ceiling'), 'new'); ceil.append(c)
         rows_axis(ax, [t for _, t, _ in rows], xlim, show=j == 0, top_room=0.75)
         ax.plot([c, c], [len(rows) - 0.45, -0.85], color=INK2, lw=0.8, zorder=1)
         if j == 0: ax.annotate('trial-to-trial ceiling', (c, -0.9), xytext=(2, 0), textcoords='offset points', ha='right', va='bottom', fontsize=6, color=INK2)
-        nc = need(o, 'new_channels', where='official')
         for i, (k, _, kind) in enumerate(rows):
-            v = med(j, r, k); ci = nc[k]['ci95'] if k in nc and nc[k].get('ci95') and nc[k].get('median') == v else None
-            if ci: ax.hlines(i, *ci, color=INK2, lw=0.9, zorder=2)   # 95 % interval of the median, same analysis
+            v = med(j, r, k); cc = ci(j, r, k)
+            if cc: ax.hlines(i, *cc, color=INK2, lw=0.9, zorder=2)   # 95 % channel-cluster bootstrap interval of the median
             dot(ax, v, i, kind)
-            if k in ('r0_anatomical', 'W_diff', 'S_forward', BEST): val(ax, v, i, at=min(v, ci[0]) if ci else None)
-        ttl(ax, 'abcd'[j], dir2(r), f"{need(r, 'n_units'):,} units, {need(r, 'n_mixtures_analysed')} stimuli")
+            if k in ('r0_anatomical', 'W_diff', 'S_forward', BEST, 'S_within_target', 'S_source_wiring_on_target'): val(ax, v, i, at=min(v, cc[0]) if cc else None)
+        n_st = P5[tag(r)]['n_stimuli'] if has_r2 else need(r, 'n_mixtures_analysed')
+        ttl(ax, 'abcd'[j], dir2(r), f"{need(r, 'n_units'):,} units, {n_st} stimuli")
         ax.set_xticks([x / 10 for x in range(int(round(xlim[0] * 10)), 11, 2)])
     fig.supxlabel('Median pattern correlation with the simulated target response, stimulus channels not used for fitting', fontsize=7, color=INK2)
     save(fig, out, 'fig2_main')
-    c0 = [r['comparisons']['K0_W_diff_vs_r0'] for r in AP]; c1 = [r['comparisons']['K0_W_diff_vs_best_learned'] for r in AP]; c3 = [r['comparisons']['K3_W_diff_vs_S_forward'] for r in AP]
-    m = lambda k: [r['medians'][k] for r in AP]
+    m = lambda k: [med(j, r, k) for j, r in enumerate(AP)]
+    T = [P5[tag(r)] for r in AP] if has_r2 else None
+    if has_r2:
+        stat = ('Horizontal bars: 95 % channel-cluster bootstrap interval of the median over stimuli (10,000 resamples of the stimulus channels with replacement; each drawn channel contributes the analysed stimuli that contain it), '
+                'which respects that stimuli sharing a channel are not independent. '
+                f"Reduction (S-forward), fitted on the source and run through the target's wiring: {rng(m('S_forward'))}; the same reduction fitted on the target {rng(m('S_within_target'))}; "
+                f"run through the source's own wiring {rng(m('S_source_wiring_on_target'))}; no correction {rng(m('r0_anatomical'))}; W-diff {rng(m('W_diff'))}. "
+                'Channel-level tests (per-channel mean of the per-stimulus difference over all stimuli containing the channel, median over the channels, Wilcoxon signed-rank over channels; '
+                'bootstrap 95 % interval of that median; folds: test folds whose median difference is positive; '
+                '`results/revision2_stats/results.json`, plan `docs/analysis_plan_revision2_stats.md`): '
+                f"reduction minus no correction {chan_sum(T, 'reduction_minus_r0')}; reduction minus the best learned map of the main study {chan_sum(T, 'reduction_minus_best_learned')}; "
+                f"reduction minus W-diff {chan_sum(T, 'reduction_minus_W_diff')}; reduction minus the same reduction through the source's wiring {chan_sum(T, 'reduction_minus_source_wiring')}; "
+                f"transfer loss (fitted on the target minus fitted on the source) {chan_sum(T, 'within_target_minus_reduction')}; "
+                f"W-diff minus no correction {chan_sum(T, 'W_diff_minus_r0')}; W-diff minus the best learned map {chan_sum(T, 'W_diff_minus_best_learned')}. ")
+    else:
+        stat = 'Horizontal bars are not drawn: the channel-level statistics (results/revision2_stats) are missing. '
     CAP['fig2_main'] = (
         '**Figure 2. Predicting one connectome\'s simulated response from the other\'s, on stimulus channels not used for fitting.** '
         'Panels a to d: the four primary directions (source → target). Each row is one predictor; the marker is the median, over the stimuli analysed, of the pattern correlation between the predicted and the simulated response of the target '
-        f"({rng([r['n_units'] for r in AP], '{:,}')} units; {rng([r['n_mixtures_analysed'] for r in AP], '{}')} stimuli). Vertical line: trial-to-trial ceiling of the target ({rng(ceil)}). "
-        'Horizontal bars, where drawn: 95 % bootstrap interval of the median over stimuli (2,000 resamples, from the main analysis); stimuli that share channels are not independent, so these bars are narrower than an interval over channel sets would be, and the planned tests below are over channel sets. '
-        f"No correction {rng(m('r0_anatomical'))}; W-diff {rng(m('W_diff'))}; stimulus-only predictor {rng(m('S_forward'))}. "
+        f"({rng([r['n_units'] for r in AP], '{:,}')} units). Vertical line: trial-to-trial ceiling of the target ({rng(ceil)}). " + stat +
         'The learned maps are fitted on the paired activity of the two connectomes; a global gain cannot change a correlation and sits on the no-correction value. '
-        f"Planned test (differences averaged within each distinct channel set, Wilcoxon signed-rank over sets): W-diff minus no correction {srng([c['median'] for c in c0])} over {rng([c['n_sets'] for c in c0], '{}')} channel sets, "
-        f"holding in {sum(c['holds'] for c in c0)} of 4 directions; W-diff minus the best learned map {srng([c['median'] for c in c1])}, holding in {sum(c['holds'] for c in c1)} of 4. "
         + ((f"The row \"best of the widened-grid study\" is, per direction, the learned map with the highest median on these test stimuli among those of a later planned study that use activity alone (five learners, each with its original tuning grid, "
-            f"with predictions clipped to possible rates, and with a grid widened until its edge stopped helping), a choice that favours the learned maps: {rng([b['test_median'] for b in LB])}; "
-            f"W-diff minus it {srng([need(b, 'median') for b in LB])} over channel sets, holding in {sum(bool(need(b, 'holds')) for b in LB)} of 4 directions. ") if has_l else '') +
-        f"The stimulus-only predictor sees the stimulus and the target\'s wiring but not the source\'s activity; it was reported without a prediction, and W-diff beats it in {sum(c['holds'] for c in c3)} of 4 directions. "
-        'Sources: `results/controls/results.json` (medians, tests), `results/crossanimal_official/results.json` (ceilings)' + (', `results/learners/pair_*.json` (the widened-grid row)' if has_l else '') + '.')
+            f"with predictions clipped to possible rates, and with a grid widened until its edge stopped helping), a choice that favours the learned maps: {rng([b['test_median'] for b in LB])}. ") if has_l else '') +
+        'Sources: `results/revision2_stats/results.json` (medians, intervals, tests), `results/crossanimal_official/results.json` (ceilings)' + (', `results/learners/pair_*.json` (the widened-grid row)' if has_l else '') + '.')
 
 
 # ---------------------------------------------------------------------------------------------------------------- figure 3
@@ -323,7 +353,7 @@ def fig6_reconstruction(out):
         for i, r in enumerate(rr): swarm(ax, i, [(getv(r, k), kind) for k, kind in kinds], 0.05 * (xb[1] - xb[0]))
         ttl(ax, letter, title, f"W-diff beats best learned map: {sum(r['W_diff_vs_best_learned']['holds'] for r in rr)} of 4")
     bx[1].set_xlabel('Median pattern correlation with the simulated target response, unseen channels')
-    fig.legend(handles=[handle('r0', 'no correction'), handle('learned', 'best learned map'), handle('wdiff', 'W-diff'), handle('sfwd', 'stimulus and target wiring only')], loc='outside lower center', ncol=4, columnspacing=1.6, handletextpad=0.3)
+    fig.legend(handles=[handle('r0', 'no correction'), handle('learned', 'best learned map'), handle('wdiff', 'W-diff'), handle('sfwd', 'reduction (S-forward)')], loc='outside lower center', ncol=4, columnspacing=1.6, handletextpad=0.3)
     save(fig, out, 'fig6_reconstruction')
     md = lambda blk, k: [s['medians'][k] for s in blk['sides']]; d4 = lambda rr, k: [getv(r, k) for r in rr]
     hold4 = lambda rr, key: sum(r[key]['holds'] for r in rr)
@@ -405,7 +435,7 @@ def fig4_change(out):
     H = J('results/shuffle/results.json'); HS = need(H, 'summary', where='shuffle'); HP = need(H, 'across_primary', where='shuffle'); assert not H.get('dry')
     rows = [('W_diff', 'Wiring model (W-diff), target wiring', 'wdiff'), ('W_diff_0pass', 'W-diff, no extra passes', 'wdiff_open'),
             ('other_wiring', 'W-diff, wiring of the source\'s other side', 'other'), ('raw_drive', 'Difference in summed input, no fitted parameter', 'wfwd_open'),
-            ('S_change', 'Stimulus-only model, target minus source', 'sfwd'), ('r2_gain_per_unit', 'Learned map: gain per unit', 'learned'), ('r3_ridge_identity', 'Learned map: ridge', 'learned')]
+            ('S_change', 'Reduction (S-forward), target minus source', 'sfwd'), ('r2_gain_per_unit', 'Learned map: gain per unit', 'learned'), ('r3_ridge_identity', 'Learned map: ridge', 'learned')]
     cm = lambda r, k: need(need(r, 'change_medians', where='change'), k, where='change medians')
     allv = [cm(r, k) for r in AP for k, _, _ in rows]; xlim = (min(0.0, floor_to(min(allv) - 0.03, 0.1)), 1.0)
     fig = plt.figure(figsize=(W2, 5.2), layout='constrained'); top, bot = fig.subfigures(2, 1, height_ratios=[1.0, 1.0]); axes = list(top.subplots(1, 4, sharex=True))
@@ -441,10 +471,10 @@ def fig4_change(out):
         'after the source activity has been regressed out of both; marker: median over test stimuli of channels not used for fitting. '
         f"Vertical line: the same score between the two target trials ({rng(ceil)}). W-diff {rng([cm(r, 'W_diff') for r in AP])}; with the wiring of the source\'s other side given as the target\'s {rng([cm(r, 'other_wiring') for r in AP])}; "
         f"the difference in summed synaptic input between the two wirings, with no transfer function and no fitted parameter, {rng([cm(r, 'raw_drive') for r in AP])}; W-diff with no extra passes {rng([cm(r, 'W_diff_0pass') for r in AP])}; "
-        f"the stimulus-only model, which uses no simulated activity of the test stimulus, {rng([cm(r, 'S_change') for r in AP])}; two learned maps {rng([cm(r, k) for r in AP for k in ('r2_gain_per_unit', 'r3_ridge_identity')])}. "
+        f"the reduction (S-forward), which uses no simulated activity of the test stimulus, {rng([cm(r, 'S_change') for r in AP])}; two learned maps {rng([cm(r, k) for r in AP for k in ('r2_gain_per_unit', 'r3_ridge_identity')])}. "
         f"Planned tests, each required over distinct channel sets and over single channels (median positive, Wilcoxon p < 0.01 at both levels): W-diff above zero in {hold('C1_W_diff_above_zero')} of 4 directions; "
         f"W-diff minus the other wiring {sm('C2_W_diff_vs_other_wiring')} over channel sets, holding in {hold('C2_W_diff_vs_other_wiring')} of 4; the same predicted change scored against the target\'s responses to other stimuli {rng(mism)}, "
-        f"specificity holding in {hold('C3_matched_vs_mismatched')} of 4. Without a prediction: W-diff minus the summed-input difference {sm('W_diff_vs_raw_drive')} ({hold('W_diff_vs_raw_drive')} of 4); W-diff minus the stimulus-only change {sm('W_diff_vs_S_change')} ({hold('W_diff_vs_S_change')} of 4). "
+        f"specificity holding in {hold('C3_matched_vs_mismatched')} of 4. Without a prediction: W-diff minus the summed-input difference {sm('W_diff_vs_raw_drive')} ({hold('W_diff_vs_raw_drive')} of 4); W-diff minus the reduction (S-forward) change {sm('W_diff_vs_S_change')} ({hold('W_diff_vs_S_change')} of 4). "
         f"Panel e: W-diff given the target wiring with its {need(H, 'n_eligible_types'):,} eligible cell types relabelled by a permutation, scored as in Figure 2. Open markers: median over seeds ({rng(seeds, '{}')} seeds for the full shuffles, {rng([d['seeds'] for d in HS['D0.5']['per_direction']], '{}')} for the partial ones); bars: range over seeds. "
         f"No correction {rng(r0)}; true wiring {rng(tr)}; shuffled within cell class and size bin {rng(sh['C'])}, which keeps {rng(frac, '{:+.2f}')} of the gain over no correction (negative: worse than no correction). "
         f"Shuffling 10, 25 and 50 % of the types gives {rng(sh['D0.1'])}, {rng(sh['D0.25'])} and {rng(sh['D0.5'])}. "
