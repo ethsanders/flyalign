@@ -134,10 +134,12 @@ def pc2():
         prov_ok = all(meta['connectome'].get(k) == br.con.provenance.get(k) for k in ('n_neurons', 'n_connections', 'n_synapses'))
         drv = np.load(f'results/pacheco/sim/driven_{b}.npy'); ct = np.asarray(br.cell_type, str)
         rows = [k for k, r in enumerate(meta['rows']) if r['rate'] == rate]; ign = [meta['rows'][k]['ignited_at_step'] for k in rows]
-        R[b] = np.asarray(Mx[rows].mean(0)).ravel() / meta['seconds']
         res.setdefault('runs', {})[b] = dict(trials=len(rows), trials_tripping_guard=int(sum(x is not None for x in ign)), build_matches_run=bool(prov_ok),
                                              n_driven=int(len(drv)), driven_all_jo_a_or_b=bool(np.all(np.char.startswith(ct[drv], 'JO-A') | np.char.startswith(ct[drv], 'JO-B'))),
                                              driven_in_clusters=int(sum(np.isin(drv, np.flatnonzero(member[b][c])).sum() for c in ('pC2l', 'pC2m'))))
+        if not prov_ok:
+            res['error'] = f'loaded {b} build does not match the Pacheco run; step 3 not computed'; res['verdict'] = 'error'; return res
+        keep = [k for k, x in zip(rows, ign) if x is None]; R[b] = np.asarray(Mx[keep].mean(0)).ravel() / meta['seconds']
     groups = {'pC2l': lambda b: {s: idx(b, 'pC2l', s) for s in (0, 1)},
               'AVLP567 (pC2l, matched by name)': lambda b: {s: np.flatnonzero((np.asarray(BRAIN[b].cell_type, str) == 'AVLP567') & (BRAIN[b].side == s)) for s in (0, 1)},
               'pC2m': lambda b: {s: idx(b, 'pC2m', s) for s in (0, 1)}}
