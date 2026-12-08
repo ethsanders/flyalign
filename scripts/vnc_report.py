@@ -82,8 +82,40 @@ if res['testable']:
           '## Descriptive: how different the two cords\' responses are', '',
           'No correction between the two sides of one cord (stimulus-centred frames): ' + '; '.join(f"{nice(w['source'])} -> {nice(w['target'])} {f3(w['r0'])}" for w in res['within_animal']) + '. '
           'Across cords, opposite sides: ' + '; '.join(f"{nice(w['source'])} -> {nice(w['target'])} {f3(w['r0'])}" for w in res['across_opposite_sides_r0']) + '.', '']
+if res['testable']:
+    rng = lambda xs: f'{min(xs):.3f} to {max(xs):.3f}'
+    cm = lambda k: [r['tests'][k]['channel_level']['median'] for r in rows]
+    L += ['## Reading', '',
+          f"- The two cords' responses differ about as much as the two brains' do: no correction scores {rng([r['medians']['r0_anatomical'] for r in rows])} against a ceiling of "
+          f"{rng([r['ceiling']['target'] for r in rows])}; between the two sides of one cord it is {rng([w['r0'] for w in res['within_animal'] if w['source'].startswith('male')])} in the male CNS and "
+          f"{rng([w['r0'] for w in res['within_animal'] if w['source'].startswith('banc')])} in BANC.",
+          f"- The reduction transfers between the cords: fitted on the source and given the target's wiring it scores {rng([r['medians']['S_forward'] for r in rows])} on the target, "
+          f"fitted on the target {rng([r['medians']['S_within_target'] for r in rows])}; transfer loss {rng([r['V3_transfer_loss']['median'] for r in rows])}. "
+          f"Given the source's own wiring it scores {rng([r['medians']['S_source_wiring_on_target'] for r in rows])}, about no correction; the target's wiring adds {rng(cm('V4 (R1b): S_forward - S source wiring, on target'))} (channel medians).",
+          f"- The wiring correction beats no correction by {rng(cm('V1: W_diff - r0'))} and the best learned map by {rng(cm('V2: W_diff - best learned'))}; as in the brain pair it is not ahead of the reduction "
+          f"(W-diff minus reduction {rng(cm('W_diff - S_forward'))}; descriptive).",
+          f"- The predicted change follows the target's wiring: change score {rng([r['change_medians']['W_diff'] for r in rows])} with it, {rng([r['change_medians']['other_wiring'] for r in rows])} with the source's other side "
+          f"(ceiling {rng([r['change_ceiling'] for r in rows])}).", '']
+if dry:
+    dk = [k for k in dry['directions'][0]['tests'] if k.startswith('V')]
+    L += ['## What the dry run means for the tests (added after the results were seen; changes no verdict)', '',
+          'With the target responses reassigned to other stimuli, several planned tests still reach p < 0.01 over 53 channels: with this many channels the channel-level test detects '
+          'the small offsets that a pattern common to all stimuli gives, and V3 holds trivially when both scores are near zero. The plan made no rule for this (the change plan did). '
+          'Per planned comparison, the dry run\'s channel medians next to the real ones:', '',
+          '| comparison | dry run: directions holding | dry run: channel medians | real: channel medians |', '|---|---|---|---|']
+    for k in dk:
+        dv = [r['tests'][k]['channel_level']['median'] for r in dry['directions']]
+        rv_ = [r['tests'][k]['channel_level']['median'] for r in rows] if res['testable'] else []
+        L.append(f"| {k} | {sum(r['tests'][k]['channel_level']['holds'] for r in dry['directions'])} of 4 | {min(dv):+.3f} to {max(dv):+.3f} | {(f'{min(rv_):+.3f} to {max(rv_):+.3f}') if rv_ else 'n/a'} |")
+    L += ['', f"V3 in the dry run: transfer loss {min(r['V3_transfer_loss']['median'] for r in dry['directions']):+.3f} to {max(r['V3_transfer_loss']['median'] for r in dry['directions']):+.3f}, holding in "
+          f"{sum(r['V3_transfer_loss']['holds'] for r in dry['directions'])} of 4 directions with scores near zero; V3 is informative only together with the level of the scores.", '']
 if dry:
     L += ['## Dry run (target responses reassigned to other stimuli; no real score)', '',
           'Run after the simulations and before the real analysis, to check the code; it could fix code, not the plan. '
           + '; '.join(f"{nice(r['source'])} -> {nice(r['target'])}: W-diff {f3(r['medians']['W_diff'])}, no correction {f3(r['medians']['r0_anatomical'])}, change score {f3(r['change_medians']['W_diff'])}, predictions holding {sum(r['holds'].values())} of 8" for r in dry['directions']) + '.', '']
+metas = [json.load(open(R / f'meta_{b}_{s}.json')) for b in ('male', 'banc') for s in ('left', 'right')]
+L += ['## Notes', '',
+      f"- Eligible unit types: the plan quotes {build['n_eligible_unit_types']:,} (types with a non-sensory neuron on each side in both cords); the analysis also requires no sensory neuron in the type, as the main study does, which gives {res['n_types_eligible']:,}.",
+      f"- Simulation time: {sum(p['wall_s'] for p in pil.values()):.0f} s (pilot) and {sum(m['wall_s'] for m in metas):.0f} s (library) of runner wall time on one {metas[0]['device_name']}, building the cords included.",
+      '- FANC was not used (no public flat files without a login were found).', '']
 Path('docs/vnc_results.md').write_text('\n'.join(L) + '\n', encoding='utf-8'); print('written docs/vnc_results.md')
