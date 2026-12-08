@@ -65,7 +65,7 @@ print(summary["scores_vs_simulated_target"])
 
 ```bash
 flyalign download flywire783 --dest data      # about 135 MB, checked against pinned SHA-256
-flyalign download malecns1.0 --dest data      # about 1.1 GB
+flyalign download malecns1.0 --dest data      # about 1.1 GB; loading it needs 16 GB RAM or more
 flyalign channels flywire783:data/flywire783  # sensory channels available as stimuli
 ```
 
