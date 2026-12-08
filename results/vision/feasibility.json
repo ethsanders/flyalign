@@ -1,0 +1,3433 @@
+{
+ "note": "testability pilot, annotations and wiring only; no simulation",
+ "w_scale": {
+  "flywire": 1.0,
+  "male": 0.5583333333333333,
+  "male_calibration": {
+   "reference": "flywire783",
+   "n_types": 6949,
+   "w_scale": 0.5583333333333333,
+   "iqr": [
+    0.42087737078326337,
+    0.7000726216412491
+   ]
+  }
+ },
+ "flywire_annotation_columns": [
+  "supervoxel_id",
+  "root_id",
+  "pos_x",
+  "pos_y",
+  "pos_z",
+  "soma_x",
+  "soma_y",
+  "soma_z",
+  "nucleus_id",
+  "flow",
+  "super_class",
+  "cell_class",
+  "cell_sub_class",
+  "supertype",
+  "cell_type",
+  "hemibrain_type",
+  "ito_lee_hemilineage",
+  "hartenstein_hemilineage",
+  "top_nt",
+  "top_nt_conf",
+  "known_nt",
+  "known_nt_source",
+  "side",
+  "nerve",
+  "vfb_id",
+  "fbbt_id",
+  "status",
+  "dimorphism",
+  "matching_notes",
+  "fru_dsx",
+  "synonyms"
+ ],
+ "flywire_visual_annotation_counts": [
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "False",
+   "n": 149
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 46
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "",
+   "known_nt": "histamine",
+   "side": "right",
+   "in_model": "False",
+   "n": 111
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "",
+   "known_nt": "histamine",
+   "side": "right",
+   "in_model": "True",
+   "n": 87
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "acetylcholine",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "False",
+   "n": 149
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "acetylcholine",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 3182
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "acetylcholine",
+   "known_nt": "histamine",
+   "side": "right",
+   "in_model": "False",
+   "n": 4
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "acetylcholine",
+   "known_nt": "histamine",
+   "side": "right",
+   "in_model": "True",
+   "n": 2007
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "dopamine",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "False",
+   "n": 4
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "dopamine",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 12
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "dopamine",
+   "known_nt": "histamine",
+   "side": "right",
+   "in_model": "True",
+   "n": 9
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "gaba",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "False",
+   "n": 7
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "gaba",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 151
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "gaba",
+   "known_nt": "histamine",
+   "side": "right",
+   "in_model": "False",
+   "n": 10
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "gaba",
+   "known_nt": "histamine",
+   "side": "right",
+   "in_model": "True",
+   "n": 362
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "glutamate",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "False",
+   "n": 2
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "glutamate",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 450
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "glutamate",
+   "known_nt": "histamine",
+   "side": "right",
+   "in_model": "False",
+   "n": 10
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "glutamate",
+   "known_nt": "histamine",
+   "side": "right",
+   "in_model": "True",
+   "n": 1213
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "octopamine",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "False",
+   "n": 3
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "octopamine",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 8
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "octopamine",
+   "known_nt": "histamine",
+   "side": "right",
+   "in_model": "False",
+   "n": 1
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "octopamine",
+   "known_nt": "histamine",
+   "side": "right",
+   "in_model": "True",
+   "n": 77
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "serotonin",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "False",
+   "n": 65
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "serotonin",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 194
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "serotonin",
+   "known_nt": "histamine",
+   "side": "right",
+   "in_model": "False",
+   "n": 5
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "serotonin",
+   "known_nt": "histamine",
+   "side": "right",
+   "in_model": "True",
+   "n": 133
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R7",
+   "hemibrain_type": "",
+   "top_nt": "",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "False",
+   "n": 2
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R7",
+   "hemibrain_type": "",
+   "top_nt": "",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 3
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R7",
+   "hemibrain_type": "",
+   "top_nt": "",
+   "known_nt": "histamine",
+   "side": "right",
+   "in_model": "False",
+   "n": 1
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R7",
+   "hemibrain_type": "",
+   "top_nt": "acetylcholine",
+   "known_nt": "",
+   "side": "left",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R7",
+   "hemibrain_type": "",
+   "top_nt": "acetylcholine",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "False",
+   "n": 1
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R7",
+   "hemibrain_type": "",
+   "top_nt": "acetylcholine",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 159
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R7",
+   "hemibrain_type": "",
+   "top_nt": "acetylcholine",
+   "known_nt": "histamine",
+   "side": "right",
+   "in_model": "True",
+   "n": 107
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R7",
+   "hemibrain_type": "",
+   "top_nt": "dopamine",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R7",
+   "hemibrain_type": "",
+   "top_nt": "dopamine",
+   "known_nt": "histamine",
+   "side": "right",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R7",
+   "hemibrain_type": "",
+   "top_nt": "gaba",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 128
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R7",
+   "hemibrain_type": "",
+   "top_nt": "gaba",
+   "known_nt": "histamine",
+   "side": "right",
+   "in_model": "False",
+   "n": 1
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R7",
+   "hemibrain_type": "",
+   "top_nt": "gaba",
+   "known_nt": "histamine",
+   "side": "right",
+   "in_model": "True",
+   "n": 138
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R7",
+   "hemibrain_type": "",
+   "top_nt": "glutamate",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "False",
+   "n": 1
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R7",
+   "hemibrain_type": "",
+   "top_nt": "glutamate",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 326
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R7",
+   "hemibrain_type": "",
+   "top_nt": "glutamate",
+   "known_nt": "histamine",
+   "side": "right",
+   "in_model": "True",
+   "n": 382
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R7",
+   "hemibrain_type": "",
+   "top_nt": "octopamine",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 6
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R7",
+   "hemibrain_type": "",
+   "top_nt": "octopamine",
+   "known_nt": "histamine",
+   "side": "right",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R7",
+   "hemibrain_type": "",
+   "top_nt": "serotonin",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 5
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R7",
+   "hemibrain_type": "",
+   "top_nt": "serotonin",
+   "known_nt": "histamine",
+   "side": "right",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "left",
+   "in_model": "False",
+   "n": 1
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 2
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "right",
+   "in_model": "False",
+   "n": 2
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "right",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "acetylcholine",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "left",
+   "in_model": "False",
+   "n": 2
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "acetylcholine",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 354
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "acetylcholine",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "right",
+   "in_model": "True",
+   "n": 388
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "dopamine",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 4
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "gaba",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "left",
+   "in_model": "False",
+   "n": 1
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "gaba",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 33
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "gaba",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "right",
+   "in_model": "True",
+   "n": 38
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "glutamate",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "left",
+   "in_model": "False",
+   "n": 1
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "glutamate",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 227
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "glutamate",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "right",
+   "in_model": "True",
+   "n": 187
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "octopamine",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "serotonin",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "left",
+   "in_model": "False",
+   "n": 1
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "serotonin",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 2
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "DRA",
+   "cell_type": "R1-6",
+   "hemibrain_type": "",
+   "top_nt": "acetylcholine",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "DRA",
+   "cell_type": "R7",
+   "hemibrain_type": "",
+   "top_nt": "acetylcholine",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 28
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "DRA",
+   "cell_type": "R7",
+   "hemibrain_type": "",
+   "top_nt": "acetylcholine",
+   "known_nt": "histamine",
+   "side": "right",
+   "in_model": "True",
+   "n": 22
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "DRA",
+   "cell_type": "R7",
+   "hemibrain_type": "",
+   "top_nt": "gaba",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 2
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "DRA",
+   "cell_type": "R7",
+   "hemibrain_type": "",
+   "top_nt": "glutamate",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 7
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "DRA",
+   "cell_type": "R7",
+   "hemibrain_type": "",
+   "top_nt": "glutamate",
+   "known_nt": "histamine",
+   "side": "right",
+   "in_model": "True",
+   "n": 15
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "DRA",
+   "cell_type": "R7",
+   "hemibrain_type": "",
+   "top_nt": "octopamine",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "DRA",
+   "cell_type": "R7",
+   "hemibrain_type": "",
+   "top_nt": "serotonin",
+   "known_nt": "histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "DRA",
+   "cell_type": "R7",
+   "hemibrain_type": "",
+   "top_nt": "serotonin",
+   "known_nt": "histamine",
+   "side": "right",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "DRA",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "left",
+   "in_model": "False",
+   "n": 1
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "DRA",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 2
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "DRA",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "acetylcholine",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "left",
+   "in_model": "False",
+   "n": 1
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "DRA",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "acetylcholine",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 22
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "DRA",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "acetylcholine",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "right",
+   "in_model": "True",
+   "n": 19
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "DRA",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "dopamine",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "DRA",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "dopamine",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "right",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "DRA",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "gaba",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 2
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "DRA",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "gaba",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "right",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "DRA",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "glutamate",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 5
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "DRA",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "glutamate",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "right",
+   "in_model": "True",
+   "n": 11
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "DRA",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "octopamine",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 4
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "DRA",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "octopamine",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "right",
+   "in_model": "True",
+   "n": 2
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "DRA",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "serotonin",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "left",
+   "in_model": "True",
+   "n": 3
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "DRA",
+   "cell_type": "R8",
+   "hemibrain_type": "",
+   "top_nt": "serotonin",
+   "known_nt": "histamine; acetylcholine, histamine",
+   "side": "right",
+   "in_model": "True",
+   "n": 4
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "ocellar",
+   "cell_type": "",
+   "hemibrain_type": "",
+   "top_nt": "",
+   "known_nt": "",
+   "side": "left",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "ocellar",
+   "cell_type": "",
+   "hemibrain_type": "",
+   "top_nt": "acetylcholine",
+   "known_nt": "",
+   "side": "center",
+   "in_model": "True",
+   "n": 10
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "ocellar",
+   "cell_type": "",
+   "hemibrain_type": "",
+   "top_nt": "acetylcholine",
+   "known_nt": "",
+   "side": "left",
+   "in_model": "True",
+   "n": 3
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "ocellar",
+   "cell_type": "",
+   "hemibrain_type": "",
+   "top_nt": "acetylcholine",
+   "known_nt": "",
+   "side": "right",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "ocellar",
+   "cell_type": "",
+   "hemibrain_type": "",
+   "top_nt": "glutamate",
+   "known_nt": "",
+   "side": "center",
+   "in_model": "True",
+   "n": 10
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "ocellar",
+   "cell_type": "",
+   "hemibrain_type": "",
+   "top_nt": "glutamate",
+   "known_nt": "",
+   "side": "left",
+   "in_model": "True",
+   "n": 16
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "ocellar",
+   "cell_type": "",
+   "hemibrain_type": "",
+   "top_nt": "glutamate",
+   "known_nt": "",
+   "side": "right",
+   "in_model": "True",
+   "n": 9
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "ocellar",
+   "cell_type": "",
+   "hemibrain_type": "",
+   "top_nt": "serotonin",
+   "known_nt": "",
+   "side": "center",
+   "in_model": "True",
+   "n": 56
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "ocellar",
+   "cell_type": "",
+   "hemibrain_type": "",
+   "top_nt": "serotonin",
+   "known_nt": "",
+   "side": "left",
+   "in_model": "True",
+   "n": 80
+  },
+  {
+   "super_class": "sensory",
+   "cell_class": "visual",
+   "cell_sub_class": "ocellar",
+   "cell_type": "",
+   "hemibrain_type": "",
+   "top_nt": "serotonin",
+   "known_nt": "",
+   "side": "right",
+   "in_model": "True",
+   "n": 87
+  },
+  {
+   "super_class": "visual_projection",
+   "cell_class": "ocellar",
+   "cell_sub_class": "",
+   "cell_type": "OCG02a",
+   "hemibrain_type": "OCG03",
+   "top_nt": "acetylcholine",
+   "known_nt": "",
+   "side": "left",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "visual_projection",
+   "cell_class": "ocellar",
+   "cell_sub_class": "",
+   "cell_type": "OCG02a",
+   "hemibrain_type": "OCG03",
+   "top_nt": "acetylcholine",
+   "known_nt": "",
+   "side": "right",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "visual_projection",
+   "cell_class": "ocellar",
+   "cell_sub_class": "",
+   "cell_type": "OCG02b",
+   "hemibrain_type": "OCG02",
+   "top_nt": "acetylcholine",
+   "known_nt": "",
+   "side": "left",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "visual_projection",
+   "cell_class": "ocellar",
+   "cell_sub_class": "",
+   "cell_type": "OCG02b",
+   "hemibrain_type": "OCG02",
+   "top_nt": "acetylcholine",
+   "known_nt": "",
+   "side": "right",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "visual_projection",
+   "cell_class": "ocellar",
+   "cell_sub_class": "",
+   "cell_type": "OCG02c",
+   "hemibrain_type": "OCG04",
+   "top_nt": "acetylcholine",
+   "known_nt": "",
+   "side": "left",
+   "in_model": "True",
+   "n": 2
+  },
+  {
+   "super_class": "visual_projection",
+   "cell_class": "ocellar",
+   "cell_sub_class": "",
+   "cell_type": "OCG02c",
+   "hemibrain_type": "OCG04",
+   "top_nt": "acetylcholine",
+   "known_nt": "",
+   "side": "right",
+   "in_model": "True",
+   "n": 2
+  },
+  {
+   "super_class": "visual_projection",
+   "cell_class": "ocellar",
+   "cell_sub_class": "ocellar_interneuron",
+   "cell_type": "OCG01a",
+   "hemibrain_type": "OCG01",
+   "top_nt": "glutamate",
+   "known_nt": "",
+   "side": "left",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "visual_projection",
+   "cell_class": "ocellar",
+   "cell_sub_class": "ocellar_interneuron",
+   "cell_type": "OCG01a",
+   "hemibrain_type": "OCG01",
+   "top_nt": "glutamate",
+   "known_nt": "",
+   "side": "right",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "visual_projection",
+   "cell_class": "ocellar",
+   "cell_sub_class": "ocellar_interneuron",
+   "cell_type": "OCG01b",
+   "hemibrain_type": "OCG01",
+   "top_nt": "acetylcholine",
+   "known_nt": "",
+   "side": "left",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "visual_projection",
+   "cell_class": "ocellar",
+   "cell_sub_class": "ocellar_interneuron",
+   "cell_type": "OCG01b",
+   "hemibrain_type": "OCG01",
+   "top_nt": "acetylcholine",
+   "known_nt": "",
+   "side": "right",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "visual_projection",
+   "cell_class": "ocellar",
+   "cell_sub_class": "ocellar_interneuron",
+   "cell_type": "OCG01c",
+   "hemibrain_type": "OCG01",
+   "top_nt": "glutamate",
+   "known_nt": "",
+   "side": "left",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "visual_projection",
+   "cell_class": "ocellar",
+   "cell_sub_class": "ocellar_interneuron",
+   "cell_type": "OCG01c",
+   "hemibrain_type": "OCG01",
+   "top_nt": "glutamate",
+   "known_nt": "",
+   "side": "right",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "visual_projection",
+   "cell_class": "ocellar",
+   "cell_sub_class": "ocellar_interneuron",
+   "cell_type": "OCG01d",
+   "hemibrain_type": "OCG01",
+   "top_nt": "acetylcholine",
+   "known_nt": "",
+   "side": "left",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "visual_projection",
+   "cell_class": "ocellar",
+   "cell_sub_class": "ocellar_interneuron",
+   "cell_type": "OCG01d",
+   "hemibrain_type": "OCG01",
+   "top_nt": "acetylcholine",
+   "known_nt": "",
+   "side": "right",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "visual_projection",
+   "cell_class": "ocellar",
+   "cell_sub_class": "ocellar_interneuron",
+   "cell_type": "OCG01e",
+   "hemibrain_type": "OCG01",
+   "top_nt": "acetylcholine",
+   "known_nt": "",
+   "side": "left",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "visual_projection",
+   "cell_class": "ocellar",
+   "cell_sub_class": "ocellar_interneuron",
+   "cell_type": "OCG01e",
+   "hemibrain_type": "OCG01",
+   "top_nt": "acetylcholine",
+   "known_nt": "",
+   "side": "right",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "visual_projection",
+   "cell_class": "ocellar",
+   "cell_sub_class": "ocellar_interneuron",
+   "cell_type": "OCG01f",
+   "hemibrain_type": "OCG01",
+   "top_nt": "glutamate",
+   "known_nt": "",
+   "side": "left",
+   "in_model": "True",
+   "n": 1
+  },
+  {
+   "super_class": "visual_projection",
+   "cell_class": "ocellar",
+   "cell_sub_class": "ocellar_interneuron",
+   "cell_type": "OCG01f",
+   "hemibrain_type": "OCG01",
+   "top_nt": "glutamate",
+   "known_nt": "",
+   "side": "right",
+   "in_model": "True",
+   "n": 1
+  }
+ ],
+ "flywire_sensory_class_counts": {
+  "visual": 11391,
+  "mechanosensory": 2667,
+  "olfactory": 2282,
+  "gustatory": 336,
+  "unknown_sensory": 120,
+  "hygrosensory": 74,
+  "thermosensory": 29,
+  "optic_lobes": 6,
+  "": 2
+ },
+ "male_annotation_columns": [
+  "assignedOlHex1",
+  "assignedOlHex2",
+  "bodyId",
+  "flywireType",
+  "group",
+  "instance",
+  "somaSide",
+  "statusLabel",
+  "superclass",
+  "type",
+  "vfbId",
+  "hemibrainType",
+  "itoleeHl",
+  "supertype",
+  "birthtime",
+  "mancBodyid",
+  "mancGroup",
+  "mancType",
+  "subclass",
+  "synonyms",
+  "class",
+  "rootSide",
+  "somaNeuromere",
+  "trumanHl",
+  "dimorphism",
+  "matchingNotes",
+  "entryNerve",
+  "mancSerial",
+  "mcnsSerial",
+  "serialMotif",
+  "fruDsx",
+  "exitNerve",
+  "receptorType",
+  "somaLocation",
+  "tosomaLocation",
+  "status"
+ ],
+ "male_sensory_superclass_counts": {
+  "vnc_sensory": 6370,
+  "ol_sensory": 6098,
+  "cb_sensory": 4868,
+  "sensory_ascending": 537,
+  "vnc_sensory_tbc": 36,
+  "cb_sensory_tbc": 14,
+  "sensory_descending": 12,
+  "sensory_ascending_tbc": 2
+ },
+ "male_visual_annotation_counts": [
+  {
+   "superclass": "ol_sensory",
+   "class": "visual",
+   "subclass": "",
+   "type": "R1-R6",
+   "flywireType": "R1-6",
+   "somaSide": "",
+   "rootSide": "L",
+   "n": 1108
+  },
+  {
+   "superclass": "ol_sensory",
+   "class": "visual",
+   "subclass": "",
+   "type": "R1-R6",
+   "flywireType": "R1-6",
+   "somaSide": "",
+   "rootSide": "R",
+   "n": 2256
+  },
+  {
+   "superclass": "ol_sensory",
+   "class": "visual",
+   "subclass": "",
+   "type": "R1-R6",
+   "flywireType": "R1-6",
+   "somaSide": "L",
+   "rootSide": "L",
+   "n": 4
+  },
+  {
+   "superclass": "ol_sensory",
+   "class": "visual",
+   "subclass": "",
+   "type": "R1-R6",
+   "flywireType": "R1-6",
+   "somaSide": "R",
+   "rootSide": "R",
+   "n": 9
+  },
+  {
+   "superclass": "ol_sensory",
+   "class": "visual",
+   "subclass": "",
+   "type": "R7R8_unclear",
+   "flywireType": "",
+   "somaSide": "",
+   "rootSide": "R",
+   "n": 85
+  },
+  {
+   "superclass": "ol_sensory",
+   "class": "visual",
+   "subclass": "",
+   "type": "R7_unclear",
+   "flywireType": "R7",
+   "somaSide": "",
+   "rootSide": "L",
+   "n": 164
+  },
+  {
+   "superclass": "ol_sensory",
+   "class": "visual",
+   "subclass": "",
+   "type": "R7_unclear",
+   "flywireType": "R7",
+   "somaSide": "",
+   "rootSide": "R",
+   "n": 238
+  },
+  {
+   "superclass": "ol_sensory",
+   "class": "visual",
+   "subclass": "",
+   "type": "R7_unclear",
+   "flywireType": "R7",
+   "somaSide": "L",
+   "rootSide": "L",
+   "n": 1
+  },
+  {
+   "superclass": "ol_sensory",
+   "class": "visual",
+   "subclass": "",
+   "type": "R7_unclear",
+   "flywireType": "R7",
+   "somaSide": "R",
+   "rootSide": "R",
+   "n": 1
+  },
+  {
+   "superclass": "ol_sensory",
+   "class": "visual",
+   "subclass": "",
+   "type": "R7d",
+   "flywireType": "R7",
+   "somaSide": "",
+   "rootSide": "L",
+   "n": 40
+  },
+  {
+   "superclass": "ol_sensory",
+   "class": "visual",
+   "subclass": "",
+   "type": "R7d",
+   "flywireType": "R7",
+   "somaSide": "",
+   "rootSide": "R",
+   "n": 42
+  },
+  {
+   "superclass": "ol_sensory",
+   "class": "visual",
+   "subclass": "",
+   "type": "R7p",
+   "flywireType": "R7",
+   "somaSide": "",
+   "rootSide": "L",
+   "n": 173
+  },
+  {
+   "superclass": "ol_sensory",
+   "class": "visual",
+   "subclass": "",
+   "type": "R7p",
+   "flywireType": "R7",
+   "somaSide": "",
+   "rootSide": "R",
+   "n": 159
+  },
+  {
+   "superclass": "ol_sensory",
+   "class": "visual",
+   "subclass": "",
+   "type": "R7y",
+   "flywireType": "R7",
+   "somaSide": "",
+   "rootSide": "L",
+   "n": 230
+  },
+  {
+   "superclass": "ol_sensory",
+   "class": "visual",
+   "subclass": "",
+   "type": "R7y",
+   "flywireType": "R7",
+   "somaSide": "",
+   "rootSide": "R",
+   "n": 252
+  },
+  {
+   "superclass": "ol_sensory",
+   "class": "visual",
+   "subclass": "",
+   "type": "R8_unclear",
+   "flywireType": "R8",
+   "somaSide": "",
+   "rootSide": "L",
+   "n": 186
+  },
+  {
+   "superclass": "ol_sensory",
+   "class": "visual",
+   "subclass": "",
+   "type": "R8_unclear",
+   "flywireType": "R8",
+   "somaSide": "",
+   "rootSide": "R",
+   "n": 254
+  },
+  {
+   "superclass": "ol_sensory",
+   "class": "visual",
+   "subclass": "",
+   "type": "R8_unclear",
+   "flywireType": "R8",
+   "somaSide": "L",
+   "rootSide": "L",
+   "n": 2
+  },
+  {
+   "superclass": "ol_sensory",
+   "class": "visual",
+   "subclass": "",
+   "type": "R8d",
+   "flywireType": "R8",
+   "somaSide": "",
+   "rootSide": "L",
+   "n": 31
+  },
+  {
+   "superclass": "ol_sensory",
+   "class": "visual",
+   "subclass": "",
+   "type": "R8d",
+   "flywireType": "R8",
+   "somaSide": "",
+   "rootSide": "R",
+   "n": 41
+  },
+  {
+   "superclass": "ol_sensory",
+   "class": "visual",
+   "subclass": "",
+   "type": "R8d",
+   "flywireType": "R8",
+   "somaSide": "L",
+   "rootSide": "L",
+   "n": 4
+  },
+  {
+   "superclass": "ol_sensory",
+   "class": "visual",
+   "subclass": "",
+   "type": "R8p",
+   "flywireType": "R8",
+   "somaSide": "",
+   "rootSide": "L",
+   "n": 169
+  },
+  {
+   "superclass": "ol_sensory",
+   "class": "visual",
+   "subclass": "",
+   "type": "R8p",
+   "flywireType": "R8",
+   "somaSide": "",
+   "rootSide": "R",
+   "n": 158
+  },
+  {
+   "superclass": "ol_sensory",
+   "class": "visual",
+   "subclass": "",
+   "type": "R8p",
+   "flywireType": "R8",
+   "somaSide": "L",
+   "rootSide": "L",
+   "n": 3
+  },
+  {
+   "superclass": "ol_sensory",
+   "class": "visual",
+   "subclass": "",
+   "type": "R8y",
+   "flywireType": "R8",
+   "somaSide": "",
+   "rootSide": "L",
+   "n": 225
+  },
+  {
+   "superclass": "ol_sensory",
+   "class": "visual",
+   "subclass": "",
+   "type": "R8y",
+   "flywireType": "R8",
+   "somaSide": "",
+   "rootSide": "R",
+   "n": 251
+  },
+  {
+   "superclass": "ol_sensory",
+   "class": "visual",
+   "subclass": "",
+   "type": "R8y",
+   "flywireType": "R8",
+   "somaSide": "L",
+   "rootSide": "L",
+   "n": 5
+  },
+  {
+   "superclass": "visual_centrifugal",
+   "class": "",
+   "subclass": "",
+   "type": "OCG06",
+   "flywireType": "OCC01a",
+   "somaSide": "L",
+   "rootSide": "",
+   "n": 1
+  },
+  {
+   "superclass": "visual_centrifugal",
+   "class": "",
+   "subclass": "",
+   "type": "OCG06",
+   "flywireType": "OCC01a",
+   "somaSide": "R",
+   "rootSide": "",
+   "n": 1
+  },
+  {
+   "superclass": "visual_projection",
+   "class": "",
+   "subclass": "",
+   "type": "OCG01a",
+   "flywireType": "OCG01a",
+   "somaSide": "L",
+   "rootSide": "",
+   "n": 1
+  },
+  {
+   "superclass": "visual_projection",
+   "class": "",
+   "subclass": "",
+   "type": "OCG01a",
+   "flywireType": "OCG01a",
+   "somaSide": "R",
+   "rootSide": "",
+   "n": 1
+  },
+  {
+   "superclass": "visual_projection",
+   "class": "",
+   "subclass": "",
+   "type": "OCG01b",
+   "flywireType": "OCG01b",
+   "somaSide": "L",
+   "rootSide": "",
+   "n": 1
+  },
+  {
+   "superclass": "visual_projection",
+   "class": "",
+   "subclass": "",
+   "type": "OCG01b",
+   "flywireType": "OCG01b",
+   "somaSide": "R",
+   "rootSide": "",
+   "n": 1
+  },
+  {
+   "superclass": "visual_projection",
+   "class": "",
+   "subclass": "",
+   "type": "OCG01c",
+   "flywireType": "OCG01c",
+   "somaSide": "L",
+   "rootSide": "",
+   "n": 1
+  },
+  {
+   "superclass": "visual_projection",
+   "class": "",
+   "subclass": "",
+   "type": "OCG01c",
+   "flywireType": "OCG01c",
+   "somaSide": "R",
+   "rootSide": "",
+   "n": 1
+  },
+  {
+   "superclass": "visual_projection",
+   "class": "",
+   "subclass": "",
+   "type": "OCG01d",
+   "flywireType": "OCG01d",
+   "somaSide": "L",
+   "rootSide": "",
+   "n": 1
+  },
+  {
+   "superclass": "visual_projection",
+   "class": "",
+   "subclass": "",
+   "type": "OCG01d",
+   "flywireType": "OCG01d",
+   "somaSide": "R",
+   "rootSide": "",
+   "n": 1
+  },
+  {
+   "superclass": "visual_projection",
+   "class": "",
+   "subclass": "",
+   "type": "OCG01e",
+   "flywireType": "OCG01e",
+   "somaSide": "L",
+   "rootSide": "",
+   "n": 1
+  },
+  {
+   "superclass": "visual_projection",
+   "class": "",
+   "subclass": "",
+   "type": "OCG01e",
+   "flywireType": "OCG01e",
+   "somaSide": "R",
+   "rootSide": "",
+   "n": 1
+  },
+  {
+   "superclass": "visual_projection",
+   "class": "",
+   "subclass": "",
+   "type": "OCG01f",
+   "flywireType": "OCG01f",
+   "somaSide": "L",
+   "rootSide": "",
+   "n": 1
+  },
+  {
+   "superclass": "visual_projection",
+   "class": "",
+   "subclass": "",
+   "type": "OCG01f",
+   "flywireType": "OCG01f",
+   "somaSide": "R",
+   "rootSide": "",
+   "n": 1
+  },
+  {
+   "superclass": "visual_projection",
+   "class": "",
+   "subclass": "",
+   "type": "OCG02b",
+   "flywireType": "OCG02b",
+   "somaSide": "L",
+   "rootSide": "",
+   "n": 1
+  },
+  {
+   "superclass": "visual_projection",
+   "class": "",
+   "subclass": "",
+   "type": "OCG02b",
+   "flywireType": "OCG02b",
+   "somaSide": "R",
+   "rootSide": "",
+   "n": 1
+  },
+  {
+   "superclass": "visual_projection",
+   "class": "",
+   "subclass": "",
+   "type": "OCG02c",
+   "flywireType": "OCG02c",
+   "somaSide": "L",
+   "rootSide": "",
+   "n": 2
+  },
+  {
+   "superclass": "visual_projection",
+   "class": "",
+   "subclass": "",
+   "type": "OCG02c",
+   "flywireType": "OCG02c",
+   "somaSide": "R",
+   "rootSide": "",
+   "n": 2
+  },
+  {
+   "superclass": "visual_projection",
+   "class": "",
+   "subclass": "",
+   "type": "OCG03",
+   "flywireType": "OCG02a",
+   "somaSide": "L",
+   "rootSide": "",
+   "n": 1
+  },
+  {
+   "superclass": "visual_projection",
+   "class": "",
+   "subclass": "",
+   "type": "OCG03",
+   "flywireType": "OCG02a",
+   "somaSide": "R",
+   "rootSide": "",
+   "n": 1
+  }
+ ],
+ "male_visual_consensus_nt": {
+  "OCG01a": {
+   "glutamate": 2
+  },
+  "OCG01b": {
+   "acetylcholine": 2
+  },
+  "OCG01c": {
+   "glutamate": 2
+  },
+  "OCG01d": {
+   "acetylcholine": 2
+  },
+  "OCG01e": {
+   "acetylcholine": 2
+  },
+  "OCG01f": {
+   "glutamate": 2
+  },
+  "OCG02b": {
+   "acetylcholine": 2
+  },
+  "OCG02c": {
+   "acetylcholine": 4
+  },
+  "OCG03": {
+   "acetylcholine": 2
+  },
+  "OCG06": {
+   "acetylcholine": 2
+  },
+  "R1-R6": {
+   "histamine": 3377
+  },
+  "R7R8_unclear": {
+   "histamine": 85
+  },
+  "R7_unclear": {
+   "histamine": 404
+  },
+  "R7d": {
+   "histamine": 82
+  },
+  "R7p": {
+   "histamine": 332
+  },
+  "R7y": {
+   "histamine": 482
+  },
+  "R8_unclear": {
+   "histamine": 442
+  },
+  "R8d": {
+   "histamine": 76
+  },
+  "R8p": {
+   "histamine": 330
+  },
+  "R8y": {
+   "histamine": 481
+  }
+ },
+ "model_visual_types": {
+  "flywire": [
+   "",
+   "R1-6",
+   "R7",
+   "R8"
+  ],
+  "male": [
+   "",
+   "R1-6",
+   "R7",
+   "R7R8_unclear",
+   "R8"
+  ]
+ },
+ "wiring": {
+  "flywire": {
+   "|left": {
+    "n": 118,
+    "n_with_output": 112,
+    "out_syn_per_neuron": 65.4,
+    "in_syn_per_neuron": 23.5,
+    "sign": 1,
+    "frac_output_inhibitory": 0.178,
+    "n_target_neurons": 644,
+    "n_target_types": 415,
+    "top_targets": [
+     [
+      "DNp28",
+      259,
+      0.034
+     ],
+     [
+      "OCG01d",
+      233,
+      0.03
+     ],
+     [
+      "CB0821",
+      216,
+      0.028
+     ],
+     [
+      "OCG01b",
+      202,
+      0.026
+     ],
+     [
+      "AN_GNG_111",
+      175,
+      0.023
+     ],
+     [
+      "AN_GNG_71",
+      168,
+      0.022
+     ],
+     [
+      "DNg35",
+      166,
+      0.022
+     ],
+     [
+      "CB2513",
+      148,
+      0.019
+     ],
+     [
+      "AN_GNG_70",
+      140,
+      0.018
+     ],
+     [
+      "CB0833",
+      134,
+      0.017
+     ],
+     [
+      "CB2282",
+      130,
+      0.017
+     ],
+     [
+      "CB2115",
+      117,
+      0.015
+     ]
+    ]
+   },
+   "|right": {
+    "n": 111,
+    "n_with_output": 109,
+    "out_syn_per_neuron": 35.2,
+    "in_syn_per_neuron": 22.6,
+    "sign": 1,
+    "frac_output_inhibitory": 0.031,
+    "n_target_neurons": 420,
+    "n_target_types": 275,
+    "top_targets": [
+     [
+      "DNp28",
+      392,
+      0.1
+     ],
+     [
+      "OCG01d",
+      307,
+      0.078
+     ],
+     [
+      "OCG01b",
+      152,
+      0.039
+     ],
+     [
+      "OCG02b",
+      150,
+      0.038
+     ],
+     [
+      "(untyped)",
+      148,
+      0.038
+     ],
+     [
+      "DNg35",
+      148,
+      0.038
+     ],
+     [
+      "AN_GNG_71",
+      124,
+      0.032
+     ],
+     [
+      "CB2115",
+      123,
+      0.031
+     ],
+     [
+      "OCG01c",
+      102,
+      0.026
+     ],
+     [
+      "AN_GNG_111",
+      100,
+      0.026
+     ],
+     [
+      "AN_GNG_70",
+      97,
+      0.025
+     ],
+     [
+      "DNge132",
+      81,
+      0.021
+     ]
+    ]
+   },
+   "R1-6|left": {
+    "n": 4044,
+    "n_with_output": 3925,
+    "out_syn_per_neuron": 25.9,
+    "in_syn_per_neuron": 2.4,
+    "sign": 1,
+    "frac_output_inhibitory": 0.056,
+    "n_target_neurons": 3011,
+    "n_target_types": 16,
+    "top_targets": [
+     [
+      "L2",
+      35744,
+      0.341
+     ],
+     [
+      "(untyped)",
+      28791,
+      0.275
+     ],
+     [
+      "L1",
+      22640,
+      0.216
+     ],
+     [
+      "L3",
+      8206,
+      0.078
+     ],
+     [
+      "Lai",
+      7117,
+      0.068
+     ],
+     [
+      "T1",
+      924,
+      0.009
+     ],
+     [
+      "R1-6*",
+      766,
+      0.007
+     ],
+     [
+      "L4",
+      222,
+      0.002
+     ],
+     [
+      "L1-3",
+      102,
+      0.001
+     ],
+     [
+      "Lawf1",
+      67,
+      0.001
+     ],
+     [
+      "C3",
+      41,
+      0.0
+     ],
+     [
+      "C2",
+      23,
+      0.0
+     ]
+    ]
+   },
+   "R1-6|right": {
+    "n": 3888,
+    "n_with_output": 3730,
+    "out_syn_per_neuron": 31.4,
+    "in_syn_per_neuron": 4.3,
+    "sign": 1,
+    "frac_output_inhibitory": 0.303,
+    "n_target_neurons": 3901,
+    "n_target_types": 16,
+    "top_targets": [
+     [
+      "L1",
+      41191,
+      0.337
+     ],
+     [
+      "L2",
+      40365,
+      0.33
+     ],
+     [
+      "Lai",
+      22835,
+      0.187
+     ],
+     [
+      "L3",
+      14861,
+      0.122
+     ],
+     [
+      "T1",
+      1326,
+      0.011
+     ],
+     [
+      "R1-6*",
+      645,
+      0.005
+     ],
+     [
+      "L4",
+      396,
+      0.003
+     ],
+     [
+      "Am",
+      225,
+      0.002
+     ],
+     [
+      "(untyped)",
+      123,
+      0.001
+     ],
+     [
+      "Lawf1",
+      97,
+      0.001
+     ],
+     [
+      "C3",
+      72,
+      0.001
+     ],
+     [
+      "C2",
+      34,
+      0.0
+     ]
+    ]
+   },
+   "R7|left": {
+    "n": 668,
+    "n_with_output": 660,
+    "out_syn_per_neuron": 26.0,
+    "in_syn_per_neuron": 10.3,
+    "sign": -1,
+    "frac_output_inhibitory": 0.636,
+    "n_target_neurons": 4096,
+    "n_target_types": 157,
+    "top_targets": [
+     [
+      "pDm8",
+      2688,
+      0.155
+     ],
+     [
+      "yDm8",
+      2627,
+      0.151
+     ],
+     [
+      "R8*",
+      1481,
+      0.085
+     ],
+     [
+      "MeTu3c",
+      1219,
+      0.07
+     ],
+     [
+      "Tm5b",
+      930,
+      0.053
+     ],
+     [
+      "Dm9",
+      904,
+      0.052
+     ],
+     [
+      "Tm5a",
+      777,
+      0.045
+     ],
+     [
+      "Dm2",
+      634,
+      0.036
+     ],
+     [
+      "L3",
+      578,
+      0.033
+     ],
+     [
+      "Dm11",
+      576,
+      0.033
+     ],
+     [
+      "MeTu3b",
+      517,
+      0.03
+     ],
+     [
+      "Tm20",
+      441,
+      0.025
+     ]
+    ]
+   },
+   "R7|right": {
+    "n": 668,
+    "n_with_output": 668,
+    "out_syn_per_neuron": 43.8,
+    "in_syn_per_neuron": 22.5,
+    "sign": -1,
+    "frac_output_inhibitory": 0.704,
+    "n_target_neurons": 4605,
+    "n_target_types": 150,
+    "top_targets": [
+     [
+      "pDm8",
+      4466,
+      0.153
+     ],
+     [
+      "Dm9",
+      4116,
+      0.141
+     ],
+     [
+      "yDm8",
+      3963,
+      0.136
+     ],
+     [
+      "MeTu3c",
+      2163,
+      0.074
+     ],
+     [
+      "R8*",
+      1961,
+      0.067
+     ],
+     [
+      "Tm5b",
+      1277,
+      0.044
+     ],
+     [
+      "Tm5a",
+      1136,
+      0.039
+     ],
+     [
+      "L3",
+      967,
+      0.033
+     ],
+     [
+      "Dm2",
+      954,
+      0.033
+     ],
+     [
+      "Dm11",
+      889,
+      0.03
+     ],
+     [
+      "DmDRA1",
+      866,
+      0.03
+     ],
+     [
+      "MeTu3b",
+      837,
+      0.029
+     ]
+    ]
+   },
+   "R8|left": {
+    "n": 662,
+    "n_with_output": 653,
+    "out_syn_per_neuron": 25.0,
+    "in_syn_per_neuron": 9.3,
+    "sign": 1,
+    "frac_output_inhibitory": 0.281,
+    "n_target_neurons": 4687,
+    "n_target_types": 114,
+    "top_targets": [
+     [
+      "Tm20",
+      2244,
+      0.136
+     ],
+     [
+      "Mi1",
+      2075,
+      0.125
+     ],
+     [
+      "Dm9",
+      2031,
+      0.123
+     ],
+     [
+      "R7*",
+      1774,
+      0.107
+     ],
+     [
+      "Mi4",
+      1286,
+      0.078
+     ],
+     [
+      "Mi15",
+      1233,
+      0.074
+     ],
+     [
+      "Dm2",
+      1002,
+      0.061
+     ],
+     [
+      "MLt1",
+      874,
+      0.053
+     ],
+     [
+      "L1",
+      787,
+      0.048
+     ],
+     [
+      "Mi9",
+      653,
+      0.039
+     ],
+     [
+      "Tm5c",
+      522,
+      0.032
+     ],
+     [
+      "L3",
+      256,
+      0.015
+     ]
+    ]
+   },
+   "R8|right": {
+    "n": 652,
+    "n_with_output": 648,
+    "out_syn_per_neuron": 33.4,
+    "in_syn_per_neuron": 21.1,
+    "sign": 1,
+    "frac_output_inhibitory": 0.344,
+    "n_target_neurons": 4895,
+    "n_target_types": 120,
+    "top_targets": [
+     [
+      "Dm9",
+      5465,
+      0.251
+     ],
+     [
+      "Tm20",
+      2385,
+      0.11
+     ],
+     [
+      "R7*",
+      2100,
+      0.097
+     ],
+     [
+      "Mi1",
+      1990,
+      0.092
+     ],
+     [
+      "Mi15",
+      1560,
+      0.072
+     ],
+     [
+      "Mi4",
+      1440,
+      0.066
+     ],
+     [
+      "Dm2",
+      1201,
+      0.055
+     ],
+     [
+      "MLt1",
+      890,
+      0.041
+     ],
+     [
+      "L1",
+      833,
+      0.038
+     ],
+     [
+      "Mi9",
+      672,
+      0.031
+     ],
+     [
+      "Tm5c",
+      596,
+      0.027
+     ],
+     [
+      "L3",
+      342,
+      0.016
+     ]
+    ]
+   }
+  },
+  "male": {
+   "|left": {
+    "n": 46,
+    "n_with_output": 31,
+    "out_syn_per_neuron": 213.1,
+    "in_syn_per_neuron": 57.1,
+    "sign": 1,
+    "frac_output_inhibitory": 0.251,
+    "n_target_neurons": 1022,
+    "n_target_types": 561,
+    "top_targets": [
+     [
+      "CB0423",
+      274,
+      0.028
+     ],
+     [
+      "DNde003",
+      238,
+      0.024
+     ],
+     [
+      "DNg37",
+      234,
+      0.024
+     ],
+     [
+      "CB0920",
+      198,
+      0.02
+     ],
+     [
+      "CB0441",
+      196,
+      0.02
+     ],
+     [
+      "CB0596",
+      157,
+      0.016
+     ],
+     [
+      "CB0207",
+      147,
+      0.015
+     ],
+     [
+      "BM_Taste*",
+      125,
+      0.013
+     ],
+     [
+      "CB2513",
+      125,
+      0.013
+     ],
+     [
+      "CB2198",
+      104,
+      0.011
+     ],
+     [
+      "CB0896",
+      102,
+      0.01
+     ],
+     [
+      "CB0604",
+      101,
+      0.01
+     ]
+    ]
+   },
+   "|right": {
+    "n": 52,
+    "n_with_output": 25,
+    "out_syn_per_neuron": 162.4,
+    "in_syn_per_neuron": 28.5,
+    "sign": 1,
+    "frac_output_inhibitory": 0.022,
+    "n_target_neurons": 911,
+    "n_target_types": 502,
+    "top_targets": [
+     [
+      "DNg37",
+      461,
+      0.055
+     ],
+     [
+      "CB0917",
+      319,
+      0.038
+     ],
+     [
+      "CB2513",
+      315,
+      0.037
+     ],
+     [
+      "CB0786",
+      226,
+      0.027
+     ],
+     [
+      "CB0896",
+      176,
+      0.021
+     ],
+     [
+      "CB0864",
+      175,
+      0.021
+     ],
+     [
+      "CB3562",
+      154,
+      0.018
+     ],
+     [
+      "CB0737",
+      154,
+      0.018
+     ],
+     [
+      "CB0792",
+      141,
+      0.017
+     ],
+     [
+      "CB0754",
+      119,
+      0.014
+     ],
+     [
+      "CB0254",
+      117,
+      0.014
+     ],
+     [
+      "CB0798",
+      112,
+      0.013
+     ]
+    ]
+   },
+   "R1-6|left": {
+    "n": 1112,
+    "n_with_output": 1112,
+    "out_syn_per_neuron": 79.7,
+    "in_syn_per_neuron": 8.2,
+    "sign": -1,
+    "frac_output_inhibitory": 1.0,
+    "n_target_neurons": 1674,
+    "n_target_types": 15,
+    "top_targets": [
+     [
+      "L2",
+      38777,
+      0.438
+     ],
+     [
+      "L1",
+      36468,
+      0.412
+     ],
+     [
+      "L3",
+      9895,
+      0.112
+     ],
+     [
+      "T1",
+      1299,
+      0.015
+     ],
+     [
+      "Lai",
+      773,
+      0.009
+     ],
+     [
+      "L4",
+      683,
+      0.008
+     ],
+     [
+      "R1-6*",
+      263,
+      0.003
+     ],
+     [
+      "C3",
+      165,
+      0.002
+     ],
+     [
+      "(untyped)",
+      114,
+      0.001
+     ],
+     [
+      "Lawf1",
+      63,
+      0.001
+     ],
+     [
+      "L5",
+      40,
+      0.0
+     ],
+     [
+      "C2",
+      40,
+      0.0
+     ]
+    ]
+   },
+   "R1-6|right": {
+    "n": 2265,
+    "n_with_output": 2247,
+    "out_syn_per_neuron": 70.7,
+    "in_syn_per_neuron": 9.3,
+    "sign": -1,
+    "frac_output_inhibitory": 1.0,
+    "n_target_neurons": 3172,
+    "n_target_types": 16,
+    "top_targets": [
+     [
+      "L2",
+      68869,
+      0.43
+     ],
+     [
+      "L1",
+      66937,
+      0.418
+     ],
+     [
+      "L3",
+      13615,
+      0.085
+     ],
+     [
+      "Lai",
+      4352,
+      0.027
+     ],
+     [
+      "T1",
+      2575,
+      0.016
+     ],
+     [
+      "L4",
+      1264,
+      0.008
+     ],
+     [
+      "R1-6*",
+      845,
+      0.005
+     ],
+     [
+      "(untyped)",
+      652,
+      0.004
+     ],
+     [
+      "C3",
+      487,
+      0.003
+     ],
+     [
+      "L5",
+      259,
+      0.002
+     ],
+     [
+      "Lawf1",
+      104,
+      0.001
+     ],
+     [
+      "C2",
+      78,
+      0.0
+     ]
+    ]
+   },
+   "R7|left": {
+    "n": 608,
+    "n_with_output": 608,
+    "out_syn_per_neuron": 139.4,
+    "in_syn_per_neuron": 83.9,
+    "sign": -1,
+    "frac_output_inhibitory": 1.0,
+    "n_target_neurons": 5799,
+    "n_target_types": 159,
+    "top_targets": [
+     [
+      "yDm8",
+      15356,
+      0.181
+     ],
+     [
+      "pDm8",
+      14155,
+      0.167
+     ],
+     [
+      "MeTu3c",
+      9048,
+      0.107
+     ],
+     [
+      "Dm9",
+      8817,
+      0.104
+     ],
+     [
+      "R8*",
+      6086,
+      0.072
+     ],
+     [
+      "L3",
+      3988,
+      0.047
+     ],
+     [
+      "Tm5a",
+      3554,
+      0.042
+     ],
+     [
+      "MeTu3b",
+      2878,
+      0.034
+     ],
+     [
+      "Tm5b",
+      2870,
+      0.034
+     ],
+     [
+      "Dm11",
+      2458,
+      0.029
+     ],
+     [
+      "DmDRA1",
+      2100,
+      0.025
+     ],
+     [
+      "Dm2",
+      2026,
+      0.024
+     ]
+    ]
+   },
+   "R7|right": {
+    "n": 692,
+    "n_with_output": 672,
+    "out_syn_per_neuron": 132.7,
+    "in_syn_per_neuron": 90.2,
+    "sign": -1,
+    "frac_output_inhibitory": 1.0,
+    "n_target_neurons": 6301,
+    "n_target_types": 151,
+    "top_targets": [
+     [
+      "yDm8",
+      15391,
+      0.168
+     ],
+     [
+      "pDm8",
+      13820,
+      0.15
+     ],
+     [
+      "Dm9",
+      12091,
+      0.132
+     ],
+     [
+      "MeTu3c",
+      8570,
+      0.093
+     ],
+     [
+      "R8*",
+      6040,
+      0.066
+     ],
+     [
+      "Tm5a",
+      3992,
+      0.043
+     ],
+     [
+      "L3",
+      3954,
+      0.043
+     ],
+     [
+      "Tm5b",
+      3351,
+      0.036
+     ],
+     [
+      "Dm11",
+      3319,
+      0.036
+     ],
+     [
+      "MeTu3b",
+      2951,
+      0.032
+     ],
+     [
+      "Dm2",
+      2594,
+      0.028
+     ],
+     [
+      "DmDRA1",
+      2217,
+      0.024
+     ]
+    ]
+   },
+   "R7R8_unclear|right": {
+    "n": 85,
+    "n_with_output": 39,
+    "out_syn_per_neuron": 5.6,
+    "in_syn_per_neuron": 6.4,
+    "sign": -1,
+    "frac_output_inhibitory": 1.0,
+    "n_target_neurons": 194,
+    "n_target_types": 38,
+    "top_targets": [
+     [
+      "Dm9",
+      104,
+      0.22
+     ],
+     [
+      "Tm20",
+      45,
+      0.095
+     ],
+     [
+      "Mi4",
+      41,
+      0.087
+     ],
+     [
+      "Mi1",
+      36,
+      0.076
+     ],
+     [
+      "pDm8",
+      36,
+      0.076
+     ],
+     [
+      "Tm5c",
+      27,
+      0.057
+     ],
+     [
+      "L3",
+      26,
+      0.055
+     ],
+     [
+      "R7R8_unclear*",
+      21,
+      0.044
+     ],
+     [
+      "MLt1",
+      20,
+      0.042
+     ],
+     [
+      "L1",
+      20,
+      0.042
+     ],
+     [
+      "Mi15",
+      12,
+      0.025
+     ],
+     [
+      "MeTu3c",
+      11,
+      0.023
+     ]
+    ]
+   },
+   "R8|left": {
+    "n": 625,
+    "n_with_output": 625,
+    "out_syn_per_neuron": 169.8,
+    "in_syn_per_neuron": 61.6,
+    "sign": -1,
+    "frac_output_inhibitory": 1.0,
+    "n_target_neurons": 8673,
+    "n_target_types": 128,
+    "top_targets": [
+     [
+      "Dm9",
+      20873,
+      0.197
+     ],
+     [
+      "R7*",
+      18155,
+      0.171
+     ],
+     [
+      "Mi4",
+      9983,
+      0.094
+     ],
+     [
+      "Mi15",
+      9400,
+      0.089
+     ],
+     [
+      "L1",
+      7014,
+      0.066
+     ],
+     [
+      "Tm20",
+      6462,
+      0.061
+     ],
+     [
+      "Mi1",
+      6108,
+      0.058
+     ],
+     [
+      "Tm5c",
+      4420,
+      0.042
+     ],
+     [
+      "MLt1",
+      3989,
+      0.038
+     ],
+     [
+      "L3",
+      3590,
+      0.034
+     ],
+     [
+      "Dm2",
+      3397,
+      0.032
+     ],
+     [
+      "Mi9",
+      1744,
+      0.016
+     ]
+    ]
+   },
+   "R8|right": {
+    "n": 704,
+    "n_with_output": 702,
+    "out_syn_per_neuron": 163.8,
+    "in_syn_per_neuron": 69.5,
+    "sign": -1,
+    "frac_output_inhibitory": 1.0,
+    "n_target_neurons": 9327,
+    "n_target_types": 133,
+    "top_targets": [
+     [
+      "Dm9",
+      25068,
+      0.217
+     ],
+     [
+      "R7*",
+      17355,
+      0.15
+     ],
+     [
+      "Mi4",
+      9699,
+      0.084
+     ],
+     [
+      "Mi15",
+      9024,
+      0.078
+     ],
+     [
+      "Tm20",
+      8278,
+      0.072
+     ],
+     [
+      "Mi1",
+      6383,
+      0.055
+     ],
+     [
+      "L1",
+      6217,
+      0.054
+     ],
+     [
+      "Tm5c",
+      5677,
+      0.049
+     ],
+     [
+      "MLt1",
+      5587,
+      0.048
+     ],
+     [
+      "Dm2",
+      4635,
+      0.04
+     ],
+     [
+      "L3",
+      3185,
+      0.028
+     ],
+     [
+      "Mi9",
+      2177,
+      0.019
+     ]
+    ]
+   }
+  }
+ },
+ "male_model_type_to_raw_type": [
+  {
+   "model_type": "",
+   "side": "left",
+   "raw_type": "",
+   "n": 46
+  },
+  {
+   "model_type": "",
+   "side": "right",
+   "raw_type": "",
+   "n": 52
+  },
+  {
+   "model_type": "R1-6",
+   "side": "left",
+   "raw_type": "R1-R6",
+   "n": 1112
+  },
+  {
+   "model_type": "R1-6",
+   "side": "right",
+   "raw_type": "R1-R6",
+   "n": 2265
+  },
+  {
+   "model_type": "R7",
+   "side": "left",
+   "raw_type": "R7_unclear",
+   "n": 165
+  },
+  {
+   "model_type": "R7",
+   "side": "left",
+   "raw_type": "R7d",
+   "n": 40
+  },
+  {
+   "model_type": "R7",
+   "side": "left",
+   "raw_type": "R7p",
+   "n": 173
+  },
+  {
+   "model_type": "R7",
+   "side": "left",
+   "raw_type": "R7y",
+   "n": 230
+  },
+  {
+   "model_type": "R7",
+   "side": "right",
+   "raw_type": "R7_unclear",
+   "n": 239
+  },
+  {
+   "model_type": "R7",
+   "side": "right",
+   "raw_type": "R7d",
+   "n": 42
+  },
+  {
+   "model_type": "R7",
+   "side": "right",
+   "raw_type": "R7p",
+   "n": 159
+  },
+  {
+   "model_type": "R7",
+   "side": "right",
+   "raw_type": "R7y",
+   "n": 252
+  },
+  {
+   "model_type": "R7R8_unclear",
+   "side": "right",
+   "raw_type": "R7R8_unclear",
+   "n": 85
+  },
+  {
+   "model_type": "R8",
+   "side": "left",
+   "raw_type": "R8_unclear",
+   "n": 188
+  },
+  {
+   "model_type": "R8",
+   "side": "left",
+   "raw_type": "R8d",
+   "n": 35
+  },
+  {
+   "model_type": "R8",
+   "side": "left",
+   "raw_type": "R8p",
+   "n": 172
+  },
+  {
+   "model_type": "R8",
+   "side": "left",
+   "raw_type": "R8y",
+   "n": 230
+  },
+  {
+   "model_type": "R8",
+   "side": "right",
+   "raw_type": "R8_unclear",
+   "n": 254
+  },
+  {
+   "model_type": "R8",
+   "side": "right",
+   "raw_type": "R8d",
+   "n": 41
+  },
+  {
+   "model_type": "R8",
+   "side": "right",
+   "raw_type": "R8p",
+   "n": 158
+  },
+  {
+   "model_type": "R8",
+   "side": "right",
+   "raw_type": "R8y",
+   "n": 251
+  }
+ ],
+ "candidates_main_rule_visual": {
+  "R1-6": {
+   "flywire": [
+    4044,
+    3888
+   ],
+   "male": [
+    1112,
+    2265
+   ]
+  },
+  "R7": {
+   "flywire": [
+    668,
+    668
+   ],
+   "male": [
+    608,
+    692
+   ]
+  },
+  "R8": {
+   "flywire": [
+    662,
+    652
+   ],
+   "male": [
+    625,
+    704
+   ]
+  }
+ },
+ "visual_types_5_per_side": {
+  "flywire_only": [],
+  "male_only": []
+ }
+}
