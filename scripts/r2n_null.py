@@ -16,8 +16,9 @@ from flyalign import translate as tr_
 from flyalign import learners as L
 
 ap = argparse.ArgumentParser(); ap.add_argument('--pair', choices=('brain', 'vnc'), required=True); ap.add_argument('--nperm', type=int, default=1000)
-ap.add_argument('--seed', type=int, default=20261209)
-a = ap.parse_args(); t0 = time.time(); OUT = Path('results/revision2_stats'); OUT.mkdir(parents=True, exist_ok=True)
+ap.add_argument('--seed', type=int, default=None)
+ap.add_argument('--null', choices=('fold', 'disjoint'), default='fold')
+a = ap.parse_args(); a.seed = a.seed if a.seed is not None else (20261209 if a.null == 'fold' else 20261210); t0 = time.time(); OUT = Path('results/revision2_stats'); OUT.mkdir(parents=True, exist_ok=True)
 if a.pair == 'brain':
     import xa_common as X
     RES = X.RES; SIDES = X.SIDES; B = X.load('both'); names = ('flywire', 'male'); chan_of = lambda b: b.sensory_channels(5)
@@ -151,10 +152,18 @@ def run(src, tgt, rng):
     dev = max([float(np.nanmax(np.abs(s_id[k][an] - sc[k][an]))) for k in used] + [float(np.nanmax(np.abs(cs_id[k][an] - ch_sc[k][an]))) for k in cs_id])
     real = {k: chan_median(v, an) for k, v in Dr.items()}
     null = {k: np.empty(a.nperm) for k in Dr}
+    sets_ = [set(m['channels']) for m in mixtures]; aidx = np.flatnonzero(an); cand = {}; n_fallback = 0
+    for i in aidx:                                          # channel-disjoint candidates: same fold first, else any fold
+        c = [j for j in aidx if fold[j] == fold[i] and not (sets_[i] & sets_[j])]
+        if not c: c = [j for j in aidx if not (sets_[i] & sets_[j])]; n_fallback += 1
+        cand[i] = np.array(c, int)
     for p in range(a.nperm):
         q = ident.copy()
-        for f in range(nfold):
-            idx = np.flatnonzero(an & (fold == f)); q[idx] = idx[rng.permutation(len(idx))]
+        if a.null == 'fold':
+            for f in range(nfold):
+                idx = np.flatnonzero(an & (fold == f)); q[idx] = idx[rng.permutation(len(idx))]
+        else:
+            for i in aidx: q[i] = cand[i][rng.integers(len(cand[i]))]
         Dp = scores(q)[0]
         for k, v in Dp.items(): null[k][p] = chan_median(v, an)[0]
     tag = f"{'_'.join(src)}__{'_'.join(tgt)}"; ref = next(r for r in REF if r['source'] == '_'.join(src) and r['target'] == '_'.join(tgt))
@@ -179,7 +188,7 @@ def run(src, tgt, rng):
                       permutation_p=round((1 + int((nl >= m).sum())) / (1 + a.nperm), 5), above_null_p99=bool(m > p99),
                       holds_original_rule=bool(m > 0 and pw < 0.01), holds_null_rule=None if k.startswith('transfer') else bool(m > 0 and pw < 0.01 and m > p99),
                       reproduction=repro)
-    return dict(direction=tag, n_units=nu, n_stimuli_analysed=int(an.sum()), best_learned=best, identity_max_abs_deviation=dev, comparisons=out)
+    return dict(direction=tag, null=a.null, n_cross_fold_fallback=n_fallback if a.null == 'disjoint' else None, n_units=nu, n_stimuli_analysed=int(an.sum()), best_learned=best, identity_max_abs_deviation=dev, comparisons=out)
 
 
 rows = []
@@ -187,9 +196,10 @@ for i, (src, tgt) in enumerate(prim):
     rows.append(run(src, tgt, np.random.default_rng([a.seed, i]))); print(rows[-1]['direction'], {k: (v['real_median'], v['null_p99'], v['holds_null_rule']) for k, v in rows[-1]['comparisons'].items()}, flush=True)
 ks = list(rows[0]['comparisons'])
 verdict = {k: (None if k.startswith('transfer') else bool(all(r['comparisons'][k]['holds_null_rule'] for r in rows))) for k in ks}
-json.dump(dict(plan='docs/analysis_plan_revision2_null.md', pair=a.pair, res=str(RES), n_permutations=a.nperm, seed=a.seed, n_channels=len(chans),
+fn = OUT / (f'null_{a.pair}.json' if a.null == 'fold' else f'null_{a.pair}_disjoint.json')
+json.dump(dict(plan='docs/analysis_plan_revision2_null.md', pair=a.pair, null=a.null, verdict_rule_uses='fold (within-fold permutation)', res=str(RES), n_permutations=a.nperm, seed=a.seed, n_channels=len(chans),
                directions=rows, verdict_null_rule=verdict, held_original_rule={k: bool(all(r['comparisons'][k]['holds_original_rule'] for r in rows)) for k in ks},
                validity=dict(identity_ok=bool(all(r['identity_max_abs_deviation'] < 1e-9 for r in rows)),
                              reproduction_ok=bool(all(c['reproduction']['holds'] is not False for r in rows for c in r['comparisons'].values()))),
-               wall_s=round(time.time() - t0, 1)), open(OUT / f'null_{a.pair}.json', 'w'), indent=1)
-print('wrote', OUT / f'null_{a.pair}.json', verdict)
+               wall_s=round(time.time() - t0, 1)), open(fn, 'w'), indent=1)
+print('wrote', fn, verdict)

@@ -158,20 +158,25 @@ w('Plan: `docs/analysis_plan_revision2_null.md` (frozen before computing; added 
   'Predictions and fits are held; within each test fold the target\'s responses are reassigned to the fold\'s analysed stimuli by a random permutation, and the channel median (aggregation (a)) is recomputed. '
   'Rule: the real channel median is positive, its channel-level Wilcoxon p < 0.01, and it lies above the 99th percentile of the null. Permutation p = (1 + null >= real) / (1 + permutations). '
   'Transfer loss has a threshold criterion, so the rule is not applied to it.\n')
+w('Two nulls are reported. **Within-fold** (the frozen rule uses this one): a permutation of the target responses among the analysed stimuli of each test fold. Stimuli of a fold share channels, so some real signal leaks into this null and it is conservative (found by stream D). '
+  '**Channel-disjoint** (descriptive, recorded in the plan before it was computed): each stimulus is scored against the target response of a stimulus drawn from those of its fold that share no channel with it (any fold where none exists). The rule is applied to it descriptively only.\n')
+yn = lambda x: '-' if x is None else ('yes' if x else '**no**')
 for pair, title in (('brain', 'Brain pair (FlyWire / male CNS)'), ('vnc', 'Nerve-cord pair (male CNS / BANC)')):
-    f = R / f'null_{pair}.json'
+    f = R / f'null_{pair}.json'; fd = R / f'null_{pair}_disjoint.json'
     if not f.exists(): w(f'**{title}**: not computed.\n'); continue
-    N = json.load(open(f))
-    w(f"**{title}**: {N['n_permutations']:,} permutations per direction (seed {N['seed']}), {N['n_channels']} channels. Validity: identity permutation reproduces the scores: {N['validity']['identity_ok']}; "
-      f"real channel medians reproduce the original result files: {N['validity']['reproduction_ok']}.\n")
-    w('| comparison | direction | real channel median (p) | null median | null 95th / 99th pct | permutation p | holds, original rule | holds, null rule |')
+    N = json.load(open(f)); ND = json.load(open(fd)) if fd.exists() else None
+    w(f"**{title}**: {N['n_permutations']:,} permutations per direction (seed {N['seed']})" + (f"; channel-disjoint: {ND['n_permutations']:,} draws (seed {ND['seed']}), stimuli drawing across folds per direction: {', '.join(str(r['n_cross_fold_fallback']) for r in ND['directions'])}" if ND else '; channel-disjoint null not computed') +
+      f"; {N['n_channels']} channels. Validity: identity reassignment reproduces the scores: {N['validity']['identity_ok']}; real channel medians reproduce the original result files: {N['validity']['reproduction_ok']}.\n")
+    w('| comparison | direction | real channel median (p) | within-fold null: median, 95th / 99th pct, perm. p | holds, frozen null rule | channel-disjoint null: median, 95th / 99th pct, p | rule on disjoint null (descriptive) | holds, original rule |')
     w('|---|---|---|---|---|---|---|---|')
     for k in N['directions'][0]['comparisons']:
-        for r in N['directions']:
-            c = r['comparisons'][k]; hn = '-' if c['holds_null_rule'] is None else ('yes' if c['holds_null_rule'] else '**no**')
-            w(f"| {k} | {dname(r['direction'])} | {c['real_median']:+.3f} ({pv(c['wilcoxon_p'])}) | {c['null_median']:+.3f} | {c['null_p95']:+.3f} / {c['null_p99']:+.3f} | {pv(c['permutation_p'])} | {'yes' if c['holds_original_rule'] else '**no**'} | {hn} |")
+        for j, r in enumerate(N['directions']):
+            c = r['comparisons'][k]; cd = ND['directions'][j]['comparisons'][k] if ND else None
+            dd = f"{cd['null_median']:+.3f}, {cd['null_p95']:+.3f} / {cd['null_p99']:+.3f}, {pv(cd['permutation_p'])}" if cd else '-'
+            w(f"| {k} | {dname(r['direction'])} | {c['real_median']:+.3f} ({pv(c['wilcoxon_p'])}) | {c['null_median']:+.3f}, {c['null_p95']:+.3f} / {c['null_p99']:+.3f}, {pv(c['permutation_p'])} | {yn(c['holds_null_rule'])} | {dd} | {yn(cd['holds_null_rule']) if cd else '-'} | {yn(c['holds_original_rule'])} |")
     w('')
-    w('Over the four directions: ' + '; '.join(f"{k}: {'held' if v else ('not applicable' if v is None else '**did not hold**')} under the null rule (original rule: {'held' if N['held_original_rule'][k] else 'did not hold'})" for k, v in N['verdict_null_rule'].items()) + '.\n')
+    w('Over the four directions (frozen rule, within-fold null): ' + '; '.join(f"{k}: {'held' if v else ('not applicable' if v is None else '**did not hold**')}" for k, v in N['verdict_null_rule'].items()) + '.' +
+      ((' Channel-disjoint null, descriptively: ' + '; '.join(f"{k}: {'held' if v else ('not applicable' if v is None else 'did not hold')}" for k, v in ND['verdict_null_rule'].items()) + '.') if ND else '') + '\n')
 
 w('## Reading\n')
 w('- Part 1 is a sensitivity analysis. Planned verdicts are unchanged; where a planned verdict and the channel-level verdict differ, both are listed above.')
