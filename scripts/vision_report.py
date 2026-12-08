@@ -54,7 +54,9 @@ for r in R['directions']:
     m = r['medians']; d = nm(f"{r['source']} -> {r['target']}")
     w(f"| {d} | {r['n_units']} | {r['n_stimuli_primary']} | {f3(r['ceiling']['target'])} | {f3(m['r0_anatomical'])} | {f3(m['W_diff'])} | {f3(r['median_S_within_source'])} | {f3(m['S_within_target'])} | "
       f"{f3(m['S_forward'])} | {f3(m['S_source_wiring_on_target'])} | {f3(m['linear_2'])} | {f3(m[r['best_learned']])} ({r['best_learned']}) | {sg(r['V1']['transfer_loss_median'])} |")
-w('\nIgnition: ' + '; '.join(f"{nm(r['source'] + ' -> ' + r['target'])} {r['n_excluded_ignition']} excluded" for r in R['directions']) + '.\n')
+w('\nUndefined per-stimulus scores (prediction constant across units, usually all zero; such stimuli drop out of that predictor\'s medians and channel means; counted after the dry run, reporting only): '
+  + '; '.join(f"{nm(r['source'] + ' -> ' + r['target'])}: " + (', '.join(f'{k} {v}' for k, v in r.get('n_undefined', {}).items() if v) or 'none') for r in R['directions']) + ' (of the stimuli in the "stimuli" column).')
+w('\nIgnition: ' +'; '.join(f"{nm(r['source'] + ' -> ' + r['target'])} {r['n_excluded_ignition']} excluded" for r in R['directions']) + '.\n')
 
 w('## 3. Planned comparisons, channel by channel\n')
 w('Per-channel mean difference (positive favours the first predictor); "holds" when every channel is positive. Stimulus-level median and Wilcoxon p descriptive.\n')
@@ -75,6 +77,8 @@ w('## Reading\n')
 vd = R['verdict']; held = [k for k in sorted(vd, key=lambda k: int(k[1:])) if vd[k]]; failed = [k for k in sorted(vd, key=lambda k: int(k[1:])) if not vd[k]]
 w(f"- Planned predictions holding in all four directions: {', '.join(held) or 'none'}; not holding: {', '.join(failed) or 'none'} "
   f"(directions holding: {', '.join(f'{k} {nh[k]}/4' for k in failed) or 'n/a'}).")
+tl = [f"{c} in {nm(r['source'] + ' -> ' + r['target'])} ({sg(v)})" for r in R['directions'] for c, v in r['tests']['descriptive: transfer loss (S_within_target - S_forward)']['per_channel'].items() if v > 0.03]
+w(f"- V1 is planned as a median over stimuli. Channels whose own mean transfer loss exceeds 0.03 (descriptive): {', '.join(tl) or 'none'}.")
 near = [nm(r['source'] + ' -> ' + r['target']) for r in R['directions'] if r['medians']['r0_anatomical'] is not None and r['ceiling']['target'] - r['medians']['r0_anatomical'] <= 0.02]
 w(f"- No correction within 0.02 of the target's ceiling (nothing to predict, by the plan): {', '.join(near) or 'no direction'}.")
 if vd.get('V2') is False or vd.get('V3') is False:
