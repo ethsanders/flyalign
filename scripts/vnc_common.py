@@ -9,7 +9,7 @@ input synapses / BANC mean input synapses).
 
 Channels: sensory cell types with at least 5 neurons on each side in both nerve cords, whose male CNS class is
 mechanosensory (any) or gustatory and whose male CNS entry nerve (majority over the type's neurons) is a leg, wing or
-haltere nerve (LEG_WING_HALTERE).  The male CNS annotations define class and body part, as FlyWire's did in the brain
+haltere nerve (LEG_WING_HALTERE); placeholder names ending in 'xx' are excluded.  The male CNS annotations define class and body part, as FlyWire's did in the brain
 study; BANC's own body-part label is reported next to each channel."""
 import json, os
 from pathlib import Path
@@ -58,7 +58,7 @@ def channel_table(B, min_per_side: int = 5):
     ma, bc = B['male'], B['banc']; cm, cb = channels(ma, min_per_side), channels(bc, min_per_side); rows = []
     for t in sorted(set(cm) & set(cb)):
         im = np.concatenate(cm[t]); ib = np.concatenate(cb[t]); cls_ = _majority(ma.info['cell_class'][im]); nerve = _majority(ma.info['entry_nerve'][im])
-        ok_cls = cls_.startswith('mechanosensory') or cls_ == 'gustatory'
+        ok_cls = (cls_.startswith('mechanosensory') or cls_ == 'gustatory') and not t.endswith('xx')     # 'SNppxx', 'SNtaxx': placeholder names for unassigned neurons, like 'unclear'
         rows.append(dict(type=t, male_class=cls_, male_entry_nerve=nerve, banc_body_part=_majority(bc.info['body_part'][ib]), banc_class=_majority(bc.info['cell_class'][ib]),
                          male_left=int(len(cm[t][0])), male_right=int(len(cm[t][1])), banc_left=int(len(cb[t][0])), banc_right=int(len(cb[t][1])),
                          candidate=bool(ok_cls and nerve in LEG_WING_HALTERE)))
