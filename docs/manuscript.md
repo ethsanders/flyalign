@@ -261,6 +261,27 @@ directions (0.442 to 0.579 against 0.279 to 0.390; descriptive). The reversal is
 prediction. These studies used tests over single stimuli, as
 their plans fixed; their p-values are descriptive.
 
+### 7. The result replicates in a second female-male pair: the nerve cords
+
+The one-pair limit can be tested inside existing data. The male CNS includes its ventral nerve cord, and BANC, a
+female, includes hers; BANC's brain could not be analysed under the wiring-only calibration (Limits), but its nerve
+cord can. We built both cords (24,154 and 25,252 neurons), matched cell types by their shared nerve-cord type names
+(84.5 % and 91.3 % of neurons have a type in the other cord), calibrated BANC to the male cord by the same rule
+(1.4308), and drove 53 leg, wing and haltere mechanosensory and gustatory channels, none of which tripped the ignition
+guard (236 stimuli; plan frozen before the stimulus library was simulated; `docs/vnc_results.md`). All eight planned
+predictions held in all four directions. The cords' responses differ about as much as the brains' do: no correction
+scores 0.613 to 0.630 against a ceiling of 0.991 to 0.993, and between the two sides of one cord it is 0.895 to 0.896
+in the male CNS and 0.749 to 0.756 in BANC. The reduction transfers between the cords: fitted on the source and given
+the target's wiring it scores 0.884 to 0.921 on the target, fitted on the target itself 0.885 to 0.927. Given the
+source's own wiring it scores 0.625 to 0.676, about no correction; the target's wiring adds 0.241 to 0.287 over
+channels. The wiring correction beats no correction by 0.169 to 0.245 and the best learned map by 0.175 to 0.217, and
+the predicted change follows the target's wiring (change score 0.769 to 0.797 with it, 0.118 to 0.270 with the
+source's other side, ceiling 0.978 to 0.980). As in the brains, and here significantly, the wiring correction is
+behind the reduction (-0.072 to -0.011 over channels). With 53 channels the channel-level test also reached p < 0.01
+on dry-run data in which target responses were reassigned to other stimuli, with channel medians up to 0.070 where
+the real ones are 0.169 to 0.639; this was found after the results and is reported, not used to change a verdict. The
+male CNS is shared with the brain pair, the stimuli are mostly mechanosensory, and median activity is sparse.
+
 ## Limits and negative results
 
 **A third connectome.** A first planned attempt with BANC was not testable: under the wiring-only calibration BANC
@@ -298,7 +319,18 @@ and that it beats all three controls in 2 of 4 (0 of 4 under the original male s
 controls lose more, not where the pattern gains). The reduction predicts the activity difference; it does not provide
 an inverse that removes it.
 
-**Touch and taste only.** No visual stimulus was tested. Smell was not testable: in a planned pilot of 51 olfactory
+**Vision.** Only three photoreceptor channels match between FlyWire and the male CNS (R1-6, R7, R8), and the two
+connectomes give photoreceptors opposite signs: male CNS photoreceptors are histaminergic, inhibitory under the sign
+rule, while FlyWire's transmitter predictions have no histamine class. Under the published signs the male model does
+not respond to photoreceptor drive at all. With photoreceptor outputs made excitatory in both connectomes (a rule
+chosen after seeing that, and stated in the frozen plan), the reduction's transfer loss stayed small in all four
+directions, but the other planned predictions held in only three of four and the linear comparison in two of four,
+with every failure in one direction (`docs/vision_results.md`). With three channels the test is weak, and Poisson
+drive of whole photoreceptor types is not light; the result does not extend to vision in this model, and nothing here
+is a finding about vision in the fly. All 26 touch and taste candidate channels are excitatory in both connectomes
+(at most 0.037 of one channel's output is inhibitory).
+
+**Touch and taste only.** Smell was not testable: in a planned pilot of 51 olfactory
 channels, each driven alone at 100 Hz, one stayed below the ignition guard where ten were required (Supplementary note
 4). This is how this model behaves at the tested rates; it is not evidence about smell in the fly.
 
