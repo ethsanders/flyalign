@@ -14,6 +14,7 @@ from flyalign import learners as L
 import hb_common as H
 
 ap = argparse.ArgumentParser(); ap.add_argument('--res', default=str(H.RES)); ap.add_argument('--out', default=str(H.RES / 'analysis')); ap.add_argument('--dry', action='store_true')
+ap.add_argument('--disjoint', action='store_true', help='with --dry: reassign each target only to a stimulus with no channel in common (post hoc diagnostic, see docs/hemibrain_results.md)')
 a = ap.parse_args(); res = Path(a.res); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); t0 = time.time()
 lib = json.load(open(res / 'library.json')); mixtures = lib['mixtures']; nm = len(mixtures); ids = [m['id'] for m in mixtures]
 fold = np.array([m['fold'] for m in mixtures]); kind = np.array([m['kind'] for m in mixtures]); nfold = len(lib['folds'])
@@ -36,6 +37,16 @@ ok = ~np.any([v['ign'] for v in inst.values()], 0)                       # a sti
 U = elig & np.any([(v['F'][ok] > 0).any((0, 1)) for v in inst.values()], 0)   # one unit set for every pair
 if a.dry:
     q = np.arange(nm); oi = np.flatnonzero(ok); q[oi] = oi[np.random.default_rng(0).permutation(len(oi))]
+    if a.disjoint:                                                       # random assignment among stimuli sharing no channel, by seeded retries
+        rng = np.random.default_rng(1)
+        for attempt in range(10000):
+            free = list(oi); q2 = {}; okk = True
+            for i in rng.permutation(oi):
+                cand = [j for j in free if not set(chans_of[i]) & set(chans_of[j])]
+                if not cand: okk = False; break
+                j = cand[rng.integers(len(cand))]; q2[i] = j; free.remove(j)
+            if okk: break
+        assert okk; q[list(q2)] = list(q2.values())
 pr = np.arange(T); idx = np.flatnonzero(elig_t); pr[idx] = np.random.default_rng(11).permutation(idx); perm_r = np.concatenate([pr, pr + T])
 LEARNED = ('r1_global_gain', 'r2_gain_per_unit', 'r3_ridge_identity', 'ridge_cf', 'kernel_ridge')
 FW = (('flywire', 'left'), ('flywire', 'right')); HB = ('hemibrain', 'right'); MA = ('male', 'right')
@@ -203,7 +214,7 @@ verdict = dict(testable=testable, n_channels=nch,
                C2a=V(prim, 'C2a: change, target wiring - restricted permutation'), C2b=V(prim, 'C2b: change, target wiring - third animal'), C3=V(prim, 'C3: specificity rank'),
                CMP='hemibrain pair more similar' if all(c['CMP']['holds'] for c in cmp_) else 'hemibrain pair less similar' if all(c['CMP']['holds_negative'] for c in cmp_) else 'neither shown')
 for r in prim + malep + descr: r.pop('scores')
-result = dict(plan='docs/analysis_plan_hemibrain.md', dry=bool(a.dry), verdict=verdict, n_types_universe=T, n_units_eligible=int(elig_t.sum()), n_units=int(U.sum()),
+result = dict(plan='docs/analysis_plan_hemibrain.md', dry=bool(a.dry), dry_disjoint=bool(a.dry and a.disjoint), verdict=verdict, n_types_universe=T, n_units_eligible=int(elig_t.sum()), n_units=int(U.sum()),
               n_stimuli=nm, n_analysed=int(ok.sum()), excluded_ignition={'_'.join(k): int(v['ign'].sum()) for k, v in inst.items()},
               instances={'_'.join(k): dict(w_scale=v['w_scale'], spikes=v['spikes']) for k, v in inst.items()},
               calibration=dict(hemibrain=B['hemibrain'].info['calibration'], male=B['male'].info['calibration']),

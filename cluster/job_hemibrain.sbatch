@@ -20,6 +20,7 @@ mix)
   export FLYALIGN_HB_DRIVEN=$D; nvidia-smi --query-gpu=name --format=csv,noheader
   python scripts/hb_run.py --brain $2 --side $3 --stage mix --batch ${BATCH:-64} | tail -n 1 && echo "MIX DONE $2 $3" ;;
 dry) export FLYALIGN_HB_DRIVEN=$D; python scripts/hb_analyze.py --dry --out $NEW/analysis_dry && echo "DRY DONE" ;;
+dry_disjoint) export FLYALIGN_HB_DRIVEN=$D; python scripts/hb_analyze.py --dry --disjoint --out $NEW/analysis_dry_disjoint && echo "DRY DONE" ;;  # post hoc diagnostic of the dry check
 analyze) export FLYALIGN_HB_DRIVEN=$D; python scripts/hb_analyze.py --out $NEW/analysis && python scripts/hb_report.py && echo "ANALYZE DONE" ;;
 *) echo "usage: job_hemibrain.sbatch pick | pilot | library | mix BRAIN SIDE | dry | analyze"; exit 2 ;;
 esac
