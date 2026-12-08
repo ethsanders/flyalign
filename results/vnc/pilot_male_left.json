@@ -1,0 +1,436 @@
+{
+ "brain": "male",
+ "side": "left",
+ "stage": "pilot",
+ "seconds": 0.5,
+ "trials": 2,
+ "guard": 2000,
+ "params": {
+  "dt": 0.0001,
+  "v_0": -0.052,
+  "v_rst": -0.052,
+  "v_th": -0.045,
+  "t_mbr": 0.02,
+  "tau": 0.005,
+  "t_rfc": 0.0022,
+  "t_dly": 0.0018,
+  "w_syn": 0.000275,
+  "f_poi": 250.0
+ },
+ "w_scale": 0.5583333333333333,
+ "calibration": {
+  "rule": "male CNS brain scalar against FlyWire",
+  "reference": "flywire783",
+  "n_types": 6949,
+  "w_scale": 0.5583333333333333,
+  "iqr": [
+   0.42087737078326337,
+   0.7000726216412491
+  ]
+ },
+ "counts_in_model": {
+  "connections": 4043592,
+  "sum_abs": 25379367
+ },
+ "backend": "torch",
+ "device": "cuda",
+ "device_name": "NVIDIA A100-PCIE-40GB",
+ "batch": 128,
+ "torch": "2.15.0+cu132",
+ "connectome": {
+  "source": "MaleCNS v1.0 official flat files (storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome, minconf 0.5), nerve cord",
+  "sha256_annotations": "2177e246113e4cfbf1e7772ec37c6da1955ff22e8063d0b1f833101f99a9a3b2",
+  "sha256_neurotransmitters": "95c9289220663abeb3409f3ad9e5a7f8a53f8093f5139d15502cd08da8879621",
+  "sha256_weights": "e35da783d1c686b2b58b3b87cd6a403ae43bfcfba8bff28e08ef752c1a56afc1",
+  "region": "vnc",
+  "n_neurons": 24154,
+  "n_connections": 4043592,
+  "n_synapses": 25379367
+ },
+ "env": {
+  "python": "3.13.18",
+  "platform": "Linux-5.14.0-687.65.1.el9_8.x86_64-x86_64-with-glibc2.34",
+  "machine": "x86_64",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pandas": "3.0.5",
+  "pyarrow": "26.0.1",
+  "brian2": null,
+  "flyalign": "0.1.0"
+ },
+ "wall_s": 9.1,
+ "step_loop_s": 8.5,
+ "items": [
+  {
+   "id": "LgLG2",
+   "n_driven": 17,
+   "ignited_at_step": null,
+   "spikes": 1995,
+   "active": 27
+  },
+  {
+   "id": "LgLG7",
+   "n_driven": 7,
+   "ignited_at_step": null,
+   "spikes": 779,
+   "active": 12
+  },
+  {
+   "id": "SAch01",
+   "n_driven": 27,
+   "ignited_at_step": null,
+   "spikes": 3242,
+   "active": 46
+  },
+  {
+   "id": "SAch02",
+   "n_driven": 13,
+   "ignited_at_step": null,
+   "spikes": 3866,
+   "active": 52
+  },
+  {
+   "id": "SApp01",
+   "n_driven": 9,
+   "ignited_at_step": null,
+   "spikes": 957,
+   "active": 16
+  },
+  {
+   "id": "SApp08",
+   "n_driven": 23,
+   "ignited_at_step": null,
+   "spikes": 2881,
+   "active": 49
+  },
+  {
+   "id": "SApp10",
+   "n_driven": 18,
+   "ignited_at_step": null,
+   "spikes": 3184,
+   "active": 89
+  },
+  {
+   "id": "SApp23",
+   "n_driven": 12,
+   "ignited_at_step": null,
+   "spikes": 1831,
+   "active": 27
+  },
+  {
+   "id": "SNpp07",
+   "n_driven": 6,
+   "ignited_at_step": null,
+   "spikes": 988,
+   "active": 31
+  },
+  {
+   "id": "SNpp16",
+   "n_driven": 6,
+   "ignited_at_step": null,
+   "spikes": 2025,
+   "active": 168
+  },
+  {
+   "id": "SNpp28",
+   "n_driven": 8,
+   "ignited_at_step": null,
+   "spikes": 2036,
+   "active": 47
+  },
+  {
+   "id": "SNpp39",
+   "n_driven": 18,
+   "ignited_at_step": null,
+   "spikes": 2684,
+   "active": 54
+  },
+  {
+   "id": "SNpp40",
+   "n_driven": 16,
+   "ignited_at_step": null,
+   "spikes": 3010,
+   "active": 75
+  },
+  {
+   "id": "SNpp41",
+   "n_driven": 7,
+   "ignited_at_step": null,
+   "spikes": 869,
+   "active": 20
+  },
+  {
+   "id": "SNpp45",
+   "n_driven": 28,
+   "ignited_at_step": null,
+   "spikes": 4572,
+   "active": 137
+  },
+  {
+   "id": "SNpp47",
+   "n_driven": 21,
+   "ignited_at_step": null,
+   "spikes": 2908,
+   "active": 72
+  },
+  {
+   "id": "SNpp50",
+   "n_driven": 33,
+   "ignited_at_step": null,
+   "spikes": 7341,
+   "active": 208
+  },
+  {
+   "id": "SNpp51",
+   "n_driven": 17,
+   "ignited_at_step": null,
+   "spikes": 2545,
+   "active": 82
+  },
+  {
+   "id": "SNpp52",
+   "n_driven": 19,
+   "ignited_at_step": null,
+   "spikes": 2698,
+   "active": 94
+  },
+  {
+   "id": "SNpp53",
+   "n_driven": 6,
+   "ignited_at_step": null,
+   "spikes": 581,
+   "active": 7
+  },
+  {
+   "id": "SNpp56",
+   "n_driven": 7,
+   "ignited_at_step": null,
+   "spikes": 989,
+   "active": 28
+  },
+  {
+   "id": "SNpp58",
+   "n_driven": 8,
+   "ignited_at_step": null,
+   "spikes": 1100,
+   "active": 30
+  },
+  {
+   "id": "SNpp60",
+   "n_driven": 23,
+   "ignited_at_step": null,
+   "spikes": 3619,
+   "active": 80
+  },
+  {
+   "id": "SNpp61",
+   "n_driven": 5,
+   "ignited_at_step": null,
+   "spikes": 1985,
+   "active": 94
+  },
+  {
+   "id": "SNta03",
+   "n_driven": 20,
+   "ignited_at_step": null,
+   "spikes": 4510,
+   "active": 122
+  },
+  {
+   "id": "SNta04",
+   "n_driven": 43,
+   "ignited_at_step": null,
+   "spikes": 11385,
+   "active": 360
+  },
+  {
+   "id": "SNta11",
+   "n_driven": 35,
+   "ignited_at_step": null,
+   "spikes": 9460,
+   "active": 248
+  },
+  {
+   "id": "SNta14",
+   "n_driven": 5,
+   "ignited_at_step": null,
+   "spikes": 1574,
+   "active": 58
+  },
+  {
+   "id": "SNta18",
+   "n_driven": 28,
+   "ignited_at_step": null,
+   "spikes": 17226,
+   "active": 836
+  },
+  {
+   "id": "SNta19",
+   "n_driven": 16,
+   "ignited_at_step": null,
+   "spikes": 4248,
+   "active": 208
+  },
+  {
+   "id": "SNta20",
+   "n_driven": 67,
+   "ignited_at_step": null,
+   "spikes": 10861,
+   "active": 372
+  },
+  {
+   "id": "SNta21",
+   "n_driven": 54,
+   "ignited_at_step": null,
+   "spikes": 7779,
+   "active": 157
+  },
+  {
+   "id": "SNta23",
+   "n_driven": 14,
+   "ignited_at_step": null,
+   "spikes": 1586,
+   "active": 30
+  },
+  {
+   "id": "SNta25",
+   "n_driven": 29,
+   "ignited_at_step": null,
+   "spikes": 7459,
+   "active": 344
+  },
+  {
+   "id": "SNta26",
+   "n_driven": 17,
+   "ignited_at_step": null,
+   "spikes": 4759,
+   "active": 247
+  },
+  {
+   "id": "SNta27",
+   "n_driven": 16,
+   "ignited_at_step": null,
+   "spikes": 2537,
+   "active": 88
+  },
+  {
+   "id": "SNta28",
+   "n_driven": 31,
+   "ignited_at_step": null,
+   "spikes": 5895,
+   "active": 244
+  },
+  {
+   "id": "SNta29",
+   "n_driven": 144,
+   "ignited_at_step": null,
+   "spikes": 25633,
+   "active": 588
+  },
+  {
+   "id": "SNta30",
+   "n_driven": 31,
+   "ignited_at_step": null,
+   "spikes": 5507,
+   "active": 188
+  },
+  {
+   "id": "SNta31",
+   "n_driven": 42,
+   "ignited_at_step": null,
+   "spikes": 5217,
+   "active": 91
+  },
+  {
+   "id": "SNta32",
+   "n_driven": 23,
+   "ignited_at_step": null,
+   "spikes": 2808,
+   "active": 48
+  },
+  {
+   "id": "SNta34",
+   "n_driven": 29,
+   "ignited_at_step": null,
+   "spikes": 4369,
+   "active": 160
+  },
+  {
+   "id": "SNta35",
+   "n_driven": 18,
+   "ignited_at_step": null,
+   "spikes": 2157,
+   "active": 51
+  },
+  {
+   "id": "SNta37",
+   "n_driven": 101,
+   "ignited_at_step": null,
+   "spikes": 19211,
+   "active": 521
+  },
+  {
+   "id": "SNta38",
+   "n_driven": 52,
+   "ignited_at_step": null,
+   "spikes": 8740,
+   "active": 228
+  },
+  {
+   "id": "SNta39",
+   "n_driven": 16,
+   "ignited_at_step": null,
+   "spikes": 1745,
+   "active": 31
+  },
+  {
+   "id": "SNta40",
+   "n_driven": 31,
+   "ignited_at_step": null,
+   "spikes": 3200,
+   "active": 40
+  },
+  {
+   "id": "SNta41",
+   "n_driven": 23,
+   "ignited_at_step": null,
+   "spikes": 2471,
+   "active": 33
+  },
+  {
+   "id": "SNta42",
+   "n_driven": 37,
+   "ignited_at_step": null,
+   "spikes": 6229,
+   "active": 217
+  },
+  {
+   "id": "SNta43",
+   "n_driven": 37,
+   "ignited_at_step": null,
+   "spikes": 4895,
+   "active": 115
+  },
+  {
+   "id": "SNta44",
+   "n_driven": 19,
+   "ignited_at_step": null,
+   "spikes": 2404,
+   "active": 53
+  },
+  {
+   "id": "SNta45",
+   "n_driven": 13,
+   "ignited_at_step": null,
+   "spikes": 1437,
+   "active": 22
+  },
+  {
+   "id": "WG3",
+   "n_driven": 48,
+   "ignited_at_step": null,
+   "spikes": 12697,
+   "active": 390
+  }
+ ]
+}
