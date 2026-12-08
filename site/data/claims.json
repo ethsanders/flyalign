@@ -1,46 +1,86 @@
 {
- "status": "PLACEHOLDER: the paper is being revised after a referee report (2026-12-08). These headline claims follow the pre-revision manuscript and must be regenerated from the revised result files before release. Edit this spec (text and result paths), then run: python -I site/build/build_site_data.py",
+ "status": "Current claim after the 2026-12-08 revision (framing rule frozen in docs/analysis_plan_revision.md). Numbers are filled from results/revision/results.json, results/edgesplit/results.json and earlier result files; see docs/revision_results.md and docs/edgesplit_results.md.",
  "claims": [
   {
-   "id": "alike",
-   "text": "Assuming that matched cell types respond alike predicts one connectome's simulated response from the other's at 0.63 to 0.70.",
+   "id": "transfer",
+   "text": "A cell-type reduction of the model with two fitted parameters, fitted on one connectome, predicts the other connectome's response to held-out touch and taste channels as well as the same reduction fitted on that connectome itself: 0.890 to 0.906 against 0.885 to 0.913 (transfer loss -0.015 to +0.012).",
    "pending": null,
    "sources": {
-    "r0": "results/controls/results.json:across_primary[*].medians.r0_anatomical"
+    "across": "results/revision/results.json:directions[*].medians.S_forward",
+    "within": "results/revision/results.json:directions[*].medians.S_within_target",
+    "loss": "results/revision/results.json:directions[*].R1a.transfer_loss_median"
+   }
+  },
+  {
+   "id": "wiring",
+   "text": "The target's wiring is what makes it right. Run through the first connectome's own wiring, the reduction scores 0.618 to 0.698 on the second, about the same as assuming matched cell types respond alike (0.633 to 0.696). The target's wiring does better on 25 of 25 stimulus channels in every direction (median gain +0.197 to +0.254).",
+   "pending": null,
+   "sources": {
+    "src": "results/revision/results.json:directions[*].medians.S_source_wiring_on_target",
+    "r0": "results/revision/results.json:directions[*].medians.r0_anatomical",
+    "n_better": "results/revision/results.json:directions[*].tests.R1b: S_forward (target wiring) - S (source wiring), on target.channel_level.n_better",
+    "n_ch": "results/revision/results.json:directions[0].tests.R1b: S_forward (target wiring) - S (source wiring), on target.channel_level.n_channels",
+    "gain": "results/revision/results.json:directions[*].tests.R1b: S_forward (target wiring) - S (source wiring), on target.channel_level.median"
+   }
+  },
+  {
+   "id": "threshold",
+   "text": "The threshold matters: a linear version of the same reduction scores 0.753 to 0.827.",
+   "pending": null,
+   "sources": {
+    "lin": "results/revision/results.json:directions[*].medians.linear_2"
+   }
+  },
+  {
+   "id": "wdiff",
+   "text": "Negative result: adding the source connectome's simulated activity (the wiring model, W-diff) does not improve on the reduction. It scores 0.846 to 0.910, and its median difference from the reduction over channels is -0.036 to -0.008.",
+   "pending": null,
+   "sources": {
+    "wd": "results/revision/results.json:directions[*].medians.W_diff",
+    "diff": "results/revision/results.json:directions[*].tests.W_diff - S_forward.channel_level.median"
+   }
+  },
+  {
+   "id": "distance",
+   "text": "Accuracy falls with synaptic distance from the stimulus: the reduction scores 0.925 to 0.936 one synapse away, 0.666 to 0.846 at two, and -0.011 to 0.826 at three, which few stimuli reach. Assuming cell types respond alike scores 0.726 to 0.735, 0.187 to 0.377 and -0.019 to 0.022.",
+   "pending": null,
+   "sources": {
+    "h1": "results/revision/results.json:directions[*].R4.distance.any.1.S_forward",
+    "h2": "results/revision/results.json:directions[*].R4.distance.any.2.S_forward",
+    "h3": "results/revision/results.json:directions[*].R4.distance.any.3.S_forward",
+    "a1": "results/revision/results.json:directions[*].R4.distance.any.1.r0_anatomical",
+    "a2": "results/revision/results.json:directions[*].R4.distance.any.2.r0_anatomical",
+    "a3": "results/revision/results.json:directions[*].R4.distance.any.3.r0_anatomical"
+   }
+  },
+  {
+   "id": "units",
+   "text": "Among cell types whose activity changes by at least 5 Hz, the reduction gets the direction of change right for 0.935 to 0.967 of them, and 0.65 to 0.70 of its 20 largest predicted changes are among the 20 largest actual ones (chance about 0.01).",
+   "pending": null,
+   "sources": {
+    "sign": "results/revision/results.json:directions[*].R4.per_unit.S_forward.sign_agreement_median",
+    "top20": "results/revision/results.json:directions[*].R4.per_unit.S_forward.precision_at_20_median",
+    "chance": "results/revision/results.json:directions[*].R4.per_unit.S_forward.chance_precision"
    }
   },
   {
    "id": "trial",
-   "text": "Two repeated simulations of the same connectome agree at 0.99.",
+   "text": "For scale: two repeated simulations of the same connectome agree at 0.99.",
    "pending": null,
    "sources": {
     "ceil": "results/crossanimal_official/results.json:across_primary[*].noise_ceiling.new"
    }
   },
   {
-   "id": "wiring",
-   "text": "A two-parameter, cell-type threshold-linear reduction of the model, given the stimulus and the other connectome's cell-type wiring, predicts its response at 0.89 to 0.91 on stimulus channels not used for fitting.",
-   "pending": null,
-   "sources": {
-    "sf": "results/controls/results.json:across_primary[*].medians.S_forward"
-   }
-  },
-  {
-   "id": "within",
-   "text": "The same reduction reproduces a connectome's own held-out responses at [pending], so most of what it does across connectomes is what it does within one.",
-   "pending": "Referee point M1: the within-connectome reference is being computed in the revision. Add its result file here.",
-   "sources": {
-    "within": null
-   }
-  },
-  {
    "id": "detector",
-   "text": "Changing only the synapse detector on identical neurons, without weight calibration, makes the model's response differ about as much as a different connectome does (0.64 to 0.74 against 0.64 to 0.70); calibrated, the two builds agree at 0.85 to 0.93.",
+   "text": "Changing only the synapse detector on the same neurons, without weight calibration, makes the model's response differ about as much as a different connectome does (0.64 to 0.74 against 0.64 to 0.70); calibrated, the two builds agree at 0.85 to 0.93. Most of the detector effect comes from the strength of connections both builds share (share 0.869 to 1.002), less from which connections exist (0.505 to 0.559); the two parts overlap.",
    "pending": null,
    "sources": {
     "det_uncal": "results/syndet/results.json:secondary.sides[*].medians.detector",
     "male_uncal": "results/syndet/results.json:secondary.sides[*].medians.connectome",
-    "det_cal": "results/syndet/results.json:primary.sides[*].medians.detector"
+    "det_cal": "results/syndet/results.json:primary.sides[*].medians.detector",
+    "hw": "results/edgesplit/results.json:sides[*].builds.fwHw.share_of_detector_change",
+    "he": "results/edgesplit/results.json:sides[*].builds.fwHe.share_of_detector_change"
    }
   },
   {
@@ -56,8 +96,10 @@
  ],
  "limits": [
   "All activity is simulated with one model (Shiu et al. 2024); nothing here is recorded from flies.",
+  "The reduction's two parameters belong to the neuron model both simulations share; that it transfers says nothing yet about real animals.",
   "One pair of connectomes, in which sex, individual animal, imaging and reconstruction method change together.",
   "Touch and taste stimuli only; olfactory input drives this model into runaway activity at the rates tested.",
+  "Predictions are mostly weak three or more synapses from the stimulus, and few stimuli reach that far.",
   "A test with a third connectome (BANC) did not pass, and neither did the tests against recorded activity."
  ],
  "generated_by": "site/build/build_site_data.py"

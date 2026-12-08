@@ -12,6 +12,7 @@ Written by `scripts/prereg_table.py` from the git history. "Frozen in" is the fi
 | `analysis_plan_coarse.md` | Analysis plan: coarse corrections against the full wiring correction | b00c913 | 2026-12-04 |  | coarse_results.md (2026-12-04, c298c21) | yes |
 | `analysis_plan_controls.md` | Plan: controls for the two-animal result (FlyWire and male CNS) | 0e73bad | 2026-12-02 |  | controls_results.md (2026-12-02, c2a46e6) | yes |
 | `analysis_plan_crossanimal.md` | Analysis plan: translation between two different animals (frozen before any cross-animal simulation) | 948af73 | 2026-12-01 |  | crossanimal_results.md (2026-12-01, f9a0acb) | yes |
+| `analysis_plan_edgesplit.md` | Analysis plan: which connections exist, or how strong they are? (synapse-detector split) | 8000051 | 2026-12-08 |  | edgesplit_results.md (2026-12-08, 6059999) | yes |
 | `analysis_plan_learners.md` | Plan: learned maps with widened grids and clipped predictions (audit finding 7) | 9fec13b | 2026-12-03 |  | learners_results.md (2026-12-03, 602a989) | yes |
 | `analysis_plan_matching.md` | Analysis plan: does matching error carry the gain? (cell-type matching test) | 9a8892e | 2026-12-07 |  | matching_results.md (2026-12-07, 0ba720e) | yes |
 | `analysis_plan_metrics.md` | Analysis plan: does the result depend on the metric? | bb69a95 | 2026-12-01 |  | metrics_results.md (2026-12-01, 52ca55e) | yes |
@@ -23,6 +24,7 @@ Written by `scripts/prereg_table.py` from the git history. "Frozen in" is the fi
 | `analysis_plan_recon.md` | Plan: a reconstruction-only pair (FlyWire v630 against v783) | 82d811a | 2026-12-02 |  | recon_results.md (2026-12-02, c07f837) | yes |
 | `analysis_plan_recorded_al.md` | Analysis plan: connectome variation against recorded variation between flies, antennal lobe | 792dbda | 2026-12-01 |  | recorded_al_results.md (2026-12-01, f5463df) | yes |
 | `analysis_plan_replib.md` | Plan: the main result on further stimulus libraries | 7d35b69 | 2026-12-03 |  | replib_results.md (2026-12-03, d6962b5) | yes |
+| `analysis_plan_revision.md` | Analysis plan: revision analyses answering the cold review (R1 to R4) | 5bddbc4 | 2026-12-08 |  | revision_results.md (2026-12-08, d27f1d4) | yes |
 | `analysis_plan_sexpred.md` | Analysis plan: pre-registered predictions of female-versus-male response differences | bc3e9be | 2026-12-06 |  |  |  |
 | `analysis_plan_shuffle.md` | Plan: cell-type matches shuffled between the two connectomes | 7bdc347 | 2026-12-04 |  | shuffle_results.md (2026-12-04, 614445c) | yes |
 | `analysis_plan_sidefix.md` | Analysis plan: left/right labels of ascending neurons, and what they do to the main result | 49f545e | 2026-12-06 | 2 | sidefix_results.md (2026-12-06, f37da3f) | yes |

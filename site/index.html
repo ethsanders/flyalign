@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/style.css?v=8">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -24,7 +24,7 @@
 <section class="hero" id="top">
   <div class="wrap">
     <div>
-      <h1>Run a whole-brain fly model on another fly's connectome, and see what changes.</h1>
+      <h1>A cell-type reduction of a whole-brain fly model transfers between connectomes and predicts where their simulated responses differ</h1>
       <p class="lede">Several complete wiring diagrams of the fruit fly brain now exist. We ran two of them, FlyWire (a female) and the
         male CNS, through the same spiking model and asked whether the difference in their simulated activity can be
         predicted from the difference in their wiring.</p>
@@ -55,9 +55,15 @@
           difference is biology (another animal, another sex). Some of it is how each dataset was made (imaging,
           segmentation, synapse detection). Anyone who moves a simulation result from one connectome to another needs to
           know which cell types will behave differently, and why.</p>
-        <p>We found that a much simpler model is enough to predict most of the difference. It works at the level of cell
-          types, with one threshold and one slope. We also found that changing only the synapse detector can look like a
-          different brain unless the weights are calibrated.</p>
+        <p>We found that a much simpler model, working at the level of cell types with one threshold and one slope,
+          predicts each connectome's response. Fitted on one connectome, it works on the other as well as if it had been
+          fitted there, as long as it is given the other connectome's wiring. Given the wrong wiring, it is no better than
+          assuming nothing changed. So it predicts where the two models' responses differ.</p>
+        <p>Some things did not work. Adding the first connectome's simulated activity did not improve the prediction.
+          Accuracy falls three or more synapses from the stimulus. Tests with a third connectome and against recordings
+          from real flies did not pass. We also found that changing only the synapse detector can look like a
+          different brain unless the weights are calibrated, mostly because the detectors disagree on how strong shared
+          connections are.</p>
       </div>
       <div>
         <h3 id="claims-h">Headline results</h3>
@@ -73,9 +79,9 @@
     <h2>Explore: one stimulus, two connectomes</h2>
     <p>Pick a touch or taste channel. Each row is a cell type, on the stimulated side of the brain or the other side.
       The ring shows how strongly the target connectome's model responded. The coloured marks show three predictions
-      of it: assume that matched cell types respond alike, the wiring model (the source's activity plus the predicted
-      effect of the wiring difference), and the stimulus-only model (the target's wiring and the stimulus, with no
-      activity from the source). None of the predictions was fitted on the channel shown.</p>
+      of it: assume that matched cell types respond alike; the cell-type reduction, fitted on the source and given only
+      the stimulus and the target's wiring; and W-diff, which adds the source's simulated activity to the reduction and
+      does not do better. None of the predictions was fitted on the channel shown.</p>
     <div class="controls">
       <label>Predict<select id="dir"></select></label>
       <label>Stimulus channel<select id="chan"></select></label>
@@ -113,8 +119,11 @@
           different animal's connectome does. With a calibration computed from wiring alone (scale each build so that a
           typical neuron receives as much input as its counterpart), the two builds agreed far more closely. A later
           proofreading stage of the same reconstruction (v630 against v783) changed almost nothing.</p>
-        <p>If you compare connectome models, calibrate the synapse weights, or say why you did not. The builds also
-          differ in which connections exist; the study did not separate that from the change in counts.</p>
+        <p>The builds differ in two ways: how strong each shared connection is, and which connections exist at all. A
+          follow-up built two hybrids that change one at a time. The strength of shared connections produced most of the
+          detector effect; which connections exist produced less, and the two parts overlap (numbers in the headline
+          results above).</p>
+        <p>If you compare connectome models, calibrate the synapse weights, or say why you did not.</p>
       </div>
       <div><svg class="chart" id="det" role="img" aria-labelledby="det-title"><title id="det-title">Agreement between builds of the FlyWire model</title></svg>
         <ul class="legend" id="det-legend"></ul><p class="note" id="det-note"></p></div>
@@ -185,7 +194,7 @@ prereg-kit numbers paper.md results/*.json --rounding</code></pre>
 <section id="cite">
   <div class="wrap">
     <h2>Cite and links</h2>
-    <p>Ethan Sanders, Georgia Institute of Technology. The preprint link will appear here once it is posted.</p>
+    <p>Ethan Sanders, Georgia Institute of Technology. Paper: <cite>A cell-type reduction of a whole-brain fly model transfers between connectomes and predicts where their simulated responses differ</cite>. The preprint link will appear here once it is posted.</p>
 <pre><code>@software{sanders_flyalign,
   author = {Sanders, Ethan},
   title  = {flyalign: comparing whole-brain Drosophila connectome models},
@@ -208,7 +217,7 @@ prereg-kit numbers paper.md results/*.json --rounding</code></pre>
     hand. This site sets no cookies, uses no trackers and makes no requests to other sites.</p>
 </footer>
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
-<script src="data/site_data.js?v=6"></script>
-<script src="assets/app.js?v=6"></script>
+<script src="data/site_data.js?v=8"></script>
+<script src="assets/app.js?v=8"></script>
 </body>
 </html>

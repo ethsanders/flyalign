@@ -94,7 +94,7 @@ svg.chart .axis { stroke: var(--vein); stroke-width: 1; }
 svg.chart .err { stroke: var(--wiring); stroke-opacity: .35; stroke-width: 2; }
 svg.chart .row:hover .band, svg.chart .row:focus .band { fill: var(--vein-soft); fill-opacity: .35; }
 svg.chart .band { fill: transparent; }
-.alike { fill: var(--alike); } .wiring { fill: var(--wiring); } .stim { fill: var(--stim); }
+.alike { fill: var(--alike); } .wiring { fill: var(--wiring); } .stim { fill: var(--stim); } .within { fill: none; stroke: var(--stim); stroke-width: 1.5; }
 .target { fill: var(--wing); stroke: var(--ink); stroke-width: 2; }
 .ceil { stroke: var(--ink); stroke-width: 2; }
 .note { font-size: .88rem; color: var(--ink-2); max-width: 78ch; }
@@ -113,5 +113,5 @@ footer { padding: 2rem clamp(1rem, 4vw, 3rem) 3rem; font-family: var(--sans); fo
   .hero .wrap, .two, .chartbox { grid-template-columns: 1fr; }
   .hero figure { max-width: 340px; margin: 0 auto; order: -1; }
 }
-@media (forced-colors: active) { .alike, .wiring, .stim { fill: CanvasText; } .target { stroke: CanvasText; } }
+@media (forced-colors: active) { .alike, .wiring, .stim { fill: CanvasText; } .target, .within { stroke: CanvasText; } }
 @media print { nav, .controls, .buttons { display: none; } }

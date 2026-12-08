@@ -8,7 +8,8 @@ CNS run through the leaky integrate-and-fire model of Shiu et al. 2024
 **What this is not.** All activity here is simulated with one model; nothing is recorded from flies. The study rests
 on one pair of connectomes, in which sex, individual animal and reconstruction method change together. Tests on a
 third connectome and against recorded activity did not pass. The headline numbers are in `site/data/claims.json`,
-generated from the result files; they are being revised with the paper.
+generated from the result files (current claim of the 2026-12-08 revision); predictions are weak three or more
+synapses from the stimulus, and adding the source connectome's simulated activity does not improve them.
 
 ## Install and try it (CPU, no download, about a minute)
 

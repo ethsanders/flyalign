@@ -15,8 +15,8 @@
   const fmt = (v, d = 2) => (v === null || v === undefined || Number.isNaN(v) ? "undefined" : v.toFixed(d));
   const SERIES = [
     { key: "alike", field: "source_hz", score: "assume_alike", med: "r0_anatomical", label: "Assume matched types respond alike", short: "Assume alike", shape: "circle" },
-    { key: "wiring", field: "wiring_model_hz", score: "wiring_model", med: "W_diff", label: "Wiring model", short: "Wiring model", shape: "diamond" },
-    { key: "stim", field: "stimulus_only_hz", score: "stimulus_only", med: "S_forward", label: "Stimulus-only model", short: "Stimulus-only model", shape: "square" },
+    { key: "wiring", field: "wiring_model_hz", score: "wiring_model", med: "W_diff", label: "Reduction plus source activity (W-diff)", short: "W-diff", shape: "diamond" },
+    { key: "stim", field: "stimulus_only_hz", score: "stimulus_only", med: "S_forward", label: "Cell-type reduction (stimulus and target wiring)", short: "Reduction", shape: "square" },
   ];
   const shown = { alike: true, wiring: true, stim: true };
 
@@ -202,12 +202,15 @@
       const y = top + i * rh + rh / 2, cur = R && R.directions[dirI] && R.directions[dirI].source === d.source && R.directions[dirI].side === d.side;
       el("text", { x: 0, y: y + 4, "font-weight": cur ? 700 : 400 }, svg, `${d.source} → ${d.target}, ${d.side}`);
       el("line", { x1: X(d.ceiling), x2: X(d.ceiling), y1: y - 9, y2: y + 9, class: "ceil" }, svg);
+      if (d.within_target != null) el("rect", { x: X(d.within_target) - 6, y: y - 6, width: 12, height: 12, rx: 1.5, fill: "none", class: "within" }, svg);
       for (const se of SERIES) marker(svg, se.shape, X(d.predictors[key[se.key]]), y, se.key, 5, { stroke: "var(--wing)", "stroke-width": 1.5 });
     });
-    const rng = (k) => { const v = dirs.map((d) => d.predictors[k]); return `${Math.min(...v).toFixed(2)} to ${Math.max(...v).toFixed(2)}`; };
+    const span = (v) => { const a = Math.min(...v).toFixed(2), b = Math.max(...v).toFixed(2); return a === b ? a : `${a} to ${b}`; };
+    const rng = (k) => span(dirs.map((d) => d.predictors[k]));
     $("sum-note").textContent = `Medians over test stimuli of channels not used for fitting (${D.scores.directions.map((d) => d.n_units.toLocaleString("en")).join(", ")} units). ` +
-      `Assume alike ${rng("assume_alike")}; wiring model ${rng("wiring_model")}; stimulus-only model ${rng("stimulus_only")}; ` +
-      `repeat runs of the target (tick) ${Math.min(...dirs.map((d) => d.ceiling)).toFixed(2)} to ${Math.max(...dirs.map((d) => d.ceiling)).toFixed(2)}. Source: ${D.scores.source}.`;
+      `Assume alike ${rng("assume_alike")}; cell-type reduction ${rng("stimulus_only")}; W-diff ${rng("wiring_model")}; ` +
+      `the same reduction fitted on the target itself (hollow square) ${span(dirs.map((d) => d.within_target))}; ` +
+      `repeat runs of the target (tick) ${span(dirs.map((d) => d.ceiling))}. Source: ${D.scores.source}.`;
   }
 
   /* ---- synapse detector ---- */

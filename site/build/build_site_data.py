@@ -2,7 +2,7 @@
 is read from a file under results/, and each output records which file it came from.
 
   python -I site/build/build_site_data.py
--> site/data/claims.json   headline claims (filled from site/build/claims_spec.json; PLACEHOLDER until the revision)
+-> site/data/claims.json   headline claims (filled from site/build/claims_spec.json)
    site/data/scores.json   main study: median score of each predictor in the four primary directions
    site/data/detector.json synapse-detector and proofreading pairs, calibrated and not
    site/data/qc.json       side-label check, match confidence, calibration scales
@@ -36,6 +36,11 @@ def fmt(v, how):
     if how.startswith("range"):
         d = int(how[-1]); lo, hi = min(v), max(v)
         return f"{lo:.{d}f}" if round(lo, d) == round(hi, d) else f"{lo:.{d}f} to {hi:.{d}f}"
+    if how.startswith("srange"):
+        d = int(how[-1]); lo, hi = min(v), max(v); sg = lambda x: f"{x:+.{d}f}" if round(x, d) != 0 else f"{0:.{d}f}"
+        return sg(lo) if round(lo, d) == round(hi, d) else f"{sg(lo)} to {sg(hi)}"
+    if how == "minint":
+        return f"{int(min(v)):,}"
     if how.startswith("value"):
         return f"{v:.{int(how[-1])}f}"
     if how == "int":
@@ -58,6 +63,7 @@ def claims():
 
 def scores():
     ctrl = J("results/controls/results.json")["across_primary"]; off = J("results/crossanimal_official/results.json")["across_primary"]
+    rv = {(r["source"], r["target"]): r["medians"] for r in J("results/revision/results.json")["directions"]}
     name = dict(flywire="FlyWire", male="male CNS"); d = []
     for c, o in zip(ctrl, off):
         assert (c["source"], c["target"]) == (o["source"], o["target"])
@@ -69,8 +75,10 @@ def scores():
                                       stimulus_only=m["S_forward"], wrong_wiring_source_other_side=m["K1a_source_other_side"],
                                       shuffled_wiring=m["K1b_restricted_permutation"]),
                       best_learned_map_name=bl,
+                      within_target=rv[(c["source"], c["target"])]["S_within_target"],
+                      source_wiring_on_target=rv[(c["source"], c["target"])]["S_source_wiring_on_target"],
                       wiring_minus_alike_over_channel_sets=c["comparisons"]["K0_W_diff_vs_r0"]["median"]))
-    return dict(source="results/controls/results.json (medians over test stimuli), results/crossanimal_official/results.json (ceilings)",
+    return dict(source="results/controls/results.json (medians over test stimuli), results/crossanimal_official/results.json (ceilings), results/revision/results.json (within-target reference)",
                 metric="Pearson correlation across cell-type units between prediction and simulated target response; median over stimuli of channels not used for fitting",
                 directions=d)
 

@@ -1,35 +1,75 @@
 {
- "status": "PLACEHOLDER: the paper is being revised after a referee report (2026-12-08). These headline claims follow the pre-revision manuscript and must be regenerated from the revised result files before release. Edit this spec (text and result paths), then run: python -I site/build/build_site_data.py",
- "how_it_works": "Every {name} in a claim's text is filled from a result file by build_site_data.py; no number is typed here. A source is 'file.json:path', where the path uses dots, [i] and [*] (all elements); 'format' is one of value2, value3, range2, range3, int, percent0.",
+ "status": "Current claim after the 2026-12-08 revision (framing rule frozen in docs/analysis_plan_revision.md). Numbers are filled from results/revision/results.json, results/edgesplit/results.json and earlier result files; see docs/revision_results.md and docs/edgesplit_results.md.",
+ "how_it_works": "Every {name} in a claim's text is filled from a result file by build_site_data.py; no number is typed here. A source is 'file.json:path', where the path uses dots, [i] and [*] (all elements); 'format' is one of value2, value3, range2, range3, srange3 (signed), int, minint, percent0.",
  "claims": [
   {
-   "id": "alike",
-   "text": "Assuming that matched cell types respond alike predicts one connectome's simulated response from the other's at {r0}.",
-   "values": {"r0": {"source": "results/controls/results.json:across_primary[*].medians.r0_anatomical", "format": "range2"}}
-  },
-  {
-   "id": "trial",
-   "text": "Two repeated simulations of the same connectome agree at {ceil}.",
-   "values": {"ceil": {"source": "results/crossanimal_official/results.json:across_primary[*].noise_ceiling.new", "format": "range2"}}
+   "id": "transfer",
+   "text": "A cell-type reduction of the model with two fitted parameters, fitted on one connectome, predicts the other connectome's response to held-out touch and taste channels as well as the same reduction fitted on that connectome itself: {across} against {within} (transfer loss {loss}).",
+   "values": {
+    "across": {"source": "results/revision/results.json:directions[*].medians.S_forward", "format": "range3"},
+    "within": {"source": "results/revision/results.json:directions[*].medians.S_within_target", "format": "range3"},
+    "loss": {"source": "results/revision/results.json:directions[*].R1a.transfer_loss_median", "format": "srange3"}
+   }
   },
   {
    "id": "wiring",
-   "text": "A two-parameter, cell-type threshold-linear reduction of the model, given the stimulus and the other connectome's cell-type wiring, predicts its response at {sf} on stimulus channels not used for fitting.",
-   "values": {"sf": {"source": "results/controls/results.json:across_primary[*].medians.S_forward", "format": "range2"}}
+   "text": "The target's wiring is what makes it right. Run through the first connectome's own wiring, the reduction scores {src} on the second, about the same as assuming matched cell types respond alike ({r0}). The target's wiring does better on {n_better} of {n_ch} stimulus channels in every direction (median gain {gain}).",
+   "values": {
+    "src": {"source": "results/revision/results.json:directions[*].medians.S_source_wiring_on_target", "format": "range3"},
+    "r0": {"source": "results/revision/results.json:directions[*].medians.r0_anatomical", "format": "range3"},
+    "n_better": {"source": "results/revision/results.json:directions[*].tests.R1b: S_forward (target wiring) - S (source wiring), on target.channel_level.n_better", "format": "minint"},
+    "n_ch": {"source": "results/revision/results.json:directions[0].tests.R1b: S_forward (target wiring) - S (source wiring), on target.channel_level.n_channels", "format": "int"},
+    "gain": {"source": "results/revision/results.json:directions[*].tests.R1b: S_forward (target wiring) - S (source wiring), on target.channel_level.median", "format": "srange3"}
+   }
   },
   {
-   "id": "within",
-   "text": "The same reduction reproduces a connectome's own held-out responses at {within}, so most of what it does across connectomes is what it does within one.",
-   "pending": "Referee point M1: the within-connectome reference is being computed in the revision. Add its result file here.",
-   "values": {"within": {"source": null, "format": "range2"}}
+   "id": "threshold",
+   "text": "The threshold matters: a linear version of the same reduction scores {lin}.",
+   "values": {"lin": {"source": "results/revision/results.json:directions[*].medians.linear_2", "format": "range3"}}
+  },
+  {
+   "id": "wdiff",
+   "text": "Negative result: adding the source connectome's simulated activity (the wiring model, W-diff) does not improve on the reduction. It scores {wd}, and its median difference from the reduction over channels is {diff}.",
+   "values": {
+    "wd": {"source": "results/revision/results.json:directions[*].medians.W_diff", "format": "range3"},
+    "diff": {"source": "results/revision/results.json:directions[*].tests.W_diff - S_forward.channel_level.median", "format": "srange3"}
+   }
+  },
+  {
+   "id": "distance",
+   "text": "Accuracy falls with synaptic distance from the stimulus: the reduction scores {h1} one synapse away, {h2} at two, and {h3} at three, which few stimuli reach. Assuming cell types respond alike scores {a1}, {a2} and {a3}.",
+   "values": {
+    "h1": {"source": "results/revision/results.json:directions[*].R4.distance.any.1.S_forward", "format": "range3"},
+    "h2": {"source": "results/revision/results.json:directions[*].R4.distance.any.2.S_forward", "format": "range3"},
+    "h3": {"source": "results/revision/results.json:directions[*].R4.distance.any.3.S_forward", "format": "range3"},
+    "a1": {"source": "results/revision/results.json:directions[*].R4.distance.any.1.r0_anatomical", "format": "range3"},
+    "a2": {"source": "results/revision/results.json:directions[*].R4.distance.any.2.r0_anatomical", "format": "range3"},
+    "a3": {"source": "results/revision/results.json:directions[*].R4.distance.any.3.r0_anatomical", "format": "range3"}
+   }
+  },
+  {
+   "id": "units",
+   "text": "Among cell types whose activity changes by at least 5 Hz, the reduction gets the direction of change right for {sign} of them, and {top20} of its 20 largest predicted changes are among the 20 largest actual ones (chance about {chance}).",
+   "values": {
+    "sign": {"source": "results/revision/results.json:directions[*].R4.per_unit.S_forward.sign_agreement_median", "format": "range3"},
+    "top20": {"source": "results/revision/results.json:directions[*].R4.per_unit.S_forward.precision_at_20_median", "format": "range2"},
+    "chance": {"source": "results/revision/results.json:directions[*].R4.per_unit.S_forward.chance_precision", "format": "range2"}
+   }
+  },
+  {
+   "id": "trial",
+   "text": "For scale: two repeated simulations of the same connectome agree at {ceil}.",
+   "values": {"ceil": {"source": "results/crossanimal_official/results.json:across_primary[*].noise_ceiling.new", "format": "range2"}}
   },
   {
    "id": "detector",
-   "text": "Changing only the synapse detector on identical neurons, without weight calibration, makes the model's response differ about as much as a different connectome does ({det_uncal} against {male_uncal}); calibrated, the two builds agree at {det_cal}.",
+   "text": "Changing only the synapse detector on the same neurons, without weight calibration, makes the model's response differ about as much as a different connectome does ({det_uncal} against {male_uncal}); calibrated, the two builds agree at {det_cal}. Most of the detector effect comes from the strength of connections both builds share (share {hw}), less from which connections exist ({he}); the two parts overlap.",
    "values": {
     "det_uncal": {"source": "results/syndet/results.json:secondary.sides[*].medians.detector", "format": "range2"},
     "male_uncal": {"source": "results/syndet/results.json:secondary.sides[*].medians.connectome", "format": "range2"},
-    "det_cal": {"source": "results/syndet/results.json:primary.sides[*].medians.detector", "format": "range2"}
+    "det_cal": {"source": "results/syndet/results.json:primary.sides[*].medians.detector", "format": "range2"},
+    "hw": {"source": "results/edgesplit/results.json:sides[*].builds.fwHw.share_of_detector_change", "format": "range3"},
+    "he": {"source": "results/edgesplit/results.json:sides[*].builds.fwHe.share_of_detector_change", "format": "range3"}
    }
   },
   {
@@ -44,8 +84,10 @@
  ],
  "limits": [
   "All activity is simulated with one model (Shiu et al. 2024); nothing here is recorded from flies.",
+  "The reduction's two parameters belong to the neuron model both simulations share; that it transfers says nothing yet about real animals.",
   "One pair of connectomes, in which sex, individual animal, imaging and reconstruction method change together.",
   "Touch and taste stimuli only; olfactory input drives this model into runaway activity at the rates tested.",
+  "Predictions are mostly weak three or more synapses from the stimulus, and few stimuli reach that far.",
   "A test with a third connectome (BANC) did not pass, and neither did the tests against recorded activity."
  ]
 }
