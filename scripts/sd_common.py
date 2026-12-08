@@ -16,7 +16,7 @@ CODEX = Path(os.environ.get('FLYALIGN_CODEX', 'data/codex_fafb_783'))
 PRINCETON = 'connections_princeton_no_threshold.csv.gz'
 INHIBITORY = ('GABA', 'GLUT')              # fallback only, for neurons without output in the shipped model
 RES = Path('results/syndet'); OFF = Path('results/crossanimal_official')
-VARIANTS = ('fwP', 'fwP1', 'maleP')        # simulated here; the Buhmann side and its male are the official rerun
+VARIANTS = ('fwP', 'fwP1', 'maleP', 'fwHw', 'fwHe')   # simulated here; the Buhmann side and its male are the official rerun; fwHw/fwHe: docs/analysis_plan_edgesplit.md
 SIDES = X.SIDES
 
 
@@ -41,6 +41,22 @@ def princeton_brain(ref):
     return Brain('flywire783_princeton', Connectome(ids=ref.con.ids, counts=C, provenance=prov), ref.cell_type, ref.side, ref.sensory, 1.0, info)
 
 
+def hybrid_brain(ref, pr, mode):
+    """docs/analysis_plan_edgesplit.md.  mode 'weights': Buhmann edge set, Princeton count on every shared pair.
+    mode 'edges': Princeton edge set, Buhmann count on every shared pair (Princeton count on Princeton-only pairs).
+    Signs: each presynaptic neuron's sign as in `ref` (shipped), else as in `pr` (Princeton-label fallback)."""
+    Bc = ref.con.counts.tocsr().astype(np.int64); Pc = pr.con.counts.tocsr().astype(np.int64)
+    sgn = np.asarray(np.sign(Bc.sum(1))).ravel(); sgn_p = np.asarray(np.sign(Pc.sum(1))).ravel(); sgn = np.where(sgn != 0, sgn, sgn_p); sgn[sgn == 0] = 1
+    aB, aP = abs(Bc), abs(Pc); shared = aB.multiply(aP > 0).astype(bool).astype(np.int64)
+    if mode == 'weights': A = aB - aB.multiply(shared) + aP.multiply(shared)
+    elif mode == 'edges': A = aP - aP.multiply(shared) + aB.multiply(shared)
+    else: raise ValueError(mode)
+    A = A.tocsr(); A.eliminate_zeros(); C = (sp.diags(sgn) @ A).tocsr().astype(np.int32); C.sort_indices()
+    prov = dict(source='FlyWire Codex, fafb 783', build=f'hybrid ({mode}) of the shipped Buhmann table and {PRINCETON}', plan='docs/analysis_plan_edgesplit.md',
+                n_neurons=int(ref.n), n_connections=int(C.nnz), n_synapses=int(np.abs(C.data).sum()), shared_pairs=int(shared.nnz))
+    return Brain(f'flywire783_hybrid_{mode}', Connectome(ids=ref.con.ids, counts=C, provenance=prov), ref.cell_type, ref.side, ref.sensory, 1.0, dict(ref.info))
+
+
 def male():
     ma = Brain.malecns_official(X.MALE_RAW); ma.info['male_source'] = 'official'; return ma
 
@@ -57,6 +73,9 @@ def load(which):
             m = male(); m.calibrate_to(fwP1, shared_types(fwP1, m)); X.apply_side_rule(m); out['maleP'] = m
     if 'fwP' in which:
         fwP = princeton_brain(fwB); fwP.calibrate_to(fwB, shared_types(fwB, fwP)); out['fwP'] = fwP
+    for v, mode in (('fwHw', 'weights'), ('fwHe', 'edges')):
+        if v in which:
+            h = hybrid_brain(fwB, princeton_brain(fwB), mode); h.calibrate_to(fwB, shared_types(fwB, h)); out[v] = h
     if 'maleB' in which:
         m = male(); m.calibrate_to(fwB, shared_types(fwB, m)); X.apply_side_rule(m); out['maleB'] = m
     return out
