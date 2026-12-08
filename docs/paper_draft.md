@@ -1,6 +1,6 @@
 # Wiring differences predict simulated activity differences between two fly connectomes
 
-Authors: [to be set by Ethan]
+Ethan Sanders, School of Electrical and Computer Engineering, Georgia Institute of Technology, Atlanta, GA, USA
 
 First full draft, 2026-12-03; the learned-map and stimulus-library analyses (now section 2 with Supplementary note
 2, and section 5 with Supplementary note 5), Table 1 and the abstract updated 2026-12-04 from the widened-grid
@@ -1058,7 +1058,9 @@ Simulations ran on NVIDIA L40S GPUs with PyTorch 2.15.0 (CUDA 13.2), Python 3.13
 the reference simulator is Brian2 2.11.0, against which the PyTorch simulator matches spike for spike on CPU.
 Exact package versions are in `requirements-lock.txt`.
 
-**Author contributions, competing interests, funding.** [To be completed by the authors.]
+**Author contributions.** E.S. is the sole author: he designed the study, ran the simulations and analyses, and wrote
+the paper. **Competing interests.** None. **Funding.** This work received no specific funding. Simulations were run on
+computing resources of the Georgia Institute of Technology.
 
 ## Supplementary note 1: olfactory ignition
 
