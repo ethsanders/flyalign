@@ -101,7 +101,14 @@ if dryd is not None:
       "alone twice, and the mixtures of a fold share channels), so part of the real response comes back; the channel-level test, a mean per channel, picks up that tail. "
       "The diagnostic repeats the dry run with each stimulus reassigned only to a stimulus with no channel in common (seeded random assignment). "
       f"Result: C1 {dv['C1']}, C2a {dv['C2a']}, C2b {dv['C2b']}, C3 {dv['C3']}. "
-      + ('None holds: the planned check failed because its reassignment shared channels, not because the change score responds to unrelated stimuli. The change results are reported on that basis, as a deviation from the plan.'
+      + (('None holds in all four directions, so most of the failure of the planned check came from reassignments that shared channels. Not all of it: in some directions a small positive score '
+          f"remains with responses to stimuli sharing no channel (largest channel-level median of C1 {max(r['tests']['C1: W_diff change score']['channel_level']['median'] for r in dryd['primary']):+.3f}, "
+          f"of C2a {max(r['tests']['C2a: change, target wiring - restricted permutation']['channel_level']['median'] for r in dryd['primary']):+.3f}, against at least "
+          f"{min(r['tests']['C1: W_diff change score']['channel_level']['median'] for r in R['primary']):+.3f} for C1 on the real data). That part is a change common to all stimuli (the target "
+          'differs from the source in the same direction whatever is driven), which C1 and C2 do not exclude and C3 does: '
+          + ('C3 holds on the real data and not in either dry run. ' if V['C3'] and not dry['verdict']['C3'] and not dryd['verdict']['C3'] else 'C3 does not separate it here (see the tables). ')
+          +
+          'The change results are reported on that basis, as a deviation from the plan; C1 and C2 include that common part and C3 is the test of stimulus-specific change.')
          if diag_ok else '**At least one still holds: the cause is not established and the change predictions are not reported.**') + '\n')
     w('| direction | C1, disjoint dry: channel level | C2a, disjoint dry | C3, disjoint dry |\n|---|---|---|---|')
     for r in dryd['primary'] + dryd['male_pairs']:
@@ -130,4 +137,4 @@ dev = ['A commit made in the cluster working copy from a stale index removed the
 if not dry_ok: dev.append('The planned dry check failed; a post hoc diagnostic (reassignment only to stimuli sharing no channel; `hb_analyze.py --dry --disjoint`) was added to find the cause. The real-data computation was not changed.')
 for x in dev: w(f'- {x}')
 txt = '\n'.join(L) + '\n'
-Path(a.out).write_text(txt, encoding='utf-8'); print('written', a.out)
+Path(a.out).write_text(txt, encoding='utf-8', newline='\n'); print('written', a.out)
