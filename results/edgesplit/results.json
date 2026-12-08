@@ -1,0 +1,271 @@
+{
+ "plan": "docs/analysis_plan_edgesplit.md",
+ "simulations": {
+  "fwB_left": {
+   "w_scale_simulated": 1.0,
+   "w_scale_here": 1.0,
+   "tripped_guard": 0,
+   "connections": null,
+   "synapses": null
+  },
+  "fwB_right": {
+   "w_scale_simulated": 1.0,
+   "w_scale_here": 1.0,
+   "tripped_guard": 0,
+   "connections": null,
+   "synapses": null
+  },
+  "fwP_left": {
+   "w_scale_simulated": 0.7283694835639992,
+   "w_scale_here": 0.7283694835639992,
+   "tripped_guard": 0,
+   "connections": 19770562,
+   "synapses": 76923585
+  },
+  "fwP_right": {
+   "w_scale_simulated": 0.7283694835639992,
+   "w_scale_here": 0.7283694835639992,
+   "tripped_guard": 0,
+   "connections": 19770562,
+   "synapses": 76923585
+  },
+  "fwHw_left": {
+   "w_scale_simulated": 0.8143063645350661,
+   "w_scale_here": 0.8143063645350661,
+   "tripped_guard": 0,
+   "connections": 15091983,
+   "synapses": 70480499
+  },
+  "fwHw_right": {
+   "w_scale_simulated": 0.8143063645350661,
+   "w_scale_here": 0.8143063645350661,
+   "tripped_guard": 0,
+   "connections": 15091983,
+   "synapses": 70480499
+  },
+  "fwHe_left": {
+   "w_scale_simulated": 0.880670691856354,
+   "w_scale_here": 0.880670691856354,
+   "tripped_guard": 0,
+   "connections": 19770562,
+   "synapses": 60936008
+  },
+  "fwHe_right": {
+   "w_scale_simulated": 0.880670691856354,
+   "w_scale_here": 0.880670691856354,
+   "tripped_guard": 0,
+   "connections": 19770562,
+   "synapses": 60936008
+  },
+  "maleB_left": {
+   "w_scale_simulated": 0.5583333333333333,
+   "w_scale_here": 0.5583333333333333,
+   "tripped_guard": 2,
+   "connections": null,
+   "synapses": null
+  },
+  "maleB_right": {
+   "w_scale_simulated": 0.5583333333333333,
+   "w_scale_here": 0.5583333333333333,
+   "tripped_guard": 1,
+   "connections": null,
+   "synapses": null
+  }
+ },
+ "calibration_matches_simulations": true,
+ "builds": {
+  "fwHw": {
+   "source": "FlyWire Codex, fafb 783",
+   "build": "hybrid (weights) of the shipped Buhmann table and connections_princeton_no_threshold.csv.gz",
+   "plan": "docs/analysis_plan_edgesplit.md",
+   "n_neurons": 138639,
+   "n_connections": 15091983,
+   "n_synapses": 70480499,
+   "shared_pairs": 13447535,
+   "calibration": {
+    "reference": "flywire783",
+    "n_types": 8492,
+    "w_scale": 0.8143063645350661,
+    "iqr": [
+     0.7713587302759748,
+     0.8472818854568854
+    ]
+   }
+  },
+  "fwHe": {
+   "source": "FlyWire Codex, fafb 783",
+   "build": "hybrid (edges) of the shipped Buhmann table and connections_princeton_no_threshold.csv.gz",
+   "plan": "docs/analysis_plan_edgesplit.md",
+   "n_neurons": 138639,
+   "n_connections": 19770562,
+   "n_synapses": 60936008,
+   "shared_pairs": 13447535,
+   "calibration": {
+    "reference": "flywire783",
+    "n_types": 8492,
+    "w_scale": 0.880670691856354,
+    "iqr": [
+     0.8215060739488087,
+     0.9210348235440993
+    ]
+   }
+  }
+ },
+ "reproduces_syndet": true,
+ "sides": [
+  {
+   "side": "left",
+   "check": {
+    "detector": [
+     0.9253,
+     0.9253
+    ],
+    "connectome": [
+     0.6926,
+     0.6926
+    ]
+   },
+   "reproduces": true,
+   "builds": {
+    "fwHw": {
+     "n_stimuli": 180,
+     "n_units": 1544,
+     "ceiling_fwB": 0.9934,
+     "score_fwB_to_build": 0.9297,
+     "score_fwB_to_fwP": 0.9231,
+     "share_of_detector_change": 0.8685,
+     "W_diff_fwB_to_build": 0.9542,
+     "W_diff_build_to_fwB": 0.9324,
+     "W_diff_minus_r0_fwB_to_build": {
+      "n_channels": 25,
+      "median": 0.0341,
+      "ci95": [
+       0.0232,
+       0.0441
+      ],
+      "wilcoxon_p": 3.1948089599609375e-05,
+      "holds": true
+     },
+     "W_diff_minus_r0_build_to_fwB": {
+      "n_channels": 25,
+      "median": 0.0113,
+      "ci95": [
+       0.0098,
+       0.0171
+      ],
+      "wilcoxon_p": 0.001625359058380127,
+      "holds": true
+     }
+    },
+    "fwHe": {
+     "n_stimuli": 180,
+     "n_units": 1330,
+     "ceiling_fwB": 0.9933,
+     "score_fwB_to_build": 0.9623,
+     "score_fwB_to_fwP": 0.923,
+     "share_of_detector_change": 0.5592,
+     "W_diff_fwB_to_build": 0.9731,
+     "W_diff_build_to_fwB": 0.9802,
+     "W_diff_minus_r0_fwB_to_build": {
+      "n_channels": 25,
+      "median": 0.0557,
+      "ci95": [
+       0.0268,
+       0.1264
+      ],
+      "wilcoxon_p": 5.960464477539063e-08,
+      "holds": true
+     },
+     "W_diff_minus_r0_build_to_fwB": {
+      "n_channels": 25,
+      "median": 0.0481,
+      "ci95": [
+       0.0269,
+       0.0819
+      ],
+      "wilcoxon_p": 5.960464477539063e-08,
+      "holds": true
+     }
+    }
+   },
+   "share_sum": 1.4277
+  },
+  {
+   "side": "right",
+   "check": {
+    "detector": [
+     0.8475,
+     0.8475
+    ],
+    "connectome": [
+     0.634,
+     0.634
+    ]
+   },
+   "reproduces": true,
+   "builds": {
+    "fwHw": {
+     "n_stimuli": 180,
+     "n_units": 1415,
+     "ceiling_fwB": 0.991,
+     "score_fwB_to_build": 0.852,
+     "score_fwB_to_fwP": 0.8498,
+     "share_of_detector_change": 1.0017,
+     "W_diff_fwB_to_build": 0.9346,
+     "W_diff_build_to_fwB": 0.8718,
+     "W_diff_minus_r0_fwB_to_build": {
+      "n_channels": 25,
+      "median": 0.0686,
+      "ci95": [
+       0.0513,
+       0.0971
+      ],
+      "wilcoxon_p": 5.960464477539063e-08,
+      "holds": true
+     },
+     "W_diff_minus_r0_build_to_fwB": {
+      "n_channels": 25,
+      "median": 0.0125,
+      "ci95": [
+       0.0026,
+       0.0147
+      ],
+      "wilcoxon_p": 0.0003764033317565918,
+      "holds": true
+     }
+    },
+    "fwHe": {
+     "n_stimuli": 180,
+     "n_units": 1218,
+     "ceiling_fwB": 0.991,
+     "score_fwB_to_build": 0.9292,
+     "score_fwB_to_fwP": 0.8496,
+     "share_of_detector_change": 0.5053,
+     "W_diff_fwB_to_build": 0.9586,
+     "W_diff_build_to_fwB": 0.965,
+     "W_diff_minus_r0_fwB_to_build": {
+      "n_channels": 25,
+      "median": 0.0438,
+      "ci95": [
+       0.0298,
+       0.065
+      ],
+      "wilcoxon_p": 2.980232238769531e-07,
+      "holds": true
+     },
+     "W_diff_minus_r0_build_to_fwB": {
+      "n_channels": 25,
+      "median": 0.06,
+      "ci95": [
+       0.0335,
+       0.0801
+      ],
+      "wilcoxon_p": 5.960464477539063e-08,
+      "holds": true
+     }
+    }
+   },
+   "share_sum": 1.507
+  }
+ ]
+}
