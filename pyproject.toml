@@ -4,16 +4,31 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "flyalign"
-version = "0.1.0"
-description = "Multi-instance whole-brain Drosophila LIF simulation, activity alignment and virtual stimulation testbed"
+version = "0.2.0"
+description = "Compare whole-brain Drosophila connectome models: a cross-connectome activity predictor, a batched (GPU) simulator of the Shiu et al. 2024 LIF model, and connectome quality checks"
 readme = "README.md"
 license = { text = "MIT" }
+authors = [{ name = "Ethan Sanders" }]
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "scipy>=1.10", "pandas>=2.0", "pyarrow>=12"]
+keywords = ["connectome", "Drosophila", "FlyWire", "spiking neural network", "leaky integrate-and-fire", "computational neuroscience"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
 
 [project.optional-dependencies]
+gpu = ["torch>=2.1"]
 reference = ["brian2>=2.5.1", "cython", "setuptools"]
 test = ["pytest"]
 
+[project.scripts]
+flyalign = "flyalign.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: needs more than a few seconds"]

@@ -1,5 +1,74 @@
 # flyalign
 
+Tools for comparing whole-brain *Drosophila* connectome models, built for a study of FlyWire (female) and the male
+CNS run through the leaky integrate-and-fire model of Shiu et al. 2024
+([paper](https://www.nature.com/articles/s41586-024-07763-9),
+[reference code](https://github.com/philshiu/Drosophila_brain_model)).
+
+**What this is not.** All activity here is simulated with one model; nothing is recorded from flies. The study rests
+on one pair of connectomes, in which sex, individual animal and reconstruction method change together. Tests on a
+third connectome and against recorded activity did not pass. The headline numbers are in `site/data/claims.json`,
+generated from the result files; they are being revised with the paper.
+
+## Install and try it (CPU, no download, about a minute)
+
+```bash
+pip install -e ".[test]"                 # add ,gpu for PyTorch; ,reference for Brian2
+pytest -q                                # library tests on tiny synthetic connectomes
+flyalign predict --source synthetic:a --target synthetic:b --stimulus S2@80 --evaluate
+```
+
+A walk-through is in [docs/tutorial.md](docs/tutorial.md).
+
+## What is in the package
+
+| Command | What it answers |
+|---|---|
+| `flyalign predict --source A --target B --stimulus TYPE[@HZ]` | If this stimulus is moved to the other connectome, which cell types respond differently, and by how much? Fits a two-parameter cell-type threshold-linear reduction on simulations of the source, predicts both connectomes from their cell-type wiring. `--evaluate` simulates both and scores the prediction. |
+| `flyalign validate [--device cuda]` | Checks the PyTorch simulator (`flyalign.sim_torch`) against the NumPy reference spike for spike. |
+| `flyalign check-sides A B` | Cell types whose left/right labels match between two connectomes only when exchanged. |
+| `flyalign match A B` | A confidence grade for each cell-type match (neuron counts, input pattern, side ambiguity). |
+| `flyalign calibrate TARGET REF` | The weight scale that equalises typical input per neuron. |
+| `flyalign detector REF ALT [--other X]` | Does a change of synapse detector make the model respond as differently as a different connectome? |
+| `flyalign download flywire783\|malecns1.0 --dest DIR` | Fetches the public files from pinned commits and checks their SHA-256. |
+
+The NumPy simulator (`CompactLIF`, `BatchedLIF`) reproduces the reference Brian2 code spike for spike given the same
+input (tests in `tests/`, run when Brian2 is installed). The PyTorch simulator runs many instances in one batch on a
+CPU or GPU; its "integer" delivery mode gives identical spikes from run to run and device to device.
+
+`tools/prereg-kit/` is a separate, dependency-free package for any field: it checks from git history that each
+analysis plan was frozen before the first results citing it, and that every number in a manuscript occurs in a
+reference or result file. See its README.
+
+## Related implementations
+
+This is not the first port of the Shiu et al. model beyond the authors' Brian2 code. Known to us (from
+`docs/related_work.md`; read from each project's README or abstract, not re-run here):
+
+- Eon Systems, [fly-brain](https://github.com/eonsystemspbc/fly-brain): the model on FlyWire v783 across Brian2,
+  Brian2CUDA, PyTorch, NEST GPU and GeNN, with Brian2 on CPU as reference.
+- Ye 2026, arXiv 2610.38118: the male CNS as an LIF network on one FPGA.
+- Asis 2026, arXiv 2611.09930: a whole-brain FlyWire LIF model with plastic Kenyon-cell output synapses.
+
+What `flyalign.sim_torch` adds is narrower: many brains with different weights in one batched run, a runaway-activity
+guard, a deterministic integer delivery mode, and a spike-for-spike test against a reference that is itself tested
+against Brian2. Corrections to this list are welcome.
+
+## Data and licences
+
+Connectome data are not included or redistributed; `flyalign download` fetches them. FlyWire data: CC BY-NC 4.0.
+Male CNS: CC BY 4.0. Shiu et al. model code: MIT. Cite the datasets' papers in any use. The licence of this
+repository's code and text is in `LICENSE`.
+
+## Research record
+
+The rest of this file is the project's working README, kept as written. Every analysis followed a plan committed
+before it ran (`docs/analysis_plan*.md`, table in `docs/preregistration_table.md`); results are in `docs/*_results.md`
+and `results/`. Large arrays are not part of the public export; the scripts regenerate them.
+
+---
+
+
 An open testbed for cross-individual activity alignment and virtual stimulation on a whole-brain
 *Drosophila* connectome model.
 
@@ -89,7 +158,7 @@ docs/           phase0_report.md, ADR-0001-backend.md, interfaces.md
 results/        raw spike records, reference re-runs, generated tables
 ```
 
-## Data and licences
+## Data and licences (as used in the study)
 
 - Code: MIT (`LICENSE`). The project owner has approved moving to GPL if GPL-licensed simulator code is
   adopted later (see the amendment in `docs/ADR-0001-backend.md`).

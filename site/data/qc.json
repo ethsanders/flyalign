@@ -1,0 +1,42 @@
+{
+ "side_labels": {
+  "source": "results/sideflip/results.json",
+  "n_types_judged": 6935,
+  "n_flipped": 132,
+  "flipped_by_prefix": {
+   "AN": 127,
+   "DN": 1,
+   "SA": 0,
+   "IN": 0,
+   "other": 4
+  },
+  "rule": "r_swapped > r_same + 0.1"
+ },
+ "match_confidence": {
+  "source": "results/matching/mask.json",
+  "n_types_eligible": 6949,
+  "n_types_judged": 6834,
+  "r_same_median_cut": 0.6996,
+  "n_count_ok": 5048,
+  "n_high_confidence": 2524,
+  "n_ambiguous_side": 16,
+  "high_confidence_neurons": {
+   "flywire": 74910,
+   "male": 82836
+  },
+  "eligible_neurons": {
+   "flywire": 114355,
+   "male": 126871
+  }
+ },
+ "calibration": {
+  "source": "results/crossanimal_official/results.json",
+  "reference": "flywire783",
+  "n_types": 6949,
+  "w_scale": 0.5583333333333333,
+  "iqr": [
+   0.42087737078326337,
+   0.7000726216412491
+  ]
+ }
+}

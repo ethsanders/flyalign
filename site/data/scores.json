@@ -1,0 +1,78 @@
+{
+ "source": "results/controls/results.json (medians over test stimuli), results/crossanimal_official/results.json (ceilings)",
+ "metric": "Pearson correlation across cell-type units between prediction and simulated target response; median over stimuli of channels not used for fitting",
+ "directions": [
+  {
+   "source": "FlyWire",
+   "target": "male CNS",
+   "side": "left",
+   "n_units": 2260,
+   "n_channel_sets": 97,
+   "ceiling": 0.9928,
+   "predictors": {
+    "assume_alike": 0.6909,
+    "best_learned_map": 0.6939,
+    "wiring_model": 0.8811,
+    "stimulus_only": 0.8984,
+    "wrong_wiring_source_other_side": 0.6874,
+    "shuffled_wiring": 0.3224
+   },
+   "best_learned_map_name": "ridge_cf",
+   "wiring_minus_alike_over_channel_sets": 0.1548
+  },
+  {
+   "source": "FlyWire",
+   "target": "male CNS",
+   "side": "right",
+   "n_units": 1619,
+   "n_channel_sets": 98,
+   "ceiling": 0.9892,
+   "predictors": {
+    "assume_alike": 0.6328,
+    "best_learned_map": 0.6758,
+    "wiring_model": 0.8463,
+    "stimulus_only": 0.8905,
+    "wrong_wiring_source_other_side": 0.696,
+    "shuffled_wiring": 0.3574
+   },
+   "best_learned_map_name": "kernel_ridge",
+   "wiring_minus_alike_over_channel_sets": 0.1725
+  },
+  {
+   "source": "male CNS",
+   "target": "FlyWire",
+   "side": "left",
+   "n_units": 2260,
+   "n_channel_sets": 97,
+   "ceiling": 0.9934,
+   "predictors": {
+    "assume_alike": 0.6955,
+    "best_learned_map": 0.7294,
+    "wiring_model": 0.9097,
+    "stimulus_only": 0.9056,
+    "wrong_wiring_source_other_side": 0.7279,
+    "shuffled_wiring": 0.3279
+   },
+   "best_learned_map_name": "kernel_ridge",
+   "wiring_minus_alike_over_channel_sets": 0.1625
+  },
+  {
+   "source": "male CNS",
+   "target": "FlyWire",
+   "side": "right",
+   "n_units": 1619,
+   "n_channel_sets": 98,
+   "ceiling": 0.991,
+   "predictors": {
+    "assume_alike": 0.6354,
+    "best_learned_map": 0.6354,
+    "wiring_model": 0.8778,
+    "stimulus_only": 0.8908,
+    "wrong_wiring_source_other_side": 0.6929,
+    "shuffled_wiring": 0.2981
+   },
+   "best_learned_map_name": "r1_global_gain",
+   "wiring_minus_alike_over_channel_sets": 0.195
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "status": "PLACEHOLDER: the paper is being revised after a referee report (2026-12-08). These headline claims follow the pre-revision manuscript and must be regenerated from the revised result files before release. Edit this spec (text and result paths), then run: python -I site/build/build_site_data.py",
+ "claims": [
+  {
+   "id": "alike",
+   "text": "Assuming that matched cell types respond alike predicts one connectome's simulated response from the other's at 0.63 to 0.70.",
+   "pending": null,
+   "sources": {
+    "r0": "results/controls/results.json:across_primary[*].medians.r0_anatomical"
+   }
+  },
+  {
+   "id": "trial",
+   "text": "Two repeated simulations of the same connectome agree at 0.99.",
+   "pending": null,
+   "sources": {
+    "ceil": "results/crossanimal_official/results.json:across_primary[*].noise_ceiling.new"
+   }
+  },
+  {
+   "id": "wiring",
+   "text": "A two-parameter, cell-type threshold-linear reduction of the model, given the stimulus and the other connectome's cell-type wiring, predicts its response at 0.89 to 0.91 on stimulus channels not used for fitting.",
+   "pending": null,
+   "sources": {
+    "sf": "results/controls/results.json:across_primary[*].medians.S_forward"
+   }
+  },
+  {
+   "id": "within",
+   "text": "The same reduction reproduces a connectome's own held-out responses at [pending], so most of what it does across connectomes is what it does within one.",
+   "pending": "Referee point M1: the within-connectome reference is being computed in the revision. Add its result file here.",
+   "sources": {
+    "within": null
+   }
+  },
+  {
+   "id": "detector",
+   "text": "Changing only the synapse detector on identical neurons, without weight calibration, makes the model's response differ about as much as a different connectome does (0.64 to 0.74 against 0.64 to 0.70); calibrated, the two builds agree at 0.85 to 0.93.",
+   "pending": null,
+   "sources": {
+    "det_uncal": "results/syndet/results.json:secondary.sides[*].medians.detector",
+    "male_uncal": "results/syndet/results.json:secondary.sides[*].medians.connectome",
+    "det_cal": "results/syndet/results.json:primary.sides[*].medians.detector"
+   }
+  },
+  {
+   "id": "sides",
+   "text": "A wiring-only check found 132 of 6,935 cell types whose left and right labels match between FlyWire and the male CNS only when exchanged, 127 of them ascending neurons.",
+   "pending": null,
+   "sources": {
+    "n_flip": "results/sideflip/results.json:n_flipped",
+    "n_judged": "results/sideflip/results.json:n_types_judged",
+    "n_an": "results/sideflip/results.json:flipped_prefixes.AN"
+   }
+  }
+ ],
+ "limits": [
+  "All activity is simulated with one model (Shiu et al. 2024); nothing here is recorded from flies.",
+  "One pair of connectomes, in which sex, individual animal, imaging and reconstruction method change together.",
+  "Touch and taste stimuli only; olfactory input drives this model into runaway activity at the rates tested.",
+  "A test with a third connectome (BANC) did not pass, and neither did the tests against recorded activity."
+ ],
+ "generated_by": "site/build/build_site_data.py"
+}

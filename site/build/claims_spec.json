@@ -1,0 +1,51 @@
+{
+ "status": "PLACEHOLDER: the paper is being revised after a referee report (2026-12-08). These headline claims follow the pre-revision manuscript and must be regenerated from the revised result files before release. Edit this spec (text and result paths), then run: python -I site/build/build_site_data.py",
+ "how_it_works": "Every {name} in a claim's text is filled from a result file by build_site_data.py; no number is typed here. A source is 'file.json:path', where the path uses dots, [i] and [*] (all elements); 'format' is one of value2, value3, range2, range3, int, percent0.",
+ "claims": [
+  {
+   "id": "alike",
+   "text": "Assuming that matched cell types respond alike predicts one connectome's simulated response from the other's at {r0}.",
+   "values": {"r0": {"source": "results/controls/results.json:across_primary[*].medians.r0_anatomical", "format": "range2"}}
+  },
+  {
+   "id": "trial",
+   "text": "Two repeated simulations of the same connectome agree at {ceil}.",
+   "values": {"ceil": {"source": "results/crossanimal_official/results.json:across_primary[*].noise_ceiling.new", "format": "range2"}}
+  },
+  {
+   "id": "wiring",
+   "text": "A two-parameter, cell-type threshold-linear reduction of the model, given the stimulus and the other connectome's cell-type wiring, predicts its response at {sf} on stimulus channels not used for fitting.",
+   "values": {"sf": {"source": "results/controls/results.json:across_primary[*].medians.S_forward", "format": "range2"}}
+  },
+  {
+   "id": "within",
+   "text": "The same reduction reproduces a connectome's own held-out responses at {within}, so most of what it does across connectomes is what it does within one.",
+   "pending": "Referee point M1: the within-connectome reference is being computed in the revision. Add its result file here.",
+   "values": {"within": {"source": null, "format": "range2"}}
+  },
+  {
+   "id": "detector",
+   "text": "Changing only the synapse detector on identical neurons, without weight calibration, makes the model's response differ about as much as a different connectome does ({det_uncal} against {male_uncal}); calibrated, the two builds agree at {det_cal}.",
+   "values": {
+    "det_uncal": {"source": "results/syndet/results.json:secondary.sides[*].medians.detector", "format": "range2"},
+    "male_uncal": {"source": "results/syndet/results.json:secondary.sides[*].medians.connectome", "format": "range2"},
+    "det_cal": {"source": "results/syndet/results.json:primary.sides[*].medians.detector", "format": "range2"}
+   }
+  },
+  {
+   "id": "sides",
+   "text": "A wiring-only check found {n_flip} of {n_judged} cell types whose left and right labels match between FlyWire and the male CNS only when exchanged, {n_an} of them ascending neurons.",
+   "values": {
+    "n_flip": {"source": "results/sideflip/results.json:n_flipped", "format": "int"},
+    "n_judged": {"source": "results/sideflip/results.json:n_types_judged", "format": "int"},
+    "n_an": {"source": "results/sideflip/results.json:flipped_prefixes.AN", "format": "int"}
+   }
+  }
+ ],
+ "limits": [
+  "All activity is simulated with one model (Shiu et al. 2024); nothing here is recorded from flies.",
+  "One pair of connectomes, in which sex, individual animal, imaging and reconstruction method change together.",
+  "Touch and taste stimuli only; olfactory input drives this model into runaway activity at the rates tested.",
+  "A test with a third connectome (BANC) did not pass, and neither did the tests against recorded activity."
+ ]
+}

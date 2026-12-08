@@ -1,0 +1,30 @@
+# Publishes site/ to GitHub Pages. Written, never run. It does nothing until the repository exists on GitHub and
+# Pages is set to "GitHub Actions" (Settings > Pages > Source). It runs only when started by hand, so the site is not
+# published by accident on the first push; add "push: branches: [main]" under "on:" to publish on every push.
+name: pages
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refuse unfilled placeholders
+        run: |
+          if grep -rl "{{REPO_URL}}" site/; then echo "site/ still has {{REPO_URL}}: run release/export_public.py --repo-url"; exit 1; fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

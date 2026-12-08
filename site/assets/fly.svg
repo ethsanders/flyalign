@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" role="img" aria-labelledby="t d">
+  <title id="t">Drawing of a fruit fly seen from above</title>
+  <desc id="d">Line drawing of Drosophila from above: red compound eyes, three-part body, six legs and two wings with their veins.</desc>
+  <defs>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7A52B8" stop-opacity=".22"/>
+      <stop offset=".45" stop-color="#00849E" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#B07A1E" stop-opacity=".18"/>
+    </linearGradient>
+    <radialGradient id="eye" cx=".4" cy=".35" r=".7">
+      <stop offset="0" stop-color="#D2453F"/><stop offset="1" stop-color="#7E1A22"/>
+    </radialGradient>
+    <pattern id="omm" width="5" height="4.33" patternUnits="userSpaceOnUse">
+      <circle cx="2.5" cy="2.16" r="1.15" fill="#F6C9B8" fill-opacity=".38"/>
+    </pattern>
+  </defs>
+  <g fill="none" stroke="#3B2E22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- legs: three pairs, hand-bent -->
+    <path d="M178 150 C150 140 128 118 112 92 L100 70"/><path d="M222 150 C250 140 272 118 288 92 L300 70"/>
+    <path d="M174 176 C140 180 108 186 80 200 L58 214"/><path d="M226 176 C260 180 292 186 320 200 L342 214"/>
+    <path d="M180 200 C156 226 132 262 118 300 L110 330"/><path d="M220 200 C244 226 268 262 282 300 L290 330"/>
+    <!-- wings: membrane with thin-film sheen, then veins -->
+    <path d="M190 172 C150 196 96 240 74 300 C62 336 80 360 110 352 C150 342 178 286 194 196 Z" fill="url(#sheen)" stroke-width="1.2"/>
+    <path d="M210 172 C250 196 304 240 326 300 C338 336 320 360 290 352 C250 342 222 286 206 196 Z" fill="url(#sheen)" stroke-width="1.2"/>
+    <g stroke="#6B4F2E" stroke-width="1.05">
+      <path d="M190 178 C160 214 120 262 92 318"/><path d="M191 184 C170 226 144 282 120 344"/>
+      <path d="M192 190 C182 238 168 292 152 340"/><path d="M168 228 L150 250"/><path d="M150 276 L138 300"/>
+      <path d="M210 178 C240 214 280 262 308 318"/><path d="M209 184 C230 226 256 282 280 344"/>
+      <path d="M208 190 C218 238 232 292 248 340"/><path d="M232 228 L250 250"/><path d="M250 276 L262 300"/>
+    </g>
+    <!-- body -->
+    <ellipse cx="200" cy="246" rx="26" ry="62" fill="#E9DCC6"/>
+    <g stroke="#8A6A45" stroke-width="1.3"><path d="M176 228 Q200 236 224 228"/><path d="M175 250 Q200 258 225 250"/><path d="M178 272 Q200 280 222 272"/><path d="M184 292 Q200 298 216 292"/></g>
+    <ellipse cx="200" cy="172" rx="30" ry="30" fill="#D9C3A0"/>
+    <path d="M186 160 L188 186 M214 160 L212 186" stroke="#8A6A45" stroke-width="1"/>
+    <ellipse cx="200" cy="124" rx="34" ry="22" fill="#D9C3A0"/>
+    <!-- compound eyes with ommatidia -->
+    <ellipse cx="173" cy="120" rx="15" ry="19" fill="url(#eye)"/><ellipse cx="173" cy="120" rx="15" ry="19" fill="url(#omm)" stroke="none"/>
+    <ellipse cx="227" cy="120" rx="15" ry="19" fill="url(#eye)"/><ellipse cx="227" cy="120" rx="15" ry="19" fill="url(#omm)" stroke="none"/>
+    <!-- antennae and aristae -->
+    <path d="M193 104 L190 92 M207 104 L210 92"/><path d="M190 92 C182 80 176 76 168 74 M210 92 C218 80 224 76 232 74" stroke-width="1"/>
+  </g>
+</svg>
