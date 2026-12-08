@@ -27,7 +27,7 @@ for name, b in B.items():
         F = (np.asarray((M @ P).todense()) / np.maximum(n_all, 1) / meta['seconds'])[:, o].reshape(nm, meta['trials'], 2 * T)
         inst[(name, s)] = dict(F=F, S=S[o][:, o].tocsc(), n=n_all[o], ign=np.array([i['ignited_at_step'] is not None for i in meta['items']]))
         sims[f'{name}_{s}'] = dict(w_scale_simulated=meta['w_scale'], w_scale_here=b.w_scale, tripped_guard=int(inst[(name, s)]['ign'].sum()),
-                                   connections=meta['counts_in_model']['connections'], synapses=meta['counts_in_model']['sum_abs'])
+                                   connections=meta.get('counts_in_model', {}).get('connections'), synapses=meta.get('counts_in_model', {}).get('sum_abs'))
 calib_ok = bool(all(abs(v['w_scale_simulated'] - v['w_scale_here']) < 1e-9 for v in sims.values()))
 
 
