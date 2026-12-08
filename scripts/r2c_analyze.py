@@ -372,12 +372,13 @@ STUDIES = dict(main=study_main, replib=study_replib, calib=study_calib, mismatch
 
 # ---------------------------------------------------------------- verdicts (docs/analysis_plan_revision2_controls.md)
 def merge():
-    P = {s: json.load(open(OUT / f'part_{s}.json')) for s in STUDIES}
+    sfx = '_dry' if a.dry else ''
+    P = {s: json.load(open(OUT / f'part_{s}{sfx}.json')) for s in STUDIES}
     H = lambda r, k: r['tests'][k]['channel_level']['holds']
     allr = lambda rows, *ks: bool(all(H(r, k) for r in rows for k in ks))
     V = {}; m = P['main']['result']; rows = m['rows']
     ce_ = P['central']['result']
-    checks = dict(main=m['reproduction']['holds'] and m['reproduction_revision']['holds'] and m['reproduction_matching']['holds'] and m['reproduction_change']['holds'],
+    checks = {} if a.dry else dict(main=m['reproduction']['holds'] and m['reproduction_revision']['holds'] and m['reproduction_matching']['holds'] and m['reproduction_change']['holds'],
                   **{f'{s}:{k}': e['reproduction']['holds'] for s in ('replib', 'calib', 'mismatch', 'modelclass') for k, e in P[s]['result'].items()},
                   central=ce_['reproduction']['holds'] and ce_['reproduction_change']['holds'], **{f'syndet:{k}': v['holds'] for k, v in P['syndet']['result']['reproduction'].items()})
     V['checks_all_pass'] = bool(all(checks.values()))
@@ -428,8 +429,8 @@ def merge():
     V['QD4_secondary'] = bool(tst(sd['secondary']) and allr(sd['secondary'], 'S_forward - r0', 'S_forward - best learned'))
     res = dict(plan='docs/analysis_plan_revision2_controls.md', side_rule=X.SIDE_RULE, checks=checks, verdicts=V,
                wall_s={s: P[s]['wall_s'] for s in P}, studies={s: P[s]['result'] for s in P})
-    json.dump(res, open(OUT / 'results.json', 'w'), indent=1)
-    print('written', OUT / 'results.json', '| checks pass:', V['checks_all_pass'])
+    json.dump(res, open(OUT / f'results{sfx}.json', 'w'), indent=1)
+    print('written', OUT / f'results{sfx}.json', '| checks pass:', V['checks_all_pass'])
 
 
 if a.merge:
