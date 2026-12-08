@@ -215,7 +215,13 @@ male CNS predicts it at 0.693 and 0.634: a detector change moves simulated activ
 what the detector change does, in both directions on both sides (planned, held), and with the Princeton build on the
 FlyWire side the main result holds in all four directions (planned, held).
 
-[EDGE-SPLIT RESULT: to be added from docs/edgesplit_results.md]
+Which part of the detector change matters? We built two hybrids on the same neurons (planned, descriptive): the
+Buhmann connections with the Princeton synapse counts on connections present in both tables (weights only), and the
+Princeton set of connections with Buhmann counts where both have one (connections only), each calibrated. The weights
+of shared connections alone produce 0.869 to 1.002 of the detector change, which connections exist alone 0.505 to
+0.559; the two overlap rather than add. So the detector effect is mostly a change in how strong shared connections are,
+not in which neurons are connected, and the wiring correction predicts each half of it in both directions on both
+sides (+0.011 to +0.069 over no correction, channel-level test).
 
 Without calibration the detector comparison changes. Run at its raw weight scale, the Princeton build predicts the
 Buhmann build at 0.737 and 0.640, not distinguishable from the male CNS on the same units (0.697 and 0.642). A change of
@@ -317,7 +323,8 @@ females and males would separate sex from individual and reconstruction, which n
 
 What differs between the two connectomes cannot be separated with existing data, but the reconstruction-only pairs
 narrow it. Proofreading stage contributes almost nothing. The synapse detector alone produces about a third to two
-fifths of the between-connectome shortfall once weights are calibrated, and as much as a change of connectome when
+fifths of the between-connectome shortfall once weights are calibrated, mostly through the strength of shared
+connections rather than through which neurons are connected, and as much as a change of connectome when
 they are not. That is the result we would stress to anyone comparing connectome models: an overall difference in
 detected synapses, left uncorrected, looks like a difference between brains. It agrees with the report that detector
 differences rival between-fly differences in a compass circuit (Yad and Nabila 2026).

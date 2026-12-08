@@ -27,18 +27,19 @@ Sum of the two shares: left 1.428, right 1.507.
 ## Does the wiring correction predict each half of the change?
 
 W-diff against no correction, channel-level test (median over channels of the per-channel mean difference, bootstrap
-95 % interval, better / worse channels, Wilcoxon p).
+95 % interval, Wilcoxon p).
 
 | side | build | W-diff fwB -> build | W-diff build -> fwB | fwB -> build: W-diff - no correction | build -> fwB: W-diff - no correction |
 |---|---|---|---|---|---|
-| left | weights only (fwHw) | 0.954 | 0.932 | +0.034 [+0.023, +0.044] (?/?, p = 3e-05) | +0.011 [+0.010, +0.017] (?/?, p = 0.0016) |
-| left | edges only (fwHe) | 0.973 | 0.980 | +0.056 [+0.027, +0.126] (?/?, p = 6e-08) | +0.048 [+0.027, +0.082] (?/?, p = 6e-08) |
-| right | weights only (fwHw) | 0.935 | 0.872 | +0.069 [+0.051, +0.097] (?/?, p = 6e-08) | +0.013 [+0.003, +0.015] (?/?, p = 4e-04) |
-| right | edges only (fwHe) | 0.959 | 0.965 | +0.044 [+0.030, +0.065] (?/?, p = 3e-07) | +0.060 [+0.034, +0.080] (?/?, p = 6e-08) |
+| left | weights only (fwHw) | 0.954 | 0.932 | +0.034 [+0.023, +0.044] (p = 3e-05) | +0.011 [+0.010, +0.017] (p = 0.0016) |
+| left | edges only (fwHe) | 0.973 | 0.980 | +0.056 [+0.027, +0.126] (p = 6e-08) | +0.048 [+0.027, +0.082] (p = 6e-08) |
+| right | weights only (fwHw) | 0.935 | 0.872 | +0.069 [+0.051, +0.097] (p = 6e-08) | +0.013 [+0.003, +0.015] (p = 4e-04) |
+| right | edges only (fwHe) | 0.959 | 0.965 | +0.044 [+0.030, +0.065] (p = 3e-07) | +0.060 [+0.034, +0.080] (p = 6e-08) |
 
 ## Reading (rule fixed in the plan)
 
 - Share of the detector change produced by the weights of shared connections alone: 0.869 to 1.002; by which
   connections exist alone: 0.505 to 0.559.
 - The larger share, on both sides, is weights only: by the plan, that is the main source of the detector effect.
+- The shares sum to more than one: the two halves overlap rather than add.
 - None of this changes an earlier verdict.

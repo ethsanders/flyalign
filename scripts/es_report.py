@@ -39,10 +39,10 @@ for r in R['sides']:
 L += ['', 'Sum of the two shares: ' + ', '.join(f"{r['side']} {r['share_sum']:.3f}" for r in R['sides']) + '.', '',
       '## Does the wiring correction predict each half of the change?', '',
       'W-diff against no correction, channel-level test (median over channels of the per-channel mean difference, bootstrap',
-      '95 % interval, better / worse channels, Wilcoxon p).', '',
+      '95 % interval, Wilcoxon p).', '',
       '| side | build | W-diff fwB -> build | W-diff build -> fwB | fwB -> build: W-diff - no correction | build -> fwB: W-diff - no correction |',
       '|---|---|---|---|---|---|']
-cs = lambda c: (f"{sg(c['median'])} [{sg(c['ci95'][0])}, {sg(c['ci95'][1])}] ({c.get('better', '?')}/{c.get('worse', '?')}, p = {pf(c['wilcoxon_p'])})"
+cs = lambda c: (f"{sg(c['median'])} [{sg(c['ci95'][0])}, {sg(c['ci95'][1])}] (p = {pf(c['wilcoxon_p'])})"
                 if c.get('median') is not None else 'n/a')
 for r in R['sides']:
     for h in ('fwHw', 'fwHe'):
@@ -62,6 +62,7 @@ elif big:
     L.append(f"- The larger share, on both sides, is {NAME[big].split(' (')[0]}: by the plan, that is the main source of the detector effect.")
 else:
     L.append('- The larger share differs between the sides; neither half is named the main source.')
+L.append('- The shares sum to more than one: the two halves overlap rather than add.')
 L.append('- None of this changes an earlier verdict.')
 Path('docs/edgesplit_results.md').write_text('\n'.join(L) + '\n', encoding='utf-8')
 print('wrote docs/edgesplit_results.md')
