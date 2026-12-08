@@ -41,7 +41,9 @@ in a latent space when they perform the same behaviour (Safaie et al. 2023). If 
 connectome's simulated response, the question becomes whether the same reduction, unchanged, captures another's.
 Second, limits: a connectome often does not substantially constrain a recurrent network's dynamics when cell
 parameters are unknown, unless some of its neurons are also recorded (Beiran and Litwin-Kumar 2025), and measured
-signal propagation in *C. elegans* departs from predictions based on anatomy (Randi et al. 2023). Here both
+signal propagation in *C. elegans* departs from predictions based on anatomy (Randi et al. 2023). What a connectome can and cannot fix in
+a model has been reviewed (Litwin-Kumar and Turaga 2019); in the fly, cell-type wiring from light microscopy was
+enough to fix the qualitative dynamics of the protocerebral bridge (Kakaria and de Bivort 2017). Here both
 connectomes share one known neuron model, which is the setting most favourable to a reduction; we test it there first.
 
 The question is about connectome datasets, not about individual flies. FlyWire and the male CNS differ in animal, sex,
@@ -104,7 +106,8 @@ FlyWire v783 and the male CNS (brain only, weights calibrated; Methods) were eac
 right with the same 180 stimuli built from 25 touch and taste channels. With cell types matched and no correction, one
 connectome's response predicts the other's at 0.633 to 0.696, where the target's two trials agree at 0.989 to 0.993.
 Between the two sides of one connectome the same score is 0.814 in FlyWire and 0.762 to 0.767 in the male CNS, so the
-two connectomes differ from each other more than the two halves of either do (planned, held). This shows that there is
+two connectomes differ from each other more than the two halves of either do (planned, held), as identified
+connections are more reproducible between sides than across animals (Eichler et al. 2017; Gerhard et al. 2017). This shows that there is
 a difference to predict, not what it is a difference of (section 5).
 
 ### 2. A cell-type reduction transfers between connectomes, and the target's wiring makes its prediction right
@@ -308,11 +311,18 @@ assuming the two respond alike. So the difference between the two connectomes' s
 extent, the difference between their cell-type wiring passed through a simple reduction of the shared neuron model.
 
 That is a statement about a model, and its plainest reading is this: the reduction is good within a connectome,
-and it stays good when the wiring is swapped, because the two simulations share their neuron model. It connects to
-work showing that spiking networks are often well approximated by linear-nonlinear models (Ostojic and Brunel 2011)
-and to the proposal that the fly connectome gives a route to a linear effectome (Pospisil et al. 2024). Two results
-here add to that picture. A linear version of the same propagation does clearly worse than the thresholded one, so
-the rectification matters in this regime. And the reduction's accuracy is concentrated near the input: high one
+and it stays good when the wiring is swapped, because the two simulations share their neuron model. The reduction is a rate model with one population per cell type, in the line
+of Wilson and Cowan (1972); mean-field theory of sparse integrate-and-fire networks says when such a description of a
+spiking network holds and identifies runaway excitation, our ignition, as a regime where it fails (Brunel 2000).
+Linear-response theory expresses a recurrent spiking network's response as a sum over paths through its connectivity,
+with weights set by each neuron's operating point (Trousdale et al. 2012), and maps several spiking models onto the
+same linear rate description (Grytskyy et al. 2013), which is why transfer across neuron-model classes is expected
+here. Spiking networks are often well approximated by linear-nonlinear models (Ostojic and Brunel 2011), and the
+FlyWire connectome has been proposed as a route to a linear effectome (Pospisil et al. 2024). Two results
+here add to that picture. A linear version of the same propagation does clearly worse than the thresholded one. This is
+expected in a sparse, mostly silent network, where the threshold decides which units are active and so which linear
+system applies (Hahnloser et al. 2000); how the shape of the nonlinearity changes the summation of inputs has been
+analysed for supralinear networks (Ahmadian et al. 2013). And the reduction's accuracy is concentrated near the input: high one
 synapse away, still good two synapses away, weak beyond. No study here varies the amount of recurrence, so that the result weakens with depth is a measurement
 of where the scores fall, not a tested mechanism.
 
@@ -333,7 +343,8 @@ differences rival between-fly differences in a compass circuit (Yad and Nabila 2
 
 The learned maps behave as alignment methods do when trained on a narrow stimulus set. Fitted on a channel they
 reproduce the other connectome almost to the ceiling; on new channels they add at most 0.017, the narrow-training-set
-effect known from hyperalignment (Haxby et al. 2011); models trained on large, naturalistic stimulus sets do predict responses to new stimuli (Feilong et al.
+effect known from hyperalignment (Haxby et al. 2011) and from alignment of population dynamics anchored by shared
+behaviour (Gallego et al. 2020; Safaie et al. 2023); models trained on large, naturalistic stimulus sets do predict responses to new stimuli (Feilong et al.
 2023; Wang et al. 2025). Wiring offers what paired activity on other channels cannot: where a new input goes.
 
 Two uses follow, within these limits. A modeller who moves a result from FlyWire to the male CNS, or the reverse, can
@@ -365,7 +376,8 @@ neurons removed (146,221 neurons); GABA, glutamate and histamine are inhibitory 
 the consensus transmitter column, with a neuron with no entry counted as excitatory. One scalar multiplies a
 connectome's weights: the median, over cell types shared with FlyWire, of FlyWire's mean input synapses per neuron
 divided by the connectome's own; for the male CNS 0.5583 over 6,949 types (interquartile range of the per-type ratio
-0.42 to 0.70). No activity is used. For the 132 cell types whose input pattern matches FlyWire only with left and
+0.42 to 0.70). No activity is used; the rule rests on the observation that matched neurons keep their input fractions while
+total synapse numbers change (Gerhard et al. 2017). For the 132 cell types whose input pattern matches FlyWire only with left and
 right exchanged (127 of them ascending; correlation margin fixed in advance), the male side labels are exchanged,
 using wiring only; the same rule flagged 75 BANC types. The main analyses were rerun after this relabelling under a
 frozen plan (every analysis that uses the male CNS or BANC side labels); every planned
@@ -501,41 +513,52 @@ file in the repository. The author directed the project and takes responsibility
 
 ## References
 
-1. Azevedo, A., Lesser, E., Phelps, J. S. et al. Connectomic reconstruction of a female *Drosophila* ventral nerve cord. *Nature* **631**, 360–368 (2024). https://doi.org/10.1038/s41586-024-07389-x
-2. Bates, A. S., Phelps, J. S., Kim, M. et al. Distributed control circuits across a brain-and-cord connectome. *Nature* **656**, 957–970 (2026). https://doi.org/10.1038/s41586-026-10735-w
-3. Beiran, M. & Litwin-Kumar, A. Prediction of neural activity in connectome-constrained recurrent networks. *Nat. Neurosci.* **28**, 2561–2574 (2025). https://doi.org/10.1038/s41593-025-02080-4
-4. Berg, S., Beckett, I. R., Costa, M. et al. Sexual dimorphism in the complete *Drosophila* male central nervous system connectome. *Cell* **189**, 5504–5526.e15 (2026). https://doi.org/10.1016/j.cell.2026.08.015
-5. Buhmann, J., Sheridan, A., Malin-Mayor, C. et al. Automatic detection of synaptic partners in a whole-brain *Drosophila* electron microscopy data set. *Nat. Methods* **18**, 771–774 (2021). https://doi.org/10.1038/s41592-021-01183-7
-6. Churgin, M. A., Lavrentovich, D. O., Smith, M. A.-Y. et al. A neural correlate of individual odor preference in *Drosophila*. *eLife* **12**, RP90511 (2025). https://doi.org/10.7554/eLife.90511
-7. Dorkenwald, S., Matsliah, A., Sterling, A. R. et al. Neuronal wiring diagram of an adult brain. *Nature* **634**, 124–138 (2024). https://doi.org/10.1038/s41586-024-07558-y
-8. Eckstein, N., Bates, A. S., Champion, A. et al. Neurotransmitter classification from electron microscopy images at synaptic sites in *Drosophila melanogaster*. *Cell* **187**, 2574–2594.e23 (2024). https://doi.org/10.1016/j.cell.2024.03.016
-9. Feilong, M., Nastase, S. A., Jiahui, G. et al. The individualized neural tuning model: precise and generalizable cartography of functional architecture in individual brains. *Imaging Neurosci.* **1**, imag-1-00032 (2023). https://doi.org/10.1162/imag_a_00032
-10. Gerstner, W., Kistler, W. M., Naud, R. et al. *Neuronal Dynamics: From Single Neurons to Networks and Models of Cognition* (Cambridge Univ. Press, 2014). https://doi.org/10.1017/CBO9781107447615
-11. Haxby, J. V., Guntupalli, J. S., Connolly, A. C. et al. A common, high-dimensional model of the representational space in human ventral temporal cortex. *Neuron* **72**, 404–416 (2011). https://doi.org/10.1016/j.neuron.2011.08.026
-12. Heinrich, L., Funke, J., Pape, C. et al. Synaptic cleft segmentation in non-isotropic volume electron microscopy of the complete *Drosophila* brain. In *Medical Image Computing and Computer Assisted Intervention – MICCAI 2018* (eds Frangi, A. F., Schnabel, J. A. et al.) 317–325 (Springer, 2018). https://doi.org/10.1007/978-3-030-00934-2_36
-13. Lappalainen, J. K., Tschopp, F. D., Prakhya, S. et al. Connectome-constrained networks predict neural activity across the fly visual system. *Nature* **634**, 1132–1140 (2024). https://doi.org/10.1038/s41586-024-07939-3
-14. Lin, A., Yang, R., Dorkenwald, S. et al. Network statistics of the whole-brain connectome of *Drosophila*. *Nature* **634**, 153–165 (2024). https://doi.org/10.1038/s41586-024-07968-y
-15. Linneweber, G. A., Andriatsilavo, M., Dutta, S. B. et al. A neurodevelopmental origin of behavioral individuality in the *Drosophila* visual system. *Science* **367**, 1112–1119 (2020). https://doi.org/10.1126/science.aaw7182
-16. Marin, E. C., Morris, B. J., Stürner, T. et al. Systematic annotation of a complete adult male *Drosophila* nerve cord connectome reveals principles of functional organisation. *eLife* reviewed preprint RP97766 (2024). https://doi.org/10.7554/eLife.97766.1
-17. Matsliah, A., Yu, S.-c., Kruk, K. et al. Neuronal parts list and wiring diagram for a visual system. *Nature* **634**, 166–180 (2024). https://doi.org/10.1038/s41586-024-07981-1
-18. Muñoz Arias, M. The cyborg fly: reflexes survive engineered actuators, coordination needs stand-ins. Preprint at https://arxiv.org/abs/2611.31644 (2026).
-19. Ostojic, S. & Brunel, N. From spiking neuron models to linear-nonlinear models. *PLoS Comput. Biol.* **7**, e1001056 (2011). https://doi.org/10.1371/journal.pcbi.1001056
-20. Pacheco, D. A., Thiberge, S. Y., Pnevmatikakis, E. et al. Auditory activity is diverse and widespread throughout the central brain of *Drosophila*. *Nat. Neurosci.* **24**, 93–104 (2021). https://doi.org/10.1038/s41593-020-00743-y
-21. Peng, Z. & Li, Z. Cross-connectome transfer of a *Drosophila* spiking feeding model: proofreading stability, reconstruction shifts, and homolog calibration. Supporting dataset and code, release v7.1 (GitHub, 2026; unreviewed; manuscript not located). https://github.com/ParaRose/drosophila-feeding-model-data
-22. Pospisil, D. A., Aragon, M. J., Dorkenwald, S. et al. The fly connectome reveals a path to the effectome. *Nature* **634**, 201–209 (2024). https://doi.org/10.1038/s41586-024-07982-0
-23. Randi, F., Sharma, A. K., Dvali, S. et al. Neural signal propagation atlas of *Caenorhabditis elegans*. *Nature* **623**, 406–414 (2023). https://doi.org/10.1038/s41586-023-06683-4
-24. Safaie, M., Chang, J. C., Park, J. et al. Preserved neural dynamics across animals performing similar behaviour. *Nature* **623**, 765–771 (2023). https://doi.org/10.1038/s41586-023-06714-0
-25. Scheffer, L. K., Xu, C. S., Januszewski, M. et al. A connectome and analysis of the adult *Drosophila* central brain. *eLife* **9**, e57443 (2020). https://doi.org/10.7554/eLife.57443
-26. Schlegel, P., Yin, Y., Bates, A. S. et al. Whole-brain annotation and multi-connectome cell typing of *Drosophila*. *Nature* **634**, 139–152 (2024). https://doi.org/10.1038/s41586-024-07686-5
-27. Shiu, P. K., Sterne, G. R., Spiller, N. et al. A *Drosophila* computational brain model reveals sensorimotor processing. *Nature* **634**, 210–219 (2024). https://doi.org/10.1038/s41586-024-07763-9
-28. Stimberg, M., Brette, R. & Goodman, D. F. M. Brian 2, an intuitive and efficient neural simulator. *eLife* **8**, e47314 (2019). https://doi.org/10.7554/eLife.47314
-29. Takemura, S., Hayworth, K. J., Huang, G. B. et al. A connectome of the male *Drosophila* ventral nerve cord. *eLife* reviewed preprint RP97769 (2024). https://doi.org/10.7554/eLife.97769.1
-30. Tobin, W. F., Wilson, R. I. & Lee, W.-C. A. Wiring variations that enable and constrain neural computation in a sensory microcircuit. *eLife* **6**, e24838 (2017). https://doi.org/10.7554/eLife.24838
-31. Wang, E. Y., Fahey, P. G., Ding, Z. et al. Foundation model of neural activity predicts response to new stimulus types. *Nature* **640**, 470–477 (2025). https://doi.org/10.1038/s41586-025-08829-y
-32. Winding, M., Pedigo, B. D., Barnes, C. L. et al. The connectome of an insect brain. *Science* **379**, eadd9330 (2023). https://doi.org/10.1126/science.add9330
-33. Witvliet, D., Mulcahy, B., Mitchell, J. K. et al. Connectomes across development reveal principles of brain maturation. *Nature* **596**, 257–261 (2021). https://doi.org/10.1038/s41586-021-03778-8
-34. Yad, M. A. A. & Nabila, N. T. Reconstruction differences rival individual differences in the fly compass connectome and break trained circuit models. Preprint at https://arxiv.org/abs/2610.29205 (2026).
-35. Yu, S.-C., Bae, J. A., Matsliah, A. et al. New synapse detection in the whole-brain connectome of *Drosophila*. Preprint at bioRxiv https://doi.org/10.1101/2025.07.11.664377 (2025).
+1. Ahmadian, Y., Rubin, D. B. & Miller, K. D. Analysis of the stabilized supralinear network. *Neural Comput.* **25**, 1994–2037 (2013). https://doi.org/10.1162/NECO_a_00472
+2. Azevedo, A., Lesser, E., Phelps, J. S. et al. Connectomic reconstruction of a female *Drosophila* ventral nerve cord. *Nature* **631**, 360–368 (2024). https://doi.org/10.1038/s41586-024-07389-x
+3. Bates, A. S., Phelps, J. S., Kim, M. et al. Distributed control circuits across a brain-and-cord connectome. *Nature* **656**, 957–970 (2026). https://doi.org/10.1038/s41586-026-10735-w
+4. Beiran, M. & Litwin-Kumar, A. Prediction of neural activity in connectome-constrained recurrent networks. *Nat. Neurosci.* **28**, 2561–2574 (2025). https://doi.org/10.1038/s41593-025-02080-4
+5. Berg, S., Beckett, I. R., Costa, M. et al. Sexual dimorphism in the complete *Drosophila* male central nervous system connectome. *Cell* **189**, 5504–5526.e15 (2026). https://doi.org/10.1016/j.cell.2026.08.015
+6. Brunel, N. Dynamics of sparsely connected networks of excitatory and inhibitory spiking neurons. *J. Comput. Neurosci.* **8**, 183–208 (2000). https://doi.org/10.1023/A:1008925309027
+7. Buhmann, J., Sheridan, A., Malin-Mayor, C. et al. Automatic detection of synaptic partners in a whole-brain *Drosophila* electron microscopy data set. *Nat. Methods* **18**, 771–774 (2021). https://doi.org/10.1038/s41592-021-01183-7
+8. Churgin, M. A., Lavrentovich, D. O., Smith, M. A.-Y. et al. A neural correlate of individual odor preference in *Drosophila*. *eLife* **12**, RP90511 (2025). https://doi.org/10.7554/eLife.90511
+9. Dorkenwald, S., Matsliah, A., Sterling, A. R. et al. Neuronal wiring diagram of an adult brain. *Nature* **634**, 124–138 (2024). https://doi.org/10.1038/s41586-024-07558-y
+10. Eckstein, N., Bates, A. S., Champion, A. et al. Neurotransmitter classification from electron microscopy images at synaptic sites in *Drosophila melanogaster*. *Cell* **187**, 2574–2594.e23 (2024). https://doi.org/10.1016/j.cell.2024.03.016
+11. Eichler, K., Li, F., Litwin-Kumar, A. et al. The complete connectome of a learning and memory centre in an insect brain. *Nature* **548**, 175–182 (2017). https://doi.org/10.1038/nature23455
+12. Feilong, M., Nastase, S. A., Jiahui, G. et al. The individualized neural tuning model: precise and generalizable cartography of functional architecture in individual brains. *Imaging Neurosci.* **1**, imag-1-00032 (2023). https://doi.org/10.1162/imag_a_00032
+13. Gallego, J. A., Perich, M. G., Chowdhury, R. H., Solla, S. A. & Miller, L. E. Long-term stability of cortical population dynamics underlying consistent behavior. *Nat. Neurosci.* **23**, 260–270 (2020). https://doi.org/10.1038/s41593-019-0555-4
+14. Gerhard, S., Andrade, I., Fetter, R. D., Cardona, A. & Schneider-Mizell, C. M. Conserved neural circuit structure across *Drosophila* larval development revealed by comparative connectomics. *eLife* **6**, e29089 (2017). https://doi.org/10.7554/eLife.29089
+15. Gerstner, W., Kistler, W. M., Naud, R. et al. *Neuronal Dynamics: From Single Neurons to Networks and Models of Cognition* (Cambridge Univ. Press, 2014). https://doi.org/10.1017/CBO9781107447615
+16. Grytskyy, D., Tetzlaff, T., Diesmann, M. & Helias, M. A unified view on weakly correlated recurrent networks. *Front. Comput. Neurosci.* **7**, 131 (2013). https://doi.org/10.3389/fncom.2013.00131
+17. Hahnloser, R. H. R., Sarpeshkar, R., Mahowald, M. A., Douglas, R. J. & Seung, H. S. Digital selection and analogue amplification coexist in a cortex-inspired silicon circuit. *Nature* **405**, 947–951 (2000). https://doi.org/10.1038/35016072
+18. Haxby, J. V., Guntupalli, J. S., Connolly, A. C. et al. A common, high-dimensional model of the representational space in human ventral temporal cortex. *Neuron* **72**, 404–416 (2011). https://doi.org/10.1016/j.neuron.2011.08.026
+19. Heinrich, L., Funke, J., Pape, C. et al. Synaptic cleft segmentation in non-isotropic volume electron microscopy of the complete *Drosophila* brain. In *Medical Image Computing and Computer Assisted Intervention – MICCAI 2018* (eds Frangi, A. F., Schnabel, J. A. et al.) 317–325 (Springer, 2018). https://doi.org/10.1007/978-3-030-00934-2_36
+20. Kakaria, K. S. & de Bivort, B. L. Ring attractor dynamics emerge from a spiking model of the entire protocerebral bridge. *Front. Behav. Neurosci.* **11**, 8 (2017). https://doi.org/10.3389/fnbeh.2017.00008
+21. Lappalainen, J. K., Tschopp, F. D., Prakhya, S. et al. Connectome-constrained networks predict neural activity across the fly visual system. *Nature* **634**, 1132–1140 (2024). https://doi.org/10.1038/s41586-024-07939-3
+22. Lin, A., Yang, R., Dorkenwald, S. et al. Network statistics of the whole-brain connectome of *Drosophila*. *Nature* **634**, 153–165 (2024). https://doi.org/10.1038/s41586-024-07968-y
+23. Linneweber, G. A., Andriatsilavo, M., Dutta, S. B. et al. A neurodevelopmental origin of behavioral individuality in the *Drosophila* visual system. *Science* **367**, 1112–1119 (2020). https://doi.org/10.1126/science.aaw7182
+24. Litwin-Kumar, A. & Turaga, S. C. Constraining computational models using electron microscopy wiring diagrams. *Curr. Opin. Neurobiol.* **58**, 94–100 (2019). https://doi.org/10.1016/j.conb.2019.07.007
+25. Marin, E. C., Morris, B. J., Stürner, T. et al. Systematic annotation of a complete adult male *Drosophila* nerve cord connectome reveals principles of functional organisation. *eLife* reviewed preprint RP97766 (2024). https://doi.org/10.7554/eLife.97766.1
+26. Matsliah, A., Yu, S.-c., Kruk, K. et al. Neuronal parts list and wiring diagram for a visual system. *Nature* **634**, 166–180 (2024). https://doi.org/10.1038/s41586-024-07981-1
+27. Muñoz Arias, M. The cyborg fly: reflexes survive engineered actuators, coordination needs stand-ins. Preprint at https://arxiv.org/abs/2611.31644 (2026).
+28. Ostojic, S. & Brunel, N. From spiking neuron models to linear-nonlinear models. *PLoS Comput. Biol.* **7**, e1001056 (2011). https://doi.org/10.1371/journal.pcbi.1001056
+29. Pacheco, D. A., Thiberge, S. Y., Pnevmatikakis, E. et al. Auditory activity is diverse and widespread throughout the central brain of *Drosophila*. *Nat. Neurosci.* **24**, 93–104 (2021). https://doi.org/10.1038/s41593-020-00743-y
+30. Peng, Z. & Li, Z. Cross-connectome transfer of a *Drosophila* spiking feeding model: proofreading stability, reconstruction shifts, and homolog calibration. Supporting dataset and code, release v7.1 (GitHub, 2026; unreviewed; manuscript not located). https://github.com/ParaRose/drosophila-feeding-model-data
+31. Pospisil, D. A., Aragon, M. J., Dorkenwald, S. et al. The fly connectome reveals a path to the effectome. *Nature* **634**, 201–209 (2024). https://doi.org/10.1038/s41586-024-07982-0
+32. Randi, F., Sharma, A. K., Dvali, S. et al. Neural signal propagation atlas of *Caenorhabditis elegans*. *Nature* **623**, 406–414 (2023). https://doi.org/10.1038/s41586-023-06683-4
+33. Safaie, M., Chang, J. C., Park, J. et al. Preserved neural dynamics across animals performing similar behaviour. *Nature* **623**, 765–771 (2023). https://doi.org/10.1038/s41586-023-06714-0
+34. Scheffer, L. K., Xu, C. S., Januszewski, M. et al. A connectome and analysis of the adult *Drosophila* central brain. *eLife* **9**, e57443 (2020). https://doi.org/10.7554/eLife.57443
+35. Schlegel, P., Yin, Y., Bates, A. S. et al. Whole-brain annotation and multi-connectome cell typing of *Drosophila*. *Nature* **634**, 139–152 (2024). https://doi.org/10.1038/s41586-024-07686-5
+36. Shiu, P. K., Sterne, G. R., Spiller, N. et al. A *Drosophila* computational brain model reveals sensorimotor processing. *Nature* **634**, 210–219 (2024). https://doi.org/10.1038/s41586-024-07763-9
+37. Stimberg, M., Brette, R. & Goodman, D. F. M. Brian 2, an intuitive and efficient neural simulator. *eLife* **8**, e47314 (2019). https://doi.org/10.7554/eLife.47314
+38. Takemura, S., Hayworth, K. J., Huang, G. B. et al. A connectome of the male *Drosophila* ventral nerve cord. *eLife* reviewed preprint RP97769 (2024). https://doi.org/10.7554/eLife.97769.1
+39. Tobin, W. F., Wilson, R. I. & Lee, W.-C. A. Wiring variations that enable and constrain neural computation in a sensory microcircuit. *eLife* **6**, e24838 (2017). https://doi.org/10.7554/eLife.24838
+40. Trousdale, J., Hu, Y., Shea-Brown, E. & Josić, K. Impact of network structure and cellular response on spike time correlations. *PLoS Comput. Biol.* **8**, e1002408 (2012). https://doi.org/10.1371/journal.pcbi.1002408
+41. Wang, E. Y., Fahey, P. G., Ding, Z. et al. Foundation model of neural activity predicts response to new stimulus types. *Nature* **640**, 470–477 (2025). https://doi.org/10.1038/s41586-025-08829-y
+42. Wilson, H. R. & Cowan, J. D. Excitatory and inhibitory interactions in localized populations of model neurons. *Biophys. J.* **12**, 1–24 (1972). https://doi.org/10.1016/S0006-3495(72)86068-5
+43. Winding, M., Pedigo, B. D., Barnes, C. L. et al. The connectome of an insect brain. *Science* **379**, eadd9330 (2023). https://doi.org/10.1126/science.add9330
+44. Witvliet, D., Mulcahy, B., Mitchell, J. K. et al. Connectomes across development reveal principles of brain maturation. *Nature* **596**, 257–261 (2021). https://doi.org/10.1038/s41586-021-03778-8
+45. Yad, M. A. A. & Nabila, N. T. Reconstruction differences rival individual differences in the fly compass connectome and break trained circuit models. Preprint at https://arxiv.org/abs/2610.29205 (2026).
+46. Yu, S.-C., Bae, J. A., Matsliah, A. et al. New synapse detection in the whole-brain connectome of *Drosophila*. Preprint at bioRxiv https://doi.org/10.1101/2025.07.11.664377 (2025).
 
 ## Supplementary Table 1: frozen analysis plans
 
