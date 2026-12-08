@@ -1,0 +1,208 @@
+{
+ "source": "results/revision/results.json (directions: medians, R1a, tests, R4), results/edgesplit/results.json (sides: builds), results/syndet/results.json (primary = calibrated, secondary = not)",
+ "metric": "median over held-out stimuli of the correlation across cell-type units between prediction and simulated target response",
+ "directions": [
+  {
+   "source": "FlyWire",
+   "target": "male CNS",
+   "side": "left",
+   "n_units": 2260,
+   "n_stimuli": 178,
+   "ceiling": 0.9928,
+   "alike": 0.6909,
+   "within": 0.9133,
+   "across": 0.8984,
+   "source_wiring": 0.6967,
+   "wdiff": 0.8811,
+   "linear": 0.8266,
+   "transfer_loss": 0.0122,
+   "wdiff_minus_reduction": -0.0126,
+   "sign_right": 0.9353,
+   "top20": 0.65,
+   "chance": 0.0088,
+   "distance": {
+    "1": {
+     "stimuli": 164,
+     "alike": 0.7309,
+     "wdiff": 0.9133,
+     "reduction": 0.9304
+    },
+    "2": {
+     "stimuli": 123,
+     "alike": 0.3767,
+     "wdiff": 0.6395,
+     "reduction": 0.6663
+    },
+    "3": {
+     "stimuli": 20,
+     "alike": -0.0195,
+     "wdiff": 0.2322,
+     "reduction": 0.0641
+    }
+   }
+  },
+  {
+   "source": "male CNS",
+   "target": "FlyWire",
+   "side": "left",
+   "n_units": 2260,
+   "n_stimuli": 178,
+   "ceiling": 0.9934,
+   "alike": 0.6955,
+   "within": 0.8931,
+   "across": 0.9056,
+   "source_wiring": 0.6982,
+   "wdiff": 0.9097,
+   "linear": 0.7589,
+   "transfer_loss": -0.0153,
+   "wdiff_minus_reduction": -0.0076,
+   "sign_right": 0.9593,
+   "top20": 0.7,
+   "chance": 0.0088,
+   "distance": {
+    "1": {
+     "stimuli": 163,
+     "alike": 0.7346,
+     "wdiff": 0.9267,
+     "reduction": 0.9255
+    },
+    "2": {
+     "stimuli": 127,
+     "alike": 0.3706,
+     "wdiff": 0.8286,
+     "reduction": 0.846
+    },
+    "3": {
+     "stimuli": 34,
+     "alike": -0.0163,
+     "wdiff": 0.0458,
+     "reduction": 0.8263
+    }
+   }
+  },
+  {
+   "source": "FlyWire",
+   "target": "male CNS",
+   "side": "right",
+   "n_units": 1619,
+   "n_stimuli": 179,
+   "ceiling": 0.9892,
+   "alike": 0.6328,
+   "within": 0.8873,
+   "across": 0.8905,
+   "source_wiring": 0.672,
+   "wdiff": 0.8463,
+   "linear": 0.7941,
+   "transfer_loss": 0.0034,
+   "wdiff_minus_reduction": -0.0361,
+   "sign_right": 0.9649,
+   "top20": 0.65,
+   "chance": 0.0124,
+   "distance": {
+    "1": {
+     "stimuli": 140,
+     "alike": 0.7264,
+     "wdiff": 0.9031,
+     "reduction": 0.9252
+    },
+    "2": {
+     "stimuli": 121,
+     "alike": 0.1981,
+     "wdiff": 0.6175,
+     "reduction": 0.7738
+    },
+    "3": {
+     "stimuli": 16,
+     "alike": 0.0219,
+     "wdiff": 0.2478,
+     "reduction": -0.0112
+    }
+   }
+  },
+  {
+   "source": "male CNS",
+   "target": "FlyWire",
+   "side": "right",
+   "n_units": 1619,
+   "n_stimuli": 179,
+   "ceiling": 0.991,
+   "alike": 0.6354,
+   "within": 0.8852,
+   "across": 0.8908,
+   "source_wiring": 0.6179,
+   "wdiff": 0.8778,
+   "linear": 0.7534,
+   "transfer_loss": -0.0029,
+   "wdiff_minus_reduction": -0.0312,
+   "sign_right": 0.9673,
+   "top20": 0.7,
+   "chance": 0.0124,
+   "distance": {
+    "1": {
+     "stimuli": 142,
+     "alike": 0.7289,
+     "wdiff": 0.9207,
+     "reduction": 0.9362
+    },
+    "2": {
+     "stimuli": 121,
+     "alike": 0.1867,
+     "wdiff": 0.7021,
+     "reduction": 0.8018
+    },
+    "3": {
+     "stimuli": 28,
+     "alike": -0.0034,
+     "wdiff": 0.1291,
+     "reduction": 0.1624
+    }
+   }
+  }
+ ],
+ "detector": [
+  {
+   "side": "left",
+   "ceiling": 0.9934,
+   "weights_only": {
+    "score": 0.9297,
+    "share": 0.8685,
+    "n_units": 1544
+   },
+   "edges_only": {
+    "score": 0.9623,
+    "share": 0.5592,
+    "n_units": 1330
+   },
+   "both": {
+    "score": 0.9253,
+    "uncalibrated": 0.7369
+   },
+   "male": {
+    "score": 0.6926,
+    "uncalibrated": 0.6966
+   }
+  },
+  {
+   "side": "right",
+   "ceiling": 0.991,
+   "weights_only": {
+    "score": 0.852,
+    "share": 1.0017,
+    "n_units": 1415
+   },
+   "edges_only": {
+    "score": 0.9292,
+    "share": 0.5053,
+    "n_units": 1218
+   },
+   "both": {
+    "score": 0.8475,
+    "uncalibrated": 0.6399
+   },
+   "male": {
+    "score": 0.634,
+    "uncalibrated": 0.6416
+   }
+  }
+ ]
+}

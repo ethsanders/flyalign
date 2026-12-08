@@ -1,4 +1,4 @@
-/* flyalign site: renders the claims, the response explorer and the small charts from window.FLYALIGN_DATA
+/* flyalign site: renders the live scatter, the findings figures, the detector mixer, the response explorer and the command builder from window.FLYALIGN_DATA
    (data/site_data.js, generated from results/ by site/build/build_site_data.py).  No libraries, no network. */
 (function () {
   "use strict";
@@ -14,9 +14,9 @@
   };
   const fmt = (v, d = 2) => (v === null || v === undefined || Number.isNaN(v) ? "undefined" : v.toFixed(d));
   const SERIES = [
-    { key: "alike", field: "source_hz", score: "assume_alike", med: "r0_anatomical", label: "Assume matched types respond alike", short: "Assume alike", shape: "circle" },
-    { key: "wiring", field: "wiring_model_hz", score: "wiring_model", med: "W_diff", label: "Reduction plus source activity (W-diff)", short: "W-diff", shape: "diamond" },
-    { key: "stim", field: "stimulus_only_hz", score: "stimulus_only", med: "S_forward", label: "Cell-type reduction (stimulus and target wiring)", short: "Reduction", shape: "square" },
+    { key: "alike", field: "source_hz", score: "assume_alike", med: "r0_anatomical", label: "Copy the source's rates", short: "Copy source", shape: "circle" },
+    { key: "wiring", field: "wiring_model_hz", score: "wiring_model", med: "W_diff", label: "Reduction + source activity (W-diff)", short: "W-diff", shape: "diamond" },
+    { key: "stim", field: "stimulus_only_hz", score: "stimulus_only", med: "S_forward", label: "Reduction (stimulus + target wiring)", short: "Reduction", shape: "square" },
   ];
   const shown = { alike: true, wiring: true, stim: true };
 
@@ -46,52 +46,338 @@
   }
   const hideTip = () => { tip.style.display = "none"; };
 
-  /* ---- text blocks ---- */
+  /* ---- shared helpers for the interactive figures ---- */
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const r2 = (v) => fmt(v, 2), r3 = (v) => fmt(v, 3);
+  const span = (vals, d = 3) => { const a = Math.min(...vals).toFixed(d), b = Math.max(...vals).toFixed(d); return a === b ? a : `${a} to ${b}`; };
+  const sspan = (vals, d = 3) => { const s = (v) => (+v.toFixed(d) === 0 ? (0).toFixed(d) : (v > 0 ? "+" : "−") + Math.abs(v).toFixed(d)); const a = Math.min(...vals), b = Math.max(...vals); return a.toFixed(d) === b.toFixed(d) ? s(a) : `${s(a)} to ${s(b)}`; };
+  const clear = (svg) => [...svg.childNodes].forEach((n) => { if (n.nodeName !== "title" && n.nodeName !== "desc") svg.removeChild(n); });
+  const move = (g, x, y) => { g.style.transform = `translate(${x}px, ${y}px)`; };
+  const h = (tag, attrs = {}, kids = []) => { const e = document.createElement(tag); for (const k in attrs) { if (k === "text") e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); } for (const c of [].concat(kids)) if (c) e.append(c); return e; };
+
+  /* a row of mutually exclusive switches; returns a setter */
+  function seg(box, label, options, current, onChange) {
+    const id = "seg" + Math.random().toString(36).slice(2, 8);
+    const wrap = h("div", { class: "field" }, [h("span", { id, text: label })]);
+    const g = h("div", { class: "seg", role: "group", "aria-labelledby": id });
+    const btns = options.map((o) => {
+      const b = h("button", { type: "button", "aria-pressed": String(o.value === current) });
+      if (o.icon) b.append(o.icon()); b.append(document.createTextNode(o.label));
+      b.addEventListener("click", () => { set(o.value); onChange(o.value); }); g.append(b); return b;
+    });
+    const set = (v) => options.forEach((o, i) => btns[i].setAttribute("aria-pressed", String(o.value === v)));
+    wrap.append(g); box.append(wrap); return set;
+  }
+  const icon = (shape, cls) => () => legendIcon(shape, cls);
+  const the = (b) => (b === "male CNS" ? "the male CNS" : b);
+  const dirLabel = (d) => `${d.source} → ${d.target}, ${d.side}`;
+
+  /* four directions on a shared 0..1 axis; static references, moving marks */
+  function strip(box, { lo = 0.5, hi = 1, rows, label = dirLabel, right = null }) {
+    const svg = el("svg", { class: "chart", role: "img" }, box);
+    const W = Math.max(300, box.clientWidth || 520), narrow = W < 460, L = narrow ? 0 : Math.min(210, Math.round(W * 0.38)), Rr = W - (right ? 82 : 12);
+    const rh = narrow ? 50 : 38, top = 26, H = top + rows.length * rh + 6;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const X = (v) => (narrow ? 8 : L) + ((Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo)) * (Rr - (narrow ? 8 : L));
+    for (const v of ticks(lo, hi, 5)) { el("line", { x1: X(v), x2: X(v), y1: top - 4, y2: H - 4, class: "grid" }, svg); el("text", { x: X(v), y: top - 10, "text-anchor": "middle", class: "muted", "font-size": 11.5 }, svg, v.toFixed(1)); }
+    const Y = rows.map((_, i) => top + i * rh + (narrow ? rh - 16 : rh / 2));
+    const rightText = [];
+    rows.forEach((d, i) => {
+      if (narrow) el("text", { x: 0, y: Y[i] - 15, "font-size": 12 }, svg, label(d));
+      else el("text", { x: 0, y: Y[i] + 4 }, svg, label(d));
+      if (right) rightText.push(el("text", { x: W, y: Y[i] + 4, "text-anchor": "end", class: "muted", "font-size": 12 }, svg, ""));
+    });
+    const mark = (shape, cls, size = 6, extra = {}) => rows.map((_, i) => { const g = el("g", { class: "mv" }, svg); marker(g, shape, 0, 0, cls, size, Object.assign({ stroke: "var(--wing)", "stroke-width": 1.5 }, extra)); move(g, X(lo), Y[i]); return g; });
+    const tick = (vals, cls = "ceil") => vals.forEach((v, i) => { if (v != null) el("line", { x1: X(v), x2: X(v), y1: Y[i] - 9, y2: Y[i] + 9, class: cls }, svg); });
+    return { svg, X, Y, mark, tick, rightText, place: (gs, vals) => gs.forEach((g, i) => move(g, X(vals[i]), Y[i])) };
+  }
+  function keyList(box, items) {
+    const ul = h("ul", { class: "legend" });
+    for (const [shape, cls, text] of items) {
+      let ic; if (shape === "tick") { ic = el("svg", { viewBox: "0 0 16 16", "aria-hidden": "true" }); el("line", { x1: 8, x2: 8, y1: 2, y2: 14, class: "ceil" }, ic); }
+      else if (shape === "dot") { ic = el("svg", { viewBox: "0 0 16 16", "aria-hidden": "true" }); el("circle", { cx: 8, cy: 8, r: 5.5, fill: "var(--ink)" }, ic); }
+      else if (shape === "maleref") { ic = el("svg", { viewBox: "0 0 16 16", "aria-hidden": "true" }); el("circle", { cx: 8, cy: 8, r: 5, class: "maleref" }, ic); }
+      else ic = legendIcon(shape, cls);
+      ul.append(h("li", {}, [ic, document.createTextNode(text)]));
+    }
+    box.append(ul);
+  }
+
+  /* ---- hero: predicted against simulated, one dot per cell type ---- */
+  const R = D.responses;
+  const PRED = [
+    { value: "alike", label: "Copy source", field: "source_hz", score: "assume_alike", med: "r0_anatomical", cls: "alike", shape: "circle" },
+    { value: "stim", label: "Reduction", field: "stimulus_only_hz", score: "stimulus_only", med: "S_forward", cls: "stim", shape: "square" },
+    { value: "wiring", label: "W-diff", field: "wiring_model_hz", score: "wiring_model", med: "W_diff", cls: "wiring", shape: "diamond" },
+  ];
+  const H0 = { dir: 0, stim: 0, pred: "alike", dots: new Map(), demo: null, setPred: null };
+  const heroStimuli = () => R.directions[H0.dir].stimuli.filter((s) => !s.excluded && s.scores && PRED.every((p) => s.scores[p.score] != null));
+  function initHero() {
+    if (!R) { $("scope").hidden = true; return; }
+    const sel = $("h-dir");
+    R.directions.forEach((d, i) => sel.add(new Option(`${the(d.target)} from ${the(d.source)} (${d.side} side)`, i)));
+    sel.addEventListener("change", () => { stopDemo(); const c = heroStimuli()[H0.stim]?.channel; H0.dir = +sel.value; const k = heroStimuli().findIndex((s) => s.channel === c); H0.stim = k >= 0 ? k : 0; H0.dots.clear(); drawHero(); });
+    H0.setPred = seg($("h-pred"), "", PRED.map((p) => ({ value: p.value, label: p.label, icon: icon(p.shape, p.cls) })), H0.pred, (v) => { stopDemo(); H0.pred = v; updateHero(); });
+    $("h-pred").querySelector(".field > span").remove();
+    // seg() made its own wrapper; unwrap so the group sits directly in the panel field
+    const inner = $("h-pred").querySelector(".seg"); $("h-pred").replaceWith(inner); inner.id = "h-pred"; inner.setAttribute("aria-labelledby", "h-pred-label");
+    $("h-prev").addEventListener("click", () => { stopDemo(); stepHero(-1); });
+    $("h-next").addEventListener("click", () => { stopDemo(); stepHero(1); });
+    $("h-auto").addEventListener("click", () => (H0.demo ? stopDemo() : startDemo()));
+    // open on a typical stimulus: among channels that drive similar numbers of sensory neurons in both connectomes
+    // (ratio 0.8 to 1.25, the count rule of the match-confidence grade), the one with the median gain of the reduction
+    const dir0 = R.directions[H0.dir], cand = heroStimuli().map((s, i) => [s, i]).filter(([s]) => { const [a, b] = drivenPair(dir0, s); return a && b && b / a >= 0.8 && b / a <= 1.25; });
+    const gains = (cand.length ? cand : heroStimuli().map((s, i) => [s, i])).map(([s, i]) => [s.scores.stimulus_only - s.scores.assume_alike, i]).sort((a, b) => a[0] - b[0]);
+    H0.stim = gains.length ? gains[Math.floor((gains.length - 1) / 2)][1] : 0;
+    drawHero();
+    if (!reduced) startDemo();
+  }
+  const BKEY = { FlyWire: "flywire", "male CNS": "male" };
+  function drivenPair(dir, s) {
+    const g = (b) => (D.driven.by_brain_side[`${BKEY[b]}_${dir.side}`] || {})[`${s.channel}@${s.rate_hz}`];
+    return [g(dir.source), g(dir.target)];
+  }
+  function stepHero(k) { const n = heroStimuli().length; H0.stim = (H0.stim + k + n) % n; drawHero(); }
+  function startDemo() {
+    $("h-auto").setAttribute("aria-pressed", "true"); $("h-auto").textContent = "Stop";
+    let phase = 0;
+    const tick = () => {
+      if (phase % 2 === 0) { if (phase > 0) stepHero(1); H0.pred = "alike"; } else H0.pred = "stim";
+      H0.setPred(H0.pred); updateHero(); phase++;
+      H0.demo = setTimeout(tick, phase % 2 === 1 ? 1700 : 3000);
+    };
+    tick();
+  }
+  function stopDemo() { if (H0.demo) clearTimeout(H0.demo); H0.demo = null; $("h-auto").setAttribute("aria-pressed", "false"); $("h-auto").textContent = "Auto-play"; }
+  function drawHero() {
+    const svg = $("scatter"), dir = R.directions[H0.dir], s = heroStimuli()[H0.stim];
+    clear(svg); H0.dots.clear();
+    const W = Math.max(300, svg.parentNode.clientWidth || 640), H = Math.round(Math.min(Math.max(W * 0.66, 300), 520)), L = 50, B = 40, T = 12, Rr = W - 12;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    let vmax = 1; s.target_hz.forEach((v, i) => { vmax = Math.max(vmax, v, ...PRED.map((p) => s[p.field][i])); });
+    const sq = (v) => Math.sqrt(Math.max(0, v) / vmax), X = (v) => L + sq(v) * (Rr - L), Y = (v) => H - B - sq(v) * (H - B - T);
+    const tv = [0, 5, 20, 50, 100, 200, 300, 500].filter((v) => v <= vmax * 1.001);
+    for (const v of tv) {
+      el("line", { x1: X(v), x2: X(v), y1: T, y2: H - B, class: "grid" }, svg); el("text", { x: X(v), y: H - B + 16, "text-anchor": "middle", class: "muted", "font-size": 11.5 }, svg, String(v));
+      el("line", { x1: L, x2: Rr, y1: Y(v), y2: Y(v), class: "grid" }, svg); el("text", { x: L - 6, y: Y(v) + 4, "text-anchor": "end", class: "muted", "font-size": 11.5 }, svg, String(v));
+    }
+    el("line", { x1: X(0), y1: Y(0), x2: X(vmax), y2: Y(vmax), class: "diag" }, svg);
+    el("text", { x: X(vmax) - 4, y: Y(vmax) + 16, "text-anchor": "end", class: "muted", "font-size": 12 }, svg, "perfect prediction");
+    el("text", { x: Rr, y: H - 4, "text-anchor": "end", class: "muted", "font-size": 12 }, svg, "predicted rate (Hz, square-root axis)");
+    el("text", { x: 0, y: 0, transform: `translate(13 ${T + 2}) rotate(-90)`, "text-anchor": "end", class: "muted", "font-size": 12 }, svg, `${dir.target} simulated rate (Hz)`);
+    s.units.forEach((u, i) => {
+      const [t, side] = u.split("|"); const g = el("g", { class: "mv", tabindex: 0 }, svg);
+      const c = el("circle", { r: 7, cx: 0, cy: 0, stroke: "var(--wing)", "stroke-width": 1.5 }, g);
+      const info = () => { const p = PRED.find((q) => q.value === H0.pred); return `<strong>${t}</strong>, ${side === "stim" ? "stimulated side" : "other side"}<br>${dir.target} simulated: ${fmt(s.target_hz[i], 1)} Hz<br>${p.label}: ${fmt(s[p.field][i], 1)} Hz`; };
+      g.addEventListener("mousemove", (e) => showTip(e, info())); g.addEventListener("mouseleave", hideTip); g.addEventListener("focus", (e) => showTip(e, info())); g.addEventListener("blur", hideTip);
+      H0.dots.set(i, { g, c, y: Y(s.target_hz[i]), x: (f) => X(s[f][i]) });
+      move(g, X(s.source_hz[i]), Y(s.target_hz[i]));
+    });
+    $("h-stim").textContent = `${s.channel} (${R.channels[s.channel]?.cell_class || "sensory"}), ${s.rate_hz} Hz`;
+    $("h-dir").value = H0.dir;
+    $("h-note").textContent = `Dots: the ${s.units.length} most active cell types for this stimulus in either connectome or prediction, on both sides of the brain. ` +
+      `Horizontal: predicted rate. Vertical: the ${dir.target}'s simulated rate. The correlation is over all ${dir.n_units.toLocaleString("en")} cell-type units, not only the dots. ` +
+      `This channel was not used for fitting. Two repeated runs of the ${dir.target} agree at ${r3(s.scores.trial_to_trial)}. Simulated activity, not recordings.`;
+    requestAnimationFrame(updateHero);
+  }
+  function updateHero() {
+    const dir = R.directions[H0.dir], s = heroStimuli()[H0.stim], p = PRED.find((q) => q.value === H0.pred);
+    for (const d of H0.dots.values()) { d.c.setAttribute("class", p.cls); move(d.g, d.x(p.field), d.y); }
+    const big = $("h-r"); big.textContent = r2(s.scores[p.score]); big.style.color = `var(--b-${p.cls})`;
+    const fd = D.findings.directions.find((x) => x.source === dir.source && x.target === dir.target && x.side === dir.side);
+    $("h-med").textContent = `${p.label}: median ${r2(dir.medians[p.med])} over ${fd ? `all ${fd.n_stimuli}` : "all"} held-out stimuli in this direction.`;
+    $("scatter-desc").textContent = `${p.label} for ${s.channel}; match ${r2(s.scores[p.score])}.`;
+    // caption: input sizes, and how many of the dots shown sit on an axis (silent in one of the two)
+    const [na, nb] = drivenPair(dir, s), pv = s[p.field], tv = s.target_hz, src = p.value === "alike" ? dir.source : "the prediction";
+    const offT = tv.filter((t, i) => t < 0.5 && pv[i] >= 0.5).length, offP = tv.filter((t, i) => t >= 0.5 && pv[i] < 0.5).length;
+    const parts = [];
+    if (na && nb) parts.push(`${s.channel} drives ${na} sensory neurons in ${dir.source} and ${nb} in the ${dir.target}.`);
+    if (offT) parts.push(`${offT} of the ${tv.length} cell types shown ${offT === 1 ? "is" : "are"} active in ${src} but silent in the ${dir.target} (bottom axis).`);
+    if (offP) parts.push(`${offP} ${offP === 1 ? "fires" : "fire"} in the ${dir.target} but ${offP === 1 ? "is" : "are"} silent in ${src} (left axis).`);
+    if (na && nb && nb / na < 0.8) parts.push(`With ${Math.round(100 * (1 - nb / na))} % fewer input neurons, the ${dir.target} leaves more cell types below threshold.`);
+    if (na && nb && nb / na > 1.25) parts.push(`With ${Math.round(100 * (nb / na - 1))} % more input neurons, the ${dir.target} drives cell types that stay silent in ${dir.source}.`);
+    $("h-cnt").textContent = parts.join(" ");
+  }
+
+  /* ---- findings ---- */
+  const F = D.findings, FD = F.directions;
+  const FIG = {};
+  function figTransfer() {
+    const box = $("fig-transfer"); box.textContent = ""; FIG.transfer = FIG.transfer || { mode: "across" };
+    const st = FIG.transfer, ctl = h("div", { class: "controls" }); box.append(ctl);
+    const MODES = { within: ["Fitted on the target", "within"], across: ["Moved across", "across"], wrong: ["Moved, source wiring", "source_wiring"] };
+    seg(ctl, "Reduction", Object.entries(MODES).map(([v, [l]]) => ({ value: v, label: l })), st.mode, (v) => { st.mode = v; upd(); });
+    const s = strip(box, { rows: FD }); s.tick(FD.map((d) => d.ceiling));
+    s.place(s.mark("circle", "alike", 6), FD.map((d) => d.alike));
+    const m = s.mark("square", "stim", 6.5);
+    const say = h("p", { class: "say", "aria-live": "polite" }); box.append(say);
+    keyList(box, [["circle", "alike", "Copy source"], ["square", "stim", "Reduction"], ["tick", "", "Repeat runs of the target"]]);
+    box.append(h("p", { class: "note", text: `Median over held-out stimuli (${span(FD.map((d) => d.n_stimuli), 0)} per direction). Source: results/revision/results.json.` }));
+    function upd() {
+      const k = MODES[st.mode][1]; s.place(m, FD.map((d) => d[k]));
+      say.innerHTML = st.mode === "within" ? `Fitted on the target itself: <b>${span(FD.map((d) => d.within))}</b>`
+        : st.mode === "across" ? `Fitted on the source, given the target's wiring: <b>${span(FD.map((d) => d.across))}</b>. Difference from fitting on the target: ${sspan(FD.map((d) => d.transfer_loss))}.`
+        : `Given the source's own wiring: <b>${span(FD.map((d) => d.source_wiring))}</b>. Copying the source: ${span(FD.map((d) => d.alike))}.`;
+    }
+    requestAnimationFrame(upd);
+  }
+  function figThreshold() {
+    const box = $("fig-threshold"); box.textContent = ""; FIG.threshold = FIG.threshold || { mode: "thr" };
+    const st = FIG.threshold, ctl = h("div", { class: "controls" }); box.append(ctl);
+    seg(ctl, "Transfer function", [{ value: "thr", label: "Threshold-linear" }, { value: "lin", label: "Linear" }], st.mode, (v) => { st.mode = v; upd(); });
+    const s = strip(box, { rows: FD }); s.tick(FD.map((d) => d.ceiling));
+    s.place(s.mark("circle", "alike", 6), FD.map((d) => d.alike));
+    const m = s.mark("square", "stim", 6.5);
+    const say = h("p", { class: "say", "aria-live": "polite" }); box.append(say);
+    keyList(box, [["circle", "alike", "Copy source"], ["square", "stim", "Reduction, moved across"], ["tick", "", "Repeat runs"]]);
+    function upd() {
+      s.place(m, FD.map((d) => (st.mode === "thr" ? d.across : d.linear)));
+      say.innerHTML = st.mode === "thr" ? `With the threshold: <b>${span(FD.map((d) => d.across))}</b>` : `Without it: <b>${span(FD.map((d) => d.linear))}</b>`;
+    }
+    requestAnimationFrame(upd);
+  }
+  function figDistance() {
+    const box = $("fig-distance"); box.textContent = ""; FIG.distance = FIG.distance || { hop: "1" };
+    const st = FIG.distance, ctl = h("div", { class: "controls" }); box.append(ctl);
+    seg(ctl, "Synapses from the stimulus", ["1", "2", "3"].map((v) => ({ value: v, label: v === "1" ? "1 synapse" : `${v} synapses` })), st.hop, (v) => { st.hop = v; upd(); });
+    const s = strip(box, { rows: FD, lo: -0.2, hi: 1, right: true });
+    const a = s.mark("circle", "alike", 6), m = s.mark("square", "stim", 6.5);
+    const say = h("p", { class: "say", "aria-live": "polite" }); box.append(say);
+    keyList(box, [["circle", "alike", "Copy source"], ["square", "stim", "Reduction, moved across"]]);
+    box.append(h("p", { class: "note", text: "Cell types grouped by the fewest synapses between them and the stimulated neurons in the target's wiring. Right: number of stimuli with at least 10 active cell types at that distance." }));
+    function upd() {
+      const v = FD.map((d) => d.distance[st.hop]);
+      s.place(a, v.map((x) => x.alike)); s.place(m, v.map((x) => x.reduction));
+      s.rightText.forEach((t, i) => (t.textContent = `${v[i].stimuli} stimuli`));
+      say.innerHTML = `Reduction <b>${span(v.map((x) => x.reduction))}</b>. Copying the source: ${span(v.map((x) => x.alike))}.`;
+    }
+    requestAnimationFrame(upd);
+  }
+  function figWdiff() {
+    const box = $("fig-wdiff"); box.textContent = ""; FIG.wdiff = FIG.wdiff || { mode: "red" };
+    const st = FIG.wdiff, ctl = h("div", { class: "controls" }); box.append(ctl);
+    const s = strip(box, { rows: FD }); s.tick(FD.map((d) => d.ceiling));
+    s.place(s.mark("circle", "alike", 6), FD.map((d) => d.alike));
+    const red = s.mark("square", "stim", 6.5), wd = s.mark("diamond", "wiring", 5.5);
+    s.place(red, FD.map((d) => d.across)); s.place(wd, FD.map((d) => d.wdiff));
+    seg(ctl, "Show", [{ value: "red", label: "Reduction", icon: icon("square", "stim") }, { value: "wd", label: "+ source activity (W-diff)", icon: icon("diamond", "wiring") }], st.mode, (v) => { st.mode = v; upd(); });
+    const say = h("p", { class: "say", "aria-live": "polite" }); box.append(say);
+    keyList(box, [["circle", "alike", "Copy source"], ["square", "stim", "Reduction"], ["diamond", "wiring", "W-diff"], ["tick", "", "Repeat runs"]]);
+    function upd() {
+      red.forEach((g) => g.classList.toggle("ghosted", st.mode !== "red")); wd.forEach((g) => g.classList.toggle("ghosted", st.mode !== "wd"));
+      say.innerHTML = st.mode === "red" ? `Reduction alone: <b>${span(FD.map((d) => d.across))}</b>`
+        : `With the source's simulated activity: <b>${span(FD.map((d) => d.wdiff))}</b>. Median difference from the reduction over channels: ${sspan(FD.map((d) => d.wdiff_minus_reduction))}.`;
+    }
+    upd();
+  }
+  function figDetector() {
+    const box = $("fig-detector"); box.textContent = ""; FIG.det = FIG.det || { side: "left", w: "P", e: "B", cal: true };
+    const st = FIG.det, ctl = h("div", { class: "controls" }); box.append(ctl);
+    seg(ctl, "Stimulated side", [{ value: "left", label: "Left" }, { value: "right", label: "Right" }], st.side, (v) => { st.side = v; upd(); });
+    const calB = h("button", { type: "button", "aria-pressed": String(st.cal) }, [document.createTextNode("Calibrate weights")]);
+    calB.addEventListener("click", () => { st.cal = !st.cal; upd(); });
+    ctl.append(h("div", { class: "field" }, [h("span", { text: "Weight calibration" }), calB]));
+    const mx = h("div", { class: "mixer", role: "group", "aria-label": "Choose a build: synapse strengths and connections from either detector" });
+    mx.append(h("span", { class: "hd" }), h("span", { class: "hd", text: "connections from Buhmann" }), h("span", { class: "hd", text: "connections from Princeton" }));
+    const cells = {};
+    for (const w of ["B", "P"]) {
+      mx.append(h("span", { class: "rh", text: `strengths from ${w === "B" ? "Buhmann" : "Princeton"}` }));
+      for (const e of ["B", "P"]) {
+        const b = h("button", { type: "button" }, [h("span", { class: "v" }), h("span", { class: "k" })]);
+        b.addEventListener("click", () => { st.w = w; st.e = e; upd(); }); mx.append(b); cells[w + e] = b;
+      }
+    }
+    box.append(mx);
+    const s = strip(box, { rows: [{ l: "this build" }, { l: "male CNS" }], label: (d) => d.l });
+    const mb = s.mark("circle", "", 7, { fill: "var(--ink)" }), mm = s.mark("ring", "maleref", 6.5);
+    const ceilLine = el("line", { class: "ceil" }, s.svg);
+    const say = h("p", { class: "say", "aria-live": "polite" }); box.append(say);
+    keyList(box, [["dot", "", "Agreement with the shipped model"], ["maleref", "", "Male CNS against the shipped model"], ["tick", "", "Shipped model, run twice"]]);
+    const note = h("p", { class: "note" }); box.append(note);
+    function val(d, k) {
+      if (k === "BB") return { score: d.ceiling, share: 0, label: "the shipped model itself, run twice" };
+      if (k === "PB") return { score: d.weights_only.score, share: d.weights_only.share, label: "Princeton strengths on Buhmann's connections", n: d.weights_only.n_units };
+      if (k === "BP") return { score: d.edges_only.score, share: d.edges_only.share, label: "Princeton's connections with Buhmann strengths", n: d.edges_only.n_units };
+      return { score: st.cal ? d.both.score : d.both.uncalibrated, share: 1, label: "the full Princeton build" };
+    }
+    function upd() {
+      const d = F.detector.find((x) => x.side === st.side), k = st.w + st.e;
+      calB.disabled = k !== "PP"; if (k !== "PP") st.cal = true; calB.setAttribute("aria-pressed", String(st.cal));
+      for (const kk of ["BB", "PB", "BP", "PP"]) {
+        const v = val(d, kk), b = cells[kk], q = Math.max(0, Math.min(1, (v.score - 0.7) / 0.3)), pct = q * q * 66;
+        b.querySelector(".v").textContent = r3(v.score); b.querySelector(".k").textContent = kk === "BB" ? "shipped model" : kk === "PP" ? (st.cal ? "full Princeton" : "full Princeton, not calibrated") : kk === "PB" ? "strengths changed" : "connections changed";
+        b.style.background = `color-mix(in srgb, var(--b-wiring) ${pct.toFixed(0)}%, var(--bench-2))`;
+        b.setAttribute("aria-pressed", String(kk === k)); b.setAttribute("aria-label", `${v.label}: agreement ${r3(v.score)}`);
+      }
+      const v = val(d, k), male = st.cal || k !== "PP" ? d.male.score : d.male.uncalibrated;
+      s.place(mb, [v.score, -1]); mb[1].style.opacity = 0; s.place(mm, [-1, male]); mm[0].style.opacity = 0;
+      ceilLine.setAttribute("x1", s.X(d.ceiling)); ceilLine.setAttribute("x2", s.X(d.ceiling)); ceilLine.setAttribute("y1", s.Y[0] - 9); ceilLine.setAttribute("y2", s.Y[1] + 9);
+      say.innerHTML = k === "BB" ? `The shipped model run twice: <b>${r3(v.score)}</b>, the ceiling for any comparison.`
+        : `Agreement of ${v.label} with the shipped model: <b>${r3(v.score)}</b>` + (k === "PP" ? (st.cal ? "." : `, close to the male CNS (${r3(male)}).`) : `. Accounts for ${Math.round(100 * v.share)} % of the change from the full Princeton table.`);
+      note.textContent = `Median correlation across cell types over held-out stimuli, no correction. ${k === "PB" || k === "BP" ? `This comparison uses ${v.n.toLocaleString("en")} cell-type units; the unit set differs a little between builds. ` : ""}` +
+        `The two hybrid builds were run with calibration only. Sources: results/edgesplit/results.json, results/syndet/results.json.`;
+    }
+    upd();
+  }
+  function drawFindings() { figTransfer(); figThreshold(); figDistance(); figWdiff(); figDetector(); }
+
+  /* ---- command builder ---- */
+  function initBuilder() {
+    const stim = $("b-stim"), pair = $("b-pair");
+    const fill = () => {
+      const syn = pair.value === "synthetic", cur = stim.value; stim.textContent = "";
+      const names = syn ? ["S0", "S1", "S2", "S3", "S4", "S5"] : Object.keys(R ? R.channels : {});
+      for (const n of names) stim.add(new Option(syn ? n : `${n} (${R.channels[n].cell_class})`, n));
+      if (names.includes(cur)) stim.value = cur; else stim.value = syn ? "S2" : names.includes("JO-EV1") ? "JO-EV1" : names[0];
+    };
+    const upd = () => {
+      const p = pair.value, syn = p === "synthetic";
+      const fw = "flywire783:data/flywire783", ml = "malecns1.0:data/malecns1.0";
+      const [src, tgt] = syn ? ["synthetic:a", "synthetic:b"] : p === "fw-male" ? [fw, ml] : [ml, fw];
+      const parts = [`flyalign predict --source ${src}`, `--target ${tgt}`, `--stimulus ${stim.value}@${Math.max(1, +$("b-rate").value || 80)}`, `--side ${$("b-side").value}`];
+      if ($("b-eval").checked) parts.push("--evaluate");
+      if ($("b-sides").checked) parts.push("--fix-sides");
+      if ($("b-conf").checked) parts.push("--confidence");
+      if ($("b-gpu").checked) parts.push("--backend torch --device cuda");
+      parts.push("--out change.csv");
+      const pre = syn ? [] : ["flyalign download flywire783 --dest data", "flyalign download malecns1.0 --dest data"];
+      if ($("b-gpu").checked) pre.push("flyalign validate --device cuda");
+      $("b-cmd").textContent = [...pre, parts.join(" \\\n  ")].join("\n");
+      const help = [syn ? "The synthetic pair runs in seconds on a CPU." : "The downloads are about 1.2 GB, fetched once and checked against pinned SHA-256 sums. Loading the male CNS needs 16 GB of RAM or more."];
+      if ($("b-eval").checked && !syn) help.push("With --evaluate both whole brains are simulated: minutes per stimulus on a CPU.");
+      if ($("b-gpu").checked) help.push("Trust GPU results only after validate prints VALIDATION PASSED.");
+      help.push("Output: change.csv, every cell type with its predicted rate in each connectome, sorted by the size of the difference.");
+      $("b-help").textContent = help.join(" "); $("b-copied").textContent = "";
+    };
+    pair.addEventListener("change", () => { fill(); upd(); });
+    $("builder").addEventListener("input", upd); $("builder").addEventListener("change", upd);
+    $("builder").addEventListener("submit", (e) => e.preventDefault());
+    $("b-copy").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText($("b-cmd").textContent); $("b-copied").textContent = "Copied."; }
+      catch (e) { const r = document.createRange(); r.selectNodeContents($("b-cmd")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $("b-copied").textContent = "Selected: press Ctrl+C."; }
+    });
+    fill(); upd();
+  }
+
+  /* ---- text from the generated claims ---- */
   function renderText() {
-    const c = D.claims;
-    if (c.status && /PLACEHOLDER/.test(c.status)) {
-      const p = $("pending"); p.hidden = false;
-      p.textContent = "These headline numbers are provisional. The paper is being revised after peer review, and this list will be regenerated from the revised result files.";
-    }
-    const ul = $("claims"); ul.textContent = "";
-    for (const k of c.claims) {
-      const li = document.createElement("li"); li.textContent = k.text;
-      if (k.pending) { li.classList.add("tbd"); li.title = k.pending; }
-      ul.appendChild(li);
-    }
+    const byId = Object.fromEntries(D.claims.claims.map((c) => [c.id, c.text]));
+    for (const e of document.querySelectorAll("[data-claim]")) e.textContent = byId[e.dataset.claim] || "";
     const lim = $("limits-list"); lim.textContent = "";
-    for (const t of c.limits) { const li = document.createElement("li"); li.textContent = t; lim.appendChild(li); }
-    for (const s of document.querySelectorAll("[data-fact]")) s.textContent = D.facts[s.dataset.fact];
-    const sl = D.qc.side_labels, mc = D.qc.match_confidence;
-    for (const s of document.querySelectorAll('[data-q="side"]'))
-      s.textContent = `${sl.n_flipped.toLocaleString("en")} of ${sl.n_types_judged.toLocaleString("en")} judged cell types, ${sl.flipped_by_prefix.AN} of them ascending neurons`;
+    for (const t of D.claims.limits) lim.append(h("li", { text: t }));
+    const mc = D.qc.match_confidence;
     for (const s of document.querySelectorAll('[data-q="match"]'))
       s.textContent = `between FlyWire and the male CNS, ${mc.n_high_confidence.toLocaleString("en")} of ${mc.n_types_eligible.toLocaleString("en")} eligible types were graded high confidence`;
   }
 
-  /* ---- ommatidia field in the hero ---- */
-  function renderOmmatidia() {
-    const svg = $("ommatidia"); if (!svg) return;
-    const r = 10, dx = r * 2, dy = r * Math.sqrt(3);
-    let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    for (let row = 0, y = 0; y < 410; row++, y += dy) {
-      for (let x = (row % 2) * r; x < 410; x += dx) {
-        const d = Math.hypot(x - 200, y - 200);
-        const c = el("circle", { cx: x, cy: y, r: r - 1.2, class: "o" }, svg);
-        if (rnd() < Math.max(0, 0.55 - d / 420)) c.classList.add("lit");
-      }
-    }
-  }
-
   /* ---- response explorer ---- */
-  const R = D.responses;
   let dirI = 0, chanI = 0, timer = null;
   const dirSel = $("dir"), chanSel = $("chan");
 
   function stimuli() { return R.directions[dirI].stimuli; }
   function initExplorer() {
     if (!R) { $("explore").querySelector(".chartbox").innerHTML = '<p class="note">The per-cell-type data (data/responses.json) have not been generated. Run site/build/extract_responses.py where the connectome files are available.</p>'; return; }
-    R.directions.forEach((d, i) => dirSel.add(new Option(`the ${d.target} from ${d.source}, ${d.side} side stimulated`, i)));
+    R.directions.forEach((d, i) => dirSel.add(new Option(`${the(d.target)} from ${the(d.source)}, ${d.side} side stimulated`, i)));
     const leg = $("legend");
     const li0 = document.createElement("li"); li0.append(legendIcon("ring"), document.createTextNode("Target's simulated response")); leg.appendChild(li0);
     for (const s of SERIES) {
@@ -155,8 +441,9 @@
       g.addEventListener("mousemove", (e) => showTip(e, html)); g.addEventListener("mouseleave", hideTip);
       g.addEventListener("focus", (e) => showTip(e, html)); g.addEventListener("blur", hideTip);
     });
-    note.textContent = `${s.channel}, ${s.rate_hz} Hz per sensory neuron, ${dir.side} side. Showing the ${rows.length} most active of ${s.n_active_units} responding cell-type units` +
-      ` (${dir.n_units.toLocaleString("en")} units analysed in this direction). Channel held out of fitting: fold ${s.fold}.`;
+    const [na, nb] = drivenPair(dir, s);
+    note.textContent = `${s.channel}, ${s.rate_hz} Hz per sensory neuron, ${dir.side} side` + (na && nb ? ` (${na} neurons driven in ${dir.source}, ${nb} in the ${dir.target}).` : ".") + ` Showing the ${rows.length} most active of ${s.n_active_units} responding cell-type units` +
+      ` (${dir.n_units.toLocaleString("en")} units analysed in this direction). Not used for fitting.`;
     drawScores(dir, s); drawTable(dir, rows);
   }
 
@@ -178,7 +465,7 @@
       if (v !== null && v !== undefined) marker(svg, se.shape, X(v), y, se.key, 5.5, { stroke: "var(--wing)", "stroke-width": 1.5 });
       el("text", { x: W, y: y + 4, "text-anchor": "end", "font-weight": 600 }, svg, v === null || v === undefined ? "n/a" : v.toFixed(2));
     });
-    if (s && s.scores.trial_to_trial !== null) el("text", { x: X(s.scores.trial_to_trial) - 4, y: H - 1, "text-anchor": "end", class: "muted", "font-size": 10.5 }, svg, `repeat runs ${s.scores.trial_to_trial.toFixed(2)}`);
+    if (s && s.scores.trial_to_trial !== null) el("text", { x: X(s.scores.trial_to_trial) - 4, y: H - 1, "text-anchor": "end", class: "muted", "font-size": 10.5 }, svg, `repeat runs ${s.scores.trial_to_trial.toFixed(3)}`);
   }
 
   function drawTable(dir, rows) {
@@ -189,6 +476,7 @@
     for (const r of rows) { const tr = document.createElement("tr"); tr.innerHTML = `<td>${r.t}</td><td>${r.side}</td><td>${fmt(r.target, 1)}</td>` + SERIES.map((s) => `<td>${fmt(r[s.field], 1)}</td>`).join(""); tb.appendChild(tr); }
     t.appendChild(tb); const box = $("resp-table"); box.textContent = ""; box.appendChild(t);
   }
+
 
   /* ---- all four directions ---- */
   function drawSummary() {
@@ -208,44 +496,13 @@
     const span = (v) => { const a = Math.min(...v).toFixed(2), b = Math.max(...v).toFixed(2); return a === b ? a : `${a} to ${b}`; };
     const rng = (k) => span(dirs.map((d) => d.predictors[k]));
     $("sum-note").textContent = `Medians over test stimuli of channels not used for fitting (${D.scores.directions.map((d) => d.n_units.toLocaleString("en")).join(", ")} units). ` +
-      `Assume alike ${rng("assume_alike")}; cell-type reduction ${rng("stimulus_only")}; W-diff ${rng("wiring_model")}; ` +
+      `Copy source ${rng("assume_alike")}; reduction ${rng("stimulus_only")}; W-diff ${rng("wiring_model")}; ` +
       `the same reduction fitted on the target itself (hollow square) ${span(dirs.map((d) => d.within_target))}; ` +
       `repeat runs of the target (tick) ${span(dirs.map((d) => d.ceiling))}. Source: ${D.scores.source}.`;
   }
 
-  /* ---- synapse detector ---- */
-  function drawDetector() {
-    const svg = $("det"), det = D.detector, W = Math.max(300, svg.clientWidth || 420), L = Math.min(170, Math.round(W * 0.42)), Rr = W - 16, top = 30, rh = 30;
-    [...svg.childNodes].forEach((n) => { if (n.nodeName !== "title") svg.removeChild(n); }); $("det-legend").textContent = "";
-    const rows = []; for (const s of det.sides) for (const k of ["detector_uncalibrated", "detector_calibrated", "proofreading"]) rows.push({ side: s.side, k, v: s[k] });
-    const H = top + rows.length * rh + 24; svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    const lo = 0.5, X = (v) => L + ((v - lo) / (1 - lo)) * (Rr - L);
-    for (const v of ticks(lo, 1, 5)) { el("line", { x1: X(v), x2: X(v), y1: top - 4, y2: H - 20, class: "grid" }, svg); el("text", { x: X(v), y: top - 10, "text-anchor": "middle", class: "muted" }, svg, v.toFixed(1)); }
-    const name = { detector_uncalibrated: "Detector, not calibrated", detector_calibrated: "Detector, calibrated", proofreading: "Proofreading stage" };
-    rows.forEach((r, i) => {
-      const y = top + i * rh + rh / 2 + (r.side === "right" ? 14 : 0);
-      if (i % 3 === 0) el("text", { x: 0, y: y - 16, class: "muted", "font-size": 11 }, svg, `${r.side} side stimulated`);
-      const g = el("g", { tabindex: 0 }, svg);
-      el("text", { x: 0, y: y + 4 }, g, name[r.k]);
-      el("line", { x1: X(r.v.ceiling), x2: X(r.v.ceiling), y1: y - 8, y2: y + 8, class: "ceil" }, g);
-      el("line", { x1: X(r.v.other_connectome), x2: X(r.v.pair), y1: y, y2: y, class: "grid", "stroke-width": 2 }, g);
-      el("circle", { cx: X(r.v.other_connectome), cy: y, r: 5.5, fill: "none", stroke: "var(--eye)", "stroke-width": 2 }, g);
-      el("circle", { cx: X(r.v.pair), cy: y, r: 5.5, fill: "var(--vein)", stroke: "var(--wing)", "stroke-width": 1.5 }, g);
-      const html = `<strong>${r.v.label}</strong>, ${r.side} side<br>two builds agree: ${fmt(r.v.pair, 3)}<br>male CNS vs the same build: ${fmt(r.v.other_connectome, 3)}<br>repeat runs: ${fmt(r.v.ceiling, 3)}`;
-      g.setAttribute("aria-label", html.replace(/<br>/g, "; ").replace(/<[^>]+>/g, ""));
-      g.addEventListener("mousemove", (e) => showTip(e, html)); g.addEventListener("mouseleave", hideTip); g.addEventListener("focus", (e) => showTip(e, html)); g.addEventListener("blur", hideTip);
-    });
-    const leg = $("det-legend");
-    const add = (svgIcon, t) => { const li = document.createElement("li"); li.append(svgIcon, document.createTextNode(t)); leg.appendChild(li); };
-    const i1 = el("svg", { viewBox: "0 0 16 16", "aria-hidden": "true" }); el("circle", { cx: 8, cy: 8, r: 5.5, fill: "var(--vein)" }, i1);
-    const i2 = el("svg", { viewBox: "0 0 16 16", "aria-hidden": "true" }); el("circle", { cx: 8, cy: 8, r: 5, fill: "none", stroke: "var(--eye)", "stroke-width": 2 }, i2);
-    const i3 = el("svg", { viewBox: "0 0 16 16", "aria-hidden": "true" }); el("line", { x1: 8, x2: 8, y1: 2, y2: 14, class: "ceil" }, i3);
-    add(i1, "Two builds of the same neurons"); add(i2, "Male CNS against the same build"); add(i3, "Repeat runs");
-    $("det-note").textContent = `Median correlation across cell types between simulated responses, no correction. Calibration scales: Princeton build ${det.scales.princeton_build.toFixed(4)}, male CNS ${det.scales.male_cns.toFixed(4)}. Source: ${det.source}.`;
-  }
-
-  if (!D) { document.body.insertAdjacentHTML("afterbegin", '<p class="pending">data/site_data.js is missing: run site/build/build_site_data.py.</p>'); return; }
-  renderText(); renderOmmatidia(); initExplorer(); drawSummary(); drawDetector();
+  if (!D) { document.body.insertAdjacentHTML("afterbegin", '<p class="note">data/site_data.js is missing: run site/build/build_site_data.py.</p>'); return; }
+  renderText(); initHero(); drawFindings(); initExplorer(); drawSummary(); initBuilder();
   let rt = null, lastW = innerWidth;
-  addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(() => { if (R) draw(); drawSummary(); drawDetector(); }, 150); });
+  addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(() => { if (R) { drawHero(); draw(); } drawFindings(); drawSummary(); }, 150); });
 })();

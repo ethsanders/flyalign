@@ -1,6 +1,6 @@
 """Short looping animation of the response explorer for a social-media post, from site/data/responses.json and
 site/data/scores.json (no number typed here).  Each frame is one held-out stimulus channel: the target connectome's
-simulated response per cell type (ring), the "assume alike" prediction and the cell-type reduction given the target's wiring, with the
+simulated response per cell type (ring), the "copy the source" prediction and the cell-type reduction given the target's wiring, with the
 correlation of each over all analysed units.  The last frame gives the medians over all held-out stimuli.
 
   python -I site/build/make_gif.py [--direction 0] [--n 8]  -> site/assets/flyalign_loop.gif  (needs matplotlib, Pillow)"""
@@ -40,8 +40,8 @@ def frame(s):
     tgt = np.array(s["target_hz"])[idx]; al = np.array(s["source_hz"])[idx]; wm = np.array(s["stimulus_only_hz"])[idx]
     for yy, t, w in zip(y, tgt, wm):
         ax.plot([w, t], [yy, yy], color=STIM, alpha=.35, lw=2, zorder=1)
-    ax.scatter(al, y, s=70, color=ALIKE, edgecolor=WING, lw=1.5, zorder=3, label="assume matched cell types respond alike")
-    ax.scatter(wm, y, s=70, marker="s", color=STIM, edgecolor=WING, lw=1.5, zorder=3, label="cell-type reduction given the target's wiring")
+    ax.scatter(al, y, s=70, color=ALIKE, edgecolor=WING, lw=1.5, zorder=3, label="copy the source connectome's rates")
+    ax.scatter(wm, y, s=70, marker="s", color=STIM, edgecolor=WING, lw=1.5, zorder=3, label="cell-type reduction, given the target's wiring")
     ax.scatter(tgt, y, s=150, facecolor="none", edgecolor=INK, lw=2, zorder=4, label=f"{d['target']} simulated response")
     ax.set_yticks(y, names, fontsize=11.5); ax.set_xlabel("spikes per second, per neuron")
     ax.grid(axis="x", color=GRID, lw=1); ax.set_axisbelow(True)
@@ -50,7 +50,7 @@ def frame(s):
     fig.legend(loc="lower left", bbox_to_anchor=(0.02, 0.0), frameon=False, ncol=1, fontsize=11.5)
     sc = s["scores"]
     fig.text(0.68, 0.100, "match across all cell types", fontsize=11.5, color=INK2)
-    fig.text(0.68, 0.060, f"assume alike  {sc['assume_alike']:.2f}", fontsize=14, color=ALIKE, weight="bold")
+    fig.text(0.68, 0.060, f"copy source  {sc['assume_alike']:.2f}", fontsize=14, color=ALIKE, weight="bold")
     fig.text(0.68, 0.022, f"reduction  {sc['stimulus_only']:.2f}", fontsize=14, color=STIM, weight="bold")
     return fig
 
@@ -62,13 +62,13 @@ def summary():
     il = min(x["within_target"] for x in S["directions"]); ih = max(x["within_target"] for x in S["directions"])
     fig = plt.figure(figsize=(8, 8), dpi=100, facecolor=WING)
     fig.text(0.07, 0.86, "Over all held-out stimuli,\nin all four directions:", fontsize=26, weight="bold", va="top")
-    fig.text(0.07, 0.64, f"assume alike  {lo:.2f} to {hi:.2f}", fontsize=24, color=ALIKE, weight="bold")
+    fig.text(0.07, 0.64, f"copy source  {lo:.2f} to {hi:.2f}", fontsize=24, color=ALIKE, weight="bold")
     fig.text(0.07, 0.55, f"reduction, moved across  {wl:.2f} to {wh:.2f}", fontsize=24, color=STIM, weight="bold")
     fig.text(0.07, 0.48, f"same reduction fitted on the target itself  {il:.2f} to {ih:.2f}", fontsize=15, color=INK)
     fig.text(0.07, 0.41, "Median correlation with the target's simulated response\nacross cell types.", fontsize=14, color=INK2, va="top")
     fig.text(0.07, 0.27, "Simulated only. One pair of connectomes (FlyWire and the male CNS);\na third connectome and tests against recorded activity did not pass.\nWeak three or more synapses from the stimulus.",
              fontsize=13, color=INK, va="top")
-    fig.text(0.07, 0.08, "flyalign: open code, tools and data pipeline", fontsize=14, color=EYE)
+    fig.text(0.07, 0.08, "flyalign", fontsize=14, color=EYE)
     return fig
 
 

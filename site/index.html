@@ -4,87 +4,117 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>flyalign: comparing fly connectome models</title>
-<meta name="description" content="Two fly connectomes run through one whole-brain model: what a simple reduction of the model predicts about where they differ, why synapse detection matters, open tools, and the limits.">
+<meta name="description" content="FlyWire and the male CNS run through one whole-brain fly model: a cell-type reduction fitted on one connectome predicts the other's simulated response. Results, code and limits.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=8">
+<link rel="stylesheet" href="assets/style.css?v=18">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site">
+<header class="bar">
   <a class="brand" href="#top"><img src="assets/favicon.svg" alt="">flyalign</a>
   <nav aria-label="Sections"><ul>
-    <li><a href="#summary">Summary</a></li><li><a href="#explore">Explore</a></li><li><a href="#detector">Synapse detection</a></li>
-    <li><a href="#tools">Tools</a></li><li><a href="#limits">Limits</a></li><li><a href="#cite">Cite</a></li>
+    <li><a href="#findings">Results</a></li><li><a href="#bench">Per cell type</a></li><li><a href="#run">Install</a></li>
+    <li><a href="#limits">Limits</a></li><li><a href="#cite">Cite</a></li>
   </ul></nav>
 </header>
 
 <main id="main">
 <section class="hero" id="top">
-  <div class="wrap">
-    <div>
-      <h1>A cell-type reduction of a whole-brain fly model transfers between connectomes and predicts where their simulated responses differ</h1>
-      <p class="lede">Several complete wiring diagrams of the fruit fly brain now exist. We ran two of them, FlyWire (a female) and the
-        male CNS, through the same spiking model and asked whether the difference in their simulated activity can be
-        predicted from the difference in their wiring.</p>
-      <ul class="facts" aria-label="Project facts">
-        <li><span data-fact="neurons_flywire"></span> neurons in FlyWire, <span data-fact="neurons_male"></span> in the male brain</li>
-        <li><span data-fact="n_plans"></span> analysis plans, each frozen before its results</li><li>open code and tools</li>
-      </ul>
-      <div class="buttons"><a class="button primary" href="#explore">Explore the responses</a><a class="button" href="#tools">Use the tools</a></div>
+  <div class="wrap hero-head">
+    <h1>A cell-type reduction of a whole-brain fly model transfers between connectomes and predicts where their simulated responses differ</h1>
+    <p class="lede">FlyWire (a female fly) and the male CNS are complete fruit-fly connectomes. Run through the same
+      spiking model (Shiu et al. 2024), they respond differently to the same touch or taste stimulus. The plot below
+      predicts one connectome's response from the other.</p>
+  </div>
+  <div class="stage" id="scope">
+    <div class="wrap scope">
+      <figure class="scope-plot">
+        <svg class="chart" id="scatter" role="img" aria-labelledby="scatter-title scatter-desc"><title id="scatter-title">Predicted against simulated response, one dot per cell type</title><desc id="scatter-desc"></desc></svg>
+        <figcaption class="cnt" id="h-cnt" aria-live="polite"></figcaption>
+      </figure>
+      <div class="scope-panel">
+        <label class="field">Predict<select id="h-dir"></select></label>
+        <div class="field"><span id="h-pred-label">Prediction</span>
+          <div class="seg" role="group" aria-labelledby="h-pred-label" id="h-pred"></div></div>
+        <div class="readout" aria-live="polite">
+          <span class="big" id="h-r">0.00</span>
+          <span class="unit">correlation with the simulated response, this stimulus</span>
+          <span class="small" id="h-med"></span>
+        </div>
+        <div class="field"><span id="h-stim-label">Stimulus</span>
+          <div class="stimrow"><button type="button" id="h-prev" aria-label="Previous stimulus">&#9664;</button>
+            <output id="h-stim" aria-labelledby="h-stim-label"></output>
+            <button type="button" id="h-next" aria-label="Next stimulus">&#9654;</button></div></div>
+        <button type="button" class="ghost" id="h-auto" aria-pressed="false">Auto-play</button>
+      </div>
     </div>
-    <figure>
-      <svg id="ommatidia" aria-hidden="true" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"></svg>
-      <img src="assets/fly.svg" alt="Line drawing of a fruit fly from above, with red compound eyes and veined wings">
-    </figure>
+    <div class="wrap"><p class="note" id="h-note"></p></div>
   </div>
 </section>
 
-<section id="summary">
+<section id="findings">
   <div class="wrap">
-    <h2>In plain language</h2>
-    <div id="pending" class="pending" hidden></div>
-    <div class="two">
-      <div>
-        <p>A connectome is a map of every neuron in a brain and every synapse between them. Shiu et al. (2024) turned the
-          FlyWire connectome into a simulation: each neuron is a simple leaky integrate-and-fire unit, and each synapse
-          pushes its target up or down depending on the transmitter it is predicted to release. The model reproduced
-          the outcome of feeding and grooming experiments.</p>
-        <p>Run on a second fly's connectome, the same model responds differently to the same stimulus. Some of that
-          difference is biology (another animal, another sex). Some of it is how each dataset was made (imaging,
-          segmentation, synapse detection). Anyone who moves a simulation result from one connectome to another needs to
-          know which cell types will behave differently, and why.</p>
-        <p>We found that a much simpler model, working at the level of cell types with one threshold and one slope,
-          predicts each connectome's response. Fitted on one connectome, it works on the other as well as if it had been
-          fitted there, as long as it is given the other connectome's wiring. Given the wrong wiring, it is no better than
-          assuming nothing changed. So it predicts where the two models' responses differ.</p>
-        <p>Some things did not work. Adding the first connectome's simulated activity did not improve the prediction.
-          Accuracy falls three or more synapses from the stimulus. Tests with a third connectome and against recordings
-          from real flies did not pass. We also found that changing only the synapse detector can look like a
-          different brain unless the weights are calibrated, mostly because the detectors disagree on how strong shared
-          connections are.</p>
+    <h2>Results</h2>
+  </div>
+  <div class="wrap steps">
+    <article class="step" id="f-transfer">
+      <div class="text">
+        <h3>The reduction transfers between connectomes</h3>
+        <p>The reduction treats each cell type as one unit. Its rate is <i>slope</i> &times; max(<i>input</i> &minus;
+          <i>threshold</i>, 0), where the input reaches it from the stimulus through the cell-type wiring. Three numbers
+          are fitted on simulations of one connectome: the threshold, the slope and an input gain.</p>
+        <p data-claim="transfer"></p>
+        <p data-claim="wiring"></p>
       </div>
-      <div>
-        <h3 id="claims-h">Headline results</h3>
-        <ul class="claims" id="claims" aria-labelledby="claims-h"><li>Loading the result summary&hellip;</li></ul>
-        <noscript><p class="note">The headline numbers are loaded from <code>data/claims.json</code>; open that file to read them without JavaScript.</p></noscript>
+      <div class="fig"><div class="figbox" id="fig-transfer"></div></div>
+    </article>
+    <article class="step" id="f-threshold">
+      <div class="text">
+        <h3>The threshold matters</h3>
+        <p data-claim="threshold"></p>
       </div>
-    </div>
+      <div class="fig"><div class="figbox" id="fig-threshold"></div></div>
+    </article>
+    <article class="step" id="f-distance">
+      <div class="text">
+        <h3>Accuracy falls with distance from the stimulus</h3>
+        <p data-claim="distance"></p>
+        <p data-claim="units"></p>
+      </div>
+      <div class="fig"><div class="figbox" id="fig-distance"></div></div>
+    </article>
+    <article class="step" id="f-wdiff">
+      <div class="text">
+        <h3>The source's simulated activity does not help</h3>
+        <p data-claim="wdiff"></p>
+        <p>The prediction therefore comes from the stimulus and the target's wiring, not from translating the source's
+          activity.</p>
+      </div>
+      <div class="fig"><div class="figbox" id="fig-wdiff"></div></div>
+    </article>
+    <article class="step" id="f-detector">
+      <div class="text">
+        <h3>Synapse detection alone changes the response</h3>
+        <p>FlyWire's neurons have two synapse tables: Buhmann et al., which the model uses, and Princeton. They disagree on
+          how strong shared connections are and on which connections exist. Two hybrid builds change one of these at a
+          time. Calibration scales all weights so that a typical neuron receives the same total input in both builds.</p>
+        <p data-claim="detector"></p>
+      </div>
+      <div class="fig"><div class="figbox" id="fig-detector"></div></div>
+    </article>
   </div>
 </section>
 
-<section id="explore">
+<section id="bench">
   <div class="wrap">
-    <h2>Explore: one stimulus, two connectomes</h2>
-    <p>Pick a touch or taste channel. Each row is a cell type, on the stimulated side of the brain or the other side.
-      The ring shows how strongly the target connectome's model responded. The coloured marks show three predictions
-      of it: assume that matched cell types respond alike; the cell-type reduction, fitted on the source and given only
-      the stimulus and the target's wiring; and W-diff, which adds the source's simulated activity to the reduction and
-      does not do better. None of the predictions was fitted on the channel shown.</p>
+    <h2>Rates per cell type</h2>
+    <p>One row per cell type, on the stimulated side or the other side. Ring: the target's simulated rate. Marks: three
+      predictions of it, none fitted on the channel shown.</p>
     <div class="controls">
-      <label>Predict<select id="dir"></select></label>
-      <label>Stimulus channel<select id="chan"></select></label>
+      <label class="field">Predict<select id="dir"></select></label>
+      <label class="field">Stimulus channel<select id="chan"></select></label>
       <div class="stepper" role="group" aria-label="Step through channels"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button>
         <button id="play" type="button" aria-pressed="false">Play</button></div>
     </div>
@@ -95,9 +125,9 @@
       <aside class="panel" aria-labelledby="score-h">
         <h3 id="score-h">How well each prediction matches</h3>
         <svg class="chart" id="score" role="img" aria-labelledby="score-title"><title id="score-title">Scores for this stimulus</title></svg>
-        <p class="note">Correlation across all analysed cell types (not only the rows shown) between a prediction and the
-          target's simulated response. Faint marks show the median over all held-out stimuli in this direction. The tick
-          is how well two repeated runs of the target agree.</p>
+        <p class="note">Correlation with the target's simulated response over all analysed cell types, not only the rows
+          shown. Faint marks: median over all held-out stimuli in this direction. Tick: two repeated runs of the
+          target.</p>
       </aside>
     </div>
     <details class="table"><summary>Show the numbers as a table</summary><div id="resp-table" tabindex="0" role="region" aria-label="Response table, scrolls sideways on small screens"></div></details>
@@ -107,78 +137,68 @@
   </div>
 </section>
 
-<section id="detector">
+<section id="run">
   <div class="wrap">
-    <h2>Same neurons, different synapse detector</h2>
-    <div class="two">
-      <div>
-        <p>FlyWire's model uses one synapse table (Buhmann et al.). A second table exists for the same neurons
-          (Princeton, Yu et al.). We built the model from each and compared their responses, with no correction, in the
-          same way the two connectomes are compared.</p>
-        <p>Without a weight calibration, the detector change alone made the model respond about as differently as a
-          different animal's connectome does. With a calibration computed from wiring alone (scale each build so that a
-          typical neuron receives as much input as its counterpart), the two builds agreed far more closely. A later
-          proofreading stage of the same reconstruction (v630 against v783) changed almost nothing.</p>
-        <p>The builds differ in two ways: how strong each shared connection is, and which connections exist at all. A
-          follow-up built two hybrids that change one at a time. The strength of shared connections produced most of the
-          detector effect; which connections exist produced less, and the two parts overlap (numbers in the headline
-          results above).</p>
-        <p>If you compare connectome models, calibrate the synapse weights, or say why you did not.</p>
+    <h2>Install and run</h2>
+    <p><code>flyalign</code> is a Python package. Its tests run on a CPU in about a minute on small synthetic
+      connectomes, with no data to download.</p>
+<pre><code>pip install "flyalign[gpu] @ git+{{REPO_URL}}"      # or: pip install -e ".[gpu,test]" in a clone</code></pre>
+    <div class="builder">
+      <form class="builder-form" id="builder" aria-labelledby="builder-h">
+        <h3 id="builder-h">Build a prediction command</h3>
+        <label class="field">Connectomes<select id="b-pair">
+          <option value="synthetic">Synthetic pair (no download)</option>
+          <option value="fw-male">FlyWire to male CNS</option>
+          <option value="male-fw">Male CNS to FlyWire</option></select></label>
+        <label class="field">Stimulus<select id="b-stim"></select></label>
+        <label class="field">Rate per sensory neuron (Hz)<input id="b-rate" type="number" min="5" max="300" step="5" value="80"></label>
+        <label class="field">Side<select id="b-side"><option>left</option><option>right</option></select></label>
+        <fieldset><legend>Options</legend>
+          <label class="check"><input type="checkbox" id="b-eval" checked> Also simulate both and score the prediction</label>
+          <label class="check"><input type="checkbox" id="b-sides"> Fix exchanged side labels</label>
+          <label class="check"><input type="checkbox" id="b-conf"> Add match confidence per cell type</label>
+          <label class="check"><input type="checkbox" id="b-gpu"> Use a GPU (PyTorch)</label>
+        </fieldset>
+      </form>
+      <div class="builder-out">
+        <pre><code id="b-cmd"></code></pre>
+        <button type="button" id="b-copy">Copy command</button> <span class="note" id="b-copied" aria-live="polite"></span>
+        <p class="note" id="b-help"></p>
       </div>
-      <div><svg class="chart" id="det" role="img" aria-labelledby="det-title"><title id="det-title">Agreement between builds of the FlyWire model</title></svg>
-        <ul class="legend" id="det-legend"></ul><p class="note" id="det-note"></p></div>
     </div>
-  </div>
-</section>
-
-<section id="tools">
-  <div class="wrap">
-    <h2>Tools you can use</h2>
-    <p>Everything is in one Python package, <code>flyalign</code>, plus a small separate kit. The tests run on a CPU in
-      about a minute on tiny synthetic connectomes; no data download is needed to try it.</p>
-<pre><code>pip install "flyalign[gpu] @ git+{{REPO_URL}}"      # or: pip install -e ".[gpu,test]" in a clone
-flyalign predict --source synthetic:a --target synthetic:b --stimulus S2@80 --evaluate</code></pre>
-    <div class="two">
+    <div class="tools">
       <div>
-        <h3>Cross-connectome predictor</h3>
-        <p>Answers "if I move my stimulus to another connectome, which cell types respond differently, and by how
-          much?" It fits a threshold and a slope on simulations of the source, then predicts both connectomes from their
-          cell-type wiring. Use it to see where two connectome models should diverge; then simulate to check.</p>
-<pre><code>flyalign download flywire783 --dest data
-flyalign download malecns1.0 --dest data
-flyalign predict --source flywire783:data/flywire783 \
-  --target malecns1.0:data/malecns1.0 --stimulus JO-EV1@60 \
-  --fix-sides --confidence --backend torch --device cuda --out change.csv</code></pre>
-        <h3>GPU simulator of the Shiu et al. model</h3>
-        <p><code>flyalign.sim_torch</code> runs many brains or stimuli as instances of one batched run, on a CPU or a
-          GPU, with per-instance weights, a guard that stops runaway activity, and an integer delivery mode whose output
-          is identical from run to run and device to device. Its tests check it spike for spike against the NumPy
-          simulator, which is checked against the authors' Brian2 code. It is not the first GPU port: other
-          implementations of this model on GPUs and other backends exist (see the <a href="{{REPO_URL}}#related-implementations">list in the repository</a>).</p>
+        <h3>Connectome checks</h3>
+        <dl>
+          <dt><code>flyalign check-sides A B</code></dt><dd>Finds cell types whose left and right labels are swapped
+            between two connectomes, from wiring alone. <span data-claim="sides"></span></dd>
+          <dt><code>flyalign match A B</code></dt><dd>Grades each cell-type match from neuron counts and input pattern;
+            <span data-q="match"></span>.</dd>
+          <dt><code>flyalign calibrate TARGET REF</code></dt><dd>Finds the weight scale that gives a typical neuron the same total input
+            in both connectomes.</dd>
+          <dt><code>flyalign detector REF ALT --other X</code></dt><dd>Compares two synapse tables for the same neurons
+            with a different connectome, with and without calibration.</dd>
+        </dl>
       </div>
       <div>
-        <h3>Connectome quality checks</h3>
-        <ul>
-          <li><code>flyalign check-sides A B</code>: cell types whose left and right labels match only when exchanged.
-            Between FlyWire and the male CNS this found <span data-q="side"></span>.</li>
-          <li><code>flyalign match A B</code>: a confidence grade for each cell-type match, from neuron counts and input
-            pattern; <span data-q="match"></span>.</li>
-          <li><code>flyalign calibrate TARGET REF</code>: the weight scale that equalises typical input per neuron.</li>
-          <li><code>flyalign detector REF ALT --other X</code>: does a change of synapse detector look like a different
-            brain, with and without calibration?</li>
-        </ul>
+        <h3>GPU simulator of the Shiu et al. model</h3>
+        <p><code>flyalign.sim_torch</code> runs many brains or stimuli as one batched run, on a CPU or a GPU, with
+          per-instance weights, a guard that stops runaway activity, and an integer delivery mode whose output is
+          identical from run to run and device to device. Its tests check it spike for spike against the NumPy simulator,
+          which is checked against the authors' Brian2 code. Other GPU implementations of this model exist; see
+          <a href="{{REPO_URL}}#related-implementations">related implementations</a>.</p>
         <h3>Pre-registration integrity kit</h3>
-        <p><code>prereg-kit</code> works for any field. It reads git history to show that each analysis plan was frozen
-          before the first results that cite it. It also checks that every number in a manuscript appears in a reference
-          document or a result file.</p>
+        <p><code>prereg-kit</code> is not specific to this project. From git history it checks that each analysis plan
+          was committed before the first result that cites it, and it checks that each number in a manuscript appears in a
+          reference or result file.</p>
 <pre><code>pip install ./tools/prereg-kit
 prereg-kit plans --plans "docs/analysis_plan*.md"
 prereg-kit numbers paper.md results/*.json --rounding</code></pre>
       </div>
     </div>
-    <p class="note">Data are not redistributed. The download command fetches the official public files and checks their
-      SHA-256. FlyWire data are released under CC BY-NC 4.0, the male CNS under CC BY, and the Shiu et al. model code
-      under MIT. Cite the datasets' papers in any use.</p>
+    <p class="note">Connectome data are not redistributed. <code>flyalign download</code> fetches the official files and
+      checks their SHA-256. FlyWire data are released under CC BY-NC 4.0, the male CNS under CC BY 4.0, and the Shiu et al. model
+      code under MIT. Cite the datasets' papers in any use.</p>
   </div>
 </section>
 
@@ -186,15 +206,15 @@ prereg-kit numbers paper.md results/*.json --rounding</code></pre>
   <div class="wrap">
     <h2>Limits</h2>
     <ul class="limits" id="limits-list"></ul>
-    <p>The negative results are reported as carefully as the positive ones. Each analysis followed a plan committed to
-      git before it ran. Analyses without a plan are labelled exploratory.</p>
   </div>
 </section>
 
 <section id="cite">
   <div class="wrap">
     <h2>Cite and links</h2>
-    <p>Ethan Sanders, Georgia Institute of Technology. Paper: <cite>A cell-type reduction of a whole-brain fly model transfers between connectomes and predicts where their simulated responses differ</cite>. The preprint link will appear here once it is posted.</p>
+    <p>Ethan Sanders, Georgia Institute of Technology. Paper: <cite>A cell-type reduction of a whole-brain fly model
+      transfers between connectomes and predicts where their simulated responses differ</cite>. Preprint not yet
+      posted.</p>
 <pre><code>@software{sanders_flyalign,
   author = {Sanders, Ethan},
   title  = {flyalign: comparing whole-brain Drosophila connectome models},
@@ -203,7 +223,7 @@ prereg-kit numbers paper.md results/*.json --rounding</code></pre>
 }</code></pre>
     <p>Please also cite the model and the data: Shiu et al. 2024 (Nature 634, 210&ndash;219); FlyWire (Dorkenwald et
       al. 2024; Schlegel et al. 2024); the male CNS (Berg et al. 2026).</p>
-    <ul>
+    <ul class="links">
       <li><a href="{{REPO_URL}}">Source code and documentation</a></li>
       <li><a href="https://github.com/philshiu/Drosophila_brain_model">Shiu et al. reference model</a></li>
       <li><a href="https://flywire.ai/">FlyWire</a> and <a href="https://male-cns.janelia.org/">the male CNS</a></li>
@@ -212,12 +232,13 @@ prereg-kit numbers paper.md results/*.json --rounding</code></pre>
 </section>
 </main>
 <footer>
-  <p>All activity on this page is simulated. The numbers come from the project's result files, through
-    <code>site/build/build_site_data.py</code> and <code>site/build/extract_responses.py</code>. Nothing was typed by
-    hand. This site sets no cookies, uses no trackers and makes no requests to other sites.</p>
+  <img src="assets/fly.svg" alt="" class="footfly">
+  <p>All activity on this page is simulated. Figures are generated from the project's result files by
+    <code>site/build/build_site_data.py</code> and <code>site/build/extract_responses.py</code>. No cookies, trackers or
+    third-party requests.</p>
 </footer>
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
-<script src="data/site_data.js?v=8"></script>
-<script src="assets/app.js?v=8"></script>
+<script src="data/site_data.js?v=18"></script>
+<script src="assets/app.js?v=18"></script>
 </body>
 </html>

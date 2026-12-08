@@ -37,8 +37,14 @@ def fmt(v, how):
         d = int(how[-1]); lo, hi = min(v), max(v)
         return f"{lo:.{d}f}" if round(lo, d) == round(hi, d) else f"{lo:.{d}f} to {hi:.{d}f}"
     if how.startswith("srange"):
-        d = int(how[-1]); lo, hi = min(v), max(v); sg = lambda x: f"{x:+.{d}f}" if round(x, d) != 0 else f"{0:.{d}f}"
+        d = int(how[-1]); lo, hi = min(v), max(v); sg = lambda x: f"{x:+.{d}f}".replace("-", "−") if round(x, d) != 0 else f"{0:.{d}f}"
         return sg(lo) if round(lo, d) == round(hi, d) else f"{sg(lo)} to {sg(hi)}"
+    if how == "prange0":
+        lo, hi = round(100 * min(v)), round(100 * max(v))
+        return f"{lo} %" if lo == hi else f"{lo} to {hi} %"
+    if how == "intrange20":
+        lo, hi = round(20 * min(v)), round(20 * max(v))
+        return f"{lo}" if lo == hi else f"{lo} to {hi}"
     if how == "minint":
         return f"{int(min(v)):,}"
     if how.startswith("value"):
@@ -99,6 +105,49 @@ def detector():
                 sides=rows)
 
 
+def findings():
+    """Numbers for the interactive findings: revision R1/R2/R4 per direction and the 2 x 2 synapse-detector split."""
+    rv = J("results/revision/results.json"); es = J("results/edgesplit/results.json"); sd = J("results/syndet/results.json")
+    name = dict(flywire="FlyWire", male="male CNS"); dirs = []
+    for d in rv["directions"]:
+        m = d["medians"]; s, t = d["source"].split("_"), d["target"].split("_")
+        dist = {h: dict(stimuli=v["stimuli"], alike=v["r0_anatomical"], wdiff=v["W_diff"], reduction=v["S_forward"])
+                for h, v in d["R4"]["distance"]["any"].items()}
+        pu = d["R4"]["per_unit"]["S_forward"]
+        dirs.append(dict(source=name[s[0]], target=name[t[0]], side=s[1], n_units=d["n_units"], n_stimuli=d["n_stimuli"],
+                         ceiling=d["ceiling"]["target"], alike=m["r0_anatomical"], within=m["S_within_target"], across=m["S_forward"],
+                         source_wiring=m["S_source_wiring_on_target"], wdiff=m["W_diff"], linear=m["linear_2"],
+                         transfer_loss=d["R1a"]["transfer_loss_median"],
+                         wdiff_minus_reduction=d["tests"]["W_diff - S_forward"]["channel_level"]["median"],
+                         sign_right=pu["sign_agreement_median"], top20=pu["precision_at_20_median"], chance=pu["chance_precision"],
+                         distance=dist))
+    prim = {x["side"]: x["medians"] for x in sd["primary"]["sides"]}; sec = {x["side"]: x["medians"] for x in sd["secondary"]["sides"]}
+    det = []
+    for x in es["sides"]:
+        b = x["builds"]; sd_ = x["side"]
+        det.append(dict(side=sd_, ceiling=b["fwHw"]["ceiling_fwB"],
+                        weights_only=dict(score=b["fwHw"]["score_fwB_to_build"], share=b["fwHw"]["share_of_detector_change"], n_units=b["fwHw"]["n_units"]),
+                        edges_only=dict(score=b["fwHe"]["score_fwB_to_build"], share=b["fwHe"]["share_of_detector_change"], n_units=b["fwHe"]["n_units"]),
+                        both=dict(score=prim[sd_]["detector"], uncalibrated=sec[sd_]["detector"]),
+                        male=dict(score=prim[sd_]["connectome"], uncalibrated=sec[sd_]["connectome"])))
+    return dict(source="results/revision/results.json (directions: medians, R1a, tests, R4), results/edgesplit/results.json "
+                       "(sides: builds), results/syndet/results.json (primary = calibrated, secondary = not)",
+                metric="median over held-out stimuli of the correlation across cell-type units between prediction and simulated target response",
+                directions=dirs, detector=det)
+
+
+def driven():
+    """Neurons driven by each single-channel stimulus in each simulated brain and side, as recorded by the simulation
+    (results/crossanimal_official/meta_*.json items[i].n_driven, aligned with library.json mixtures[i])."""
+    mx = J("results/crossanimal_official/library.json")["mixtures"]; out = {}
+    for b in ("flywire", "male"):
+        for side in ("left", "right"):
+            items = J(f"results/crossanimal_official/meta_{b}_{side}.json")["items"]
+            assert [x["id"] for x in items] == [x["id"] for x in mx]
+            out[f"{b}_{side}"] = {f"{x['channels'][0]}@{x['rates'][0]}": it["n_driven"] for x, it in zip(mx, items) if x["kind"] == "single"}
+    return dict(source="results/crossanimal_official/meta_{flywire,male}_{left,right}.json (items[].n_driven), library.json", by_brain_side=out)
+
+
 def facts():
     m = {b: J(f"results/crossanimal_official/meta_{b}_left.json")["connectome"]["n_neurons"] for b in ("flywire", "male")}
     return dict(neurons_flywire=f"{m['flywire']:,}", neurons_male=f"{m['male']:,}", n_plans=str(len(list((ROOT / "docs").glob("analysis_plan*.md")))),
@@ -115,7 +164,7 @@ def qc():
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True); allo = {}
-    for name, f in (("claims", claims), ("scores", scores), ("detector", detector), ("qc", qc), ("facts", facts)):
+    for name, f in (("claims", claims), ("scores", scores), ("detector", detector), ("findings", findings), ("driven", driven), ("qc", qc), ("facts", facts)):
         allo[name] = f(); json.dump(allo[name], open(OUT / f"{name}.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     rp = OUT / "responses.json"
     if rp.exists():
@@ -123,5 +172,5 @@ if __name__ == "__main__":
     (OUT / "site_data.js").write_text("// generated by site/build/build_site_data.py from results/; do not edit\nwindow.FLYALIGN_DATA = "
                                       + json.dumps(allo, separators=(",", ":"), ensure_ascii=False) + ";\n", encoding="utf-8", newline="\n")
     for c in allo["claims"]["claims"]:
-        print(("PENDING " if c["pending"] else "        ") + c["text"])
+        print((("PENDING " if c["pending"] else "        ") + c["text"]).encode("ascii", "replace").decode())
     print("wrote", ", ".join(sorted(p.name for p in OUT.iterdir())))
