@@ -1,0 +1,98 @@
+{
+ "brain": "flywire",
+ "side": "right",
+ "stage": "pilot",
+ "seconds": 0.5,
+ "trials": 2,
+ "guard": 2000,
+ "params": {
+  "dt": 0.0001,
+  "v_0": -0.052,
+  "v_rst": -0.052,
+  "v_th": -0.045,
+  "t_mbr": 0.02,
+  "tau": 0.005,
+  "t_rfc": 0.0022,
+  "t_dly": 0.0018,
+  "w_syn": 0.000275,
+  "f_poi": 250.0
+ },
+ "w_mult": 1.0,
+ "w_scale": 1.0,
+ "pilot_rate": 100.0,
+ "calibration": null,
+ "male_source": null,
+ "sensory_sign": {
+  "sign": 1,
+  "types": [
+   "R1-6",
+   "R7",
+   "R7_DRA",
+   "R8",
+   "R8_DRA"
+  ],
+  "neurons": 10582,
+  "flipped_connections": 18013
+ },
+ "backend": "torch",
+ "device": "cuda",
+ "device_name": "NVIDIA L40S",
+ "delivery": "integer",
+ "batch": 64,
+ "torch": "2.15.0+cu132",
+ "connectome": {
+  "path_comp": "Completeness_783.csv",
+  "path_con": "Connectivity_783.parquet",
+  "sha256_comp": "bbb847a4cc2caaa7a16349722d220c087317b946d148d4d592d94d250617a311",
+  "sha256_con": "efeb23fb99098e9c390f6869969b2a121a2ee92c833cfc45ecb2c1d8e1af0347",
+  "n_neurons": 138639,
+  "n_connections": 15091983,
+  "n_synapses": 54492922
+ },
+ "env": {
+  "python": "3.13.18",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pandas": "3.0.5",
+  "pyarrow": "26.0.1",
+  "brian2": null,
+  "flyalign": "0.1.0"
+ },
+ "wall_s": 4.1,
+ "step_loop_s": 3.7,
+ "instances_per_s": 2.711,
+ "items": [
+  {
+   "id": "R1-6",
+   "n_driven": 3888,
+   "ignited_at_step": null,
+   "spikes": 420234
+  },
+  {
+   "id": "R7",
+   "n_driven": 630,
+   "ignited_at_step": null,
+   "spikes": 63708
+  },
+  {
+   "id": "R7_DRA",
+   "n_driven": 38,
+   "ignited_at_step": null,
+   "spikes": 4032
+  },
+  {
+   "id": "R8",
+   "n_driven": 614,
+   "ignited_at_step": null,
+   "spikes": 62285
+  },
+  {
+   "id": "R8_DRA",
+   "n_driven": 38,
+   "ignited_at_step": null,
+   "spikes": 4008
+  }
+ ]
+}

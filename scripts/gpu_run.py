@@ -52,7 +52,7 @@ ign_item = {m['id']: (None if (ign[k * a.trials:(k + 1) * a.trials] < 0).all() e
 name = 'pilot' if a.stage == 'pilot' else 'counts'
 sp.save_npz(out / f'{name}_{tag}.npz', M)
 meta = dict(brain=a.brain, side=a.side, stage=a.stage, seconds=a.seconds, trials=a.trials, guard=a.guard, params=p.to_dict(), w_mult=a.w_mult, w_scale=brain.w_scale, pilot_rate=a.pilot_rate if a.stage == 'pilot' else None,
-            calibration=brain.info.get('calibration'), male_source=brain.info.get('male_source'), backend='torch', device=a.device,
+            calibration=brain.info.get('calibration'), male_source=brain.info.get('male_source'), sensory_sign=brain.info.get('sensory_sign'), backend='torch', device=a.device,
             device_name=torch.cuda.get_device_name(0) if a.device.startswith('cuda') else 'cpu', delivery=a.delivery, batch=a.batch, torch=torch.__version__,
             connectome=brain.con.provenance, env=environment(), wall_s=round(time.time() - t0, 1), step_loop_s=round(sim_s, 1), instances_per_s=round(len(inst) / max(sim_s, 1e-9), 3),
             items=[dict(id=m['id'], n_driven=int(len(inst[k * a.trials]['targets'])), ignited_at_step=ign_item[m['id']], spikes=int(M[k * a.trials:(k + 1) * a.trials].sum())) for k, m in enumerate(items)])
