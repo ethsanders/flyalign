@@ -339,9 +339,10 @@ recorded response between 69 flies (Churgin et al. 2025; 17 glomeruli, 0.352, on
 to 54 % power, so that outcome is uninformative.
 
 **Stimulation.** A stimulation pattern chosen from the wiring difference did not make one connectome respond more like
-the other on the units that receive no drive, the primary outcome: agreement is 0.245 to 0.367 without stimulation and
-changes by -0.002 to +0.007 with it (planned; tests over single stimuli, descriptive). The prediction that it improves
-held in 1 of 4 directions and that it beats all three controls in 0 of 4. The wiring difference predicts the activity
+the other on the units that receive no drive, the primary outcome: agreement is 0.255 to 0.407 without stimulation and
+changes by -0.013 to +0.019 with it (planned; tests over single stimuli, descriptive). The prediction that it improves
+held in 1 of 4 directions and that it beats all three controls in 2 of 4 (0 of 4 under the original male side labels;
+it now holds where the controls lose more, not where the pattern gains). The wiring difference predicts the activity
 difference; it did not tell us how to remove it.
 
 **Touch and taste only.** No visual stimulus was tested. Smell was not testable: in a planned pilot of 51 olfactory
@@ -463,7 +464,8 @@ divided by the connectome's own; for the male CNS 0.5583 over 6,949 types (inter
 0.42 to 0.70). No activity is used. For the 132 cell types whose input pattern matches FlyWire only with left and
 right exchanged (127 of them ascending; correlation margin fixed in advance), the male side labels are exchanged,
 using wiring only; the same rule flagged 75 BANC types. The main analyses were rerun after this relabelling under a
-frozen plan, with every planned outcome unchanged. FlyWire v630 is used at weight scale 1. The Princeton build keeps
+frozen plan (main study, controls, reconstruction, stimulation and comparison with recorded data); every planned
+outcome is unchanged except one in the stimulation study (2 of 4 directions instead of 0 of 4). FlyWire v630 is used at weight scale 1. The Princeton build keeps
 rows between the model's neurons, drops autapses, sums counts over neuropils and keeps every pair; it is calibrated to
 the released FlyWire (0.7284). BANC v888 has calibration 2.0857. An *instance* is a connectome and a stimulated side.
 

@@ -22,7 +22,9 @@ differ.
 
 On 2026-12-06 the left/right labels of 127 ascending-neuron types in the male connectome were found to be
 opposite to FlyWire's (`docs/sidefix_results.md`); all analyses were rerun with the labels exchanged under a plan
-frozen beforehand, every planned outcome is unchanged, and the numbers here are the rerun's.
+frozen beforehand, and the numbers here are the rerun's. Every planned outcome is unchanged except one in the
+stimulation study (Limits), where the prediction that stimulation beats all three controls now holds in 2 of 4 directions
+instead of 0 of 4.
 
 ## Abstract
 
@@ -582,11 +584,14 @@ p = 0.023) and one negative (-0.486); none replaces the primary test.
 **Stimulation across connectomes.** We asked whether a stimulation pattern chosen from the wiring difference could
 make one connectome respond more like the other (planned; constant drive on up to 20 cell-type groups, dose rule
 fixed in advance; paired tests over single stimuli, as the plan fixed, so descriptive). On the units that receive no drive in any condition, which was the primary outcome, it does
-not: agreement is 0.245 to 0.367 without stimulation and changes by -0.002 to +0.007 with it; the prediction that
-it improves held in 1 of 4 directions and the prediction that it beats all three controls in 0 of 4. On all units
-agreement rises from 0.592 to 0.681 up to 0.821 to 0.868, but that is the stimulated cells themselves, and a
-control given the wrong wiring gains almost as much (the wiring-chosen pattern is ahead of it by 0.013 to 0.036).
-An oracle that uses the stimulated connectome's own response does no better on undriven units (-0.001 to +0.005).
+not: agreement is 0.255 to 0.407 without stimulation and changes by -0.013 to +0.019 with it; the prediction that
+it improves held in 1 of 4 directions and the prediction that it beats all three controls in 2 of 4. That second
+verdict changed with the side relabelling: under the original male side labels it held in 0 of 4. It now holds from
+FlyWire to the male CNS on both sides because the controls lose more there, not because the wiring-chosen pattern
+gains: on the left it does not improve on no stimulation (+0.014, p = 0.06). On all units agreement rises from 0.633
+to 0.692 up to 0.836 to 0.873, but that is the stimulated cells themselves, and a control given the wrong wiring
+gains almost as much (the wiring-chosen pattern is ahead of it by 0.022 to 0.052). An oracle that uses the
+stimulated connectome's own response does no better on undriven units (-0.013 to +0.020).
 The wiring difference predicts the activity difference; it did not tell us how to remove it. The actuator is also
 one no experiment has: current added to every non-sensory neuron of a cell type.
 
