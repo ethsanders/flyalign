@@ -152,6 +152,12 @@ def direction(C, src, tgt, full=False, change=False, extra_wirings=None, subsets
                 Xau = A['F'][te, h][:, U]; Xb = A['F'][te, 1 - h][:, U]
                 ch = dict(S_minus_source=sf_t - Xau, S_minus_source_other_wiring=sf_o - Xau, S_change=sf_t - sf_s, S_change_other_wiring=sf_o - sf_s)
                 chr_ = {k: resid(v, Xau) for k, v in ch.items()}
+                # A predicted change that is only a multiple of the source trial (e.g. the reduction predicts nothing on the
+                # units) has no residual; its score is undefined, as in xa_change.py.  There the residual cancels exactly;
+                # here it is made explicit, so that rounding noise is never scored.
+                for k, v in ch.items():
+                    nv = np.linalg.norm(v - v.mean(1, keepdims=True), axis=1); nr = np.linalg.norm(chr_[k], axis=1)
+                    chr_[k][nr <= 1e-9 * np.maximum(nv, 1e-300)] = np.nan
                 for k_ in (0, 1):
                     Yk = FB[te, k_][:, U]; Yr = resid(Yk, Xb)
                     for k in CHG: chg[k][te] += tr_.corr_rows(chr_[k], Yr) / 4
