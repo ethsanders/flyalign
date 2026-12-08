@@ -8,7 +8,7 @@ Whole-brain models built on one connectome are now rerun on others, but it is un
 which connectome was used. We ran FlyWire (female) and the male CNS through the same leaky integrate-and-fire model
 (Shiu et al. 2024) and stimulated 25 touch and taste channels. Matched cell types respond differently: the two
 connectomes' responses correlate at 0.63 to 0.70, against 0.99 between repeated trials. A threshold-linear reduction at
-the level of cell types, with two parameters fitted on one connectome, transfers to the other with no measurable loss.
+the level of cell types, with three scalars fitted on one connectome, transfers to the other with a loss of at most 0.015.
 Given the other connectome's wiring it predicts that connectome's response on held-out channels (0.89 to 0.91) and the
 difference between the two; given the first connectome's own wiring it does no better than assuming no difference.
 The prediction needs the right cell-type wiring, is accurate one and two synapses from the input and fades beyond,
@@ -56,7 +56,7 @@ been compared through the Shiu et al. model at the level of behavioural outcomes
 that tests, on held-out stimuli, whether a reduction fitted on one connectome predicts another's response and the
 difference between them.
 
-In outline: the two connectomes respond differently (section 1). A two-parameter cell-type reduction fitted on one
+In outline: the two connectomes respond differently (section 1). A cell-type reduction with three fitted scalars, fitted on one
 connectome predicts the other as well as if it had been fitted there, and the other connectome's wiring is what makes
 it right (section 2). The prediction needs the right assignment of wiring to cell types, though input totals per cell
 type carry part of it (section 3). It is accurate near the input and fades with distance, and it identifies the cell
@@ -80,7 +80,9 @@ FlyWire right to male right and the two reverses (left and right name the stimul
 simulations of one pair of connectomes and are not independent. A comparison holds in a direction when, over the 25
 channels, the median of the per-channel mean difference is positive with p < 0.01 (two-sided Wilcoxon signed-rank;
 with all 25 channels positive the smallest p is about 6e-08); a prediction holds when it does so in all four
-directions (Methods). Earlier, finer-grained tests are in the results documents and agree except where stated.
+directions (Methods). This channel-level test became primary at the revision of 2026-12-08, after the earlier
+studies had been planned and run with tests over channel sets or single stimuli; one of those earlier tests had
+failed in one direction (section 2). Where the Results quote an earlier study, its own test is named.
 
 Table 1. Predicting the target's response on stimulus channels not used in fitting (25 touch and taste channels, 180
 stimuli). Medians over stimuli.
@@ -105,7 +107,7 @@ Between the two sides of one connectome the same score is 0.814 in FlyWire and 0
 two connectomes differ from each other more than the two halves of either do (planned, held). This shows that there is
 a difference to predict, not what it is a difference of (section 5).
 
-### 2. A two-parameter reduction transfers between connectomes, and the target's wiring makes its prediction right
+### 2. A cell-type reduction transfers between connectomes, and the target's wiring makes its prediction right
 
 Fitted on one connectome and scored on that connectome's own held-out channels, the reduction scores 0.885 to 0.913.
 Fitted on one connectome and given the other's wiring and input, it scores 0.890 to 0.906 on the other: as well as when
@@ -176,7 +178,7 @@ units there are active in the source or the target; scores are over all units at
 | 2 | 121 to 127 | 49.0 to 54.0 | 0.187 to 0.377 | 0.618 to 0.829 | 0.666 to 0.846 |
 | 3 | 16 to 34 | 25.5 to 46.5 | -0.019 to 0.022 | 0.046 to 0.248 | -0.011 to 0.826 |
 
-About 50 of some 2,000 analysed units are active per stimulus. One synapse from the input, where no correction already
+One synapse from the input, where no correction already
 agrees at 0.726 to 0.735, both predictors reach 0.90 or more. Two synapses away, where the connectomes agree far less (0.187 to
 0.377), the prediction keeps most of its accuracy (0.618 to 0.846). Three synapses away few stimuli have enough active
 units, the connectomes do not agree at all, and the prediction is weak in most directions (descriptive; Table 2). The
@@ -299,7 +301,7 @@ reduces but does not remove dependence between tests (mixtures share channels; f
 
 ## Discussion
 
-In the Shiu et al. model, a two-parameter, cell-type reduction fitted on FlyWire predicts the male CNS's response to
+In the Shiu et al. model, a cell-type reduction with three fitted scalars, fitted on FlyWire predicts the male CNS's response to
 touch and taste stimuli it was never fitted on as well as the same reduction fitted on the male CNS itself, and the
 reverse. Run through the male CNS's wiring it predicts the male CNS; run through FlyWire's it does no better than
 assuming the two respond alike. So the difference between the two connectomes' simulated responses is, to a large
