@@ -168,6 +168,49 @@ class Brain:
         info = dict(dataset="BANC v888 (Bates, Phelps, Kim, Yang et al. 2026)", superclass=sc[ki], region=region[ki])
         return cls("banc888", con, cell_type, side, np.char.find(sc[ki], "sensory") >= 0, 1.0, info)
 
+    @classmethod
+    def hemibrain(cls, raw_dir) -> "Brain":
+        """Hemibrain v1.2 (Scheffer et al. 2020; one female, most of the right central brain, cut at the volume
+        boundary) from the public files at storage.googleapis.com/hemibrain/v1.2 (no login):
+        hemibrain-v1.2-all-traced-adjacencies (neurons.csv, total-connections.csv), exported-traced-adjacencies-v1.2
+        (traced-neurons.csv: the non-cropped traced neurons) and hemibrain-v1.2-body-mean-neurotransmitters.feather
+        (Eckstein et al. 2024 predictions, mean over each body's synapses).
+        Rules: neurons = every body of the all-traced table (traced and cropped); a cropped neuron (one that leaves the
+        volume, not in traced-neurons.csv) is modelled with its synapses inside the volume only, and nothing is added for
+        the part outside; info['cropped'] marks them.  Connections: published total synapse counts between those
+        bodies, autapses dropped.  Sign: predicted transmitter gaba, glutamate or histamine inhibitory, everything else
+        (and no prediction) excitatory, as for the other loaders.  Cell type = hemibrain type ('' if none); side from
+        the instance name, an underscore-delimited token R or L ('_R', '_L_C7', ...), else -1.  No neuron is marked
+        sensory here (flyalign hb_common does it through the FlyWire match)."""
+        import re
+        import pyarrow.feather as feather
+        raw = Path(raw_dir); d_all = raw / "hemibrain-v1.2-all-traced-adjacencies"; d_nc = raw / "exported-traced-adjacencies-v1.2"
+        f_nodes, f_edges = d_all / "neurons.csv", d_all / "total-connections.csv"
+        f_nc, f_nt = d_nc / "traced-neurons.csv", raw / "hemibrain-v1.2-body-mean-neurotransmitters.feather"
+        nodes = pd.read_csv(f_nodes).drop_duplicates("bodyId").sort_values("bodyId")
+        ids = nodes["bodyId"].to_numpy(np.int64); n = len(ids)
+        noncrop = np.isin(ids, pd.read_csv(f_nc)["bodyId"].to_numpy(np.int64))
+        nt = feather.read_table(f_nt).to_pandas()
+        nt = (nt.set_index("body") if "body" in nt.columns else nt)["predicted_nt"]
+        nt = nt[~nt.index.duplicated()].reindex(ids).fillna("").astype(str).to_numpy(dtype=str)
+        sign = np.where(np.isin(nt, ["gaba", "glutamate", "histamine"]), -1, 1).astype(np.int32)
+        e = pd.read_csv(f_edges, dtype={"bodyId_pre": np.int64, "bodyId_post": np.int64, "weight": np.int32})
+        pre, post, w = e["bodyId_pre"].to_numpy(), e["bodyId_post"].to_numpy(), e["weight"].to_numpy(); del e
+        ip = np.searchsorted(ids, pre); ip[ip == n] = 0; iq = np.searchsorted(ids, post); iq[iq == n] = 0
+        ok = (ids[ip] == pre) & (ids[iq] == post) & (pre != post) & (w > 0)
+        C = sp.csr_matrix((w[ok] * sign[ip[ok]], (ip[ok], iq[ok])), shape=(n, n), dtype=np.int32); C.sort_indices()
+        prov = dict(source="hemibrain v1.2 public files (storage.googleapis.com/hemibrain/v1.2: hemibrain-v1.2-all-traced-adjacencies, exported-traced-adjacencies-v1.2, hemibrain-v1.2-body-mean-neurotransmitters)",
+                    sha256_neurons=sha256_file(f_nodes), sha256_connections=sha256_file(f_edges), sha256_noncropped=sha256_file(f_nc), sha256_nt=sha256_file(f_nt),
+                    n_neurons=int(n), n_noncropped=int(noncrop.sum()), n_connections=int(C.nnz), n_synapses=int(np.abs(C.data).sum()),
+                    edges_dropped=int((~ok).sum()), nt_missing=int((nt == "").sum()))
+        con = Connectome(ids=ids, counts=C, provenance=prov)
+        inst = nodes["instance"].fillna("").astype(str).to_numpy(dtype=str)
+        tok = lambda s: set(s.split("_")[1:])
+        side = np.array([1 if "R" in tok(s) and "L" not in tok(s) else 0 if "L" in tok(s) and "R" not in tok(s) else -1 for s in inst])
+        ct = nodes["type"].fillna("").astype(str).to_numpy(dtype=str)
+        info = dict(dataset="hemibrain v1.2 (Scheffer et al. 2020), public files", cropped=~noncrop, instance=inst, hemibrain_type=ct.copy(), predicted_nt=nt)
+        return cls("hemibrain1.2", con, ct, side, np.zeros(n, bool), 1.0, info)
+
     # ---- groups ----------------------------------------------------------------------------------------
     def group_matrix(self, types: np.ndarray, which: str = "all"):
         """P (N, 2T): neuron -> (type, side) group, columns ordered type*2 + side.  which: all | readout | sensory.
