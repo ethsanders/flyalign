@@ -126,7 +126,8 @@ def run(src, tgt):
              'descriptive: transfer loss (S_within_target - S_forward)': loss}
     out = dict(source='_'.join(src), target='_'.join(tgt), n_units=nu, n_stimuli_primary=int(prim.sum()), n_excluded_ignition=int((~ok & (fold >= 0)).sum()), best_learned=best,
                ceiling=dict(target=round(float(np.nanmedian(ceilB[prim])), 4), source=round(float(np.nanmedian(ceilA[prim])), 4)),
-               medians={k: med(k) for k in keys}, median_S_within_source=tr_.summarise(sc['S_within_source'][prim], ceilA[prim])['median'],
+               medians={k: med(k) for k in keys}, n_undefined={k: int((~np.isfinite(sc[k][prim])).sum()) for k in keys},  # added after the dry run (reporting only)
+               median_S_within_source=tr_.summarise(sc['S_within_source'][prim], ceilA[prim])['median'],
                change=dict(W_diff=round(float(np.nanmedian(chg['W_diff'][prim])), 4), other_wiring=round(float(np.nanmedian(chg['other_wiring'][prim])), 4), ceiling=round(float(np.nanmedian(cch[prim])), 4)),
                V1=dict(transfer_loss_median=round(float(np.nanmedian(loss[good])), 4), holds=bool(np.nanmedian(loss[good]) < 0.03)),
                tests={k: chan_test(v, prim) for k, v in tests.items()}, fits=fits)
