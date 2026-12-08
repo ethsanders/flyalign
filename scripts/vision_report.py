@@ -72,8 +72,17 @@ for r in R['directions']:
     w(f"| {nm(r['source'] + ' -> ' + r['target'])} | {f3(c['W_diff'])} | {f3(c['other_wiring'])} | {f3(c['ceiling'])} | {x.get('stimuli', 0)} | {f3(xm.get('r0_anatomical'))} | {f3(xm.get('W_diff'))} | {f3(xm.get('S_forward'))} | {f3(xm.get('S_within_target'))} |")
 w('\nThe cross-channel mixtures contain only channels seen in fitting; they are reported without a test.\n')
 w('## Reading\n')
-w('Generated text is limited to the planned verdicts above; the interpretation is in the coordinator\'s summary and follows the meanings fixed in the plan. '
-  'Two conditions of this study bound any reading: the photoreceptor sign rule (outputs excitatory in both connectomes, against the histaminergic, inhibitory '
-  'transmission of real photoreceptors) and Poisson drive of whole photoreceptor types in place of light.')
+vd = R['verdict']; held = [k for k in sorted(vd, key=lambda k: int(k[1:])) if vd[k]]; failed = [k for k in sorted(vd, key=lambda k: int(k[1:])) if not vd[k]]
+w(f"- Planned predictions holding in all four directions: {', '.join(held) or 'none'}; not holding: {', '.join(failed) or 'none'} "
+  f"(directions holding: {', '.join(f'{k} {nh[k]}/4' for k in failed) or 'n/a'}).")
+near = [nm(r['source'] + ' -> ' + r['target']) for r in R['directions'] if r['medians']['r0_anatomical'] is not None and r['ceiling']['target'] - r['medians']['r0_anatomical'] <= 0.02]
+w(f"- No correction within 0.02 of the target's ceiling (nothing to predict, by the plan): {', '.join(near) or 'no direction'}.")
+if vd.get('V2') is False or vd.get('V3') is False:
+    w('- By the plan, a failure of V2 or V3 means the target\'s wiring does not make the prediction right for photoreceptor input; it is a negative result and is reported to the coordinator before any claim changes.')
+w(f"- The test is weaker than the main study's: with {len(R['channels'])} channels, \"holds\" means every channel favours the predictor (chance 1 in {2 ** len(R['channels'])} per direction under a symmetric null); "
+  'a result that holds is consistent with the main result, not a confirmation at its standard.')
+w('- Two conditions bound any reading: the photoreceptor sign rule (outputs made excitatory in both connectomes, against the histaminergic, inhibitory '
+  'transmission of real photoreceptors; under the published signs the male model does not respond at all) and Poisson drive of whole photoreceptor types in place of light. '
+  'Nothing here is a finding about vision in the fly.')
 Path('docs/vision_results.md').write_text('\n'.join(L) + '\n', encoding='utf-8')
 print('written docs/vision_results.md')
