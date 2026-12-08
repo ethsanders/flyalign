@@ -47,7 +47,7 @@ if os.environ.get('R2S_CAPTURE'):
         return np.sort(s[n > 0] / n[n > 0])
 
     def _arrays(fr, nm):
-        full, part, masks = [], [], []
+        full, part, masks, pmasks = [], [], [], []
         items = list(fr.f_locals.items())
         for name, val in items:
             vals = [(name, val)]
@@ -58,7 +58,8 @@ if os.environ.get('R2S_CAPTURE'):
                 if v.dtype == bool and len(v) == nm: masks.append((nme, v))
                 elif v.dtype.kind == 'f' and len(v) == nm: full.append((nme, v))
                 elif v.dtype.kind == 'f' and 3 <= len(v) < nm: part.append((nme, v))
-        return full, part, masks
+                elif v.dtype == bool and 3 <= len(v) < nm: pmasks.append((nme, v))
+        return full, part, masks, pmasks
 
     def _capture(d, p, fr0):
         L = _library()
@@ -80,13 +81,15 @@ if os.environ.get('R2S_CAPTURE'):
                                         '_'.join(map(str, f.f_locals['tgt'])) if isinstance(f.f_locals['tgt'], tuple) else str(f.f_locals['tgt'])]
         if L is None or len(t) < 1:
             return rec, None
-        nm = L['n']; full, part, masks = [], [], [('all', np.ones(nm, bool))]
+        nm = L['n']; full, part, masks, pmk = [], [], [('all', np.ones(nm, bool))], []
         for f in frames:
-            fu, pa, ma = _arrays(f, nm); full += fu; part += [(n_, v, id(f)) for n_, v in pa]; masks += ma
+            fu, pa, ma, pm = _arrays(f, nm); full += fu; part += [(n_, v, id(f)) for n_, v in pa]; masks += ma; pmk += [(n_, v, id(f)) for n_, v in pm]
         # reconstruct partial arrays (a vector indexed by a mask) and differences of two partial arrays of one frame
         recon = []
         for i, (n1, v1, f1) in enumerate(part):
             cands = [(n1, v1)] + [(f'{n1} - {n2}', v1 - v2) for (n2, v2, f2) in part if f2 == f1 and n2 != n1 and len(v2) == len(v1)]
+            # a partial mask of the same frame (e.g. summarise's `good`) narrows a candidate: tried first
+            cands = [(f'{cn} [{gn}]', np.where(gm, cv, np.nan)) for (gn, gm, fg) in pmk if fg == f1 and len(gm) == len(v1) for cn, cv in cands] + cands
             for nm_, M in masks:
                 if M.sum() != len(v1): continue
                 for cn, cv in cands:
@@ -122,7 +125,7 @@ if os.environ.get('R2S_CAPTURE'):
 
     def _dump():
         os.makedirs(_OUT, exist_ok=True)
-        main = os.path.basename(getattr(sys.modules['__main__'], '__file__', 'unknown') or 'unknown').replace('.py', '')
+        main = os.path.basename(getattr(sys.modules['__main__'], '__file__', None) or (sys.argv[0] if sys.argv else 'unknown')).replace('.py', '')
         L = _library()
         meta = dict(script=main, argv=sys.argv, cwd=os.getcwd(), env={k: v for k, v in os.environ.items() if k.startswith('FLYALIGN_')},
                     n_stimuli=None if L is None else L['n'], records=_REC)
