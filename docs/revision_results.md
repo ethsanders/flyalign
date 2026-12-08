@@ -4,7 +4,7 @@ Plan: `docs/analysis_plan_revision.md` (frozen 2026-12-08 before these quantitie
 `scripts/rv_report.py` from `results/revision/results.json`. Validity check: the recomputed medians of no correction,
 W-diff, W-forward and S-forward equal the controls study's to 1e-4: **passed**.
 
-**Outcome: R1a holds, R1b holds, R2 holds (each in all four directions).**
+**Outcome: R1a holds, R1b holds, R2 holds (each in all four directions).** Planned criteria: R1a, transfer loss below 0.03 in every direction; R1b and R2, the channel-level test (bootstrap intervals: 10,000 resamples of channels, seed 20261208).
 
 ## R1. The stimulus-only reduction within and across connectomes
 
