@@ -1,4 +1,5 @@
-# Wiring differences predict simulated activity differences between two fly connectomes
+# A cell-type reduction of a whole-brain fly model transfers between connectomes and predicts where their simulated responses differ
+
 
 Ethan Sanders, School of Electrical and Computer Engineering, Georgia Institute of Technology, Atlanta, GA, USA
 
@@ -26,26 +27,30 @@ frozen beforehand, and the numbers here are the rerun's. Every planned outcome i
 stimulation study (Limits), where the prediction that stimulation beats all three controls now holds in 2 of 4 directions
 instead of 0 of 4.
 
+On 2026-12-08, after a cold review (`docs/review_cold_2026-12-08.md`), the revision analyses of
+`docs/analysis_plan_revision.md` (results: `docs/revision_results.md`) and the synapse-detector split of
+`docs/analysis_plan_edgesplit.md` (results: `docs/edgesplit_results.md`) were run. All planned predictions held, and
+by the framing rule fixed in the revision plan the paper is now framed around the stimulus-only model (renamed "the
+reduction"): fitted on one connectome it transfers to the other with no measurable loss, and the target's wiring is
+what makes its prediction right. `docs/manuscript.md` was rewritten accordingly and is now the primary text; its new
+numbers are traced to those two generated reports, which `scripts/check_manuscript_numbers.py` reads together with
+this draft. The title and abstract below are the manuscript's; the body of this draft keeps the earlier framing and
+the full detail.
+
 ## Abstract
 
-We ran the FlyWire (female) and male CNS connectomes through one leaky integrate-and-fire model (Shiu et al. 2024)
-and asked whether the difference in their simulated responses can be predicted from the difference in their wiring.
-A stimulus is Poisson drive of the neurons of one or more sensory cell types (channels; 25 touch and taste
-channels). A prediction is scored by how well its pattern of activity across cell types matches the simulated one,
-on channels never used for fitting. A cell-type-level forward model with two parameters, fitted on one connectome
-and given the other's wiring, scores 0.85 to 0.91, against 0.63 to 0.70 when matched cell types are taken to
-respond alike and 0.99 between repeated trials. Scored on the difference alone, with the first connectome's
-activity regressed out, it scores 0.756 to 0.830. The gain is lost when cell-type matches are shuffled, also within
-cell class and size, and survives restriction to the 2,524 most reliably matched cell types; maps learned from
-paired activity gain at most 0.017. With 37 non-sensory cell types
-driven instead (forced firing, not a physiological stimulus), the result held, with a gain about a third as large.
-All activity is simulated, in one pair of connectomes in which sex, individual and reconstruction are confounded,
-under a weight calibration computed from wiring; a predictor that ignores the first connectome's activity does as
-well. Part of the gain is the input each cell type receives, and the planned test that the rest of the wiring adds
-to it failed in one of four directions. Tests with a third connectome and against recorded auditory activity did
-not pass.
-
-<!-- sources: results/crossanimal_official/results.json (across_primary: new_channels r0_anatomical and W_diff medians, noise_ceiling.new); change_results.md (change scores table: W-diff; tests table: W-diff minus (stimulus-only model minus source activity), 0 of 4); controls_results.md (medians table S-forward; K3); shuffle_results.md (H1, H2; level C); learners_results.md ("Size of the learned gain": +0.017); central_results.md (K0 table: W-diff minus r0, about a third of the K0 gain of controls_results.md); results/central/library.json (37 channels); calib_results.md and syndet_results.md (calibration a condition); coarse_results.md (outcome table: G1 3 of 4 for input totals, G2 fractions kept); threeanimal2_results.md (verdict); pacheco_results.md (verdict); matching_results.md (2,524 types; MT1-MT3) -->
+Whole-brain models built on one connectome are now rerun on others, but it is unclear how much of a result depends on
+which connectome was used. We ran FlyWire (female) and the male CNS through the same leaky integrate-and-fire model
+(Shiu et al. 2024) and stimulated 25 touch and taste channels. Matched cell types respond differently: the two
+connectomes' responses correlate at 0.63 to 0.70, against 0.99 between repeated trials. A threshold-linear reduction at
+the level of cell types, with two parameters fitted on one connectome, transfers to the other with no measurable loss.
+Given the other connectome's wiring it predicts that connectome's response on held-out channels (0.89 to 0.91) and the
+difference between the two; given the first connectome's own wiring it does no better than assuming no difference.
+The prediction needs the right cell-type wiring, is accurate one and two synapses from the input and fades beyond,
+and picks out the cell types that change most. Changing only the synapse detector on the same neurons produces up to
+two fifths of the between-connectome difference, and as much as a change of connectome if weights are not calibrated. Maps learned from paired
+activity do not generalise to new channels. All activity is simulated; sex, individual and reconstruction are
+confounded in the one pair tested, and tests with a third connectome and against recorded activity did not pass.
 
 ## Introduction
 
