@@ -5,7 +5,10 @@ from pathlib import Path
 
 ap = argparse.ArgumentParser(); ap.add_argument('--res', default='results/hemibrain'); ap.add_argument('--out', default='docs/hemibrain_results.md'); a = ap.parse_args()
 res = Path(a.res); R = json.load(open(res / 'analysis' / 'results.json')); lib = json.load(open(res / 'library.json')); pick = json.load(open(res / 'driven_types.json'))
-dry = json.load(open(res / 'analysis_dry' / 'results.json')) if (res / 'analysis_dry' / 'results.json').exists() else None
+ld = lambda d: json.load(open(res / d / 'results.json')) if (res / d / 'results.json').exists() else None
+dry, dryd = ld('analysis_dry'), ld('analysis_dry_disjoint'); CH = ('C1', 'C2a', 'C2b', 'C3')
+dry_ok = dry is not None and not any(dry['verdict'][k] for k in CH); diag_ok = dryd is not None and not any(dryd['verdict'][k] for k in CH)
+change_reportable = dry_ok or diag_ok
 V = R['verdict']; I = pick['inspection']; hb = I['hemibrain']
 f3 = lambda v: 'n/a' if v is None else f'{v:.3f}'
 pp = lambda p: f'{p:.0e}' if p < 1e-3 else f'{p:.3f}' if p < 0.1 else f'{p:.2f}'
@@ -17,7 +20,8 @@ def cell(t, lvl='channel_level'):
     s = f"{c['median']:+.3f}{ci} ({c['n_better']}/{c['n_worse']} of {n}, p = {pp(c['wilcoxon_p'])})"
     return f'**{s}**' if c['holds'] else s
 def held(k):
-    return {True: '**held**', False: '**not held**'}[V[k]]
+    if k in CH and not change_reportable: return 'not reported (dry check failed, cause not established)'
+    return {True: '**held**', False: '**not held**'}[V[k]] + (' (reported after the post hoc dry diagnostic, see below)' if k in CH and not dry_ok else '')
 L = []; w = L.append
 w('# Hemibrain (female) against FlyWire (female), central channels: results\n')
 w('Plan: `docs/analysis_plan_hemibrain.md` (frozen before the mixture simulations; the type match, the draw of candidate channels and the ignition pilot were run before freezing, as the campaign rules allow). '
@@ -64,11 +68,16 @@ w('## Tests, primary directions\n')
 w('Channel level (plan of revision R3): median over channels of the per-channel mean difference, bootstrap 95 % interval, channels better / worse, Wilcoxon p; bold where it holds (median > 0, p < 0.01). '
   'The channel-set and single-channel versions are in the results file.\n')
 P = R['primary']; w('| comparison | ' + ' | '.join(f"{nice(r['source'])} -> {nice(r['target'])}" for r in P) + ' |'); w('|---|' + '---|' * len(P))
-for k in P[0]['tests']: w(f'| {k} | ' + ' | '.join(cell(r['tests'][k]) for r in P) + ' |')
+is_change = lambda k: k.startswith(('C1', 'C2', 'C3', 'change'))
+for k in P[0]['tests']:
+    if change_reportable or not is_change(k): w(f'| {k} | ' + ' | '.join(cell(r['tests'][k]) for r in P) + ' |')
 w('| R1a: transfer loss, median over stimuli | ' + ' | '.join(f"{r['R1a']['transfer_loss_median']:+.3f}" for r in P) + ' |\n')
-w('### Change scores (median over test stimuli)\n'); w('| predicted change | ' + ' | '.join(f"{nice(r['source'])} -> {nice(r['target'])}" for r in P) + ' |'); w('|---|' + '---|' * len(P))
-for k in P[0]['change']['medians']: w(f'| {k} | ' + ' | '.join(f3(r['change']['medians'].get(k)) for r in P) + ' |')
-w('| ceiling | ' + ' | '.join(f3(r['change']['ceiling']) for r in P) + ' |'); w('| specificity rank (minus one half) | ' + ' | '.join(f3(r['change']['specificity_rank_median']) for r in P) + ' |\n')
+if change_reportable:
+    w('### Change scores (median over test stimuli)\n'); w('| predicted change | ' + ' | '.join(f"{nice(r['source'])} -> {nice(r['target'])}" for r in P) + ' |'); w('|---|' + '---|' * len(P))
+    for k in P[0]['change']['medians']: w(f'| {k} | ' + ' | '.join(f3(r['change']['medians'].get(k)) for r in P) + ' |')
+    w('| ceiling | ' + ' | '.join(f3(r['change']['ceiling']) for r in P) + ' |'); w('| specificity rank (minus one half) | ' + ' | '.join(f3(r['change']['specificity_rank_median']) for r in P) + ' |\n')
+else:
+    w('Change-score rows (C1 to C3) are withheld: the dry check failed and its cause is not established (below).\n')
 w('## Comparison of interest: same sex against opposite sex\n')
 w('Per stimulus, the no-correction score of the FlyWire-hemibrain pair minus that of the FlyWire-male CNS pair (male right hemisphere in place of the hemibrain), on the same units, '
   'stimuli and channels; channel-level test. "More similar" needs a positive median with p < 0.01 in all four; "less similar" a negative one in all four.\n')
@@ -76,10 +85,49 @@ w('| hemibrain pair | male pair | no correction, hemibrain pair | no correction,
 for c_ in R['comparison']:
     w(f"| {nice(c_['hemibrain_pair'])} | {nice(c_['male_pair'])} | {f3(c_['r0_hemibrain'])} | {f3(c_['r0_male'])} | {cell(c_['CMP'])} | {f3(c_['W_diff_hemibrain'])} | {f3(c_['W_diff_male'])} | {cell(c_['W_diff_difference'])} |")
 w(f"\nOutcome: **{V['CMP']}**.\n")
-if dry:
-    dv = dry['verdict']; w('## Dry run (target responses reassigned to other stimuli)\n')
-    w(f"C1 {dv['C1']}, C2a {dv['C2a']}, C2b {dv['C2b']}, C3 {dv['C3']} (none may hold). " + ('Passed.' if not any(dv[k] for k in ('C1', 'C2a', 'C2b', 'C3')) else '**FAILED: the change analysis is not interpretable.**') + '\n')
+w('## Dry check of the change analysis\n')
+if dry is not None:
+    dv = dry['verdict']
+    w(f"Planned check (every target's responses reassigned to other analysed stimuli by one random permutation): C1 {dv['C1']}, C2a {dv['C2a']}, C2b {dv['C2b']}, C3 {dv['C3']}; none may hold. "
+      + ('**Passed.**' if dry_ok else '**Failed.** By the plan the change analysis is not reported until the cause is understood.') + '\n')
+    if not dry_ok:
+        w('| direction | C1, dry: channel level | C1, dry: median over stimuli | C3, dry: channel level |\n|---|---|---|---|')
+        for r in dry['primary'] + dry['male_pairs']:
+            w(f"| {nice(r['source'])} -> {nice(r['target'])} | {cell(r['tests']['C1: W_diff change score'])} | {f3(r['change']['medians']['W_diff'])} | {cell(r['tests']['C3: specificity rank'])} |")
+        w('')
+if dryd is not None:
+    dv = dryd['verdict']
+    w("**Post hoc diagnostic (not in the plan).** In the random permutation many stimuli receive the responses of a stimulus that shares a channel with them (every channel is presented "
+      "alone twice, and the mixtures of a fold share channels), so part of the real response comes back; the channel-level test, a mean per channel, picks up that tail. "
+      "The diagnostic repeats the dry run with each stimulus reassigned only to a stimulus with no channel in common (seeded random assignment). "
+      f"Result: C1 {dv['C1']}, C2a {dv['C2a']}, C2b {dv['C2b']}, C3 {dv['C3']}. "
+      + ('None holds: the planned check failed because its reassignment shared channels, not because the change score responds to unrelated stimuli. The change results are reported on that basis, as a deviation from the plan.'
+         if diag_ok else '**At least one still holds: the cause is not established and the change predictions are not reported.**') + '\n')
+    w('| direction | C1, disjoint dry: channel level | C2a, disjoint dry | C3, disjoint dry |\n|---|---|---|---|')
+    for r in dryd['primary'] + dryd['male_pairs']:
+        w(f"| {nice(r['source'])} -> {nice(r['target'])} | {cell(r['tests']['C1: W_diff change score'])} | {cell(r['tests']['C2a: change, target wiring - restricted permutation'])} | {cell(r['tests']['C3: specificity rank'])} |")
+    w('')
+w('## By the plan\n')
+NC = ('Z0a', 'Z0b', 'Z1a', 'Z1b', 'R1a', 'R1b') + (CH if change_reportable else ())
+if all(V[k] for k in NC) and change_reportable:
+    w('- Z0 to C3 hold: the two-connectome result is not specific to a female-male pair; it holds between two females reconstructed by different pipelines, one of them truncated.')
+else:
+    if not V['Z0a']: w('- Z0a fails: the result does not carry to this pair; to be reported in the Limits with the numbers.')
+    if V['Z1a'] and not V['Z1b']: w("- Z1b fails while Z1a holds: the gain needs connectome wiring but not this target's over the male's; the claim that the target's own wiring is needed is limited to the female-male pair.")
+    if not V['R1a']: w("- R1a fails: the reduction's transfer loss is reported as a result for this pair.")
+    w(f"- Held: {', '.join(k for k in NC if V[k]) or 'none'}. Not held: {', '.join(k for k in NC if not V[k]) or 'none'}." + ('' if change_reportable else ' C1 to C3 are not reported.'))
+w('- ' + {'hemibrain pair more similar': 'CMP: the female-female difference is smaller than the female-male one on the same units; consistent with a sex contribution, not proof of it (the pairs also differ in pipeline, individual and truncation).',
+          'hemibrain pair less similar': 'CMP: the same-sex pair differs more than the female-male pair. The most likely contributor is the truncation of the hemibrain, which this design cannot separate; the paper may not say from this that sex is a small part of the difference, nor the opposite.',
+          'neither shown': 'CMP: neither ranking is shown; no ranking is claimed.'}[V['CMP']] + '\n')
+w('## Limits\n')
+w('- The hemibrain model lacks everything outside its volume, including input to cropped neurons; FlyWire and the male CNS are whole. The FlyWire-hemibrain difference therefore includes truncation as well as individual and pipeline.')
+w('- Units and channels are restricted to labels fully inside the volume on the right side: not a random sample of the brain.')
+w('- Hemibrain v1.2 (the public bucket), not v1.2.1; transmitter signs from Eckstein et al. 2024, not from the FlyWire predictor.')
+w('- One hemibrain hemisphere against two FlyWire hemispheres; the four directions share the hemibrain instance and are not independent. Channels share stimuli; folds share fits.')
+w('- Forcing central neurons to fire as Poisson inputs is not a physiological stimulus. One draw of candidates, one library, the same model and calibration rule.\n')
+w('## Deviations from the plan\n')
+dev = ['A commit made in the cluster working copy from a stale index removed the frozen plan and this script from the branch after the plan was frozen; both were restored unchanged (the plan is byte-identical to its frozen commit). Simulation and analysis code was not affected.']
+if not dry_ok: dev.append('The planned dry check failed; a post hoc diagnostic (reassignment only to stimuli sharing no channel; `hb_analyze.py --dry --disjoint`) was added to find the cause. The real-data computation was not changed.')
+for x in dev: w(f'- {x}')
 txt = '\n'.join(L) + '\n'
-interp = Path(res / 'interpretation.md')
-if interp.exists(): txt += '\n' + interp.read_text()
 Path(a.out).write_text(txt, encoding='utf-8'); print('written', a.out)
