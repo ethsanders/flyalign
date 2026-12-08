@@ -1062,6 +1062,11 @@ Exact package versions are in `requirements-lock.txt`.
 the paper. **Competing interests.** None. **Funding.** This work received no specific funding. Simulations were run on
 computing resources of the Georgia Institute of Technology.
 
+**Use of AI tools.** An AI assistant (Claude, Anthropic) was used throughout: to write and run the analysis code,
+operate the computing cluster, check references and draft and edit the text. Each analysis plan was frozen in the
+repository before its analysis ran, and every number in the paper is generated from, or checked against, a result
+file in the repository. The author directed the project and takes responsibility for its content.
+
 ## Supplementary note 1: olfactory ignition
 
 There is no result on this paper's question for smell: the planned olfactory study was not testable (Limits,

@@ -585,6 +585,11 @@ Exact package versions are in `requirements-lock.txt`.
 the paper. **Competing interests.** None. **Funding.** This work received no specific funding. Simulations were run on
 computing resources of the Georgia Institute of Technology.
 
+**Use of AI tools.** An AI assistant (Claude, Anthropic) was used throughout: to write and run the analysis code,
+operate the computing cluster, check references and draft and edit the text. Each analysis plan was frozen in the
+repository before its analysis ran, and every number in the paper is generated from, or checked against, a result
+file in the repository. The author directed the project and takes responsibility for its content.
+
 ## References
 
 1. amthedev (GitHub user). Right-side sugar stimulation recruits ~8,300 neurons; traced to il3LN6 (GABAergic) being excitatory in Connectivity_783. GitHub issue #11, philshiu/Drosophila_brain_model (opened 28 September 2026; open, unreviewed). https://github.com/philshiu/Drosophila_brain_model/issues/11
