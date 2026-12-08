@@ -67,3 +67,15 @@ verdict is rewritten.
 
 `scripts/r2n_null.py` -> `results/revision2_stats/null_brain.json`, `null_vnc.json`; reported as a separate section of
 `docs/revision2_stats_results.md` by `scripts/r2s_report.py`. CPU only.
+
+## Descriptive extra: a channel-disjoint null (added 2026-12-09, after the freeze above, before it was computed)
+
+Stream D found that reassigning target responses among stimuli that share a channel leaks real signal into the null
+(each channel is driven alone twice, and the mixtures of a fold share channels), so the within-fold null above is
+conservative. A second null is therefore reported **descriptively**; **the verdict rule stays the one frozen above (the
+within-fold permutation)**. In the channel-disjoint null each analysed stimulus is scored against the target response of
+a stimulus drawn uniformly, independently for each stimulus (with replacement), from the analysed stimuli of the same
+fold that share no channel with it; where a fold has no such stimulus, from the analysed stimuli of any fold that share
+no channel with it (the number of such stimuli is reported). 1,000 draws per direction, seed 20261210. The same table
+(real median, null median, 95th and 99th percentiles, permutation p, the rule applied descriptively) is reported next
+to the within-fold null. Output: `results/revision2_stats/null_<pair>_disjoint.json`.
