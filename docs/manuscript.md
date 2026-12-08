@@ -11,7 +11,7 @@ by their correlation across cell types with the simulated response. Assuming mat
 0.63 to 0.70; repeated trials agree at 0.99. A threshold-linear forward model with two parameters, fitted on one
 connectome and given the other's cell-type wiring, scores 0.85 to 0.91, and 0.756 to 0.830 on the difference alone,
 with the first connectome's activity regressed out. Maps learned from paired activity gain at most 0.017. The gain is
-lost when cell-type matches are shuffled, also within cell class and size. The first connectome's activity is not
+lost when cell-type matches are shuffled, also within cell class and size. It survives restriction to the 2,524 most reliably matched cell types. The first connectome's activity is not
 needed: a model given only the stimulus and the second connectome's wiring does as well. Part of the gain is the input
 each cell type receives; the planned test that the rest of the wiring adds to it failed in one of four directions.
 With 37 non-sensory cell types driven, it held with a gain about a third as large. All activity is simulated, in one
