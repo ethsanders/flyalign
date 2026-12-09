@@ -11,7 +11,7 @@ set -u
 cd "${SLURM_SUBMIT_DIR:-.}"; set -a; source cluster/site.env; set +a; source "$VENV/bin/activate"
 export FLYALIGN_FW_DATA="$DATA/Drosophila_brain_model" FLYALIGN_FW_ANNOT="$DATA/flywire_annotations/supplemental_files/Supplemental_file1_neuron_annotations.tsv"
 export FLYALIGN_MALE="$DATA/malecns_prebuilt" FLYALIGN_MALE_RAW="$DATA/malecns_raw" FLYALIGN_MALE_SOURCE=official FLYALIGN_BANC_RAW="$DATA/banc_raw" FLYALIGN_CODEX="$DATA/codex_fafb_783"
-export FLYALIGN_HB_RAW="$DATA/hemibrain_raw" CPU_NODE=nvidia-l40s
+export FLYALIGN_HB_RAW="${R3_HB_RAW:-$DATA/hemibrain_raw}" CPU_NODE=nvidia-l40s   # R3_HB_RAW: copy checked against the sha256 in results/hemibrain/meta_hemibrain_right.json
 S=${1:?stage}; CAP=$PWD/results/revision3/capture/$S; rm -rf "$CAP"; mkdir -p "$CAP"
 export R3_CAPTURE=$CAP PYTHONPATH="$PWD/scripts/r3_hook:$PWD/src:$PWD/scripts"
 T=${R3_THREADS:-8}; export OMP_NUM_THREADS=$T MKL_NUM_THREADS=$T OPENBLAS_NUM_THREADS=$T
@@ -39,9 +39,11 @@ case $S in
              done; wait; done ;;
   baselines) for i in 0 1 2 3 4 5 6 7; do python scripts/xa_baselines.py --pair $i --ext results/crossanimal_ext --out results/baselines > /dev/null & done; wait ;;
   learners)  for i in 0 1 2 3; do python scripts/xa_learners.py --pair $i --out results/learners > /dev/null & done; wait ;;
+  baselines_[0-7]) python scripts/xa_baselines.py --pair ${S#baselines_} --ext results/crossanimal_ext --out results/baselines > /dev/null ;;
+  learners_[0-3])  python scripts/xa_learners.py --pair ${S#learners_} --out results/learners > /dev/null ;;
   vnc)       python scripts/vnc_analyze.py > /dev/null ;;
   hemibrain) FLYALIGN_HB_DRIVEN=results/hemibrain/driven_types.json python scripts/hb_analyze.py --out results/hemibrain/analysis > /dev/null ;;
-  vision)    FLYALIGN_XA_CLASSES=visual FLYALIGN_XA_RES=results/vision/rule1 FLYALIGN_SENSORY_SIGN=1 python scripts/vision_analyze.py > /dev/null ;;
+  vision)    FLYALIGN_VIS_DRA=1 FLYALIGN_XA_CLASSES=visual FLYALIGN_XA_RES=results/vision/rule1 FLYALIGN_SENSORY_SIGN=1 python scripts/vision_analyze.py > /dev/null ;;
   r2c_*)     st=${S#r2c_}; [ "$st" = central ] && export FLYALIGN_XA_DRIVEN=results/central/driven_types.json
              python scripts/r2c_analyze.py --study $st > /dev/null ;;
   *) echo "unknown stage $S"; exit 2 ;;

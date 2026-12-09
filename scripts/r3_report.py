@@ -8,6 +8,9 @@ import numpy as np
 
 G = json.load(open('results/revision3/null_generic.json')); R2 = json.load(open('results/revision2_stats/results.json'))
 CH = {p: json.load(open(f'results/revision3/null_change_{p}.json')) for p in ('brain', 'central', 'vnc', 'hemibrain') if Path(f'results/revision3/null_change_{p}.json').exists()}
+HB_ON_STUDY_PATH = Path('results/revision3/null_change_hemibrain_hb.json').exists()
+if HB_ON_STUDY_PATH:    # scripts/r3_hb_change_null.py, on the hemibrain study's own code path, replaces the r3_change_null.py loader (unit set mismatch)
+    CH['hemibrain'] = json.load(open('results/revision3/null_change_hemibrain_hb.json'))
 J = lambda f: json.load(open(f)); ROWS = G['comparisons']; JOIN = G['part1_join']
 BRAIN4 = ('flywire_left__male_left', 'flywire_right__male_right', 'male_left__flywire_left', 'male_right__flywire_right')
 NAMES = {'flywire_left__male_left': 'FlyWire left -> male left', 'flywire_right__male_right': 'FlyWire right -> male right', 'male_left__flywire_left': 'male left -> FlyWire left',
@@ -52,8 +55,11 @@ def native(stage, krx, dirs=None):
     return out
 
 
+CH_BAD = {p for p in CH if p == 'hemibrain' and not CH[p]['validity']['reproduction_ok']}   # validity check 4 failed without a documented cause
+
+
 def change(pair, comp):
-    if pair not in CH: return []
+    if pair not in CH or pair in CH_BAD: return []
     return [dict(direction=d['direction'], orig=None, a=d['comparisons'][comp]['holds_channel_level'], a_median=d['comparisons'][comp]['real_median'],
                  a_p=d['comparisons'][comp]['wilcoxon_p'], null=d['comparisons'][comp], engine='C') for d in CH[pair]['directions'] if comp in d['comparisons']]
 
@@ -146,9 +152,11 @@ SPEC = [
 
 HB_RAN = any(r['stage'] == 'hemibrain' for r in ROWS) or 'hemibrain' in CH
 HB_MISSING = 'not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives'
-LB_RAN = any(r['stage'] in ('learners', 'baselines') for r in ROWS)
+LB_RAN = any(r['stage'].startswith(('learners', 'baselines')) for r in ROWS)
 LB_MISSING = 'not run: the capture reruns of the learner and baseline studies exceeded the 2 h job limit (Slurm TIMEOUT, jobs 29746 and 29747)'
 PL = {m.group(1): m.group(2).strip() for m in re.finditer(r'^\| M(\d+) \| ([^|]+)\|', open('docs/analysis_plan_revision3.md', encoding='utf-8').read(), re.M)}
+CHB_TXT = ('not valid: engine C does not reproduce the original hemibrain change scores (validity check 4), so its null is not used; '
+           'see "Engine C reproduction"')
 yn = lambda b: '-' if b is None else ('held' if b else 'failed')
 table, detail, changes, descriptive = [], [], [], []
 for rid, lines, pred, pid, orig_file, how in SPEC:
@@ -163,7 +171,8 @@ for rid, lines, pred, pid, orig_file, how in SPEC:
     if 'change2' in how: ch_cases += change(*how['change2'])
     eqs = []
     if 'tost' in how:
-        eqs = [e for e in G['equivalence'] if (e['pair'].startswith('BANC') if how['tost'] == 'BANC' else e['pair'] == how['tost'])]
+        eqs = [e for e in G['equivalence'] if (e['pair'].startswith('BANC') if how['tost'] == 'BANC' else e['pair'] == how['tost'])
+               and (how['tost'] != 'hemibrain' or e['direction'] in HB4)]   # hemibrain: the four primary directions, not the male or descriptive runs
     # original verdict
     orig = orig_file if orig_file is not None else (all(c['orig'] for c in cases) if cases else None)
     # channel-level verdict
@@ -192,7 +201,8 @@ for rid, lines, pred, pid, orig_file, how in SPEC:
         allc = ch_cases if ch_cases else cases; rec = [c for c in allc if c['null'] is not None]
         hb = how.get('native', ('',))[0] == 'hemibrain' or how.get('change', ('',))[0] == 'hemibrain'
         lb = how.get('p1', ('',))[0] in ('T6', 'T7')
-        if not rec: nul, n_nu = (HB_MISSING if hb and not HB_RAN else LB_MISSING if lb and not LB_RAN else 'not recovered'), None
+        chbad = how.get('change', ('',))[0] in CH_BAD
+        if not rec: nul, n_nu = (CHB_TXT if chbad else HB_MISSING if hb and not HB_RAN else LB_MISSING if lb and not LB_RAN else 'not recovered'), None
         else:
             hh = [bool(c['null']['holds_null_rule']) for c in rec]; n_nu = (sum(hh), len(rec))
             nul = yn(all(hh)) if len(rec) == len(allc) else f"{yn(all(hh))} where recovered ({len(rec)} of {len(allc)} cases)"
@@ -210,7 +220,7 @@ for rid, lines, pred, pid, orig_file, how in SPEC:
     news = []
     if orig is not None:
         if chl is not None and chl != orig: news.append(f"channel-level test: {yn(chl)}")
-        if isinstance(nul, str) and nul.split(' ')[0] in ('held', 'failed') and (nul.split(' ')[0] == 'held') != orig: news.append(f"permutation null: {nul}")
+        if isinstance(nul, str) and nul in ('held', 'failed') and (nul == 'held') != orig: news.append(f"permutation null: {nul}")   # a null over part of the cases is not a verdict
         if eqs and all(bool(e['tost'].get('equivalent')) for e in eqs) != orig: news.append(f"equivalence test: {eq}")
     if news:
         extra = ''
@@ -259,10 +269,24 @@ for r in G['unrecovered']: st.setdefault(r['stage'], [0, 0])[1] += 1
 w('Captured Wilcoxon tests per stage (engine G): recovered (decomposed into recorded scores) / not recovered (change scores, other metrics, stimulus-dependent units, '
   'tests without a captured vector): ' + '; '.join(f"{k} {v[0]}/{v[1]}" for k, v in sorted(st.items())) + '.')
 w('')
-w('Stages not run: hemibrain (the raw hemibrain files are no longer on the cluster; fetching them again needs a download or an access token, both outside '
-  'the campaign rules); learners and baselines (capture reruns stopped at the 2 h Slurm limit). Vision was rerun but left out: the rerun of `scripts/vision_analyze.py` on '
-  '<cluster-login-host> does not reproduce the committed `results/vision/results.json` (computed on another cluster, job 253046): medians differ in the third decimal and '
-  'V7 holds in 4 of 4 directions in the rerun against 3 of 4 committed. The rerun file is kept at `results/revision3/vision_rerun_results.json`; vision is outside the three pairs.')
+nr = ([] if HB_RAN else ['hemibrain (raw files not available to the run)']) + ([] if LB_RAN else ['learners and baselines (capture reruns did not finish)'])
+w('Stages not run: ' + ('; '.join(nr) if nr else 'none') + '. '
+  + ('Hemibrain data: the v1.2 files used by the hemibrain study, copied from the RG cluster; sha256 of neurons.csv, total-connections.csv, '
+     'traced-neurons.csv and the transmitter feather equal those recorded in `results/hemibrain/meta_hemibrain_right.json`. ' if HB_RAN else '')
+  + 'Vision is outside the three pairs and is not part of revision 3 (a first capture rerun lacked the flag FLYALIGN_VIS_DRA=1 that the vision plan requires; '
+  'with the flag the committed vision results reproduce, per the reproducibility stream).')
+if HB_ON_STUDY_PATH and 'hemibrain' not in CH_BAD:
+    hd = CH['hemibrain']['directions']
+    w('')
+    w('Hemibrain change scores (engine C on the study\'s code path, `scripts/r3_hb_change_null.py`): the committed C1, C2a and C2b channel medians are reproduced in '
+      f"{CH['hemibrain']['validity']['n_reproduced']} of {CH['hemibrain']['validity']['n_compared']} comparison-directions. Rows the study leaves undefined are undefined "
+      'here too (' + ', '.join(f"{nm_(x['direction'])} {x['rows_masked_as_in_study']}" for x in hd) + ' prediction-fold rows); where the residual is near zero and only the '
+      'study\'s row-wise call gives a defined score, the study\'s value is put on the diagonal (' + ', '.join(f"{nm_(x['direction'])} {x['diagonal_from_study']}" for x in hd) + ' stimuli).')
+if LB_RAN:
+    w('')
+    w('Learner and baseline capture reruns (one job per pair): the learner result files reproduce the committed ones; the baseline files differ from the committed ones '
+      'in the third or fourth decimal (refits of the learned maps), with no `holds` flag changed. The null of these studies is computed on the rerun\'s vectors, so '
+      'part-1 cases of the baseline study join only where the rerun reproduces their statistics exactly.')
 w('')
 w('Engine C reproduction (central): the change-score channel medians match for FlyWire right -> male right and male left -> FlyWire left; for the other two directions '
   'they differ from `results/central/change` by the stimuli whose predicted change has no residual given the source, the difference already recorded in '
@@ -272,6 +296,15 @@ w(f'Part-1 cases left out of a prediction: {len(MERGED)}. Revision-2 part 1 list
   'where the vector recovered for such a case comes from another run of the same study (another multiplier or library folder) than the prediction\'s location, it is not counted for that prediction: '
   + ('; '.join(f"{T} {nm_(d)}: {mw[0]} (vector recovered from {res})" for T, d, mw, res in MERGED) or 'none') + '.')
 w('')
+for p_ in sorted(CH_BAD):
+    rr = [(d['direction'], k, v) for d in CH[p_]['directions'] for k, v in d.get('reproduction', {}).items()]
+    nu = {d['direction']: d['n_units'] for d in CH[p_]['directions']}
+    hbp = {x['source'] + '__' + x['target']: x['n_units'] for x in J('results/hemibrain/analysis/results.json')['primary']}
+    w(f'Engine C reproduction ({p_}): the change-score channel medians recomputed by `scripts/r3_change_null.py` do not match the study\'s own result file '
+      f'(its loader builds a different unit set: ' + ', '.join(f"{nm_(d)} {nu[d]} units against {hbp.get(d, '?')}" for d in nu) + '), so the '
+      f'engine-C null for {p_} is reported in the change-score table below for the record but is not used for any verdict: '
+      + '; '.join(f"{nm_(d)} {k.split(':')[0]}: {v.get('reference', v.get('committed')):+.3f} in the result file, {v['here']:+.3f} here" for d, k, v in rr) + '.')
+    w('')
 w('## Master verdict table')
 w('')
 w('One row per planned prediction cited in `docs/manuscript.md` (commit bdb9138), mapped in the plan. *Original*: the verdict by the test the plan fixed, from the study\'s '
@@ -312,13 +345,14 @@ w('Two one-sided t tests over the channel means of the per-stimulus loss (reduct
 w('')
 w('| pair | direction | channels | channel mean [98 % CI] | p (> -0.03) | p (< +0.03) | equivalent | Wilcoxon TOST | bootstrap 95 % upper bound of the median |')
 w('|---|---|---|---|---|---|---|---|---|')
-for e in G['equivalence']:
+EQ = [e for e in G['equivalence'] if e['pair'] != 'hemibrain' or e['direction'] in HB4]   # hemibrain: primary directions only
+for e in EQ:
     t = e['tost']
     if not t.get('testable'): w(f"| {e['pair']} | {nm_(e['direction'])} | {t['n_channels']} | not testable | | | | | |"); continue
     w(f"| {e['pair']} | {nm_(e['direction'])} | {t['n_channels']} | {f3(t['mean'])} [{f3(t['ci98_mean'][0])}, {f3(t['ci98_mean'][1])}] | {fp(t['p_lower'])} | {fp(t['p_upper'])} | "
       f"{'yes' if t['equivalent'] else 'no'} | {'yes' if t['wilcoxon_equivalent'] else 'no'} | {f3(t['bootstrap_median_ci95'][1])} |")
 eqp = {}
-for e in G['equivalence']: eqp.setdefault(e['pair'], []).append(bool(e['tost'].get('equivalent')))
+for e in EQ: eqp.setdefault(e['pair'], []).append(bool(e['tost'].get('equivalent')))
 w('')
 w('Per pair (equivalence in all directions): ' + '; '.join(f"{k}: {'held' if all(v) else 'failed'} ({sum(v)} of {len(v)})" for k, v in eqp.items()) + '.')
 w('')

@@ -4,14 +4,18 @@ Plan: `docs/analysis_plan_revision3.md` (frozen and committed alone before any n
 
 ## Validity checks
 
-1. Identity permutation: largest deviation of a recomputed per-stimulus score from the captured one, engine G: 2.8e-13 (score matrices against the scores the analyses computed: 2.5e-13; recovered differences against the captured vectors: 1.5e-13).
-2. Revision-2 part-1 cases (per-stimulus vectors of the brain-pair studies): 4647; joined to a recovered vector of this rerun: 3429; channel median reproduced to 1e-4: 3420; not reproduced: 0; joins to more than one distinct vector: 1.
+1. Identity permutation: largest deviation of a recomputed per-stimulus score from the captured one, engine G: 7.1e-02 (score matrices against the scores the analyses computed: 7.1e-02; recovered differences against the captured vectors: 1.5e-13).
+2. Revision-2 part-1 cases (per-stimulus vectors of the brain-pair studies): 4647; joined to a recovered vector of this rerun: 4103; channel median reproduced to 1e-4: 4093; not reproduced: 1; joins to more than one distinct vector: 3.
 3. Same permutations as the revision-2 null (engine G, headline comparisons of the brain and nerve-cord pairs): null median and 99th percentile reproduced to 1e-4 in 44 of 44 comparison-directions found engine C, brain: 4 of 4 (C2), engine C, vnc: 4 of 4 (C2).
-4. Engine C reproduces the original change-score channel medians: brain: True, central: False, vnc: True.
+4. Engine C reproduces the original change-score channel medians: brain: True, central: False, vnc: True, hemibrain: True.
 
-Captured Wilcoxon tests per stage (engine G): recovered (decomposed into recorded scores) / not recovered (change scores, other metrics, stimulus-dependent units, tests without a captured vector): calib 3137/799; central 292/36; change 0/120; coarse 40/32; controls 60/0; edgesplit 8/0; matching 24/0; modelclass 877/195; recon 8/0; replib 1477/163; revision 48/0; shuffle 732/0; syndet 64/0; vnc 72/24.
+Captured Wilcoxon tests per stage (engine G): recovered (decomposed into recorded scores) / not recovered (change scores, other metrics, stimulus-dependent units, tests without a captured vector): baselines_0 90/0; baselines_1 90/0; baselines_2 90/0; baselines_3 90/0; baselines_4 30/0; baselines_5 30/0; baselines_6 30/0; baselines_7 30/0; calib 3137/799; central 292/36; change 0/120; coarse 40/32; controls 60/0; edgesplit 8/0; hemibrain 330/234; learners_0 138/0; learners_1 138/0; learners_2 138/0; learners_3 138/0; matching 24/0; modelclass 877/195; recon 8/0; replib 1477/163; revision 48/0; shuffle 732/0; syndet 64/0; vnc 72/24.
 
-Stages not run: hemibrain (the raw hemibrain files are no longer on the cluster; fetching them again needs a download or an access token, both outside the campaign rules); learners and baselines (capture reruns stopped at the 2 h Slurm limit). Vision was rerun but left out: the rerun of `scripts/vision_analyze.py` on <cluster-login-host> does not reproduce the committed `results/vision/results.json` (computed on another cluster, job 253046): medians differ in the third decimal and V7 holds in 4 of 4 directions in the rerun against 3 of 4 committed. The rerun file is kept at `results/revision3/vision_rerun_results.json`; vision is outside the three pairs.
+Stages not run: none. Hemibrain data: the v1.2 files used by the hemibrain study, copied from the RG cluster; sha256 of neurons.csv, total-connections.csv, traced-neurons.csv and the transmitter feather equal those recorded in `results/hemibrain/meta_hemibrain_right.json`. Vision is outside the three pairs and is not part of revision 3 (a first capture rerun lacked the flag FLYALIGN_VIS_DRA=1 that the vision plan requires; with the flag the committed vision results reproduce, per the reproducibility stream).
+
+Hemibrain change scores (engine C on the study's code path, `scripts/r3_hb_change_null.py`): the committed C1, C2a and C2b channel medians are reproduced in 12 of 12 comparison-directions. Rows the study leaves undefined are undefined here too (FlyWire left -> hemibrain 64, FlyWire right -> hemibrain 63, hemibrain -> FlyWire left 81, hemibrain -> FlyWire right 69 prediction-fold rows); where the residual is near zero and only the study's row-wise call gives a defined score, the study's value is put on the diagonal (FlyWire left -> hemibrain 8, FlyWire right -> hemibrain 9, hemibrain -> FlyWire left 3, hemibrain -> FlyWire right 9 stimuli).
+
+Learner and baseline capture reruns (one job per pair): the learner result files reproduce the committed ones; the baseline files differ from the committed ones in the third or fourth decimal (refits of the learned maps), with no `holds` flag changed. The null of these studies is computed on the rerun's vectors, so part-1 cases of the baseline study join only where the rerun reproduces their statistics exactly.
 
 Engine C reproduction (central): the change-score channel medians match for FlyWire right -> male right and male left -> FlyWire left; for the other two directions they differ from `results/central/change` by the stimuli whose predicted change has no residual given the source, the difference already recorded in `results/revision2_controls/results.json` (checks, central).
 
@@ -28,8 +32,8 @@ One row per planned prediction cited in `docs/manuscript.md` (commit bdb9138), m
 | M3 | 133 | reduction: target wiring beats source wiring | revision R1b | held | held | held | - | original 4/4; channel 4/4; null 4/4 |
 | M4 | 135 | reduction beats its linear version | revision R2 | held | held | held | - | original 4/4; channel 4/4; null 4/4 |
 | M5 | 139 | W-diff beats no correction | revision (K0) | held | held | held | - | original 4/4; channel 4/4; null 4/4 |
-| M6a | 149 | W-diff beats the best learned map, widened grids, 1x data | learners L1 | held | held | not run: the capture reruns of the learner and baseline studies exceeded the 2 h job limit (Slurm TIMEOUT, jobs 29746 and 29747) | - | original 4/4; channel 4/4 |
-| M6b | 149 | the same at 4x paired data | learners L2 | held | held | not run: the capture reruns of the learner and baseline studies exceeded the 2 h job limit (Slurm TIMEOUT, jobs 29746 and 29747) | - | original 4/4; channel 4/4 |
+| M6a | 149 | W-diff beats the best learned map, widened grids, 1x data | learners L1 | held | held | held | - | original 4/4; channel 4/4; null 4/4 |
+| M6b | 149 | the same at 4x paired data | learners L2 | held | held | held | - | original 4/4; channel 4/4; null 4/4 |
 | M6c | 149 | learned gain stays below a quarter of W-diff's | learners L3 | held | - | not applicable: ratio threshold | - | - |
 | M7a | 160 | target wiring beats the source's other side | controls K1a | held | held | held | - | original 4/4; channel 4/4; null 4/4 |
 | M7b | 160 | target wiring beats the restricted permutation | controls K1b | held | held | held | - | original 4/4; channel 4/4; null 4/4 |
@@ -67,25 +71,25 @@ One row per planned prediction cited in `docs/manuscript.md` (commit bdb9138), m
 | M24f | 293 | nerve cord V6: change score above zero | vnc V6 | held | held | held | - | channel 4/4; null 4/4 |
 | M24g | 293 | nerve cord V7: change score needs the target's wiring | vnc V7 | held | held | held | - | channel 4/4; null 4/4 |
 | M24h | 293 | nerve cord V8: reduction beats its linear version | vnc V8 | held | held | held | - | original 4/4; channel 4/4; null 4/4 |
-| M25a | 316 to 319 | hemibrain Z0a: W-diff beats no correction | hemibrain Z0a | held | - | not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives | - | - |
-| M25b | 316 to 319 | hemibrain Z0b: W-diff beats the best learned map | hemibrain Z0b | held | - | not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives | - | - |
-| M25c | 316 to 319 | hemibrain Z1a: needs the target's wiring (restricted permutation) | hemibrain Z1a | held | - | not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives | - | - |
-| M25d | 316 to 319 | hemibrain Z1b: needs the target's wiring (third animal) | hemibrain Z1b | held | - | not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives | - | - |
-| M25e | 316 to 319 | hemibrain R1a: transfer loss below 0.03 (failed in one direction) | hemibrain R1a | failed | - | not applicable: threshold criterion (equivalence test instead) | not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives | channel 0/0 |
-| M25f | 316 to 319 | hemibrain R1b: reduction, target wiring beats source wiring | hemibrain R1b | held | - | not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives | - | - |
-| M25g | 316 to 319 | hemibrain C1: change score above zero | hemibrain C1 | held | - | not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives | - | - |
-| M25h | 316 to 319 | hemibrain C2a: change needs the target's wiring (restricted permutation) | hemibrain C2a | held | - | not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives | - | - |
-| M25i | 316 to 319 | hemibrain C2b: change needs the target's wiring (third animal) | hemibrain C2b | held | - | not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives | - | - |
+| M25a | 316 to 319 | hemibrain Z0a: W-diff beats no correction | hemibrain Z0a | held | held | held | - | original 4/4; channel 4/4; null 4/4 |
+| M25b | 316 to 319 | hemibrain Z0b: W-diff beats the best learned map | hemibrain Z0b | held | held | held | - | original 4/4; channel 4/4; null 4/4 |
+| M25c | 316 to 319 | hemibrain Z1a: needs the target's wiring (restricted permutation) | hemibrain Z1a | held | held | held | - | original 4/4; channel 4/4; null 4/4 |
+| M25d | 316 to 319 | hemibrain Z1b: needs the target's wiring (third animal) | hemibrain Z1b | held | held | held | - | original 4/4; channel 4/4; null 4/4 |
+| M25e | 316 to 319 | hemibrain R1a: transfer loss below 0.03 (failed in one direction) | hemibrain R1a | failed | failed | not applicable: threshold criterion (equivalence test instead) | failed (0 of 4) | channel 3/4; equivalence 0/4 |
+| M25f | 316 to 319 | hemibrain R1b: reduction, target wiring beats source wiring | hemibrain R1b | held | held | held | - | original 4/4; channel 4/4; null 4/4 |
+| M25g | 316 to 319 | hemibrain C1: change score above zero | hemibrain C1 | held | held | held | - | channel 4/4; null 4/4 |
+| M25h | 316 to 319 | hemibrain C2a: change needs the target's wiring (restricted permutation) | hemibrain C2a | held | held | held | - | channel 4/4; null 4/4 |
+| M25i | 316 to 319 | hemibrain C2b: change needs the target's wiring (third animal) | hemibrain C2b | held | held | held | - | channel 4/4; null 4/4 |
 | M25j | 316 to 319 | hemibrain C3: change specific to the stimulus | hemibrain C3 | held | - | not applicable: itself a comparison against other stimuli of the fold | - | - |
 | M26 | 324 | hemibrain: planned dry check of the change score | hemibrain check | failed | - | not applicable: a check, not a prediction | - | - |
 | M27a | 340 to 343 | BANC library: reduction, target wiring beats source wiring | revision2_stats B-R1b | held | - | not applicable: BANC library is outside the three pairs | - | - |
 | M27b | 340 to 343 | BANC library: transfer loss below 0.03 | revision2_stats B-R1a | failed | - | not applicable: threshold criterion (equivalence test instead) | failed (7 of 12) | equivalence 7/12 |
 | M28 | 369 | stimulation chosen from the wiring (descriptive) | xstim X1-X3 | - | - | not applicable: not a score of a prediction against a target | - | - |
-| M29a | 724 | first learner study: W-diff ahead of the best learner at 1x | baselines B1 (best learner) | held | held | not run: the capture reruns of the learner and baseline studies exceeded the 2 h job limit (Slurm TIMEOUT, jobs 29746 and 29747) | - | original 4/4; channel 4/4 |
-| M29b | 724 | first learner study: W-diff ahead of the best learner at 4x | baselines B3 | held | held | not run: the capture reruns of the learner and baseline studies exceeded the 2 h job limit (Slurm TIMEOUT, jobs 29746 and 29747) | - | original 4/4; channel 4/4 |
-| M30 | 725 | the hybrid (wired ridge) stays behind W-diff | baselines B4 | held | held | not run: the capture reruns of the learner and baseline studies exceeded the 2 h job limit (Slurm TIMEOUT, jobs 29746 and 29747) | - | original 8/8; channel 8/8 |
+| M29a | 724 | first learner study: W-diff ahead of the best learner at 1x | baselines B1 (best learner) | held | held | held | - | original 4/4; channel 4/4; null 4/4 |
+| M29b | 724 | first learner study: W-diff ahead of the best learner at 4x | baselines B3 | held | held | held | - | original 4/4; channel 4/4; null 4/4 |
+| M30 | 725 | the hybrid (wired ridge) stays behind W-diff | baselines B4 | held | held | held | - | original 8/8; channel 8/8; null 8/8 |
 | M31a | 725 to 727 | failed: no learner beats no correction in three or more directions | baselines B2 | failed | - | not applicable: prediction of no gain | - | - |
-| M31b | 725 to 727 | failed: W-diff beats every learner at every size | baselines B1 | failed | failed | not run: the capture reruns of the learner and baseline studies exceeded the 2 h job limit (Slurm TIMEOUT, jobs 29746 and 29747) | - | original 91/95; channel 86/94 |
+| M31b | 725 to 727 | failed: W-diff beats every learner at every size | baselines B1 | failed | failed | held where recovered (80 of 95 cases) | - | original 91/95; channel 86/94; null 80/80 |
 
 ## Permutation null by prediction
 
@@ -96,6 +100,8 @@ Ranges over the recovered cases of each prediction. Null-subtracted: real channe
 | M3 | 4 of 4 | +0.197 to +0.254 | +0.077 to +0.101 | +0.108 to +0.132 | +0.112 to +0.154 | 0.001 | 4 of 4 | 4 of 4 |
 | M4 | 4 of 4 | +0.056 to +0.154 | +0.029 to +0.050 | +0.036 to +0.066 | +0.028 to +0.105 | 0.001 | 4 of 4 | 4 of 4 |
 | M5 | 4 of 4 | +0.170 to +0.232 | +0.073 to +0.090 | +0.096 to +0.122 | +0.097 to +0.155 | 0.001 | 4 of 4 | 4 of 4 |
+| M6a | 4 of 4 | +0.154 to +0.195 | +0.056 to +0.086 | +0.080 to +0.117 | +0.095 to +0.127 | 0.001 | 4 of 4 | 4 of 4 |
+| M6b | 4 of 4 | +0.153 to +0.208 | +0.061 to +0.084 | +0.082 to +0.116 | +0.092 to +0.124 | 0.001 | 4 of 4 | 4 of 4 |
 | M7a | 4 of 4 | +0.144 to +0.205 | +0.042 to +0.079 | +0.065 to +0.101 | +0.102 to +0.132 | 0.001 | 4 of 4 | 4 of 4 |
 | M7b | 4 of 4 | +0.430 to +0.499 | +0.174 to +0.200 | +0.211 to +0.246 | +0.256 to +0.302 | 0.001 | 4 of 4 | 4 of 4 |
 | M8a | 237 of 237 | +0.367 to +0.587 | +0.150 to +0.239 | +0.186 to +0.295 | +0.215 to +0.373 | 0.001 | 237 of 237 | 237 of 237 |
@@ -125,6 +131,18 @@ Ranges over the recovered cases of each prediction. Null-subtracted: real channe
 | M24f | 4 of 4 | +0.695 to +0.772 | +0.130 to +0.139 | +0.181 to +0.193 | +0.556 to +0.640 | 0.001 | 4 of 4 | 4 of 4 |
 | M24g | 4 of 4 | +0.477 to +0.573 | +0.072 to +0.107 | +0.116 to +0.153 | +0.394 to +0.502 | 0.001 | 4 of 4 | 4 of 4 |
 | M24h | 4 of 4 | +0.085 to +0.245 | +0.024 to +0.072 | +0.032 to +0.090 | +0.060 to +0.177 | 0.001 | 4 of 4 | 4 of 4 |
+| M25a | 4 of 4 | +0.129 to +0.224 | +0.028 to +0.073 | +0.047 to +0.115 | +0.098 to +0.152 | 0.001 | 4 of 4 | 4 of 4 |
+| M25b | 4 of 4 | +0.083 to +0.254 | +0.015 to +0.066 | +0.035 to +0.114 | +0.061 to +0.196 | 0.001 | 4 of 4 | 4 of 4 |
+| M25c | 4 of 4 | +0.325 to +0.489 | +0.077 to +0.142 | +0.110 to +0.188 | +0.249 to +0.347 | 0.001 | 4 of 4 | 4 of 4 |
+| M25d | 4 of 4 | +0.082 to +0.137 | +0.018 to +0.053 | +0.032 to +0.083 | +0.064 to +0.084 | 0.001 | 4 of 4 | 4 of 4 |
+| M25f | 4 of 4 | +0.168 to +0.247 | +0.057 to +0.073 | +0.089 to +0.101 | +0.111 to +0.178 | 0.001 | 4 of 4 | 4 of 4 |
+| M25g | 4 of 4 | +0.528 to +0.624 | +0.119 to +0.175 | +0.176 to +0.234 | +0.397 to +0.449 | 0.001 | 4 of 4 | 4 of 4 |
+| M25h | 4 of 4 | +0.578 to +0.598 | +0.126 to +0.180 | +0.187 to +0.240 | +0.416 to +0.453 | 0.001 | 4 of 4 | 4 of 4 |
+| M25i | 4 of 4 | +0.229 to +0.280 | +0.057 to +0.093 | +0.090 to +0.136 | +0.172 to +0.207 | 0.001 | 4 of 4 | 4 of 4 |
+| M29a | 4 of 4 | +0.171 to +0.214 | +0.065 to +0.096 | +0.090 to +0.129 | +0.102 to +0.121 | 0.001 | 4 of 4 | 4 of 4 |
+| M29b | 4 of 4 | +0.153 to +0.214 | +0.064 to +0.080 | +0.085 to +0.108 | +0.090 to +0.134 | 0.001 | 4 of 4 | 4 of 4 |
+| M30 | 8 of 8 | +0.155 to +0.266 | +0.064 to +0.086 | +0.088 to +0.122 | +0.086 to +0.180 | 0.001 | 8 of 8 | 8 of 8 |
+| M31b | 80 of 95 | +0.151 to +0.467 | +0.059 to +0.167 | +0.079 to +0.222 | +0.089 to +0.301 | 0.001 | 80 of 80 | 80 of 80 |
 
 ### Change scores (engine C)
 
@@ -154,6 +172,18 @@ Ranges over the recovered cases of each prediction. Null-subtracted: real channe
 | vnc | C2: change score, target wiring - source other side | BANC left -> male left | +0.477 (2e-10) | +0.079 | +0.106 / +0.117 | 0.001 | +0.398 | yes | +0.024 (yes) |
 | vnc | C1: W_diff change score | BANC right -> male right | +0.772 (2e-10) | +0.138 | +0.175 / +0.189 | 0.001 | +0.634 | yes | +0.039 (yes) |
 | vnc | C2: change score, target wiring - source other side | BANC right -> male right | +0.573 (2e-10) | +0.072 | +0.103 / +0.116 | 0.001 | +0.502 | yes | +0.003 (yes) |
+| hemibrain | C1: W_diff change score | FlyWire left -> hemibrain | +0.624 (1e-10) | +0.175 | +0.217 / +0.234 | 0.001 | +0.449 | yes | +0.025 (yes) |
+| hemibrain | C2a: change, target wiring - restricted permutation | FlyWire left -> hemibrain | +0.596 (1e-10) | +0.180 | +0.220 / +0.240 | 0.001 | +0.416 | yes | +0.027 (yes) |
+| hemibrain | C2b: change, target wiring - third animal | FlyWire left -> hemibrain | +0.280 (1e-10) | +0.092 | +0.123 / +0.136 | 0.001 | +0.188 | yes | +0.027 (yes) |
+| hemibrain | C1: W_diff change score | FlyWire right -> hemibrain | +0.599 (1e-10) | +0.170 | +0.213 / +0.228 | 0.001 | +0.429 | yes | +0.050 (yes) |
+| hemibrain | C2a: change, target wiring - restricted permutation | FlyWire right -> hemibrain | +0.598 (1e-10) | +0.176 | +0.218 / +0.232 | 0.001 | +0.422 | yes | +0.049 (yes) |
+| hemibrain | C2b: change, target wiring - third animal | FlyWire right -> hemibrain | +0.268 (1e-10) | +0.093 | +0.124 / +0.136 | 0.001 | +0.174 | yes | +0.046 (yes) |
+| hemibrain | C1: W_diff change score | hemibrain -> FlyWire left | +0.546 (1e-10) | +0.119 | +0.163 / +0.176 | 0.001 | +0.427 | yes | +0.003 (yes) |
+| hemibrain | C2a: change, target wiring - restricted permutation | hemibrain -> FlyWire left | +0.578 (1e-10) | +0.126 | +0.170 / +0.187 | 0.001 | +0.453 | yes | +0.008 (yes) |
+| hemibrain | C2b: change, target wiring - third animal | hemibrain -> FlyWire left | +0.229 (3e-09) | +0.057 | +0.081 / +0.090 | 0.001 | +0.172 | yes | +0.004 (yes) |
+| hemibrain | C1: W_diff change score | hemibrain -> FlyWire right | +0.528 (1e-10) | +0.131 | +0.168 / +0.182 | 0.001 | +0.397 | yes | +0.008 (yes) |
+| hemibrain | C2a: change, target wiring - restricted permutation | hemibrain -> FlyWire right | +0.582 (1e-10) | +0.138 | +0.180 / +0.195 | 0.001 | +0.444 | yes | +0.012 (yes) |
+| hemibrain | C2b: change, target wiring - third animal | hemibrain -> FlyWire right | +0.280 (4e-09) | +0.072 | +0.105 / +0.117 | 0.001 | +0.207 | yes | +0.005 (yes) |
 
 ## Transfer loss as an equivalence test (part B)
 
@@ -161,6 +191,10 @@ Two one-sided t tests over the channel means of the per-stimulus loss (reduction
 
 | pair | direction | channels | channel mean [98 % CI] | p (> -0.03) | p (< +0.03) | equivalent | Wilcoxon TOST | bootstrap 95 % upper bound of the median |
 |---|---|---|---|---|---|---|---|---|
+| hemibrain | FlyWire left -> hemibrain | 34 | -0.091 [-0.147, -0.034] | 0.99 | 5e-06 | no | no | -0.029 |
+| hemibrain | FlyWire right -> hemibrain | 34 | -0.088 [-0.147, -0.028] | 0.99 | 1e-05 | no | no | -0.018 |
+| hemibrain | hemibrain -> FlyWire left | 34 | +0.061 [+0.044, +0.079] | 7e-15 | 1 | no | no | +0.075 |
+| hemibrain | hemibrain -> FlyWire right | 34 | +0.029 [+0.015, +0.043] | 6e-12 | 0.43 | no | no | +0.038 |
 | brain | FlyWire left -> male left | 25 | +0.009 [+0.002, +0.016] | 3e-13 | 5e-08 | yes | yes | +0.017 |
 | brain | male left -> FlyWire left | 25 | -0.010 [-0.021, +0.002] | 8e-05 | 4e-09 | yes | yes | +0.002 |
 | brain | FlyWire right -> male right | 25 | +0.002 [-0.003, +0.007] | 6e-15 | 9e-14 | yes | yes | +0.005 |
@@ -182,7 +216,7 @@ Two one-sided t tests over the channel means of the per-stimulus loss (reduction
 | BANC library: male__banc | male right -> BANC right | 13 | +0.008 [-0.010, +0.026] | 5e-05 | 0.003 | yes | no | +0.032 |
 | BANC library: male__banc | BANC right -> male right | 13 | +0.034 [+0.028, +0.039] | 3e-13 | 0.95 | no | no | +0.041 |
 
-Per pair (equivalence in all directions): brain: held (4 of 4); nerve cord: held (4 of 4); BANC library: flywire__male: held (4 of 4); BANC library: flywire__banc: failed (1 of 4); BANC library: male__banc: failed (2 of 4).
+Per pair (equivalence in all directions): hemibrain: failed (0 of 4); brain: held (4 of 4); nerve cord: held (4 of 4); BANC library: flywire__male: held (4 of 4); BANC library: flywire__banc: failed (1 of 4); BANC library: male__banc: failed (2 of 4).
 
 ## Cited claims whose verdict changes under any test
 
@@ -192,8 +226,6 @@ Per pair (equivalence in all directions): brain: held (4 of 4); nerve cord: held
 
 - M1 (line 117, revision T1): not applicable: not a paired test (different unit sets); not retested at channel level.
 - M2 (line 126, revision R1a): not applicable: threshold criterion (equivalence test instead).
-- M6a (line 149, learners L1): not run: the capture reruns of the learner and baseline studies exceeded the 2 h job limit (Slurm TIMEOUT, jobs 29746 and 29747).
-- M6b (line 149, learners L2): not run: the capture reruns of the learner and baseline studies exceeded the 2 h job limit (Slurm TIMEOUT, jobs 29746 and 29747).
 - M6c (line 149, learners L3): not applicable: ratio threshold.
 - M8b (line 163, shuffle H2): not applicable: ratio threshold.
 - M9b (line 170 to 172, coarse G2): not applicable: ratio threshold.
@@ -201,25 +233,14 @@ Per pair (equivalence in all directions): brain: held (4 of 4); nerve cord: held
 - M11 (line 182 to 188, revision2_controls Q*): not recovered: scripts/r2c_analyze.py scores outside translate.primary, so engine G records no score matrices.
 - M14c (line 217 to 221, change C3): not applicable: itself a comparison against other stimuli of the fold.
 - M24c (line 293, vnc V3): not applicable: threshold criterion (equivalence test instead).
-- M25a (line 316 to 319, hemibrain Z0a): not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives.
-- M25b (line 316 to 319, hemibrain Z0b): not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives.
-- M25c (line 316 to 319, hemibrain Z1a): not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives.
-- M25d (line 316 to 319, hemibrain Z1b): not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives.
 - M25e (line 316 to 319, hemibrain R1a): not applicable: threshold criterion (equivalence test instead).
-- M25f (line 316 to 319, hemibrain R1b): not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives.
-- M25g (line 316 to 319, hemibrain C1): not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives.
-- M25h (line 316 to 319, hemibrain C2a): not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives.
-- M25i (line 316 to 319, hemibrain C2b): not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives.
 - M25j (line 316 to 319, hemibrain C3): not applicable: itself a comparison against other stimuli of the fold.
 - M26 (line 324, hemibrain check): not applicable: a check, not a prediction.
 - M27a (line 340 to 343, revision2_stats B-R1b): not applicable: BANC library is outside the three pairs.
 - M27b (line 340 to 343, revision2_stats B-R1a): not applicable: threshold criterion (equivalence test instead).
 - M28 (line 369, xstim X1-X3): not applicable: not a score of a prediction against a target.
-- M29a (line 724, baselines B1 (best learner)): not run: the capture reruns of the learner and baseline studies exceeded the 2 h job limit (Slurm TIMEOUT, jobs 29746 and 29747).
-- M29b (line 724, baselines B3): not run: the capture reruns of the learner and baseline studies exceeded the 2 h job limit (Slurm TIMEOUT, jobs 29746 and 29747).
-- M30 (line 725, baselines B4): not run: the capture reruns of the learner and baseline studies exceeded the 2 h job limit (Slurm TIMEOUT, jobs 29746 and 29747).
 - M31a (line 725 to 727, baselines B2): not applicable: prediction of no gain.
-- M31b (line 725 to 727, baselines B1): not run: the capture reruns of the learner and baseline studies exceeded the 2 h job limit (Slurm TIMEOUT, jobs 29746 and 29747).
+- M31b (line 725 to 727, baselines B1): held where recovered (80 of 95 cases).
 
 ## Reading
 
