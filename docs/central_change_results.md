@@ -89,3 +89,19 @@ Per direction: median over channel sets (p), then median over single channels (p
 ## Deviations from the plan
 
 - None.
+
+## Correction (2026-12-09)
+
+Found by `scripts/r2c_analyze.py` (stream A1, `results/revision2_controls/results.json`, `studies.central.reproduction_change`):
+`xa_change.py` scored rounding noise on stimuli whose predicted change has no residual given the source (verified in
+FlyWire left -> male left: f0s001 and f1s055), where the score should be undefined. Only the two stimulus-only-model
+rows of the table above are affected; corrected medians (undefined stimuli left out), with the values above for comparison:
+
+| direction | stimulus-only model minus source activity: corrected / above | target minus source: corrected / above |
+|---|---|---|
+| flywire_left -> male_left | 0.5937 / 0.5902 | 0.5642 / 0.5639 |
+| male_left -> flywire_left | 0.5336 / 0.5321 | 0.5895 / 0.5885 |
+| flywire_right -> male_right | 0.6031 / 0.6010 | 0.5863 / 0.5796 |
+| male_right -> flywire_right | 0.6122 / 0.6105 | 0.6790 / 0.6779 |
+
+The largest change is 0.0067. No verdict of this study depends on these rows, and no number in the manuscript comes from them.
