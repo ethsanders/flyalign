@@ -7,22 +7,20 @@ Ethan Sanders, School of Electrical and Computer Engineering, Georgia Institute 
 Whole-brain models built on one connectome are now rerun on others. We ran fly connectomes through one leaky
 integrate-and-fire model (Shiu et al. 2024) and measured how much their simulated responses to the same stimuli
 differ, and what produces the difference. In FlyWire (female) against the male CNS, matched cell types respond
-differently (pattern correlation 0.63 to 0.70, against 0.99 between trials with independent Poisson input); the nerve
-cords of BANC and the male CNS differ as much (0.613 to 0.630). Proofreading stage contributes almost nothing. A change
-of synapse detector on the same neurons produces 0.292 to 0.408 of the between-connectome shortfall once weights are
-calibrated by one wiring-based scalar, and a between-connectome-sized difference when they are not. A threshold-linear
-cell-type reduction with three fitted scalars reproduces each connectome's simulated response (0.885 to 0.913) and,
-fitted on one connectome and run through the other's wiring, the other's (0.890 to 0.906; equivalent within ±0.03 in
-all four directions). This transfer is expected, because the simulations share their neuron model: the reduction is a
-surrogate of the model, not evidence about brains. Its controls test whether the assignment of wiring to cell types
-matters; through the source's own wiring it does no better than assuming no difference, and permuted or shuffled
-wiring does far worse, as such controls must by construction. Its accuracy is established only near the input: units
-one synapse from the stimulated cell types carry 0.868 to 0.924 of the target's variance, scores fall from about 0.9
-there to 0.618 to 0.846 at two synapses, and beyond two synapses no test was possible. The reduction transferred in the
-nerve-cord pair (0.884 to 0.921), not equivalently in a same-sex pair with the truncated hemibrain, only in part into
-BANC's brain, and not for vision. None of nine planned tests against recordings held, and across 25 auditory cell
-types the model ranked responses in the opposite order. The lead predictor, the primary test and two statistical
-safeguards were set after some results were known; Methods lists every such change.
+differently (pattern correlation 0.63 to 0.70, against 0.99 between trials); the nerve cords of BANC and the male CNS
+differ as much (0.613 to 0.630). Proofreading stage contributes almost nothing. A change of synapse detector on the
+same neurons produces 0.292 to 0.408 of the shortfall once weights are calibrated by one wiring-based scalar, and a
+between-connectome-sized difference when they are not. A threshold-linear cell-type reduction with three fitted
+scalars, fitted on one connectome and run through the other's wiring, reproduces the other's response (0.890 to
+0.906; equivalent within ±0.03 to fitting there). This transfer is expected, since the simulations share their neuron
+model: the reduction is a surrogate of the model, not evidence about brains. Through the source's own wiring it does
+no better than assuming no difference, and shuffled wiring does far worse, as such controls must. Accuracy is
+established only near the input: scores fall from about 0.9 one synapse out to 0.618 to 0.846 at two, and beyond two
+no test was possible. The reduction transferred in the nerve-cord pair (0.884 to 0.921), not equivalently in a
+same-sex pair with the truncated hemibrain, only in part into BANC's brain, and not for vision. None of nine planned
+tests against recordings held, and across 25 auditory cell types the model ranked responses in the opposite order.
+The lead predictor, the primary test and two statistical safeguards were set after some results were known; Methods
+lists every such change.
 
 ## Author summary
 
