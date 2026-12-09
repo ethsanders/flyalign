@@ -155,7 +155,12 @@ One synapse from the input both predictors reach 0.90 or more; two synapses away
 the prediction falls to 0.618 to 0.846. At three synapses few stimuli qualify; the reduction's wide range there comes
 from male left to FlyWire left, the direction with the most such stimuli (34), and is at most 0.162 in the others
 (descriptive). Hop-1 units carry 0.868 to 0.924 of the target's variance; on units two or more synapses away only, the
-reduction stays ahead of no correction by +0.281 to +0.491 (planned at the second revision, held).
+reduction stays ahead of no correction by +0.281 to +0.491 (planned at the second revision, held). A
+dedicated study with a larger library, planned and frozen to test three and four synapses out, could test neither:
+at three synapses at least 105 stimuli qualified in each direction but only 10 to 12 channels, short of the 15 required, and at four
+synapses along strong connections none did (`docs/depth_results.md`). Descriptively, at three synapses the reduction's
+lead over no correction is large from male left to FlyWire left (+0.387) and near zero from FlyWire right to male right
+(+0.002). Beyond two synapses the prediction is not established.
 
 Per cell type, among units whose rate differs by at least 5 Hz between the connectomes, the wiring correction predicts
 the direction of the change for 0.964 to 1.000 of them, and of the 20 units it predicts to change most, 0.600 to 0.750
