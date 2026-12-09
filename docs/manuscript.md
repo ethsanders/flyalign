@@ -231,7 +231,8 @@ units (0.501 to 0.554 against 0.759 to 0.779), which by the plan cannot rank sex
 check of the change score failed: with target responses reassigned at random, the change-score comparisons still held,
 mostly because reassigned stimuli share channels with the true one; a post hoc reassignment to stimuli sharing no
 channel removes most of this, but a small common change remains (dry channel medians up to 0.051, against 0.528 or more
-on real data). The change-score results of this pair carry that caveat.
+on real data). The change-score results of this pair carry that caveat; under the stimulus-permutation null,
+applied later on the study's own code, they hold in all four directions (`docs/revision3_results.md`).
 
 ## Limits and negative results
 
