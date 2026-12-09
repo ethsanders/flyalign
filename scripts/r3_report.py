@@ -52,8 +52,11 @@ def native(stage, krx, dirs=None):
     return out
 
 
+CH_BAD = {p for p in CH if p == 'hemibrain' and not CH[p]['validity']['reproduction_ok']}   # validity check 4 failed without a documented cause
+
+
 def change(pair, comp):
-    if pair not in CH: return []
+    if pair not in CH or pair in CH_BAD: return []
     return [dict(direction=d['direction'], orig=None, a=d['comparisons'][comp]['holds_channel_level'], a_median=d['comparisons'][comp]['real_median'],
                  a_p=d['comparisons'][comp]['wilcoxon_p'], null=d['comparisons'][comp], engine='C') for d in CH[pair]['directions'] if comp in d['comparisons']]
 
@@ -146,9 +149,11 @@ SPEC = [
 
 HB_RAN = any(r['stage'] == 'hemibrain' for r in ROWS) or 'hemibrain' in CH
 HB_MISSING = 'not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives'
-LB_RAN = any(r['stage'] in ('learners', 'baselines') for r in ROWS)
+LB_RAN = any(r['stage'].startswith(('learners', 'baselines')) for r in ROWS)
 LB_MISSING = 'not run: the capture reruns of the learner and baseline studies exceeded the 2 h job limit (Slurm TIMEOUT, jobs 29746 and 29747)'
 PL = {m.group(1): m.group(2).strip() for m in re.finditer(r'^\| M(\d+) \| ([^|]+)\|', open('docs/analysis_plan_revision3.md', encoding='utf-8').read(), re.M)}
+CHB_TXT = ('not valid: engine C does not reproduce the original hemibrain change scores (validity check 4), so its null is not used; '
+           'see "Engine C reproduction"')
 yn = lambda b: '-' if b is None else ('held' if b else 'failed')
 table, detail, changes, descriptive = [], [], [], []
 for rid, lines, pred, pid, orig_file, how in SPEC:
@@ -192,7 +197,8 @@ for rid, lines, pred, pid, orig_file, how in SPEC:
         allc = ch_cases if ch_cases else cases; rec = [c for c in allc if c['null'] is not None]
         hb = how.get('native', ('',))[0] == 'hemibrain' or how.get('change', ('',))[0] == 'hemibrain'
         lb = how.get('p1', ('',))[0] in ('T6', 'T7')
-        if not rec: nul, n_nu = (HB_MISSING if hb and not HB_RAN else LB_MISSING if lb and not LB_RAN else 'not recovered'), None
+        chbad = how.get('change', ('',))[0] in CH_BAD
+        if not rec: nul, n_nu = (CHB_TXT if chbad else HB_MISSING if hb and not HB_RAN else LB_MISSING if lb and not LB_RAN else 'not recovered'), None
         else:
             hh = [bool(c['null']['holds_null_rule']) for c in rec]; n_nu = (sum(hh), len(rec))
             nul = yn(all(hh)) if len(rec) == len(allc) else f"{yn(all(hh))} where recovered ({len(rec)} of {len(allc)} cases)"
@@ -272,6 +278,15 @@ w(f'Part-1 cases left out of a prediction: {len(MERGED)}. Revision-2 part 1 list
   'where the vector recovered for such a case comes from another run of the same study (another multiplier or library folder) than the prediction\'s location, it is not counted for that prediction: '
   + ('; '.join(f"{T} {nm_(d)}: {mw[0]} (vector recovered from {res})" for T, d, mw, res in MERGED) or 'none') + '.')
 w('')
+for p_ in sorted(CH_BAD):
+    rr = [(d['direction'], k, v) for d in CH[p_]['directions'] for k, v in d.get('reproduction', {}).items()]
+    nu = {d['direction']: d['n_units'] for d in CH[p_]['directions']}
+    hbp = {x['source'] + '__' + x['target']: x['n_units'] for x in J('results/hemibrain/analysis/results.json')['primary']}
+    w(f'Engine C reproduction ({p_}): the change-score channel medians recomputed by `scripts/r3_change_null.py` do not match the study\'s own result file '
+      f'(its loader builds a different unit set: ' + ', '.join(f"{nm_(d)} {nu[d]} units against {hbp.get(d, '?')}" for d in nu) + '), so the '
+      f'engine-C null for {p_} is reported in the change-score table below for the record but is not used for any verdict: '
+      + '; '.join(f"{nm_(d)} {k.split(':')[0]}: {v['reference']:+.3f} in the result file, {v['here']:+.3f} here" for d, k, v in rr) + '.')
+    w('')
 w('## Master verdict table')
 w('')
 w('One row per planned prediction cited in `docs/manuscript.md` (commit bdb9138), mapped in the plan. *Original*: the verdict by the test the plan fixed, from the study\'s '

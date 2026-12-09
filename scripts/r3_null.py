@@ -208,7 +208,7 @@ for st in stages:
 # ------------------------------------------------------------------------------------------------ join to revision-2 part 1
 R2 = json.load(open('results/revision2_stats/results.json')); joined = {}
 idx = defaultdict(list)
-for r in rows: idx[(r['stage'], r['direction'], r['original']['n'])].append(r)
+for r in rows: idx[(re.sub(r'^(learners|baselines)_[0-7]$', r'\1', r['stage']), r['direction'], r['original']['n'])].append(r)   # per-pair capture stages
 for T, e in R2['part1'].items():
     cases = e.get('cases') or [c for g in e.get('groups', {}).values() for c in g['cases']]
     for c in cases:

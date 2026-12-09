@@ -7,7 +7,7 @@ Plan: `docs/analysis_plan_revision3.md` (frozen and committed alone before any n
 1. Identity permutation: largest deviation of a recomputed per-stimulus score from the captured one, engine G: 2.8e-13 (score matrices against the scores the analyses computed: 2.5e-13; recovered differences against the captured vectors: 1.5e-13).
 2. Revision-2 part-1 cases (per-stimulus vectors of the brain-pair studies): 4647; joined to a recovered vector of this rerun: 3429; channel median reproduced to 1e-4: 3420; not reproduced: 0; joins to more than one distinct vector: 1.
 3. Same permutations as the revision-2 null (engine G, headline comparisons of the brain and nerve-cord pairs): null median and 99th percentile reproduced to 1e-4 in 44 of 44 comparison-directions found engine C, brain: 4 of 4 (C2), engine C, vnc: 4 of 4 (C2).
-4. Engine C reproduces the original change-score channel medians: brain: True, central: False, vnc: True.
+4. Engine C reproduces the original change-score channel medians: brain: True, central: False, vnc: True, hemibrain: False.
 
 Captured Wilcoxon tests per stage (engine G): recovered (decomposed into recorded scores) / not recovered (change scores, other metrics, stimulus-dependent units, tests without a captured vector): calib 3137/799; central 292/36; change 0/120; coarse 40/32; controls 60/0; edgesplit 8/0; matching 24/0; modelclass 877/195; recon 8/0; replib 1477/163; revision 48/0; shuffle 732/0; syndet 64/0; vnc 72/24.
 
@@ -16,6 +16,8 @@ Stages not run: hemibrain (the raw hemibrain files are no longer on the cluster;
 Engine C reproduction (central): the change-score channel medians match for FlyWire right -> male right and male left -> FlyWire left; for the other two directions they differ from `results/central/change` by the stimuli whose predicted change has no residual given the source, the difference already recorded in `results/revision2_controls/results.json` (checks, central).
 
 Part-1 cases left out of a prediction: 1. Revision-2 part 1 lists under one case every location whose original test has the same n, median and p; where the vector recovered for such a case comes from another run of the same study (another multiplier or library folder) than the prediction's location, it is not counted for that prediction: T18 male right -> FlyWire right: results/calib/m0.85_informed/results.json/across_primary/3/channel_level (vector recovered from results/calib/m1.2_nominal).
+
+Engine C reproduction (hemibrain): the change-score channel medians recomputed by `scripts/r3_change_null.py` do not match the study's own result file (its loader builds a different unit set: FlyWire left -> hemibrain 914 units against 879, FlyWire right -> hemibrain 914 units against 879, hemibrain -> FlyWire left 914 units against 879, hemibrain -> FlyWire right 914 units against 879), so the engine-C null for hemibrain is reported in the change-score table below for the record but is not used for any verdict: FlyWire left -> hemibrain C1: +0.624 in the result file, +0.634 here; FlyWire left -> hemibrain C2a: +0.596 in the result file, +0.434 here; FlyWire left -> hemibrain C2b: +0.280 in the result file, +0.190 here; FlyWire right -> hemibrain C1: +0.599 in the result file, +0.614 here; FlyWire right -> hemibrain C2a: +0.598 in the result file, +0.366 here; FlyWire right -> hemibrain C2b: +0.268 in the result file, +0.230 here; hemibrain -> FlyWire left C1: +0.546 in the result file, +0.659 here; hemibrain -> FlyWire left C2a: +0.578 in the result file, +0.294 here; hemibrain -> FlyWire left C2b: +0.229 in the result file, +0.210 here; hemibrain -> FlyWire right C1: +0.528 in the result file, +0.646 here; hemibrain -> FlyWire right C2a: +0.582 in the result file, +0.363 here; hemibrain -> FlyWire right C2b: +0.280 in the result file, +0.212 here.
 
 ## Master verdict table
 
@@ -67,15 +69,15 @@ One row per planned prediction cited in `docs/manuscript.md` (commit bdb9138), m
 | M24f | 293 | nerve cord V6: change score above zero | vnc V6 | held | held | held | - | channel 4/4; null 4/4 |
 | M24g | 293 | nerve cord V7: change score needs the target's wiring | vnc V7 | held | held | held | - | channel 4/4; null 4/4 |
 | M24h | 293 | nerve cord V8: reduction beats its linear version | vnc V8 | held | held | held | - | original 4/4; channel 4/4; null 4/4 |
-| M25a | 316 to 319 | hemibrain Z0a: W-diff beats no correction | hemibrain Z0a | held | - | not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives | - | - |
-| M25b | 316 to 319 | hemibrain Z0b: W-diff beats the best learned map | hemibrain Z0b | held | - | not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives | - | - |
-| M25c | 316 to 319 | hemibrain Z1a: needs the target's wiring (restricted permutation) | hemibrain Z1a | held | - | not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives | - | - |
-| M25d | 316 to 319 | hemibrain Z1b: needs the target's wiring (third animal) | hemibrain Z1b | held | - | not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives | - | - |
+| M25a | 316 to 319 | hemibrain Z0a: W-diff beats no correction | hemibrain Z0a | held | - | not recovered | - | - |
+| M25b | 316 to 319 | hemibrain Z0b: W-diff beats the best learned map | hemibrain Z0b | held | - | not recovered | - | - |
+| M25c | 316 to 319 | hemibrain Z1a: needs the target's wiring (restricted permutation) | hemibrain Z1a | held | - | not recovered | - | - |
+| M25d | 316 to 319 | hemibrain Z1b: needs the target's wiring (third animal) | hemibrain Z1b | held | - | not recovered | - | - |
 | M25e | 316 to 319 | hemibrain R1a: transfer loss below 0.03 (failed in one direction) | hemibrain R1a | failed | - | not applicable: threshold criterion (equivalence test instead) | not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives | channel 0/0 |
-| M25f | 316 to 319 | hemibrain R1b: reduction, target wiring beats source wiring | hemibrain R1b | held | - | not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives | - | - |
-| M25g | 316 to 319 | hemibrain C1: change score above zero | hemibrain C1 | held | - | not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives | - | - |
-| M25h | 316 to 319 | hemibrain C2a: change needs the target's wiring (restricted permutation) | hemibrain C2a | held | - | not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives | - | - |
-| M25i | 316 to 319 | hemibrain C2b: change needs the target's wiring (third animal) | hemibrain C2b | held | - | not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives | - | - |
+| M25f | 316 to 319 | hemibrain R1b: reduction, target wiring beats source wiring | hemibrain R1b | held | - | not recovered | - | - |
+| M25g | 316 to 319 | hemibrain C1: change score above zero | hemibrain C1 | held | - | not valid: engine C does not reproduce the original hemibrain change scores (validity check 4), so its null is not used; see "Engine C reproduction" | - | - |
+| M25h | 316 to 319 | hemibrain C2a: change needs the target's wiring (restricted permutation) | hemibrain C2a | held | - | not valid: engine C does not reproduce the original hemibrain change scores (validity check 4), so its null is not used; see "Engine C reproduction" | - | - |
+| M25i | 316 to 319 | hemibrain C2b: change needs the target's wiring (third animal) | hemibrain C2b | held | - | not valid: engine C does not reproduce the original hemibrain change scores (validity check 4), so its null is not used; see "Engine C reproduction" | - | - |
 | M25j | 316 to 319 | hemibrain C3: change specific to the stimulus | hemibrain C3 | held | - | not applicable: itself a comparison against other stimuli of the fold | - | - |
 | M26 | 324 | hemibrain: planned dry check of the change score | hemibrain check | failed | - | not applicable: a check, not a prediction | - | - |
 | M27a | 340 to 343 | BANC library: reduction, target wiring beats source wiring | revision2_stats B-R1b | held | - | not applicable: BANC library is outside the three pairs | - | - |
@@ -154,6 +156,18 @@ Ranges over the recovered cases of each prediction. Null-subtracted: real channe
 | vnc | C2: change score, target wiring - source other side | BANC left -> male left | +0.477 (2e-10) | +0.079 | +0.106 / +0.117 | 0.001 | +0.398 | yes | +0.024 (yes) |
 | vnc | C1: W_diff change score | BANC right -> male right | +0.772 (2e-10) | +0.138 | +0.175 / +0.189 | 0.001 | +0.634 | yes | +0.039 (yes) |
 | vnc | C2: change score, target wiring - source other side | BANC right -> male right | +0.573 (2e-10) | +0.072 | +0.103 / +0.116 | 0.001 | +0.502 | yes | +0.003 (yes) |
+| hemibrain | C1: W_diff change score | FlyWire left -> hemibrain | +0.634 (1e-10) | +0.113 | +0.145 / +0.162 | 0.001 | +0.522 | yes | +0.020 (yes) |
+| hemibrain | C2a: change, target wiring - restricted permutation | FlyWire left -> hemibrain | +0.434 (3e-10) | +0.074 | +0.111 / +0.127 | 0.001 | +0.360 | yes | +0.019 (yes) |
+| hemibrain | C2b: change, target wiring - third animal | FlyWire left -> hemibrain | +0.190 (6e-06) | +0.044 | +0.070 / +0.081 | 0.001 | +0.146 | yes | +0.023 (yes) |
+| hemibrain | C1: W_diff change score | FlyWire right -> hemibrain | +0.614 (1e-10) | +0.115 | +0.146 / +0.165 | 0.001 | +0.500 | yes | +0.025 (yes) |
+| hemibrain | C2a: change, target wiring - restricted permutation | FlyWire right -> hemibrain | +0.366 (4e-09) | +0.074 | +0.105 / +0.120 | 0.001 | +0.292 | yes | +0.031 (yes) |
+| hemibrain | C2b: change, target wiring - third animal | FlyWire right -> hemibrain | +0.230 (0.0011) | +0.044 | +0.067 / +0.077 | 0.001 | +0.186 | yes | +0.030 (yes) |
+| hemibrain | C1: W_diff change score | hemibrain -> FlyWire left | +0.659 (1e-10) | +0.100 | +0.128 / +0.141 | 0.001 | +0.559 | yes | -0.001 (yes) |
+| hemibrain | C2a: change, target wiring - restricted permutation | hemibrain -> FlyWire left | +0.294 (1e-10) | +0.030 | +0.050 / +0.060 | 0.001 | +0.264 | yes | +0.000 (yes) |
+| hemibrain | C2b: change, target wiring - third animal | hemibrain -> FlyWire left | +0.210 (6e-10) | +0.025 | +0.039 / +0.044 | 0.001 | +0.184 | yes | +0.001 (yes) |
+| hemibrain | C1: W_diff change score | hemibrain -> FlyWire right | +0.646 (1e-10) | +0.098 | +0.127 / +0.139 | 0.001 | +0.547 | yes | -0.001 (yes) |
+| hemibrain | C2a: change, target wiring - restricted permutation | hemibrain -> FlyWire right | +0.363 (8e-10) | +0.045 | +0.073 / +0.085 | 0.001 | +0.317 | yes | +0.001 (yes) |
+| hemibrain | C2b: change, target wiring - third animal | hemibrain -> FlyWire right | +0.212 (9e-08) | +0.026 | +0.046 / +0.055 | 0.001 | +0.186 | yes | +0.002 (yes) |
 
 ## Transfer loss as an equivalence test (part B)
 
@@ -201,15 +215,15 @@ Per pair (equivalence in all directions): brain: held (4 of 4); nerve cord: held
 - M11 (line 182 to 188, revision2_controls Q*): not recovered: scripts/r2c_analyze.py scores outside translate.primary, so engine G records no score matrices.
 - M14c (line 217 to 221, change C3): not applicable: itself a comparison against other stimuli of the fold.
 - M24c (line 293, vnc V3): not applicable: threshold criterion (equivalence test instead).
-- M25a (line 316 to 319, hemibrain Z0a): not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives.
-- M25b (line 316 to 319, hemibrain Z0b): not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives.
-- M25c (line 316 to 319, hemibrain Z1a): not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives.
-- M25d (line 316 to 319, hemibrain Z1b): not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives.
+- M25a (line 316 to 319, hemibrain Z0a): not recovered.
+- M25b (line 316 to 319, hemibrain Z0b): not recovered.
+- M25c (line 316 to 319, hemibrain Z1a): not recovered.
+- M25d (line 316 to 319, hemibrain Z1b): not recovered.
 - M25e (line 316 to 319, hemibrain R1a): not applicable: threshold criterion (equivalence test instead).
-- M25f (line 316 to 319, hemibrain R1b): not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives.
-- M25g (line 316 to 319, hemibrain C1): not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives.
-- M25h (line 316 to 319, hemibrain C2a): not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives.
-- M25i (line 316 to 319, hemibrain C2b): not run: the hemibrain raw files are no longer on the cluster and no per-stimulus capture of the hemibrain study survives.
+- M25f (line 316 to 319, hemibrain R1b): not recovered.
+- M25g (line 316 to 319, hemibrain C1): not valid: engine C does not reproduce the original hemibrain change scores (validity check 4), so its null is not used; see "Engine C reproduction".
+- M25h (line 316 to 319, hemibrain C2a): not valid: engine C does not reproduce the original hemibrain change scores (validity check 4), so its null is not used; see "Engine C reproduction".
+- M25i (line 316 to 319, hemibrain C2b): not valid: engine C does not reproduce the original hemibrain change scores (validity check 4), so its null is not used; see "Engine C reproduction".
 - M25j (line 316 to 319, hemibrain C3): not applicable: itself a comparison against other stimuli of the fold.
 - M26 (line 324, hemibrain check): not applicable: a check, not a prediction.
 - M27a (line 340 to 343, revision2_stats B-R1b): not applicable: BANC library is outside the three pairs.
