@@ -1,21 +1,25 @@
-# A cell-type reduction of a whole-brain fly model transfers between connectomes and predicts where their simulated responses differ
+# Differences in cell-type wiring predict how fly connectomes differ in a whole-brain model: tests in three connectome pairs
 
 Ethan Sanders, School of Electrical and Computer Engineering, Georgia Institute of Technology, Atlanta, GA, USA
 
 ## Abstract
 
 Whole-brain models built on one connectome are now rerun on others, but it is unclear how much of a result depends on
-which connectome was used. We ran FlyWire (female) and the male CNS through the same leaky integrate-and-fire model
-(Shiu et al. 2024) and stimulated 25 touch and taste channels. Matched cell types respond differently: the two
-connectomes' responses correlate at 0.63 to 0.70, against 0.99 between repeated trials. A threshold-linear reduction at
-the level of cell types, with three scalars fitted on one connectome, transfers to the other with a loss of at most 0.015.
-Given the other connectome's wiring it predicts that connectome's response on held-out channels (0.89 to 0.91) and the
-difference between the two; given the first connectome's own wiring it does no better than assuming no difference.
-The prediction needs the right cell-type wiring, is accurate one and two synapses from the input and fades beyond,
-and picks out the cell types that change most. Changing only the synapse detector on the same neurons produces up to
-two fifths of the between-connectome difference, and as much as a change of connectome if weights are not calibrated. Maps learned from paired
-activity do not generalise to new channels. All activity is simulated; sex, individual and reconstruction are
-confounded in the one pair tested, and tests with a third connectome and against recorded activity did not pass.
+which connectome was used. We ran fly connectomes through one leaky integrate-and-fire model (Shiu et al. 2024) and
+asked whether the difference between their simulated responses to held-out stimuli can be predicted from the
+difference in their wiring. In FlyWire (female) against the male CNS, matched cell types respond differently (pattern
+correlation 0.63 to 0.70, against 0.99 between repeated trials). A threshold-linear reduction at the level of cell
+types, with three scalars fitted on one connectome, predicts the other connectome's response from its wiring (0.89 to
+0.91) as well as when fitted there; through the first connectome's own wiring it does no better than assuming no
+difference. The result replicates in a second, independent female-male pair, the nerve cords of BANC and the male CNS
+(0.884 to 0.921 against 0.613 to 0.630), and the wiring-based prediction holds in a same-sex pair, the hemibrain against
+FlyWire, where the reduction's transfer failed in one of four directions. The planned controls, repeated for the reduction,
+held in all but one secondary comparison, and the main comparisons exceed a stimulus-permutation null. The prediction is accurate one and two synapses
+from the input, picks out the cell types that change most, and needs the right cell-type wiring. Changing only the
+synapse detector on the same neurons produces up to two fifths of the between-connectome difference, mostly through the
+strength of shared connections. Maps learned from paired activity do not generalise to new channels. All activity is
+simulated; the result did not extend to vision, could not be tested in BANC's brain, and was not shown against
+recorded activity.
 
 ## Introduction
 
@@ -58,15 +62,17 @@ been compared through the Shiu et al. model at the level of behavioural outcomes
 that tests, on held-out stimuli, whether a reduction fitted on one connectome predicts another's response and the
 difference between them.
 
-In outline: the two connectomes respond differently (section 1). A cell-type reduction with three fitted scalars, fitted on one
-connectome predicts the other as well as if it had been fitted there, and the other connectome's wiring is what makes
-it right (section 2). The prediction needs the right assignment of wiring to cell types, though input totals per cell
-type carry part of it (section 3). It is accurate near the input and fades with distance, and it identifies the cell
-types that change (section 4). Synapse detection, not proofreading, accounts for part of the difference between the
-connectomes, and weight calibration is a condition of the result (section 5). The result survives other neuron models,
-stimuli and metrics (section 6), but not a third connectome or a comparison with recordings (Limits). Every analysis
-followed a plan written and committed before the simulation or analysis it describes (Supplementary Table 1);
-exploratory and post hoc analyses are labelled where they appear.
+In outline: FlyWire and the male CNS respond differently (section 1). A cell-type reduction with three fitted
+scalars, fitted on one connectome, predicts the other as well as if it had been fitted there, and the other
+connectome's wiring is what makes it right (section 2). The prediction needs the right assignment of wiring to cell
+types, though input totals per cell type carry part of it (section 3). It is accurate near the input and fades with
+distance, and it identifies the cell types that change (section 4). Synapse detection, not proofreading, accounts for
+part of the difference between the connectomes, and weight calibration is a condition of the result (section 5). The
+result survives other neuron models, stimuli and metrics (section 6), replicates in a second female-male pair, the
+nerve cords (section 7), and holds for the wiring correction in a same-sex pair (section 8); it does not extend to
+vision, and it was not shown against recordings (Limits). Every analysis followed a plan written and committed before
+the simulation or analysis it describes (Supplementary Table 1); exploratory and post hoc analyses are labelled where
+they appear.
 
 ## Results
 
