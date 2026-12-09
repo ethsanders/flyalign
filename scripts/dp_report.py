@@ -72,8 +72,5 @@ if res:
     L += ['', f"**Verdicts (all four directions required):** " + '; '.join(f'{k}: {v}' for k, v in res['verdict'].items()) + '.', '']
 
 if gh: L += ['## GPU time', '', f"GPU-hours (wall time of the simulation jobs, from Slurm): {gh['gpu_hours']:.2f} on {gh['gpu']} ({gh['jobs']} jobs).", '']
-Path("docs/depth_results.md").write_text("
-".join(L) + "
-", newline="
-")
+Path('docs/depth_results.md').write_text(chr(10).join(L) + chr(10), newline=chr(10))
 print('written docs/depth_results.md')
