@@ -476,7 +476,7 @@ def fig7_replication(out):
     banc = [row(x['direction'], need(x, 'medians'), need(x, 'best_learned'), None) for p_ in ('flywire__banc', 'male__banc') for x in need(need(P3, p_), 'directions')]
     panels = [('a', 'Brains: FlyWire and male CNS', '25 touch and taste channels, 180 stimuli', brain), ('b', 'Nerve cords: male CNS and BANC', f"{V['n_channels']} channels, {V['n_stimuli']} stimuli", vnc),
               ('c', 'Same sex: hemibrain and FlyWire', f"{H['verdict']['n_channels']} central cell types driven, {H['n_stimuli']} stimuli", hb),
-              ('d', "BANC's brain against FlyWire and male CNS", '13 channels, 156 stimuli (no trial ceiling computed)', banc)]
+              ('d', "BANC's brain, FlyWire, male CNS", '13 channels, 156 stimuli (no ceiling)', banc)]
     allv = [r[k] for *_, rows in panels for r in rows for k, _, _ in REPL_KINDS]; xlim = (floor_to(min(allv) - 0.04, 0.1), 1.0)
     fig = plt.figure(figsize=(W2, 6.6), layout='constrained'); gs = fig.add_gridspec(2, 2, height_ratios=[1, 2.0])
     where = {'a': gs[0, 0], 'b': gs[0, 1], 'c': gs[1, 0], 'd': gs[1, 1]}
@@ -485,7 +485,7 @@ def fig7_replication(out):
         for y, r in enumerate(rows):
             if r['ceil'] is not None: ax.plot([r['ceil']] * 2, [y - 0.3, y + 0.3], color=INK2, lw=0.8, zorder=1)
             swarm(ax, y, [(r[k], kind) for k, kind, _ in REPL_KINDS], 0.035 * (xlim[1] - xlim[0]), step=0.22)
-        ttl(ax, letter, title, sub); ax.set_xlabel('Median pattern correlation with the simulated target, unseen channels')
+        ttl(ax, letter, title, sub); ax.set_xlabel('Median correlation, unseen channels')
     fig.legend(handles=[handle(kind, t) for _, kind, t in REPL_KINDS] + [Line2D([], [], color=INK2, lw=0.8, marker='|', ms=7, linestyle='none', label='trial-to-trial ceiling')],
                loc='outside lower center', ncol=4, columnspacing=1.4, handletextpad=0.3)
     save(fig, out, 'fig7_replication')
@@ -526,7 +526,7 @@ def spearman(a, b):
     c = sum((x - ma) * (y - mb) for x, y in zip(ra, rb)); return c / math.sqrt(sum((x - ma) ** 2 for x in ra) * sum((y - mb) ** 2 for y in rb))
 def fig9_baker(out):
     B = J('results/baker/results.json'); T, tests, verd = need(B, 'table', 'tests', 'verdicts', where='baker'); R = [need(t, 'R') for t in T]
-    pan = [('a', 'Model: net synaptic input', 'I_root', tests['P1'], 'planned test P1'), ('b', 'Anatomy alone: input share within two steps of JO', 'anatomy', tests['anatomy_alone'], 'reported beside the tests, no verdict')]
+    pan = [('a', 'Model: net synaptic input', 'I_root', tests['P1'], 'planned test P1'), ('b', 'Anatomy alone: input share within two steps of JO', 'anatomy', tests['anatomy_alone'], 'descriptive')]
     for _, _, k, t, _ in pan: assert abs(spearman([x[k] for x in T], R) - t['r']) < 2e-3, f'baker: Spearman of {k} does not reproduce the result file'
     fig, axes = plt.subplots(1, 2, figsize=(W2, 3.3), layout='constrained'); n = len(T)
     for ax, (letter, title, k, t, what) in zip(axes, pan):
