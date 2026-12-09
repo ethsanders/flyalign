@@ -183,7 +183,7 @@ wiring beats the source's other side and the restricted permutation, the true wi
 correction keeps less than half of the gain (input totals up to 0.47), the reliably matched types keep the result,
 and the change score holds, in all four directions; across model classes, stimulus libraries, calibration, the
 non-sensory channels and the synapse-detector pair the reduction's predictions held as well. One secondary prediction
-failed: with the synapse detector changed and no calibration, the reduction is ahead of the best learned map in only
+failed: in the secondary synapse-detector comparison (Princeton build at scale 1, male CNS calibrated to it), the reduction is ahead of the best learned map in only
 2 of 4 directions. The shuffle controls are weaker evidence for the reduction than for the wiring correction: with
 shuffled wiring the reduction has no source activity to fall back on and drops to about zero.
 
@@ -415,9 +415,10 @@ analysed for supralinear networks (Ahmadian et al. 2013). And the reduction's ac
 synapse away, still good two synapses away, weak beyond. No study here varies the amount of recurrence, so that the result weakens with depth is a measurement
 of where the scores fall, not a tested mechanism.
 
-All of this is simulated, and that is the main limit. The two planned comparisons with recordings did not pass, there
-is one pair of connectomes in which sex, individual and reconstruction pipeline are confounded, and the attempt to
-repeat the result with a third connectome did not pass. Whether real activity differences follow wiring differences in
+All of this is simulated, and that is the main limit. The two planned comparisons with recordings did not pass. In
+each female-male pair sex, individual and reconstruction pipeline are confounded; the nerve-cord pair replicates the
+result with a different female and pipeline, but shares the male CNS with the brain pair. The same-sex pair cannot
+separate sex from the hemibrain's truncation, BANC's brain supports the result only in part, and vision does not. Whether real activity differences follow wiring differences in
 the same way is untested, and nothing here predicts anything for an individual fly. A direct test is possible: the
 reduction names cell types predicted to respond differently between the two connectomes, and imaging them in many
 females and males would separate sex from individual and reconstruction, which no pair of connectomes can.
