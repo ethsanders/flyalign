@@ -434,6 +434,12 @@ learned map; and the change score with the target's wiring against the source's 
 the channel-level test also holds. Stimuli of a fold share channels, so this null keeps part of the real signal and
 is conservative; a null reassigning only to stimuli that share no channel (seed 20261210) is reported descriptively.
 
+**Reproducibility.** The analyses of the nerve-cord, hemibrain and vision studies were rerun on both clusters from
+the committed simulations; medians and verdicts reproduce, with differences only in descriptive p-values and learned
+maps (`docs/repro_results.md`). The reduction's threshold is fitted on a grid whose error is often nearly flat: in
+these three studies 10 of 32, 34 of 40 and 72 of 120 fits have a runner-up within 1 % of the best error. Taking the
+runner-up in those fits moves medians by at most 0.0901 and changes no verdict (exploratory).
+
 **Sensitivity of earlier verdicts.** Every planned test of the earlier studies whose per-stimulus values could be
 recovered was recomputed at channel level (5190 cases). The planned verdicts stand as reported; 143 cases that held by
 the earlier test do not hold at channel level and 52 the other way round, all listed in `docs/revision2_stats_results.md`.

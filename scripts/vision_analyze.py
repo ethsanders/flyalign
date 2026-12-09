@@ -1,4 +1,6 @@
-"""Analysis for docs/analysis_plan_vision.md (V1 to V8 and the descriptive quantities), exactly as frozen there.
+"""
+Required by the frozen plan: run with FLYALIGN_VIS_DRA=1 (dorsal-rim split); without it the results differ.
+Analysis for docs/analysis_plan_vision.md (V1 to V8 and the descriptive quantities), exactly as frozen there.
   FLYALIGN_XA_RES=results/vision/rule1 FLYALIGN_SENSORY_SIGN=1 python scripts/vision_analyze.py  ->  results/vision/results.json
 Loading, units, frames, transfer function, W-diff, the reduction (S-forward), the linear version, the learned maps,
 the wiring controls and the change score are those of scripts/rv_analyze.py, scripts/xa_controls.py and
