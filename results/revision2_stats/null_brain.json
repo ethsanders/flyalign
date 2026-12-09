@@ -1,0 +1,629 @@
+{
+ "plan": "docs/analysis_plan_revision2_null.md",
+ "pair": "brain",
+ "res": "results/crossanimal_official",
+ "n_permutations": 1000,
+ "seed": 20261209,
+ "n_channels": 25,
+ "directions": [
+  {
+   "direction": "flywire_left__male_left",
+   "n_units": 2260,
+   "n_stimuli_analysed": 178,
+   "best_learned": "ridge_cf",
+   "identity_max_abs_deviation": 9.636735853746359e-14,
+   "comparisons": {
+    "R1b: reduction (target wiring) - reduction (source wiring)": {
+     "real_median": 0.1968,
+     "n_channels": 25,
+     "n_better": 25,
+     "wilcoxon_p": 5.960464477539063e-08,
+     "null_median": 0.0844,
+     "null_p95": 0.1019,
+     "null_p99": 0.1092,
+     "null_max": 0.1177,
+     "null_min": 0.0496,
+     "permutation_p": 0.001,
+     "above_null_p99": true,
+     "holds_original_rule": true,
+     "holds_null_rule": true,
+     "reproduction": {
+      "reference": 0.1968,
+      "here": 0.1968,
+      "holds": true
+     }
+    },
+    "W_diff - r0": {
+     "real_median": 0.1702,
+     "n_channels": 25,
+     "n_better": 25,
+     "wilcoxon_p": 5.960464477539063e-08,
+     "null_median": 0.0729,
+     "null_p95": 0.0886,
+     "null_p99": 0.096,
+     "null_max": 0.1081,
+     "null_min": 0.0343,
+     "permutation_p": 0.001,
+     "above_null_p99": true,
+     "holds_original_rule": true,
+     "holds_null_rule": true,
+     "reproduction": {
+      "reference": 0.1702,
+      "here": 0.1702,
+      "holds": true
+     }
+    },
+    "W_diff - best learned": {
+     "real_median": 0.1623,
+     "n_channels": 25,
+     "n_better": 25,
+     "wilcoxon_p": 5.960464477539063e-08,
+     "null_median": 0.0658,
+     "null_p95": 0.0809,
+     "null_p99": 0.0875,
+     "null_max": 0.093,
+     "null_min": 0.0271,
+     "permutation_p": 0.001,
+     "above_null_p99": true,
+     "holds_original_rule": true,
+     "holds_null_rule": true,
+     "reproduction": {
+      "reference": 0.1623,
+      "here": 0.1623,
+      "holds": true
+     }
+    },
+    "reduction - linear_2": {
+     "real_median": 0.0561,
+     "n_channels": 25,
+     "n_better": 25,
+     "wilcoxon_p": 5.960464477539063e-08,
+     "null_median": 0.0285,
+     "null_p95": 0.0337,
+     "null_p99": 0.0362,
+     "null_max": 0.0404,
+     "null_min": 0.0178,
+     "permutation_p": 0.001,
+     "above_null_p99": true,
+     "holds_original_rule": true,
+     "holds_null_rule": true,
+     "reproduction": {
+      "reference": 0.0561,
+      "here": 0.0561,
+      "holds": true
+     }
+    },
+    "transfer loss: within target - reduction": {
+     "real_median": 0.0136,
+     "n_channels": 25,
+     "n_better": 17,
+     "wilcoxon_p": 0.0041751861572265625,
+     "null_median": 0.0027,
+     "null_p95": 0.004,
+     "null_p99": 0.0046,
+     "null_max": 0.0052,
+     "null_min": 0.0002,
+     "permutation_p": 0.001,
+     "above_null_p99": true,
+     "holds_original_rule": true,
+     "holds_null_rule": null,
+     "reproduction": {
+      "reference": 0.0136,
+      "here": 0.0136,
+      "holds": true
+     }
+    },
+    "C2: change score, target wiring - source other side": {
+     "real_median": 0.5143,
+     "n_channels": 25,
+     "n_better": 25,
+     "wilcoxon_p": 5.960464477539063e-08,
+     "null_median": 0.1998,
+     "null_p95": 0.2313,
+     "null_p99": 0.2478,
+     "null_max": 0.2712,
+     "null_min": 0.1472,
+     "permutation_p": 0.001,
+     "above_null_p99": true,
+     "holds_original_rule": true,
+     "holds_null_rule": true,
+     "reproduction": {
+      "reference_single_channel": 0.4549,
+      "here_single_channel": 0.4549,
+      "holds": true
+     }
+    },
+    "secondary: reduction - r0": {
+     "real_median": 0.2203,
+     "n_channels": 25,
+     "n_better": 25,
+     "wilcoxon_p": 5.960464477539063e-08,
+     "null_median": 0.0992,
+     "null_p95": 0.1204,
+     "null_p99": 0.1272,
+     "null_max": 0.1421,
+     "null_min": 0.0564,
+     "permutation_p": 0.001,
+     "above_null_p99": true,
+     "holds_original_rule": true,
+     "holds_null_rule": true,
+     "reproduction": {
+      "reference": null,
+      "here": 0.2203,
+      "holds": null
+     }
+    }
+   }
+  },
+  {
+   "direction": "flywire_right__male_right",
+   "n_units": 1619,
+   "n_stimuli_analysed": 179,
+   "best_learned": "kernel_ridge",
+   "identity_max_abs_deviation": 6.328271240363392e-14,
+   "comparisons": {
+    "R1b: reduction (target wiring) - reduction (source wiring)": {
+     "real_median": 0.2279,
+     "n_channels": 25,
+     "n_better": 25,
+     "wilcoxon_p": 5.960464477539063e-08,
+     "null_median": 0.0818,
+     "null_p95": 0.1048,
+     "null_p99": 0.1126,
+     "null_max": 0.121,
+     "null_min": 0.0361,
+     "permutation_p": 0.001,
+     "above_null_p99": true,
+     "holds_original_rule": true,
+     "holds_null_rule": true,
+     "reproduction": {
+      "reference": 0.2279,
+      "here": 0.2279,
+      "holds": true
+     }
+    },
+    "W_diff - r0": {
+     "real_median": 0.2323,
+     "n_channels": 25,
+     "n_better": 25,
+     "wilcoxon_p": 5.960464477539063e-08,
+     "null_median": 0.0772,
+     "null_p95": 0.0955,
+     "null_p99": 0.1042,
+     "null_max": 0.1128,
+     "null_min": 0.0389,
+     "permutation_p": 0.001,
+     "above_null_p99": true,
+     "holds_original_rule": true,
+     "holds_null_rule": true,
+     "reproduction": {
+      "reference": 0.2323,
+      "here": 0.2323,
+      "holds": true
+     }
+    },
+    "W_diff - best learned": {
+     "real_median": 0.1843,
+     "n_channels": 25,
+     "n_better": 25,
+     "wilcoxon_p": 5.960464477539063e-08,
+     "null_median": 0.0701,
+     "null_p95": 0.0873,
+     "null_p99": 0.0939,
+     "null_max": 0.0978,
+     "null_min": 0.0346,
+     "permutation_p": 0.001,
+     "above_null_p99": true,
+     "holds_original_rule": true,
+     "holds_null_rule": true,
+     "reproduction": {
+      "reference": 0.1843,
+      "here": 0.1843,
+      "holds": true
+     }
+    },
+    "reduction - linear_2": {
+     "real_median": 0.0779,
+     "n_channels": 25,
+     "n_better": 24,
+     "wilcoxon_p": 1.1920928955078125e-07,
+     "null_median": 0.0346,
+     "null_p95": 0.0417,
+     "null_p99": 0.0446,
+     "null_max": 0.0539,
+     "null_min": 0.0202,
+     "permutation_p": 0.001,
+     "above_null_p99": true,
+     "holds_original_rule": true,
+     "holds_null_rule": true,
+     "reproduction": {
+      "reference": 0.0779,
+      "here": 0.0779,
+      "holds": true
+     }
+    },
+    "transfer loss: within target - reduction": {
+     "real_median": 0.0019,
+     "n_channels": 25,
+     "n_better": 16,
+     "wilcoxon_p": 0.2634761333465576,
+     "null_median": 0.0004,
+     "null_p95": 0.0018,
+     "null_p99": 0.0023,
+     "null_max": 0.0037,
+     "null_min": -0.0017,
+     "permutation_p": 0.04096,
+     "above_null_p99": false,
+     "holds_original_rule": false,
+     "holds_null_rule": null,
+     "reproduction": {
+      "reference": 0.0019,
+      "here": 0.0019,
+      "holds": true
+     }
+    },
+    "C2: change score, target wiring - source other side": {
+     "real_median": 0.3466,
+     "n_channels": 25,
+     "n_better": 25,
+     "wilcoxon_p": 5.960464477539063e-08,
+     "null_median": 0.0952,
+     "null_p95": 0.127,
+     "null_p99": 0.1392,
+     "null_max": 0.1502,
+     "null_min": 0.0467,
+     "permutation_p": 0.001,
+     "above_null_p99": true,
+     "holds_original_rule": true,
+     "holds_null_rule": true,
+     "reproduction": {
+      "reference_single_channel": 0.3675,
+      "here_single_channel": 0.3675,
+      "holds": true
+     }
+    },
+    "secondary: reduction - r0": {
+     "real_median": 0.2551,
+     "n_channels": 25,
+     "n_better": 25,
+     "wilcoxon_p": 5.960464477539063e-08,
+     "null_median": 0.1027,
+     "null_p95": 0.1318,
+     "null_p99": 0.1418,
+     "null_max": 0.1585,
+     "null_min": 0.0532,
+     "permutation_p": 0.001,
+     "above_null_p99": true,
+     "holds_original_rule": true,
+     "holds_null_rule": true,
+     "reproduction": {
+      "reference": null,
+      "here": 0.2551,
+      "holds": null
+     }
+    }
+   }
+  },
+  {
+   "direction": "male_left__flywire_left",
+   "n_units": 2260,
+   "n_stimuli_analysed": 178,
+   "best_learned": "kernel_ridge",
+   "identity_max_abs_deviation": 9.037215420448774e-14,
+   "comparisons": {
+    "R1b: reduction (target wiring) - reduction (source wiring)": {
+     "real_median": 0.2245,
+     "n_channels": 25,
+     "n_better": 25,
+     "wilcoxon_p": 5.960464477539063e-08,
+     "null_median": 0.0768,
+     "null_p95": 0.0988,
+     "null_p99": 0.1078,
+     "null_max": 0.1272,
+     "null_min": 0.0359,
+     "permutation_p": 0.001,
+     "above_null_p99": true,
+     "holds_original_rule": true,
+     "holds_null_rule": true,
+     "reproduction": {
+      "reference": 0.2245,
+      "here": 0.2245,
+      "holds": true
+     }
+    },
+    "W_diff - r0": {
+     "real_median": 0.2101,
+     "n_channels": 25,
+     "n_better": 24,
+     "wilcoxon_p": 1.1920928955078125e-07,
+     "null_median": 0.073,
+     "null_p95": 0.0923,
+     "null_p99": 0.0996,
+     "null_max": 0.1138,
+     "null_min": 0.0373,
+     "permutation_p": 0.001,
+     "above_null_p99": true,
+     "holds_original_rule": true,
+     "holds_null_rule": true,
+     "reproduction": {
+      "reference": 0.2101,
+      "here": 0.2101,
+      "holds": true
+     }
+    },
+    "W_diff - best learned": {
+     "real_median": 0.1857,
+     "n_channels": 25,
+     "n_better": 24,
+     "wilcoxon_p": 1.1920928955078125e-07,
+     "null_median": 0.0651,
+     "null_p95": 0.0829,
+     "null_p99": 0.0896,
+     "null_max": 0.1002,
+     "null_min": 0.033,
+     "permutation_p": 0.001,
+     "above_null_p99": true,
+     "holds_original_rule": true,
+     "holds_null_rule": true,
+     "reproduction": {
+      "reference": 0.1857,
+      "here": 0.1857,
+      "holds": true
+     }
+    },
+    "reduction - linear_2": {
+     "real_median": 0.1538,
+     "n_channels": 25,
+     "n_better": 24,
+     "wilcoxon_p": 1.1920928955078125e-07,
+     "null_median": 0.049,
+     "null_p95": 0.0615,
+     "null_p99": 0.0661,
+     "null_max": 0.074,
+     "null_min": 0.0304,
+     "permutation_p": 0.001,
+     "above_null_p99": true,
+     "holds_original_rule": true,
+     "holds_null_rule": true,
+     "reproduction": {
+      "reference": 0.1538,
+      "here": 0.1538,
+      "holds": true
+     }
+    },
+    "transfer loss: within target - reduction": {
+     "real_median": -0.0173,
+     "n_channels": 25,
+     "n_better": 9,
+     "wilcoxon_p": 0.02027493715286255,
+     "null_median": -0.0013,
+     "null_p95": 0.0003,
+     "null_p99": 0.0009,
+     "null_max": 0.0015,
+     "null_min": -0.0051,
+     "permutation_p": 1.0,
+     "above_null_p99": false,
+     "holds_original_rule": false,
+     "holds_null_rule": null,
+     "reproduction": {
+      "reference": -0.0173,
+      "here": -0.0173,
+      "holds": true
+     }
+    },
+    "C2: change score, target wiring - source other side": {
+     "real_median": 0.5318,
+     "n_channels": 25,
+     "n_better": 25,
+     "wilcoxon_p": 5.960464477539063e-08,
+     "null_median": 0.198,
+     "null_p95": 0.2425,
+     "null_p99": 0.2623,
+     "null_max": 0.2941,
+     "null_min": 0.1195,
+     "permutation_p": 0.001,
+     "above_null_p99": true,
+     "holds_original_rule": true,
+     "holds_null_rule": true,
+     "reproduction": {
+      "reference_single_channel": 0.4556,
+      "here_single_channel": 0.4556,
+      "holds": true
+     }
+    },
+    "secondary: reduction - r0": {
+     "real_median": 0.236,
+     "n_channels": 25,
+     "n_better": 25,
+     "wilcoxon_p": 5.960464477539063e-08,
+     "null_median": 0.0911,
+     "null_p95": 0.1172,
+     "null_p99": 0.1296,
+     "null_max": 0.1456,
+     "null_min": 0.0409,
+     "permutation_p": 0.001,
+     "above_null_p99": true,
+     "holds_original_rule": true,
+     "holds_null_rule": true,
+     "reproduction": {
+      "reference": null,
+      "here": 0.236,
+      "holds": null
+     }
+    }
+   }
+  },
+  {
+   "direction": "male_right__flywire_right",
+   "n_units": 1619,
+   "n_stimuli_analysed": 179,
+   "best_learned": "r1_global_gain",
+   "identity_max_abs_deviation": 6.983302824892235e-14,
+   "comparisons": {
+    "R1b: reduction (target wiring) - reduction (source wiring)": {
+     "real_median": 0.2543,
+     "n_channels": 25,
+     "n_better": 25,
+     "wilcoxon_p": 5.960464477539063e-08,
+     "null_median": 0.1006,
+     "null_p95": 0.1225,
+     "null_p99": 0.1317,
+     "null_max": 0.1428,
+     "null_min": 0.0548,
+     "permutation_p": 0.001,
+     "above_null_p99": true,
+     "holds_original_rule": true,
+     "holds_null_rule": true,
+     "reproduction": {
+      "reference": 0.2543,
+      "here": 0.2543,
+      "holds": true
+     }
+    },
+    "W_diff - r0": {
+     "real_median": 0.2062,
+     "n_channels": 25,
+     "n_better": 25,
+     "wilcoxon_p": 5.960464477539063e-08,
+     "null_median": 0.0897,
+     "null_p95": 0.111,
+     "null_p99": 0.1223,
+     "null_max": 0.1319,
+     "null_min": 0.0551,
+     "permutation_p": 0.001,
+     "above_null_p99": true,
+     "holds_original_rule": true,
+     "holds_null_rule": true,
+     "reproduction": {
+      "reference": 0.2062,
+      "here": 0.2062,
+      "holds": true
+     }
+    },
+    "W_diff - best learned": {
+     "real_median": 0.2062,
+     "n_channels": 25,
+     "n_better": 25,
+     "wilcoxon_p": 5.960464477539063e-08,
+     "null_median": 0.0897,
+     "null_p95": 0.111,
+     "null_p99": 0.1223,
+     "null_max": 0.1319,
+     "null_min": 0.0551,
+     "permutation_p": 0.001,
+     "above_null_p99": true,
+     "holds_original_rule": true,
+     "holds_null_rule": true,
+     "reproduction": {
+      "reference": 0.2062,
+      "here": 0.2062,
+      "holds": true
+     }
+    },
+    "reduction - linear_2": {
+     "real_median": 0.1357,
+     "n_channels": 25,
+     "n_better": 24,
+     "wilcoxon_p": 1.1920928955078125e-07,
+     "null_median": 0.0497,
+     "null_p95": 0.0592,
+     "null_p99": 0.0629,
+     "null_max": 0.0756,
+     "null_min": 0.031,
+     "permutation_p": 0.001,
+     "above_null_p99": true,
+     "holds_original_rule": true,
+     "holds_null_rule": true,
+     "reproduction": {
+      "reference": 0.1357,
+      "here": 0.1357,
+      "holds": true
+     }
+    },
+    "transfer loss: within target - reduction": {
+     "real_median": -0.0014,
+     "n_channels": 25,
+     "n_better": 11,
+     "wilcoxon_p": 0.3525196313858032,
+     "null_median": -0.0004,
+     "null_p95": 0.0007,
+     "null_p99": 0.0012,
+     "null_max": 0.0019,
+     "null_min": -0.0026,
+     "permutation_p": 0.91508,
+     "above_null_p99": false,
+     "holds_original_rule": false,
+     "holds_null_rule": null,
+     "reproduction": {
+      "reference": -0.0014,
+      "here": -0.0014,
+      "holds": true
+     }
+    },
+    "C2: change score, target wiring - source other side": {
+     "real_median": 0.4067,
+     "n_channels": 25,
+     "n_better": 24,
+     "wilcoxon_p": 1.1920928955078125e-07,
+     "null_median": 0.1075,
+     "null_p95": 0.1439,
+     "null_p99": 0.1623,
+     "null_max": 0.1884,
+     "null_min": 0.0456,
+     "permutation_p": 0.001,
+     "above_null_p99": true,
+     "holds_original_rule": true,
+     "holds_null_rule": true,
+     "reproduction": {
+      "reference_single_channel": 0.4434,
+      "here_single_channel": 0.4434,
+      "holds": true
+     }
+    },
+    "secondary: reduction - r0": {
+     "real_median": 0.2497,
+     "n_channels": 25,
+     "n_better": 25,
+     "wilcoxon_p": 5.960464477539063e-08,
+     "null_median": 0.1221,
+     "null_p95": 0.1504,
+     "null_p99": 0.1621,
+     "null_max": 0.1831,
+     "null_min": 0.0712,
+     "permutation_p": 0.001,
+     "above_null_p99": true,
+     "holds_original_rule": true,
+     "holds_null_rule": true,
+     "reproduction": {
+      "reference": null,
+      "here": 0.2497,
+      "holds": null
+     }
+    }
+   }
+  }
+ ],
+ "verdict_null_rule": {
+  "R1b: reduction (target wiring) - reduction (source wiring)": true,
+  "W_diff - r0": true,
+  "W_diff - best learned": true,
+  "reduction - linear_2": true,
+  "transfer loss: within target - reduction": null,
+  "C2: change score, target wiring - source other side": true,
+  "secondary: reduction - r0": true
+ },
+ "held_original_rule": {
+  "R1b: reduction (target wiring) - reduction (source wiring)": true,
+  "W_diff - r0": true,
+  "W_diff - best learned": true,
+  "reduction - linear_2": true,
+  "transfer loss: within target - reduction": false,
+  "C2: change score, target wiring - source other side": true,
+  "secondary: reduction - r0": true
+ },
+ "validity": {
+  "identity_ok": true,
+  "reproduction_ok": true
+ },
+ "wall_s": 162.0
+}

@@ -1,10 +1,10 @@
-% fig1_schema.tex -- Figure 1: the question, the three predictors and the test (a schematic).
+% fig1_schema.tex -- Figure 1: the question, the reduction (lead predictor) with its comparators, and the test (a schematic).
 % Standalone; compile with tectonic (XeTeX) from this folder:
 %   tectonic -o ..\docs\figures fig1_schema.tex
 % The output must be docs/figures/fig1_schema.pdf, where build.py looks for it.
 % Natural width = the paper's text width (455 pt), so the type sizes below are the printed sizes
 % (smallest 6.4 pt). Font: DejaVu Sans, as in the data figures. Colours: greys, and two of the three
-% hues of the data figures (learned maps orange, wiring model blue). No result numbers appear here;
+% hues of the data figures (learned maps orange, reduction aqua, W-diff blue). No result numbers appear here;
 % bar heights and scatter points are illustrative, not data.
 \documentclass[border=1pt]{standalone}
 \usepackage{fontspec}
@@ -13,6 +13,7 @@
 \usetikzlibrary{arrows.meta,calc}
 
 \definecolor{wblue}{HTML}{257DE0}
+\definecolor{raqua}{HTML}{00B894}
 \definecolor{lorange}{HTML}{F47230}
 \definecolor{ink}{gray}{0.12}
 \definecolor{mid}{gray}{0.40}
@@ -120,11 +121,11 @@
   {\textbf{The responses differ}\\[3pt] for the same stimulus, on the same units (cell types matched between the connectomes).\\[3pt] Either connectome can serve as the \emph{source}, the other as the \emph{target}.};
 
 %========================================================================================= panel b
-\node[panel] at (0,-4.30) {\textbf{b}\hspace{0.6em}\textbf{Three ways to predict the target's response from the source's}};
+\node[panel] at (0,-4.30) {\textbf{b}\hspace{0.6em}\textbf{Predicting the target's response: the reduction and its comparators}};
 
 \def\byt{-4.78}   % top of the three boxes
 \def\bh{6.65}     % their height
-\foreach \x/\w/\c in {0/3.62/rzero, 3.80/4.32/lorange, 8.30/7.66/wblue} {
+\foreach \x/\w/\c in {0/3.62/rzero, 3.80/4.32/lorange, 8.30/7.66/raqua} {
   \draw[soft, line width=0.5pt, rounded corners=2.5pt] (\x,\byt) rectangle ++(\w,-\bh);
   \fill[\c] (\x,\byt) rectangle ++(\w,-0.09);
 }
@@ -160,37 +161,34 @@
 \node[txt, text width=4.00cm] at (3.95,-8.90)
   {Fitted on the two connectomes' paired activity on the fitting stimuli (gains, ridge maps, kernel ridge, a perceptron and others). Uses the target's activity, on fitting stimuli only.};
 
-% ---------- (iii) wiring model
-\node[txt] at (8.45,-5.05) {\textbf{(iii) Wiring model, W-diff}};
-\sstrip{8.55}{-7.20}{ink}{\hX}
-\node[anchor=north, note] at (9.11,-7.27) {source \vv{x}};
-\node[box, draw=wblue, line width=0.6pt, align=center, text width=2.15cm, inner sep=2.5pt] (dT) at (11.35,-6.35)
-  {drive through the \textbf{target's} wiring, \vv{d}\sub{target}};
-\node[box, draw=mid, line width=0.6pt, align=center, text width=2.15cm, inner sep=2.5pt] (dS) at (11.35,-7.65)
-  {drive through the \textbf{source's} wiring, \vv{d}\sub{source}};
-\draw[arr] (9.80,-7.00) -- (10.00,-7.00) |- (dT.west);
-\draw[arr] (9.80,-7.00) -- (10.00,-7.00) |- (dS.west);
-\node[box, draw=wblue, line width=0.8pt, align=center, text width=2.45cm, inner sep=3pt] (comb) at (14.55,-7.00)
-  {\vv{x} + \vv{f}(\vv{d}\sub{target}) − \vv{f}(\vv{d}\sub{source}),\\ negative values set to 0};
-\draw[arr] (dT.east) -- node[above, note, inner sep=1.5pt, pos=0.45] {\vv{f}} (12.85,-6.35) |- ([yshift=4pt]comb.west);
-\draw[arr] (dS.east) -- node[below, note, inner sep=1.5pt, pos=0.45] {\vv{f}} (12.85,-7.65) |- ([yshift=-4pt]comb.west);
-\draw[arr] (9.11,-6.70) -- (9.11,-5.62) -| (comb.north);
-\node[anchor=south, note, fill=white, inner sep=1pt] at (11.35,-5.62) {\vv{x} itself, as the anchor};
-\sstrip{14.00}{-8.40}{wblue}{\hW}
-\draw[arr] (comb.south) -- (14.55,-7.97);
-\node[anchor=north, note] at (14.56,-8.46) {prediction};
+% ---------- (iii) the reduction (lead predictor), with W-diff as its variant anchored at the source's activity
+\node[txt] at (8.45,-5.05) {\textbf{(iii) Reduction (S-forward), the lead predictor}};
+\node[txt, font=\fsm, text=mid] at (8.45,-5.48) {a threshold-linear propagation of rates through cell-type wiring};
+\node[box, align=center, text width=1.55cm, inner sep=2.5pt] (stin) at (9.40,-6.55)
+  {stimulus:\\driven rates of the sensory groups};
+\node[box, draw=raqua, line width=0.6pt, align=center, text width=2.05cm, inner sep=2.5pt] (dR) at (11.75,-6.55)
+  {drive through the \textbf{target's} wiring, \vv{d}};
+\node[box, draw=raqua, line width=0.8pt, align=center, text width=1.75cm, inner sep=3pt] (fR) at (14.25,-6.55)
+  {\vv{r} = \vv{f}(\vv{d}), negative set to 0};
+\draw[arr] (stin.east) -- (dR.west);
+\draw[arr] (dR.east) -- node[above, note, inner sep=1.5pt] {\vv{f}} (fR.west);
+\draw[thinarr] (fR.south) -- ++(0,-0.30) -| (dR.south);
+\sstrip{13.85}{-8.25}{raqua}{\hW}
+\draw[arr] (14.41,-7.30) -- (14.41,-7.85);
+\node[anchor=north, note] at (14.41,-8.31) {prediction};
 % f inset
-\begin{scope}[shift={(8.70,-9.40)}]
+\begin{scope}[shift={(8.70,-8.30)}]
   \draw[soft, line width=0.4pt, ->] (0,0) -- (1.25,0) node[right, note, inner sep=1pt] {\vv{d}};
   \draw[soft, line width=0.4pt, ->] (0,0) -- (0,0.62) node[above, note, inner sep=1pt] {\vv{f}};
-  \draw[wblue, line width=1.0pt] (0,0.02) -- (0.45,0.02) -- (1.10,0.55);
+  \draw[raqua, line width=1.0pt] (0,0.02) -- (0.45,0.02) -- (1.10,0.55);
   \draw[mid, line width=0.4pt] (0.45,0) -- ++(0,-0.06) node[below, note, inner sep=1pt] {θ};
-  \node[note, anchor=west] at (1.05,0.30) {slope \vv{a}};
 \end{scope}
-\node[txt, text width=4.60cm] at (11.05,-8.95)
-  {\mbox{\vv{f}(\vv{d}) = \vv{a}·max(\vv{d} − θ, 0)}, threshold-linear; \vv{a}~and~θ fitted on the source only, on fitting stimuli.};
-\node[txt, text width=7.40cm] at (8.45,-10.08)
-  {Drive onto cell-type group \vv{q}: \vv{d}(\vv{q}) = Σ\sub{\vv{p}} \vv{S}[\vv{p},\vv{q}] \vv{r}(\vv{p}) / \vv{n}(\vv{q}), \vv{S}: signed synapse counts between groups times the weight scale, \vv{r}: mean rate, \vv{n}: neurons in \vv{q}. Two further propagation passes. Uses no activity of the target.};
+\node[txt, text width=3.05cm] at (10.45,-7.50)
+  {\mbox{\vv{f}(\vv{d}) = \vv{a}·max(\vv{d} − θ, 0)}, three passes, sensory groups held; \vv{a}, θ, input gain fitted on the \textbf{source} only.};
+\node[txt, text width=7.40cm] at (8.45,-9.20)
+  {Drive onto group \vv{q}: \vv{d}(\vv{q}) = Σ\sub{\vv{p}} \vv{S}[\vv{p},\vv{q}] \vv{r}(\vv{p}) / \vv{n}(\vv{q}) (\vv{S}: signed synapse counts times the weight scale; \vv{n}: neurons in \vv{q}). References: the same reduction fitted on the target, and run through the \textbf{source's} wiring.};
+\node[txt, text width=7.40cm, text=wblue] at (8.45,-10.45)
+  {\textbf{Variant W-diff}: \vv{x} + \vv{f}(\vv{d}\sub{target}) − \vv{f}(\vv{d}\sub{source}), anchored at the source's activity \vv{x}.};
 
 %========================================================================================= panel c
 \def\ctop{-11.85}
