@@ -100,8 +100,7 @@ if hc.exists():
     h = json.load(open(hc))['identical_to_rg']; inputs['hemibrain_raw'] = dict(files=len(h), identical=sum(h.values()), note='copied from RG for these reruns')
 env_cmp = {k: {cl: envs[cl][k] for cl in envs} for k in ('host', 'cpu', 'python', 'versions', 'blas')}
 C = dict(<cluster-login-host>=inputs, environments=env_cmp, runs=runs, rerun_pairs=cross)
-json.dump(C, open(R / 'compare.json', 'w', newline='
-'), indent=1, default=float)
+json.dump(C, open(R / 'compare.json', 'w', newline='\n'), indent=1, default=float)
 
 # ---------------- findings (each sentence from compare.json) ----------------
 def run(cl, t): return by.get((cl, t))
