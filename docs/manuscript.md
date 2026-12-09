@@ -580,7 +580,7 @@ neurons per side and only net excitatory neurons (241 types; 40 drawn; 37 surviv
 ### Planning and checking
 
 Each study's plan (question, simulations, analysis, predictions, meaning of each outcome) was committed before the
-simulation or analysis it describes. Supplementary Table 1 lists the 32 plans with the commit and date of each freeze;
+simulation or analysis it describes. Supplementary Table 1 lists the 39 plans with the commit and date of each freeze;
 for all 31 with a results document the freeze precedes the first results. Anything beyond a plan is labelled post hoc
 or exploratory. After the main results existed, an independent reviewer given the analysis code without our
 conclusions found no leakage of the target's activity into the wiring correction or across folds, but found weaknesses
