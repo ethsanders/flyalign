@@ -5,6 +5,7 @@ Written by `scripts/prereg_table.py` from the git history. "Frozen in" is the fi
 | plan | title | frozen in | date | addenda | first results document citing it | frozen before it |
 |---|---|---|---|---|---|---|
 | `analysis_plan.md` | Analysis plan: correction ladder between mirror twins (frozen before the mixture runs) | 3e4ccfb | 2026-12-01 |  | ladder_results.md (2026-12-01, 800b025) | yes |
+| `analysis_plan_baker.md` | Plan: the model against recorded auditory responses of identified cell types (Baker et al. 2022) | b0282fd | 2026-12-08 |  | baker_results.md (2026-12-08, eec9c90) | yes |
 | `analysis_plan_baselines.md` | Analysis plan: stronger learned baselines and a learning curve | 7e39b67 | 2026-12-01 |  | baselines_results.md (2026-12-01, a2644f0) | yes |
 | `analysis_plan_calib.md` | Plan: how the main result depends on the male brain's weight scale | c64f389 | 2026-12-02 |  | calib_results.md (2026-12-03, 7935afa) | yes |
 | `analysis_plan_central.md` | Analysis plan: central cell types as stimulus channels | 3b931b3 | 2026-12-04 |  | central_change_results.md (2026-12-04, 92bb3b7) | yes |
@@ -12,6 +13,7 @@ Written by `scripts/prereg_table.py` from the git history. "Frozen in" is the fi
 | `analysis_plan_coarse.md` | Analysis plan: coarse corrections against the full wiring correction | b00c913 | 2026-12-04 |  | coarse_results.md (2026-12-04, c298c21) | yes |
 | `analysis_plan_controls.md` | Plan: controls for the two-animal result (FlyWire and male CNS) | 0e73bad | 2026-12-02 |  | controls_results.md (2026-12-02, c2a46e6) | yes |
 | `analysis_plan_crossanimal.md` | Analysis plan: translation between two different animals (frozen before any cross-animal simulation) | 948af73 | 2026-12-01 |  | crossanimal_results.md (2026-12-01, f9a0acb) | yes |
+| `analysis_plan_depth.md` | Analysis plan: a pre-registered test of depth (stream S1) | 3364dec | 2026-12-08 |  | depth_results.md (2026-12-09, 9de31e9) | yes |
 | `analysis_plan_edgesplit.md` | Analysis plan: which connections exist, or how strong they are? (synapse-detector split) | 8000051 | 2026-12-08 |  | edgesplit_results.md (2026-12-08, 6059999) | yes |
 | `analysis_plan_hemibrain.md` | Analysis plan: a same-sex pair, hemibrain (female) against FlyWire (female), central channels | 90f42cf | 2026-12-08 |  | hemibrain_results.md (2026-12-08, 429d663) | yes |
 | `analysis_plan_learners.md` | Plan: learned maps with widened grids and clipped predictions (audit finding 7) | 9fec13b | 2026-12-03 |  | learners_results.md (2026-12-03, 602a989) | yes |
@@ -29,6 +31,7 @@ Written by `scripts/prereg_table.py` from the git history. "Frozen in" is the fi
 | `analysis_plan_revision2_controls.md` | Analysis plan: the analysis-only controls repeated for the reduction (stream A1, campaign of 2026-12-09) | 735990b | 2026-12-08 |  | revision2_controls_results.md (2026-12-08, 1f8b1d7) | yes |
 | `analysis_plan_revision2_null.md` | Analysis plan addendum: a stimulus-permutation null for the channel-level test (stream A2) | 2199cae | 2026-12-08 |  | revision2_stats_results.md (2026-12-08, 1a185e8) | yes |
 | `analysis_plan_revision2_stats.md` | Analysis plan: revision 2, statistics (stream A2 of `docs/campaign_2026-12-09.md`) | 60824ab | 2026-12-08 |  | revision2_stats_results.md (2026-12-08, 1a185e8) | yes |
+| `analysis_plan_revision3.md` | Analysis plan, revision 3: the permutation null for every cited prediction, an equivalence test for the transfer loss, and a master verdict table | 82f2e52 | 2026-12-08 |  | revision3_results.md (2026-12-08, 8f4d723) | yes |
 | `analysis_plan_sexdiff_cases.md` | Analysis plan: case checks of the model's female-versus-male differences against recordings in both sexes (stream F) | 9f32f71 | 2026-12-08 |  | sexdiff_cases_results.md (2026-12-08, 87a70c7) | yes |
 | `analysis_plan_sexpred.md` | Analysis plan: pre-registered predictions of female-versus-male response differences | bc3e9be | 2026-12-06 |  |  |  |
 | `analysis_plan_shuffle.md` | Plan: cell-type matches shuffled between the two connectomes | 7bdc347 | 2026-12-04 |  | shuffle_results.md (2026-12-04, 614445c) | yes |

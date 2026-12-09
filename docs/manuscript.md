@@ -16,8 +16,8 @@ no difference, and wrong, shuffled or coarse wiring loses most of the gain. Chan
 same neurons produces three tenths to two fifths of the between-connectome difference once weights are calibrated, and
 as much as a change of connectome when they are not. The result replicates in a second female-male pair that shares the
 male CNS, the nerve cords of BANC and the male CNS (0.884 to 0.921 against 0.613 to 0.630). In a same-sex pair, the
-truncated hemibrain against FlyWire, the wiring-based prediction held, but the reduction's transfer failed in one of
-four directions and the dry check of the change score failed. All activity is simulated; the result did not extend to
+truncated hemibrain against FlyWire, the wiring-based prediction held, but the reduction's transfer failed (above the threshold in one
+direction, not equivalent within ±0.03 in any) and the dry check of the change score failed. All activity is simulated; the result did not extend to
 vision, replicated only in part in BANC's brain, and against recorded auditory cell types it ranked responses in the opposite order. The validation protocol
 (frozen plans, wiring controls, a permutation null, replication) is reusable.
 
@@ -102,8 +102,8 @@ sides than across animals (Eichler et al. 2017). There is a difference to predic
 
 Fitted on one connectome and scored on its own held-out channels, the reduction scores 0.885 to 0.913; fitted on one
 connectome and given the other's wiring and input, it scores 0.890 to 0.906 on the other (Table 1, Figure 2). The
-transfer loss is -0.015 to +0.012 (planned: below 0.03 in all four directions, held), distinguishable from zero only
-from FlyWire left to male left (+0.014). The parameters describe the shared neuron model, so this transfer is expected;
+transfer loss is -0.015 to +0.012 (planned: below 0.03 in all four directions, held; an equivalence test within ±0.03,
+added at the third revision, holds in all four), distinguishable from zero only from FlyWire left to male left (+0.014). The parameters describe the shared neuron model, so this transfer is expected;
 it is the reference against which a transfer between connectomes should be judged.
 
 What makes the prediction right is the target's wiring. Given the source's own wiring, the fitted reduction scores
@@ -230,7 +230,7 @@ units, 190 stimuli; plan frozen before simulation; `docs/hemibrain_results.md`),
 non-sensory study's, not the touch and taste result's. The wiring correction beat no correction and the best learned
 map, needed the target's wiring, and predicted the change in all four directions, as planned (0.740 to 0.838 against
 0.501 to 0.554). The planned transfer loss of the reduction failed in one direction (+0.050 from hemibrain to FlyWire
-left, threshold 0.03); fitted on the truncated hemibrain, the reduction describes the hemibrain less well (0.686) than
+left, threshold 0.03; the later equivalence test fails in all four directions); fitted on the truncated hemibrain, the reduction describes the hemibrain less well (0.686) than
 when fitted on FlyWire (0.824 to 0.837). The two female connectomes agree less than FlyWire and the male CNS on the same
 units (0.501 to 0.554 against 0.759 to 0.779), which by the plan cannot rank sex against truncation. The planned dry
 check of the change score failed: with target responses reassigned at random, the change-score comparisons still held,
@@ -252,12 +252,12 @@ pair with BANC (up to +0.035), into BANC's right side it is not ahead of the bes
 fitted on BANC's right side it describes that side poorly (0.538 and 0.5439). The generalisation to BANC's brain is
 therefore partial. An exploratory diagnosis after these results (`docs/banc_diagnosis.md`) finds the cause in the model's
 dynamics rather than the data: simulated BANC switches at random, near a threshold, into a second state in which about
-2,000 to 3,000 neurons fire, mostly of the central complex, whose cell types receive more input than in FlyWire after
+2,000 to 3,000 neurons fire, largely central-complex and descending neurons, whose cell types receive more input than in FlyWire after
 the single calibration scalar (FlyWire never does; the male CNS does so in a smaller form). On stimuli where BANC's right
 side stays in the usual state, its own reduction scores 0.852; where both trials switch, 0.381. Every remedy in view
 would be chosen after seeing the result, so we ran no further test.
 
-**Recorded activity.** Of eight planned tests against recordings (P1, V1 and V2 of the auditory study; P1 of the
+**Recorded activity.** Of nine planned tests against recordings (P1, P2, V1 and V2 of the auditory study; P1 of the
 antennal-lobe study; P1, P2, S1 and S2 of the auditory cell-type study) none held, and five pointed the wrong way. Driven
 through Johnston's organ, the model agrees with the auditory recordings of Pacheco et al. (2021) on where activity is
 across 36 neuropils (Spearman +0.514; Figure 7c), but with neuropil size controlled the partial correlation is +0.366
@@ -269,7 +269,7 @@ to 54 % power for a true rank correlation of 0.7 with 20 glomeruli. Of five plan
 differences, four were not testable in this model and the fifth rests on an unverified cluster-name mapping; we do not
 count it as agreement (Supplementary note 6).
 The most direct test came last. Baker et al. (2022) recorded responses to courtship song in 25 identified auditory
-cell types of 143 female flies; we mapped each type to FlyWire neurons and, under a plan frozen before any comparison,
+cell types of female flies (111 flies used); we mapped each type to FlyWire neurons and, under a plan frozen before any comparison,
 predicted that the model's net synaptic input to a type (most of these types barely fire in the model) would rank the
 recorded responses. It ranked them in the opposite order (Spearman -0.677, n = 25; the plan's one-sided test does not
 pass), also beyond anatomy (-0.691); the preference for pulse or sine song was not predicted (+0.178, p = 0.21), and
@@ -475,9 +475,9 @@ neurons per side and only net excitatory neurons (241 types; 40 drawn; 37 surviv
 ### Planning and checking
 
 Each study's plan (question, simulations, analysis, predictions, meaning of each outcome) was committed before the
-simulation or analysis it describes. Supplementary Table 1 lists the 39 plans with the commit and date of each freeze (freeze times are git commit
+simulation or analysis it describes. Supplementary Table 1 lists the 42 plans with the commit and date of each freeze (freeze times are git commit
 times in the project repository);
-for all 31 with a results document the freeze precedes the first results. Anything beyond a plan is labelled post hoc
+for all 41 with a results document the freeze precedes the first results. Anything beyond a plan is labelled post hoc
 or exploratory. After the main results existed, an independent reviewer given the analysis code without our
 conclusions found no leakage of the target's activity into the wiring correction or across folds, but found weaknesses
 (controls that could not fail, pseudoreplicated p-values, learned-map grids at their edge, an error in the
@@ -575,6 +575,7 @@ results document fixes predictions for a future experiment in flies.
 | plan | title | frozen in | date | addenda | first results document citing it | frozen before it |
 |---|---|---|---|---|---|---|
 | `analysis_plan.md` | Analysis plan: correction ladder between mirror twins (frozen before the mixture runs) | 3e4ccfb | 2026-12-01 |  | ladder_results.md (2026-12-01, 800b025) | yes |
+| `analysis_plan_baker.md` | Plan: the model against recorded auditory responses of identified cell types (Baker et al. 2022) | b0282fd | 2026-12-08 |  | baker_results.md (2026-12-08, eec9c90) | yes |
 | `analysis_plan_baselines.md` | Analysis plan: stronger learned baselines and a learning curve | 7e39b67 | 2026-12-01 |  | baselines_results.md (2026-12-01, a2644f0) | yes |
 | `analysis_plan_calib.md` | Plan: how the main result depends on the male brain's weight scale | c64f389 | 2026-12-02 |  | calib_results.md (2026-12-03, 7935afa) | yes |
 | `analysis_plan_central.md` | Analysis plan: central cell types as stimulus channels | 3b931b3 | 2026-12-04 |  | central_change_results.md (2026-12-04, 92bb3b7) | yes |
@@ -582,6 +583,7 @@ results document fixes predictions for a future experiment in flies.
 | `analysis_plan_coarse.md` | Analysis plan: coarse corrections against the full wiring correction | b00c913 | 2026-12-04 |  | coarse_results.md (2026-12-04, c298c21) | yes |
 | `analysis_plan_controls.md` | Plan: controls for the two-animal result (FlyWire and male CNS) | 0e73bad | 2026-12-02 |  | controls_results.md (2026-12-02, c2a46e6) | yes |
 | `analysis_plan_crossanimal.md` | Analysis plan: translation between two different animals (frozen before any cross-animal simulation) | 948af73 | 2026-12-01 |  | crossanimal_results.md (2026-12-01, f9a0acb) | yes |
+| `analysis_plan_depth.md` | Analysis plan: a pre-registered test of depth (stream S1) | 3364dec | 2026-12-08 |  | depth_results.md (2026-12-09, 9de31e9) | yes |
 | `analysis_plan_edgesplit.md` | Analysis plan: which connections exist, or how strong they are? (synapse-detector split) | 8000051 | 2026-12-08 |  | edgesplit_results.md (2026-12-08, 6059999) | yes |
 | `analysis_plan_hemibrain.md` | Analysis plan: a same-sex pair, hemibrain (female) against FlyWire (female), central channels | 90f42cf | 2026-12-08 |  | hemibrain_results.md (2026-12-08, 429d663) | yes |
 | `analysis_plan_learners.md` | Plan: learned maps with widened grids and clipped predictions (audit finding 7) | 9fec13b | 2026-12-03 |  | learners_results.md (2026-12-03, 602a989) | yes |
@@ -599,6 +601,7 @@ results document fixes predictions for a future experiment in flies.
 | `analysis_plan_revision2_controls.md` | Analysis plan: the analysis-only controls repeated for the reduction (stream A1, campaign of 2026-12-09) | 735990b | 2026-12-08 |  | revision2_controls_results.md (2026-12-08, 1f8b1d7) | yes |
 | `analysis_plan_revision2_null.md` | Analysis plan addendum: a stimulus-permutation null for the channel-level test (stream A2) | 2199cae | 2026-12-08 |  | revision2_stats_results.md (2026-12-08, 1a185e8) | yes |
 | `analysis_plan_revision2_stats.md` | Analysis plan: revision 2, statistics (stream A2 of `docs/campaign_2026-12-09.md`) | 60824ab | 2026-12-08 |  | revision2_stats_results.md (2026-12-08, 1a185e8) | yes |
+| `analysis_plan_revision3.md` | Analysis plan, revision 3: the permutation null for every cited prediction, an equivalence test for the transfer loss, and a master verdict table | 82f2e52 | 2026-12-08 |  | revision3_results.md (2026-12-08, 8f4d723) | yes |
 | `analysis_plan_sexdiff_cases.md` | Analysis plan: case checks of the model's female-versus-male differences against recordings in both sexes (stream F) | 9f32f71 | 2026-12-08 |  | sexdiff_cases_results.md (2026-12-08, 87a70c7) | yes |
 | `analysis_plan_sexpred.md` | Analysis plan: pre-registered predictions of female-versus-male response differences | bc3e9be | 2026-12-06 |  |  |  |
 | `analysis_plan_shuffle.md` | Plan: cell-type matches shuffled between the two connectomes | 7bdc347 | 2026-12-04 |  | shuffle_results.md (2026-12-04, 614445c) | yes |
