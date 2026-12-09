@@ -21,11 +21,11 @@ def sg(x): return '-' if x is None else f'{x:+.3f}'
 def ci(c): return '' if not c or c[0] is None else f' [{c[0]:+.3f}, {c[1]:+.3f}]'
 
 
-def chan(t, full=True):
+def chan(t, full=True, mark=True):
     if not t or not t.get('testable', True) or t.get('median') is None: return f"untestable ({t.get('n_channels', 0) if t else 0} channels)"
     s = f"{sg(t['median'])}{ci(t['ci95']) if full else ''} ({t['n_better']}/{t['n_worse']} of {t['n_channels']}, p = {pv(t['wilcoxon_p'])})"
     if full and t.get('hodges_lehmann') is not None: s += f"; HL {sg(t['hodges_lehmann'])}{ci(t['hl_ci95'])}"
-    return s + ('' if t['holds'] else ' **no**')
+    return s + ('' if t['holds'] or not mark else ' **no**')
 
 
 def orig(e):
@@ -74,33 +74,60 @@ if 'T25' in P1:
     cs = P1['T25']['cases']; w(f"| T25 | stimulation, every comparison of `results/xstim/results.json` | {len(cs)} | {sum(c['original']['holds'] for c in cs)} of {len(cs)} | {sum(bool(c['a']['holds']) for c in cs)} | {sum(bool(c['b']['holds']) for c in cs)} | {sum(c['folds_positive'] == c['n_folds'] for c in cs)} |")
 w('')
 
+w('### Tally per prediction: original verdict against the channel-level verdict (a)\n')
+w('Each case is one retested per-stimulus vector (a direction, seed, size, multiplier or variant). Kept: the channel-level verdict (a) equals the original verdict. '
+  'Flipped to fail: held originally, does not hold at channel level. Flipped to hold: did not hold originally, holds at channel level. Untestable: fewer than 6 channels. '
+  'T2 is a threshold criterion (a positive difference is a loss), so its flips are counted but carry no verdict.\n')
+w('| id | prediction | cases | kept, held | kept, did not hold | flipped to fail | flipped to hold | untestable at channel level |')
+w('|---|---|---|---|---|---|---|---|')
+TALLY = {}
+for tid, T in P1.items():
+    cases = T['cases'] if tid == 'T25' else [e for G in T.get('groups', {}).values() for e in G['cases']]
+    t = dict(n=len(cases), kh=0, kn=0, ff=0, fh=0, un=0)
+    for e in cases:
+        o = bool(e['original']['holds']); a = e['a'] or {}
+        if not a.get('testable', True) or a.get('median') is None: t['un'] += 1; continue
+        c = bool(a['holds']); t['kh' if o and c else 'kn' if not o and not c else 'ff' if o else 'fh'] += 1
+    TALLY[tid] = t
+    w(f"| {tid} | {T['statement']} | {t['n']} | {t['kh']} | {t['kn']} | {t['ff']} | {t['fh']} | {t['un']} |")
+tot = {k: sum(t[k] for t in TALLY.values()) for k in ('n', 'kh', 'kn', 'ff', 'fh', 'un')}
+w(f"| all | | {tot['n']} | {tot['kh']} | {tot['kn']} | {tot['ff']} | {tot['fh']} | {tot['un']} |")
+w('')
+
 w('### Headline comparisons in detail (T2 to T5, revision study)\n')
 w('| comparison | direction | original | (a) | (b) | folds |')
 w('|---|---|---|---|---|---|')
 for tid in ('T2', 'T3', 'T4', 'T5a', 'T5b'):
     for g, G in P1[tid]['groups'].items():
         for e in G['cases']:
-            w(f"| {P1[tid]['statement']} | {dname(e['direction'])} | {orig(e)} | {chan(e['a'])} | {chan(e['b'])} | {e['folds_positive']} of {e['n_folds']} |")
+            w(f"| {P1[tid]['statement']} | {dname(e['direction'])} | {orig(e)} | {chan(e['a'], True, tid != 'T2')} | {chan(e['b'], True, tid != 'T2')} | {e['folds_positive']} of {e['n_folds']} |")
 w('')
+w('For T2 (transfer loss) a positive difference is a loss, not a success; its criterion is the threshold below, so no **no** marker is shown for it.\n')
 tl = [e for G in P1['T2']['groups'].values() for e in G['cases']]
 w(f"T2, transfer loss restated on the channel median (threshold 0.03): below it in {sum(1 for e in tl if e['a']['median'] is not None and e['a']['median'] < 0.03)} of {len(tl)} directions by (a). "
   "The bootstrap interval of a median over 25 channels and the signed-rank test answer different questions (a median against a pseudo-median); the HL interval is the one that matches the test.\n")
 
-w('### Every retested case, by study\n')
+w('### Cases where the verdict changes, by study\n')
+w('Listed: every case whose channel-level verdict (a) differs from its original verdict, or whose (a) and (b) verdicts differ. Every case, concordant or not, is in `results/revision2_stats/results.json` (part1).\n')
+disc = lambda e: bool(e['original']['holds']) != bool(e['a'] and e['a']['holds']) or bool(e['a'] and e['a']['holds']) != bool(e['b'] and e['b']['holds'])
 for tid, T in P1.items():
     if tid in ('T2', 'T3', 'T4', 'T5a', 'T5b', 'T25') or 'groups' not in T: continue
-    w(f"**{tid}. {T['statement']}** (`{T['stage']}`)\n")
+    cases = [(g, e) for g, G in T['groups'].items() for e in G['cases']]; dc = [(g, e) for g, e in cases if disc(e)]
+    w(f"**{tid}. {T['statement']}** (`{T['stage']}`): {len(cases)} cases, {len(dc)} with a changed verdict.\n")
+    if not dc: continue
     w('| comparison | direction | case | original | (a) | (b) | folds |'); w('|---|---|---|---|---|---|---|')
-    for g, G in T['groups'].items():
-        for e in G['cases']:
-            k = ', '.join(f'{a}={b}' for a, b in (e.get('keys') or {}).items() if a not in ('c',))
-            w(f"| `{g}` | {dname(e['direction'])} | {k} | {orig(e)} | {chan(e['a'], False)} | {chan(e['b'], False)} | {e['folds_positive']}/{e['n_folds']} |")
+    for g, e in dc:
+        k = ', '.join(f'{a}={b}' for a, b in (e.get('keys') or {}).items() if a not in ('c',))
+        w(f"| `{g}` | {dname(e['direction'])} | {k} | {orig(e)} | {chan(e['a'], False)} | {chan(e['b'], False)} | {e['folds_positive']}/{e['n_folds']} |")
     w('')
 if 'T25' in P1:
-    w(f"**T25. {P1['T25']['statement']}**\n"); w('| pair | outcome | comparison | original | (a) | (b) | folds |'); w('|---|---|---|---|---|---|---|')
-    for c in P1['T25']['cases']:
-        w(f"| {dname(c['pair'])} | {c['outcome']} | {c['cond']} | {sg(c['original']['median'])} (p = {pv(c['original']['p'])}) | {chan(c['a'], False)} | {chan(c['b'], False)} | {c['folds_positive']}/{c['n_folds']} |")
-    w('Each pair has two comparisons per condition name in the order of the result file: against no stimulation (all conditions) and, for the three controls, wiring-chosen minus the control.\n')
+    cs = P1['T25']['cases']; dc = [c for c in cs if disc(c)]
+    w(f"**T25. {P1['T25']['statement']}**: {len(cs)} cases, {len(dc)} with a changed verdict.\n")
+    if dc:
+        w('| pair | outcome | comparison | original | (a) | (b) | folds |'); w('|---|---|---|---|---|---|---|')
+        for c in dc:
+            w(f"| {dname(c['pair'])} | {c['outcome']} | {c['cond']} | {sg(c['original']['median'])} (p = {pv(c['original']['p'])}) | {chan(c['a'], False)} | {chan(c['b'], False)} | {c['folds_positive']}/{c['n_folds']} |")
+        w('Each pair has two comparisons per condition name in the order of the result file: against no stimulation (all conditions) and, for the three controls, wiring-chosen minus the control.\n')
 
 # ---------------------------------------------------------------- part 2
 P2 = J['part2']; w('## Part 2. Comparisons that tell against the preferred predictor\n')
@@ -127,7 +154,7 @@ for pair, P in B3.items():
     for d in P['directions']:
         m = d['medians']; tl_ = d['transfer_loss']
         w(f"| {pair.replace('__', ' - ')} | {dname(d['direction'])} | {d['n_stimuli']} | {m['r0_anatomical']} | {m['W_diff']} | {m[d['best_learned']]} ({d['best_learned']}) | {m['S_within_source']} | {m['S_within_target']} | {m['S_forward']} | {m['S_source_wiring_on_target']} | "
-          f"{sg(tl_['median'])}; {chan(tl_['channel']['a'], False)} | {chan(d['B_R1b']['a'], False)} | {chan(d['across_minus_r0']['a'], False)} | {chan(d['across_minus_best_learned']['a'], False)} |")
+          f"{sg(tl_['median'])}; {chan(tl_['channel']['a'], False, False)} | {chan(d['B_R1b']['a'], False)} | {chan(d['across_minus_r0']['a'], False)} | {chan(d['across_minus_best_learned']['a'], False)} |")
 w('')
 for pair, P in B3.items():
     if isinstance(P, dict): w(f"- {pair.replace('__', ' - ')}: B-R1a {'holds' if P['B_R1a'] else 'does not hold'} ({P['B_R1a_count']} of 4); B-R1b {'holds' if P['B_R1b'] else 'does not hold'} ({P['B_R1b_count']} of 4).")
@@ -173,7 +200,7 @@ for pair, title in (('brain', 'Brain pair (FlyWire / male CNS)'), ('vnc', 'Nerve
         for j, r in enumerate(N['directions']):
             c = r['comparisons'][k]; cd = ND['directions'][j]['comparisons'][k] if ND else None
             dd = f"{cd['null_median']:+.3f}, {cd['null_p95']:+.3f} / {cd['null_p99']:+.3f}, {pv(cd['permutation_p'])}" if cd else '-'
-            w(f"| {k} | {dname(r['direction'])} | {c['real_median']:+.3f} ({pv(c['wilcoxon_p'])}) | {c['null_median']:+.3f}, {c['null_p95']:+.3f} / {c['null_p99']:+.3f}, {pv(c['permutation_p'])} | {yn(c['holds_null_rule'])} | {dd} | {yn(cd['holds_null_rule']) if cd else '-'} | {yn(c['holds_original_rule'])} |")
+            w(f"| {k} | {dname(r['direction'])} | {c['real_median']:+.3f} ({pv(c['wilcoxon_p'])}) | {c['null_median']:+.3f}, {c['null_p95']:+.3f} / {c['null_p99']:+.3f}, {pv(c['permutation_p'])} | {yn(c['holds_null_rule'])} | {dd} | {yn(cd['holds_null_rule']) if cd else '-'} | {'-' if k.startswith('transfer') else yn(c['holds_original_rule'])} |")
     w('')
     w('Over the four directions (frozen rule, within-fold null): ' + '; '.join(f"{k}: {'held' if v else ('not applicable' if v is None else '**did not hold**')}" for k, v in N['verdict_null_rule'].items()) + '.' +
       ((' Channel-disjoint null, descriptively: ' + '; '.join(f"{k}: {'held' if v else ('not applicable' if v is None else 'did not hold')}" for k, v in ND['verdict_null_rule'].items()) + '.') if ND else '') + '\n')
@@ -184,3 +211,4 @@ w('- The fold is the unit of an independent fit (five per direction); the four d
 w('- The channel-level test reduces but does not remove dependence between tests: mixtures share channels and folds share fits.')
 Path('docs/revision2_stats_results.md').write_text('\n'.join(L) + '\n', encoding='utf-8')
 print('wrote docs/revision2_stats_results.md')
+print('TALLY', json.dumps(TALLY))

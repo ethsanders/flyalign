@@ -73,10 +73,12 @@ SPEC = [   # id, statement, stage, path regex, file prefix (optional)
 ]
 
 
-def group_label(e):
-    """A short label of what a retested vector compares, from its result path."""
-    w = e['where'][0] if e['where'] else '?'
-    w = re.sub(r'^results/', '', w); w = re.sub(r'/(across_primary|within_animal|across_secondary)/\d+', r'/\1', w)
+def group_label(e, pat='.'):
+    """A short label of what a retested vector compares: its result path (the one matching pat), with directions, pairs,
+    seeds and other indices replaced by '*', so that one label collects every case of one comparison."""
+    ws = [w for w in e['where'] if re.search(pat, w)] or e['where'] or ['?']; w = ws[0]
+    w = re.sub(r'^results/', '', w); w = re.sub(r'/\d+(?=/|$)', '/*', w)
+    w = re.sub(r'(pair|results)_[A-Za-z0-9]+_(left|right)__[A-Za-z0-9]+_(left|right)', lambda m: m.group(1) + '_*', w); w = re.sub(r'results_[a-z]+__[a-z]+', 'results_*', w)
     w = re.sub(r'/(sets|channels|channel_level|channel_sets)$', '', w)
     return w
 
@@ -86,7 +88,7 @@ def part1(rows):
     for tid, text, stage, pat, file in SPEC:
         items = pick(rows, stage, pat, primary_only=False, file=file)
         groups = {}
-        for e in items: groups.setdefault(group_label(e), []).append(e)
+        for e in items: groups.setdefault(group_label(e, pat), []).append(e)
         out[tid] = dict(statement=text, stage=stage, n_vectors=len(items),
                         groups={g: dict(summary=summary(v), cases=v) for g, v in sorted(groups.items())})
     return out
