@@ -38,7 +38,8 @@ own = C3.Brain.banc(C3.BANC_RAW)                                    # BANC with 
 own_sign = np.sign(np.asarray(own.con.counts.sum(1)).ravel()); rule_sign = np.sign(np.asarray(banc.con.counts.sum(1)).ravel())
 import pyarrow.feather as feather
 m = feather.read_table(Path(C3.BANC_RAW) / 'banc_888_meta.feather').to_pandas()
-m = m.drop_duplicates('banc_888_id').set_index('banc_888_id').reindex(banc.con.ids)
+m['banc_888_id'] = m['banc_888_id'].astype(np.int64); m = m.drop_duplicates('banc_888_id').set_index('banc_888_id').reindex(np.asarray(banc.con.ids, dtype=np.int64))
+assert m['super_class'].notna().mean() > 0.99, 'metadata join failed'
 col = lambda c: m[c].fillna('').astype(str).to_numpy() if c in m.columns else np.full(banc.n, '')
 fafb, ownt, nt, region, sc = col('fafb_cell_type'), col('cell_type'), col('neurotransmitter_predicted'), col('region'), col('super_class')
 cclass = col('cell_class'); side_raw = col('side')
@@ -74,13 +75,29 @@ for key, core in (('left', cores['left']), ('right', cores['right']), ('both', n
                                 excitatory_input_from_assembly_scaled_synapses=q(exc_in_core), inhibitory_input_from_assembly_scaled_synapses=q(inh_in_core),
                                 total_input_scaled_synapses=q(tot_in[core]), total_input_scaled_all_neurons=q(tot_in))
 
+# assembly types: scaled input per neuron in BANC against the same types in FlyWire and the male CNS
+core_b = np.intersect1d(cores['left'], cores['right']); ctb = np.asarray(banc.cell_type, dtype=str); at = sorted(set(ctb[core_b]) - {''})
+cmp_ = {}
+for name, b in B.items():
+    Cb = b.con.counts.tocsc(); tin = np.asarray(abs(Cb).sum(0)).ravel().astype(float) * b.w_scale
+    pos = Cb.copy(); pos.data = np.where(pos.data > 0, pos.data, 0); ein = np.asarray(pos.sum(0)).ravel().astype(float) * b.w_scale
+    ct = np.asarray(b.cell_type, dtype=str); d = pd.DataFrame(dict(t=ct, i=tin, e=ein, s=b.side))[np.isin(ct, at)]
+    cmp_[name] = d.groupby('t').agg(n=('i', 'size'), n_left=('s', lambda v: int((v == 0).sum())), n_right=('s', lambda v: int((v == 1).sum())), mean_input=('i', 'mean'), exc_share=('e', 'sum'), tot=('i', 'sum'))
+    cmp_[name]['exc_share'] = cmp_[name]['exc_share'] / cmp_[name]['tot']
+j = cmp_['banc'].join(cmp_['flywire'], rsuffix='_fw', how='inner')
+r = (j['mean_input'] / j['mean_input_fw']).to_numpy(); r = r[np.isfinite(r) & (r > 0)]
+out['assembly_types_vs_flywire'] = dict(n_types=int(len(j)), input_ratio_banc_over_flywire=q(r), all_types_ratio_is_1_by_calibration='median over all shared types',
+    excitatory_share_banc=q(j['exc_share'].to_numpy()), excitatory_share_flywire=q(j['exc_share_fw'].to_numpy()),
+    neurons_banc=int(j['n'].sum()), neurons_flywire=int(j['n_fw'].sum()), banc_left_right=[int(j['n_left'].sum()), int(j['n_right'].sum())], flywire_left_right=[int(j['n_left_fw'].sum()), int(j['n_right_fw'].sum())],
+    top=j.sort_values('n', ascending=False).head(15)[['n', 'n_fw', 'mean_input', 'mean_input_fw', 'exc_share', 'exc_share_fw']].round(3).to_dict('index'))
+all_ = pd.DataFrame(dict(t=ctb, i=np.asarray(abs(banc.con.counts).sum(0)).ravel() * banc.w_scale))
 # side asymmetry, every animal, under the sign rule
 for name, b in B.items():
     Cb = b.con.counts.tocsc(); tin = np.asarray(abs(Cb).sum(0)).ravel().astype(float) * b.w_scale; tout = np.asarray(abs(Cb).sum(1)).ravel().astype(float) * b.w_scale
     ct = np.asarray(b.cell_type, dtype=str); ro = ~np.asarray(b.sensory, bool)
     d = pd.DataFrame(dict(t=ct, s=b.side, i=tin, ro=ro))
     g = d[(d.t != '') & d.ro & (d.s >= 0)].groupby(['t', 's']).agg(n=('i', 'size'), mi=('i', 'mean')).unstack('s').dropna()
-    ratio = (g[('mi', 1)] / g[('mi', 0)]).to_numpy(); nratio = (g[('n', 1)] / g[('n', 0)]).to_numpy()
+    g = g[(g[('mi', 0)] > 0) & (g[('mi', 1)] > 0)]; ratio = (g[('mi', 1)] / g[('mi', 0)]).to_numpy(); nratio = (g[('n', 1)] / g[('n', 0)]).to_numpy()
     sens = np.asarray(b.sensory, bool)
     out['side_asymmetry'][name] = dict(neurons=[int((b.side == k).sum()) for k in (0, 1, -1)], sensory_neurons=[int((sens & (b.side == k)).sum()) for k in (0, 1)],
                                        typed_neurons=[int(((ct != '') & (b.side == k)).sum()) for k in (0, 1)],
@@ -103,4 +120,4 @@ for p in (1, 2):
         out['reduction_by_state'][k] = {f'banc_on_in_{j}_trials': dict(n=int(((on == j) & np.isfinite(v)).sum()), median=round(float(np.nanmedian(v[on == j])), 4) if ((on == j) & np.isfinite(v)).any() else None) for j in (0, 1, 2)}
 
 json.dump(out, open(OUT / 'diag.json', 'w'), indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o))
-print(json.dumps(out['assembly']['both'], indent=1, default=str)[:4000]); print(json.dumps(out['side_asymmetry'], indent=1, default=str)[:4000])
+print(json.dumps(out['assembly_types_vs_flywire'], indent=1, default=str)); print(json.dumps(out['assembly']['both'], indent=1, default=str)[:4000]); print(json.dumps(out['side_asymmetry'], indent=1, default=str)[:4000])
