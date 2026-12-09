@@ -18,7 +18,7 @@ held in all but one secondary comparison, and the main comparisons exceed a stim
 from the input, picks out the cell types that change most, and needs the right cell-type wiring. Changing only the
 synapse detector on the same neurons produces up to two fifths of the between-connectome difference, mostly through the
 strength of shared connections. Maps learned from paired activity do not generalise to new channels. All activity is
-simulated; the result did not extend to vision, could not be tested in BANC's brain, and was not shown against
+simulated; the result did not extend to vision, transferred less reliably into BANC's brain, and was not shown against
 recorded activity.
 
 ## Introduction
@@ -138,7 +138,9 @@ is ahead of no correction by +0.170 to +0.232 in all four directions (planned, h
 in any direction (-0.036 to -0.008): the source's simulated activity adds nothing we could show, a consequence our
 plan for that control fixed in advance as limiting the claim to predicting the difference given the stimulus. Over
 the single-channel stimuli alone, the test used first, the wiring correction's lead over no correction missed p < 0.01
-from male left to FlyWire left (p = 0.012).
+from male left to FlyWire left (p = 0.012). By the channel-level test the reduction is significantly ahead of the
+wiring correction from FlyWire right to male right (-0.036, p = 1e-05) and indistinguishable from it in the other
+three directions; in the change score neither is ahead.
 
 Maps learned from the two connectomes' paired responses reproduce the target almost to the ceiling on mixtures of
 channels they were fitted on (0.969 to 0.984), but on new channels no learned map gains more than 0.017 over no
@@ -175,6 +177,16 @@ agrees at or above the median and that are not side-ambiguous, the wiring correc
 +0.128 to +0.153 and of the best learned map by +0.117 to +0.153, keeping 0.74 to 0.90 of the gain over all units; all
 three planned predictions held, and on the remaining types the gain is larger.
 
+These controls were planned for the wiring correction. At the second revision every one of them that needs no new
+simulation was repeated for the reduction under a frozen plan (`docs/revision2_controls_results.md`): the target's
+wiring beats the source's other side and the restricted permutation, the true wiring beats every shuffle, each coarse
+correction keeps less than half of the gain (input totals up to 0.47), the reliably matched types keep the result,
+and the change score holds, in all four directions; across model classes, stimulus libraries, calibration, the
+non-sensory channels and the synapse-detector pair the reduction's predictions held as well. One secondary prediction
+failed: with the synapse detector changed and no calibration, the reduction is ahead of the best learned map in only
+2 of 4 directions. The shuffle controls are weaker evidence for the reduction than for the wiring correction: with
+shuffled wiring the reduction has no source activity to fall back on and drops to about zero.
+
 ### 4. Where the prediction is right: near the input, and for the cell types that change
 
 Table 2. Scores by synaptic distance from the stimulated cell types in the target's wiring (hops between cell-type
@@ -193,7 +205,9 @@ agrees at 0.726 to 0.735, both predictors reach 0.90 or more. Two synapses away,
 units, the connectomes do not agree at all, and the prediction is weak in most directions (descriptive; Table 2). The
 earlier planned test agrees: restricted to cell types with no direct synapse from any stimulated group, the wiring
 correction scores 0.611 to 0.843 against 0.156 to 0.317 and is ahead of no correction and the best learned map in all
-four directions (planned, held).
+four directions (planned, held). Hop-1 units carry 0.868 to 0.924 of the target's variance, so we repeated the
+comparison on units two or more synapses away only: the reduction stays ahead of no correction by +0.281 to +0.491
+(channel-level test, all four directions; planned at the second revision, held).
 
 The prediction is useful per cell type, not only as a pattern. Among units whose rate differs by at least 5 Hz between
 the connectomes on a stimulus, the wiring correction predicts the direction of the change for 0.964 to 1.000 of them
@@ -285,7 +299,9 @@ the predicted change follows the target's wiring (change score 0.769 to 0.797 wi
 source's other side, ceiling 0.978 to 0.980). As in the brains, and here significantly, the wiring correction is
 behind the reduction (-0.072 to -0.011 over channels). With 53 channels the channel-level test also reached p < 0.01
 on dry-run data in which target responses were reassigned to other stimuli, with channel medians up to 0.070 where
-the real ones are 0.169 to 0.639; this was found after the results and is reported, not used to change a verdict. The
+the real ones are 0.169 to 0.639; this was found after the results and is reported, not used to change a verdict. A stimulus-permutation null for the
+channel-level test, planned after this finding (Methods), was then applied to both pairs; every headline comparison
+exceeded all 1,000 permutations in every direction. The
 male CNS is shared with the brain pair, the stimuli are mostly mechanosensory, and median activity is sparse.
 
 ### 8. A same-sex pair: the hemibrain against FlyWire
@@ -319,7 +335,11 @@ of 4 directions in each (Figure 7a; descriptive). An error in our analysis that 
 pairs with BANC was found and corrected post hoc; it then beats no correction in 4 of 4 directions in both pairs but the
 best learned map still in only 2 of 4. The negative result stands. BANC's two sides also agree with each other far
 less than the other connectomes' do (Figure 7b), and the sign rule makes the three connectomes more alike in signed wiring than
-their published tables are. The one attempted generalisation beyond the first pair therefore failed.
+their published tables are. At the second revision the reduction itself was evaluated on this library (planned):
+with the target's wiring it is ahead of the source's wiring in all four directions of every pair (+0.123 to +0.343),
+but its transfer loss exceeds the threshold in one direction of each pair with BANC (up to +0.035), and into BANC's
+right side it is not ahead of the best learned map (-0.116 and +0.121, p = 0.68 and 0.74). The generalisation to
+BANC's brain is therefore partial; the nerve cords (section 7) are the clean replication.
 
 **Recorded activity.** No fly has both a connectome and recorded activity. Driven through the sound-receptor neurons
 of Johnston's organ, the model was compared by neuropil with the auditory regions recorded by Pacheco et al. (2021) in
@@ -524,6 +544,18 @@ variants of one channel set as independent; where the Results quote those studie
 over single stimuli are descriptive. No correction for multiple comparisons is applied: each plan fixed a few named
 predictions in advance, each must hold in four directions at p < 0.01, and other comparisons are descriptive. The two
 comparisons with recordings report one-sided p-values.
+
+**Permutation null.** Because mixtures share channels, the channel-level test can pass on data without a real
+relation (found in the nerve-cord study). A null planned and frozen after that finding permutes the target's
+responses among the analysed stimuli of each test fold, keeping predictions and fits, 1,000 times per direction (seed
+20261209); a comparison holds if its channel median exceeds the null's 99th percentile with permutation p <= 0.01 and
+the channel-level test also holds. Stimuli of a fold share channels, so this null keeps part of the real signal and
+is conservative; a null reassigning only to stimuli that share no channel (seed 20261210) is reported descriptively.
+
+**Sensitivity of earlier verdicts.** Every planned test of the earlier studies whose per-stimulus values could be
+recovered was recomputed at channel level (5190 cases). The planned verdicts stand as reported; 143 cases that held by
+the earlier test do not hold at channel level and 52 the other way round, all listed in `docs/revision2_stats_results.md`.
+None of the headline comparisons of the revision study changes.
 
 ### Reconstruction pairs, weight scale, model classes
 
