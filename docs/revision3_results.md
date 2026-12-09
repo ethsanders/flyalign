@@ -5,6 +5,7 @@ Plan: `docs/analysis_plan_revision3.md` (frozen and committed alone before any n
 ## Validity checks
 
 1. Identity permutation: largest deviation of a recomputed per-stimulus score from the captured one, engine G: 7.1e-02 (score matrices against the scores the analyses computed: 7.1e-02; recovered differences against the captured vectors: 1.5e-13).
+   Where the deviation occurs (review 4, issue 5): 2 of 8201 recovered comparisons deviate by more than 1e-6, stage baselines_2, male left -> FlyWire left, keys {'k': 'mlp', 'key': 'x0.25', 'size': 0.25}, aggregation stimulus, deviation 7.1e-02; stage baselines_2, male left -> FlyWire left, keys {'k': 'mlp', 'key': 'x0.25', 'size': 0.25}, aggregation stimulus, deviation 7.1e-02; in every other comparison the largest deviation is 2.8e-13. The differences tested (real values) match the captured vectors in all comparisons; the deviation lies between the score matrix recomputed from the captured predictions and the scores the analysis recorded, for these comparisons only. Its cause was not traced.
 2. Revision-2 part-1 cases (per-stimulus vectors of the brain-pair studies): 4647; joined to a recovered vector of this rerun: 4103; channel median reproduced to 1e-4: 4093; not reproduced: 1; joins to more than one distinct vector: 3.
 3. Same permutations as the revision-2 null (engine G, headline comparisons of the brain and nerve-cord pairs): null median and 99th percentile reproduced to 1e-4 in 44 of 44 comparison-directions found engine C, brain: 4 of 4 (C2), engine C, vnc: 4 of 4 (C2).
 4. Engine C reproduces the original change-score channel medians: brain: True, central: False, vnc: True, hemibrain: True.
@@ -93,56 +94,56 @@ One row per planned prediction cited in `docs/manuscript.md` (commit bdb9138), m
 
 ## Permutation null by prediction
 
-Ranges over the recovered cases of each prediction. Null-subtracted: real channel median minus the median of the null channel medians (review issue 4(i)). Disjoint: the channel-disjoint null, descriptive (computed where every stimulus has a same-fold partner sharing no channel).
+Ranges over the recovered cases of each prediction. Null-subtracted: real channel median minus the median of the null channel medians (review issue 4(i)). Real / null 99th pct: the real channel median divided by the 99th percentile of the null (added for review 4, issue 5; cases with a positive percentile). Disjoint: the channel-disjoint null, descriptive (computed where every stimulus has a same-fold partner sharing no channel).
 
-| row | cases recovered | real channel median | null median | null 99th pct | null-subtracted effect | largest perm. p | hold, frozen null rule | hold, disjoint null (descriptive) |
-|---|---|---|---|---|---|---|---|---|
-| M3 | 4 of 4 | +0.197 to +0.254 | +0.077 to +0.101 | +0.108 to +0.132 | +0.112 to +0.154 | 0.001 | 4 of 4 | 4 of 4 |
-| M4 | 4 of 4 | +0.056 to +0.154 | +0.029 to +0.050 | +0.036 to +0.066 | +0.028 to +0.105 | 0.001 | 4 of 4 | 4 of 4 |
-| M5 | 4 of 4 | +0.170 to +0.232 | +0.073 to +0.090 | +0.096 to +0.122 | +0.097 to +0.155 | 0.001 | 4 of 4 | 4 of 4 |
-| M6a | 4 of 4 | +0.154 to +0.195 | +0.056 to +0.086 | +0.080 to +0.117 | +0.095 to +0.127 | 0.001 | 4 of 4 | 4 of 4 |
-| M6b | 4 of 4 | +0.153 to +0.208 | +0.061 to +0.084 | +0.082 to +0.116 | +0.092 to +0.124 | 0.001 | 4 of 4 | 4 of 4 |
-| M7a | 4 of 4 | +0.144 to +0.205 | +0.042 to +0.079 | +0.065 to +0.101 | +0.102 to +0.132 | 0.001 | 4 of 4 | 4 of 4 |
-| M7b | 4 of 4 | +0.430 to +0.499 | +0.174 to +0.200 | +0.211 to +0.246 | +0.256 to +0.302 | 0.001 | 4 of 4 | 4 of 4 |
-| M8a | 237 of 237 | +0.367 to +0.587 | +0.150 to +0.239 | +0.186 to +0.295 | +0.215 to +0.373 | 0.001 | 237 of 237 | 237 of 237 |
-| M9a | 8 of 8 | +0.093 to +0.204 | +0.036 to +0.075 | +0.056 to +0.100 | +0.057 to +0.129 | 0.001 | 8 of 8 | 8 of 8 |
-| M10a | 4 of 4 | +0.134 to +0.176 | +0.059 to +0.078 | +0.087 to +0.109 | +0.075 to +0.117 | 0.001 | 4 of 4 | 4 of 4 |
-| M10b | 4 of 4 | +0.127 to +0.176 | +0.048 to +0.078 | +0.070 to +0.109 | +0.079 to +0.103 | 0.001 | 4 of 4 | 4 of 4 |
-| M12 | 8 of 8 | +0.183 to +0.429 | +0.062 to +0.173 | +0.112 to +0.233 | +0.120 to +0.260 | 0.001 | 8 of 8 | 8 of 8 |
-| M14a | 4 of 4 | +0.728 to +0.809 | +0.246 to +0.263 | +0.304 to +0.330 | +0.481 to +0.546 | 0.001 | 4 of 4 | 4 of 4 |
-| M14b | 4 of 4 | +0.347 to +0.532 | +0.095 to +0.200 | +0.139 to +0.262 | +0.251 to +0.334 | 0.001 | 4 of 4 | 4 of 4 |
-| M15a | 3 of 3 | +0.059 to +0.091 | +0.012 to +0.020 | +0.021 to +0.034 | +0.046 to +0.071 | 0.001 | 3 of 3 | 3 of 3 |
-| M15b | 8 of 8 | +0.046 to +0.225 | +0.010 to +0.053 | +0.017 to +0.080 | +0.036 to +0.172 | 0.001 | 8 of 8 | 8 of 8 |
-| M15c | 8 of 8 | +0.349 to +0.697 | +0.062 to +0.135 | +0.099 to +0.192 | +0.287 to +0.562 | 0.001 | 8 of 8 | 8 of 8 |
-| M16 | 2 of 2 | +0.315 to +0.358 | +0.102 to +0.131 | +0.148 to +0.172 | +0.213 to +0.227 | 0.001 | 2 of 2 | 2 of 2 |
-| M17 | 2 of 2 | +0.198 to +0.224 | +0.078 to +0.102 | +0.106 to +0.141 | +0.096 to +0.147 | 0.001 | 2 of 2 | 1 of 1 |
-| M18 | 4 of 4 | +0.023 to +0.089 | +0.004 to +0.038 | +0.009 to +0.056 | +0.019 to +0.051 | 0.001 | 4 of 4 | 2 of 2 |
-| M19 | 7 of 7 | +0.084 to +0.285 | +0.027 to +0.121 | +0.043 to +0.155 | +0.057 to +0.165 | 0.001 | 7 of 7 | 7 of 7 |
-| M20 | 8 of 8 | +0.011 to +0.069 | +0.001 to +0.026 | +0.005 to +0.039 | +0.010 to +0.045 | 0.002 | 8 of 8 | 8 of 8 |
-| M21a | 21 of 21 | +0.113 to +0.303 | +0.047 to +0.100 | +0.063 to +0.137 | +0.066 to +0.206 | 0.001 | 21 of 21 | 19 of 19 |
-| M21b | 11 of 11 | +0.168 to +0.249 | +0.067 to +0.092 | +0.092 to +0.128 | +0.099 to +0.157 | 0.001 | 11 of 11 | 11 of 11 |
-| M22 | 20 of 20 | +0.146 to +0.368 | +0.039 to +0.185 | +0.064 to +0.257 | +0.091 to +0.232 | 0.001 | 20 of 20 | 14 of 14 |
-| M23a | 34 of 34 | +0.140 to +0.245 | +0.044 to +0.106 | +0.068 to +0.137 | +0.082 to +0.165 | 0.001 | 34 of 34 | 34 of 34 |
-| M23b | 40 of 40 | +0.116 to +0.570 | +0.044 to +0.234 | +0.066 to +0.275 | +0.070 to +0.348 | 0.001 | 40 of 40 | 40 of 40 |
-| M24a | 4 of 4 | +0.169 to +0.245 | +0.034 to +0.041 | +0.058 to +0.063 | +0.130 to +0.211 | 0.001 | 4 of 4 | 4 of 4 |
-| M24b | 4 of 4 | +0.175 to +0.217 | +0.013 to +0.028 | +0.036 to +0.048 | +0.148 to +0.203 | 0.001 | 4 of 4 | 4 of 4 |
-| M24d | 4 of 4 | +0.241 to +0.287 | +0.033 to +0.059 | +0.058 to +0.083 | +0.200 to +0.230 | 0.001 | 4 of 4 | 4 of 4 |
-| M24e | 8 of 8 | +0.180 to +0.639 | +0.031 to +0.130 | +0.050 to +0.172 | +0.143 to +0.509 | 0.001 | 8 of 8 | 8 of 8 |
-| M24f | 4 of 4 | +0.695 to +0.772 | +0.130 to +0.139 | +0.181 to +0.193 | +0.556 to +0.640 | 0.001 | 4 of 4 | 4 of 4 |
-| M24g | 4 of 4 | +0.477 to +0.573 | +0.072 to +0.107 | +0.116 to +0.153 | +0.394 to +0.502 | 0.001 | 4 of 4 | 4 of 4 |
-| M24h | 4 of 4 | +0.085 to +0.245 | +0.024 to +0.072 | +0.032 to +0.090 | +0.060 to +0.177 | 0.001 | 4 of 4 | 4 of 4 |
-| M25a | 4 of 4 | +0.129 to +0.224 | +0.028 to +0.073 | +0.047 to +0.115 | +0.098 to +0.152 | 0.001 | 4 of 4 | 4 of 4 |
-| M25b | 4 of 4 | +0.083 to +0.254 | +0.015 to +0.066 | +0.035 to +0.114 | +0.061 to +0.196 | 0.001 | 4 of 4 | 4 of 4 |
-| M25c | 4 of 4 | +0.325 to +0.489 | +0.077 to +0.142 | +0.110 to +0.188 | +0.249 to +0.347 | 0.001 | 4 of 4 | 4 of 4 |
-| M25d | 4 of 4 | +0.082 to +0.137 | +0.018 to +0.053 | +0.032 to +0.083 | +0.064 to +0.084 | 0.001 | 4 of 4 | 4 of 4 |
-| M25f | 4 of 4 | +0.168 to +0.247 | +0.057 to +0.073 | +0.089 to +0.101 | +0.111 to +0.178 | 0.001 | 4 of 4 | 4 of 4 |
-| M25g | 4 of 4 | +0.528 to +0.624 | +0.119 to +0.175 | +0.176 to +0.234 | +0.397 to +0.449 | 0.001 | 4 of 4 | 4 of 4 |
-| M25h | 4 of 4 | +0.578 to +0.598 | +0.126 to +0.180 | +0.187 to +0.240 | +0.416 to +0.453 | 0.001 | 4 of 4 | 4 of 4 |
-| M25i | 4 of 4 | +0.229 to +0.280 | +0.057 to +0.093 | +0.090 to +0.136 | +0.172 to +0.207 | 0.001 | 4 of 4 | 4 of 4 |
-| M29a | 4 of 4 | +0.171 to +0.214 | +0.065 to +0.096 | +0.090 to +0.129 | +0.102 to +0.121 | 0.001 | 4 of 4 | 4 of 4 |
-| M29b | 4 of 4 | +0.153 to +0.214 | +0.064 to +0.080 | +0.085 to +0.108 | +0.090 to +0.134 | 0.001 | 4 of 4 | 4 of 4 |
-| M30 | 8 of 8 | +0.155 to +0.266 | +0.064 to +0.086 | +0.088 to +0.122 | +0.086 to +0.180 | 0.001 | 8 of 8 | 8 of 8 |
-| M31b | 80 of 95 | +0.151 to +0.467 | +0.059 to +0.167 | +0.079 to +0.222 | +0.089 to +0.301 | 0.001 | 80 of 80 | 80 of 80 |
+| row | cases recovered | real channel median | null median | null 99th pct | null-subtracted effect | real / null 99th pct | largest perm. p | hold, frozen null rule | hold, disjoint null (descriptive) |
+|---|---|---|---|---|---|---|---|---|---|
+| M3 | 4 of 4 | +0.197 to +0.254 | +0.077 to +0.101 | +0.108 to +0.132 | +0.112 to +0.154 | 1.80 to 2.08 | 0.001 | 4 of 4 | 4 of 4 |
+| M4 | 4 of 4 | +0.056 to +0.154 | +0.029 to +0.050 | +0.036 to +0.066 | +0.028 to +0.105 | 1.55 to 2.33 | 0.001 | 4 of 4 | 4 of 4 |
+| M5 | 4 of 4 | +0.170 to +0.232 | +0.073 to +0.090 | +0.096 to +0.122 | +0.097 to +0.155 | 1.69 to 2.23 | 0.001 | 4 of 4 | 4 of 4 |
+| M6a | 4 of 4 | +0.154 to +0.195 | +0.056 to +0.086 | +0.080 to +0.117 | +0.095 to +0.127 | 1.66 to 2.12 | 0.001 | 4 of 4 | 4 of 4 |
+| M6b | 4 of 4 | +0.153 to +0.208 | +0.061 to +0.084 | +0.082 to +0.116 | +0.092 to +0.124 | 1.80 to 2.13 | 0.001 | 4 of 4 | 4 of 4 |
+| M7a | 4 of 4 | +0.144 to +0.205 | +0.042 to +0.079 | +0.065 to +0.101 | +0.102 to +0.132 | 1.93 to 2.38 | 0.001 | 4 of 4 | 4 of 4 |
+| M7b | 4 of 4 | +0.430 to +0.499 | +0.174 to +0.200 | +0.211 to +0.246 | +0.256 to +0.302 | 2.03 to 2.10 | 0.001 | 4 of 4 | 4 of 4 |
+| M8a | 237 of 237 | +0.367 to +0.587 | +0.150 to +0.239 | +0.186 to +0.295 | +0.215 to +0.373 | 1.92 to 2.51 | 0.001 | 237 of 237 | 237 of 237 |
+| M9a | 8 of 8 | +0.093 to +0.204 | +0.036 to +0.075 | +0.056 to +0.100 | +0.057 to +0.129 | 1.67 to 2.05 | 0.001 | 8 of 8 | 8 of 8 |
+| M10a | 4 of 4 | +0.134 to +0.176 | +0.059 to +0.078 | +0.087 to +0.109 | +0.075 to +0.117 | 1.54 to 1.98 | 0.001 | 4 of 4 | 4 of 4 |
+| M10b | 4 of 4 | +0.127 to +0.176 | +0.048 to +0.078 | +0.070 to +0.109 | +0.079 to +0.103 | 1.61 to 2.08 | 0.001 | 4 of 4 | 4 of 4 |
+| M12 | 8 of 8 | +0.183 to +0.429 | +0.062 to +0.173 | +0.112 to +0.233 | +0.120 to +0.260 | 1.58 to 1.88 | 0.001 | 8 of 8 | 8 of 8 |
+| M14a | 4 of 4 | +0.728 to +0.809 | +0.246 to +0.263 | +0.304 to +0.330 | +0.481 to +0.546 | 2.26 to 2.45 | 0.001 | 4 of 4 | 4 of 4 |
+| M14b | 4 of 4 | +0.347 to +0.532 | +0.095 to +0.200 | +0.139 to +0.262 | +0.251 to +0.334 | 2.03 to 2.51 | 0.001 | 4 of 4 | 4 of 4 |
+| M15a | 3 of 3 | +0.059 to +0.091 | +0.012 to +0.020 | +0.021 to +0.034 | +0.046 to +0.071 | 2.26 to 2.85 | 0.001 | 3 of 3 | 3 of 3 |
+| M15b | 8 of 8 | +0.046 to +0.225 | +0.010 to +0.053 | +0.017 to +0.080 | +0.036 to +0.172 | 2.66 to 3.19 | 0.001 | 8 of 8 | 8 of 8 |
+| M15c | 8 of 8 | +0.349 to +0.697 | +0.062 to +0.135 | +0.099 to +0.192 | +0.287 to +0.562 | 3.17 to 4.14 | 0.001 | 8 of 8 | 8 of 8 |
+| M16 | 2 of 2 | +0.315 to +0.358 | +0.102 to +0.131 | +0.148 to +0.172 | +0.213 to +0.227 | 2.08 to 2.12 | 0.001 | 2 of 2 | 2 of 2 |
+| M17 | 2 of 2 | +0.198 to +0.224 | +0.078 to +0.102 | +0.106 to +0.141 | +0.096 to +0.147 | 1.40 to 2.12 | 0.001 | 2 of 2 | 1 of 1 |
+| M18 | 4 of 4 | +0.023 to +0.089 | +0.004 to +0.038 | +0.009 to +0.056 | +0.019 to +0.051 | 1.26 to 2.49 | 0.001 | 4 of 4 | 2 of 2 |
+| M19 | 7 of 7 | +0.084 to +0.285 | +0.027 to +0.121 | +0.043 to +0.155 | +0.057 to +0.165 | 1.72 to 2.18 | 0.001 | 7 of 7 | 7 of 7 |
+| M20 | 8 of 8 | +0.011 to +0.069 | +0.001 to +0.026 | +0.005 to +0.039 | +0.010 to +0.045 | 1.16 to 2.29 | 0.002 | 8 of 8 | 8 of 8 |
+| M21a | 21 of 21 | +0.113 to +0.303 | +0.047 to +0.100 | +0.063 to +0.137 | +0.066 to +0.206 | 1.63 to 2.27 | 0.001 | 21 of 21 | 19 of 19 |
+| M21b | 11 of 11 | +0.168 to +0.249 | +0.067 to +0.092 | +0.092 to +0.128 | +0.099 to +0.157 | 1.69 to 2.16 | 0.001 | 11 of 11 | 11 of 11 |
+| M22 | 20 of 20 | +0.146 to +0.368 | +0.039 to +0.185 | +0.064 to +0.257 | +0.091 to +0.232 | 1.29 to 2.51 | 0.001 | 20 of 20 | 14 of 14 |
+| M23a | 34 of 34 | +0.140 to +0.245 | +0.044 to +0.106 | +0.068 to +0.137 | +0.082 to +0.165 | 1.50 to 2.25 | 0.001 | 34 of 34 | 34 of 34 |
+| M23b | 40 of 40 | +0.116 to +0.570 | +0.044 to +0.234 | +0.066 to +0.275 | +0.070 to +0.348 | 1.65 to 2.25 | 0.001 | 40 of 40 | 40 of 40 |
+| M24a | 4 of 4 | +0.169 to +0.245 | +0.034 to +0.041 | +0.058 to +0.063 | +0.130 to +0.211 | 2.82 to 4.25 | 0.001 | 4 of 4 | 4 of 4 |
+| M24b | 4 of 4 | +0.175 to +0.217 | +0.013 to +0.028 | +0.036 to +0.048 | +0.148 to +0.203 | 3.68 to 6.00 | 0.001 | 4 of 4 | 4 of 4 |
+| M24d | 4 of 4 | +0.241 to +0.287 | +0.033 to +0.059 | +0.058 to +0.083 | +0.200 to +0.230 | 3.13 to 4.45 | 0.001 | 4 of 4 | 4 of 4 |
+| M24e | 8 of 8 | +0.180 to +0.639 | +0.031 to +0.130 | +0.050 to +0.172 | +0.143 to +0.509 | 3.27 to 4.72 | 0.001 | 8 of 8 | 8 of 8 |
+| M24f | 4 of 4 | +0.695 to +0.772 | +0.130 to +0.139 | +0.181 to +0.193 | +0.556 to +0.640 | 3.60 to 4.25 | 0.001 | 4 of 4 | 4 of 4 |
+| M24g | 4 of 4 | +0.477 to +0.573 | +0.072 to +0.107 | +0.116 to +0.153 | +0.394 to +0.502 | 3.66 to 4.94 | 0.001 | 4 of 4 | 4 of 4 |
+| M24h | 4 of 4 | +0.085 to +0.245 | +0.024 to +0.072 | +0.032 to +0.090 | +0.060 to +0.177 | 2.58 to 2.83 | 0.001 | 4 of 4 | 4 of 4 |
+| M25a | 4 of 4 | +0.129 to +0.224 | +0.028 to +0.073 | +0.047 to +0.115 | +0.098 to +0.152 | 1.94 to 2.74 | 0.001 | 4 of 4 | 4 of 4 |
+| M25b | 4 of 4 | +0.083 to +0.254 | +0.015 to +0.066 | +0.035 to +0.114 | +0.061 to +0.196 | 1.91 to 2.90 | 0.001 | 4 of 4 | 4 of 4 |
+| M25c | 4 of 4 | +0.325 to +0.489 | +0.077 to +0.142 | +0.110 to +0.188 | +0.249 to +0.347 | 2.41 to 2.96 | 0.001 | 4 of 4 | 4 of 4 |
+| M25d | 4 of 4 | +0.082 to +0.137 | +0.018 to +0.053 | +0.032 to +0.083 | +0.064 to +0.084 | 1.60 to 2.57 | 0.001 | 4 of 4 | 4 of 4 |
+| M25f | 4 of 4 | +0.168 to +0.247 | +0.057 to +0.073 | +0.089 to +0.101 | +0.111 to +0.178 | 1.86 to 2.48 | 0.001 | 4 of 4 | 4 of 4 |
+| M25g | 4 of 4 | +0.528 to +0.624 | +0.119 to +0.175 | +0.176 to +0.234 | +0.397 to +0.449 | 2.63 to 3.10 | 0.001 | 4 of 4 | 4 of 4 |
+| M25h | 4 of 4 | +0.578 to +0.598 | +0.126 to +0.180 | +0.187 to +0.240 | +0.416 to +0.453 | 2.49 to 3.10 | 0.001 | 4 of 4 | 4 of 4 |
+| M25i | 4 of 4 | +0.229 to +0.280 | +0.057 to +0.093 | +0.090 to +0.136 | +0.172 to +0.207 | 1.96 to 2.55 | 0.001 | 4 of 4 | 4 of 4 |
+| M29a | 4 of 4 | +0.171 to +0.214 | +0.065 to +0.096 | +0.090 to +0.129 | +0.102 to +0.121 | 1.66 to 2.07 | 0.001 | 4 of 4 | 4 of 4 |
+| M29b | 4 of 4 | +0.153 to +0.214 | +0.064 to +0.080 | +0.085 to +0.108 | +0.090 to +0.134 | 1.81 to 2.08 | 0.001 | 4 of 4 | 4 of 4 |
+| M30 | 8 of 8 | +0.155 to +0.266 | +0.064 to +0.086 | +0.088 to +0.122 | +0.086 to +0.180 | 1.73 to 2.19 | 0.001 | 8 of 8 | 8 of 8 |
+| M31b | 80 of 95 | +0.151 to +0.467 | +0.059 to +0.167 | +0.079 to +0.222 | +0.089 to +0.301 | 1.65 to 2.40 | 0.001 | 80 of 80 | 80 of 80 |
 
 ### Change scores (engine C)
 
