@@ -1,0 +1,2024 @@
+{
+ "source": "scripts/r3_report.py",
+ "rows": {
+  "M1": {
+   "prediction": "the connectomes differ more than the two sides of either",
+   "plan": "revision T1",
+   "original": "-",
+   "channel_level": null,
+   "channel_cases": null,
+   "permutation_null": "not applicable: not a paired test (different unit sets); not retested at channel level",
+   "null_cases": null,
+   "equivalence": null
+  },
+  "M2": {
+   "prediction": "transfer loss below 0.03",
+   "plan": "revision R1a",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "not applicable: threshold criterion (equivalence test instead)",
+   "null_cases": null,
+   "equivalence": "held (4 of 4)"
+  },
+  "M3": {
+   "prediction": "reduction: target wiring beats source wiring",
+   "plan": "revision R1b",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.1968,
+    0.2543
+   ],
+   "null_median": [
+    0.0768,
+    0.1006
+   ],
+   "null_p99": [
+    0.1078,
+    0.1317
+   ],
+   "null_subtracted": [
+    0.1124,
+    0.1537
+   ],
+   "real_over_p99": [
+    1.8022,
+    2.0826
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.001
+  },
+  "M4": {
+   "prediction": "reduction beats its linear version",
+   "plan": "revision R2",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.0561,
+    0.1538
+   ],
+   "null_median": [
+    0.0285,
+    0.0497
+   ],
+   "null_p99": [
+    0.0362,
+    0.0661
+   ],
+   "null_subtracted": [
+    0.0277,
+    0.1048
+   ],
+   "real_over_p99": [
+    1.5497,
+    2.3268
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.001
+  },
+  "M5": {
+   "prediction": "W-diff beats no correction",
+   "plan": "revision (K0)",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.1702,
+    0.2323
+   ],
+   "null_median": [
+    0.0729,
+    0.0897
+   ],
+   "null_p99": [
+    0.096,
+    0.1223
+   ],
+   "null_subtracted": [
+    0.0973,
+    0.1551
+   ],
+   "real_over_p99": [
+    1.686,
+    2.2294
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.001
+  },
+  "M6a": {
+   "prediction": "W-diff beats the best learned map, widened grids, 1x data",
+   "plan": "learners L1",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.1538,
+    0.1947
+   ],
+   "null_median": [
+    0.0558,
+    0.0856
+   ],
+   "null_p99": [
+    0.0796,
+    0.117
+   ],
+   "null_subtracted": [
+    0.0948,
+    0.1268
+   ],
+   "real_over_p99": [
+    1.6641,
+    2.12
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.001
+  },
+  "M6b": {
+   "prediction": "the same at 4x paired data",
+   "plan": "learners L2",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.1531,
+    0.208
+   ],
+   "null_median": [
+    0.0606,
+    0.0837
+   ],
+   "null_p99": [
+    0.0818,
+    0.1156
+   ],
+   "null_subtracted": [
+    0.0924,
+    0.1242
+   ],
+   "real_over_p99": [
+    1.7993,
+    2.1299
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.001
+  },
+  "M6c": {
+   "prediction": "learned gain stays below a quarter of W-diff's",
+   "plan": "learners L3",
+   "original": "held",
+   "channel_level": null,
+   "channel_cases": null,
+   "permutation_null": "not applicable: ratio threshold",
+   "null_cases": null,
+   "equivalence": null
+  },
+  "M7a": {
+   "prediction": "target wiring beats the source's other side",
+   "plan": "controls K1a",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.1437,
+    0.2054
+   ],
+   "null_median": [
+    0.0422,
+    0.0786
+   ],
+   "null_p99": [
+    0.0652,
+    0.1011
+   ],
+   "null_subtracted": [
+    0.1016,
+    0.1317
+   ],
+   "real_over_p99": [
+    1.9326,
+    2.3791
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.001
+  },
+  "M7b": {
+   "prediction": "target wiring beats the restricted permutation",
+   "plan": "controls K1b",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.4296,
+    0.4988
+   ],
+   "null_median": [
+    0.1737,
+    0.2004
+   ],
+   "null_p99": [
+    0.2108,
+    0.2462
+   ],
+   "null_subtracted": [
+    0.2559,
+    0.3016
+   ],
+   "real_over_p99": [
+    2.026,
+    2.0957
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.001
+  },
+  "M8a": {
+   "prediction": "true wiring beats every shuffle (levels A, B, C, 20 seeds)",
+   "plan": "shuffle H1",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    237,
+    237
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    237,
+    237
+   ],
+   "equivalence": null,
+   "cases_recovered": 237,
+   "cases": 237,
+   "real_median": [
+    0.3667,
+    0.5866
+   ],
+   "null_median": [
+    0.1499,
+    0.2394
+   ],
+   "null_p99": [
+    0.1856,
+    0.2946
+   ],
+   "null_subtracted": [
+    0.2155,
+    0.3726
+   ],
+   "real_over_p99": [
+    1.9169,
+    2.5055
+   ],
+   "holds_null_rule": 237,
+   "largest_permutation_p": 0.001
+  },
+  "M8b": {
+   "prediction": "shuffled (level C) keeps less than half the gain",
+   "plan": "shuffle H2",
+   "original": "held",
+   "channel_level": null,
+   "channel_cases": null,
+   "permutation_null": "not applicable: ratio threshold",
+   "null_cases": null,
+   "equivalence": null
+  },
+  "M9a": {
+   "prediction": "full wiring beats each coarse correction",
+   "plan": "coarse G1",
+   "original": "failed",
+   "channel_level": "held",
+   "channel_cases": [
+    8,
+    8
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    8,
+    8
+   ],
+   "equivalence": null,
+   "cases_recovered": 8,
+   "cases": 8,
+   "real_median": [
+    0.093,
+    0.2039
+   ],
+   "null_median": [
+    0.0363,
+    0.0754
+   ],
+   "null_p99": [
+    0.0558,
+    0.0997
+   ],
+   "null_subtracted": [
+    0.0567,
+    0.1286
+   ],
+   "real_over_p99": [
+    1.6667,
+    2.0451
+   ],
+   "holds_null_rule": 8,
+   "largest_permutation_p": 0.001
+  },
+  "M9b": {
+   "prediction": "each coarse correction keeps less than half the gain",
+   "plan": "coarse G2",
+   "original": "held",
+   "channel_level": null,
+   "channel_cases": null,
+   "permutation_null": "not applicable: ratio threshold",
+   "null_cases": null,
+   "equivalence": null
+  },
+  "M10a": {
+   "prediction": "high-confidence units: W-diff beats no correction",
+   "plan": "matching MT1",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.134,
+    0.1761
+   ],
+   "null_median": [
+    0.0594,
+    0.078
+   ],
+   "null_p99": [
+    0.0871,
+    0.1094
+   ],
+   "null_subtracted": [
+    0.0746,
+    0.1168
+   ],
+   "real_over_p99": [
+    1.5385,
+    1.9809
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.001
+  },
+  "M10b": {
+   "prediction": "high-confidence units: W-diff beats the best learned map",
+   "plan": "matching MT2",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.127,
+    0.176
+   ],
+   "null_median": [
+    0.0484,
+    0.078
+   ],
+   "null_p99": [
+    0.0696,
+    0.1094
+   ],
+   "null_subtracted": [
+    0.0786,
+    0.1034
+   ],
+   "real_over_p99": [
+    1.6088,
+    2.075
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.001
+  },
+  "M10c": {
+   "prediction": "high-confidence units keep at least half the gain",
+   "plan": "matching MT3",
+   "original": "held",
+   "channel_level": null,
+   "channel_cases": null,
+   "permutation_null": "not applicable: ratio threshold",
+   "null_cases": null,
+   "equivalence": null
+  },
+  "M11": {
+   "prediction": "the controls repeated for the reduction (level comparisons)",
+   "plan": "revision2_controls Q*",
+   "original": "-",
+   "channel_level": null,
+   "channel_cases": null,
+   "permutation_null": "not recovered: scripts/r2c_analyze.py scores outside translate.primary, so engine G records no score matrices",
+   "null_cases": null,
+   "equivalence": null
+  },
+  "M12": {
+   "prediction": "units without direct input: W-diff beats no correction and the best learned map",
+   "plan": "controls K4",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    8,
+    8
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    8,
+    8
+   ],
+   "equivalence": null,
+   "cases_recovered": 8,
+   "cases": 8,
+   "real_median": [
+    0.1827,
+    0.4292
+   ],
+   "null_median": [
+    0.0625,
+    0.1726
+   ],
+   "null_p99": [
+    0.1122,
+    0.2331
+   ],
+   "null_subtracted": [
+    0.1202,
+    0.2595
+   ],
+   "real_over_p99": [
+    1.5766,
+    1.8775
+   ],
+   "holds_null_rule": 8,
+   "largest_permutation_p": 0.001
+  },
+  "M13": {
+   "prediction": "hops >= 2: the reduction beats no correction",
+   "plan": "revision2_stats H1",
+   "original": "held",
+   "channel_level": null,
+   "channel_cases": null,
+   "permutation_null": "unit set depends on the stimulus: not recovered",
+   "null_cases": null,
+   "equivalence": null
+  },
+  "M14a": {
+   "prediction": "change score above zero",
+   "plan": "change C1",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    8,
+    8
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.7278,
+    0.8093
+   ],
+   "null_median": [
+    0.2457,
+    0.2632
+   ],
+   "null_p99": [
+    0.3043,
+    0.3299
+   ],
+   "null_subtracted": [
+    0.4814,
+    0.5461
+   ],
+   "real_over_p99": [
+    2.2626,
+    2.4532
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.001
+  },
+  "M14b": {
+   "prediction": "change score needs the target's wiring",
+   "plan": "change C2",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    8,
+    8
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.3466,
+    0.5318
+   ],
+   "null_median": [
+    0.0952,
+    0.1998
+   ],
+   "null_p99": [
+    0.1392,
+    0.2623
+   ],
+   "null_subtracted": [
+    0.2514,
+    0.3337
+   ],
+   "real_over_p99": [
+    2.0274,
+    2.5059
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.001
+  },
+  "M14c": {
+   "prediction": "predicted change specific to the stimulus",
+   "plan": "change C3",
+   "original": "held",
+   "channel_level": null,
+   "channel_cases": null,
+   "permutation_null": "not applicable: itself a comparison against other stimuli of the fold",
+   "null_cases": null,
+   "equivalence": null
+  },
+  "M15a": {
+   "prediction": "non-sensory: W-diff beats no correction and the best learned map",
+   "plan": "central Z0",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    3,
+    3
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    3,
+    3
+   ],
+   "equivalence": null,
+   "cases_recovered": 3,
+   "cases": 3,
+   "real_median": [
+    0.0585,
+    0.0906
+   ],
+   "null_median": [
+    0.0123,
+    0.0199
+   ],
+   "null_p99": [
+    0.0205,
+    0.0341
+   ],
+   "null_subtracted": [
+    0.0462,
+    0.0707
+   ],
+   "real_over_p99": [
+    2.2637,
+    2.8537
+   ],
+   "holds_null_rule": 3,
+   "largest_permutation_p": 0.001
+  },
+  "M15b": {
+   "prediction": "non-sensory: needs the target's wiring",
+   "plan": "central Z1",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    8,
+    8
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    8,
+    8
+   ],
+   "equivalence": null,
+   "cases_recovered": 8,
+   "cases": 8,
+   "real_median": [
+    0.0461,
+    0.2249
+   ],
+   "null_median": [
+    0.0099,
+    0.0528
+   ],
+   "null_p99": [
+    0.0169,
+    0.0802
+   ],
+   "null_subtracted": [
+    0.0362,
+    0.1721
+   ],
+   "real_over_p99": [
+    2.6645,
+    3.1905
+   ],
+   "holds_null_rule": 8,
+   "largest_permutation_p": 0.001
+  },
+  "M15c": {
+   "prediction": "non-sensory: change above zero and needs the target's wiring",
+   "plan": "central Z2 (C1, C2)",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    16,
+    16
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    8,
+    8
+   ],
+   "equivalence": null,
+   "cases_recovered": 8,
+   "cases": 8,
+   "real_median": [
+    0.3488,
+    0.6974
+   ],
+   "null_median": [
+    0.0621,
+    0.1349
+   ],
+   "null_p99": [
+    0.0994,
+    0.1919
+   ],
+   "null_subtracted": [
+    0.2866,
+    0.5625
+   ],
+   "real_over_p99": [
+    3.1686,
+    4.141
+   ],
+   "holds_null_rule": 8,
+   "largest_permutation_p": 0.001
+  },
+  "M16": {
+   "prediction": "v630 predicts v783 better than the male CNS does",
+   "plan": "recon R1",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    2,
+    2
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    2,
+    2
+   ],
+   "equivalence": null,
+   "cases_recovered": 2,
+   "cases": 2,
+   "real_median": [
+    0.3148,
+    0.358
+   ],
+   "null_median": [
+    0.1016,
+    0.1309
+   ],
+   "null_p99": [
+    0.1483,
+    0.1722
+   ],
+   "null_subtracted": [
+    0.2132,
+    0.2272
+   ],
+   "real_over_p99": [
+    2.079,
+    2.1227
+   ],
+   "holds_null_rule": 2,
+   "largest_permutation_p": 0.001
+  },
+  "M17": {
+   "prediction": "a detector change moves activity less than a connectome change",
+   "plan": "syndet D1",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    2,
+    2
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    2,
+    2
+   ],
+   "equivalence": null,
+   "cases_recovered": 2,
+   "cases": 2,
+   "real_median": [
+    0.1976,
+    0.2243
+   ],
+   "null_median": [
+    0.0777,
+    0.1015
+   ],
+   "null_p99": [
+    0.1056,
+    0.1409
+   ],
+   "null_subtracted": [
+    0.0961,
+    0.1466
+   ],
+   "real_over_p99": [
+    1.4024,
+    2.1241
+   ],
+   "holds_null_rule": 2,
+   "largest_permutation_p": 0.001
+  },
+  "M18": {
+   "prediction": "W-diff predicts the detector change, both directions and sides",
+   "plan": "syndet D3",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.0234,
+    0.089
+   ],
+   "null_median": [
+    0.0039,
+    0.0381
+   ],
+   "null_p99": [
+    0.0094,
+    0.0556
+   ],
+   "null_subtracted": [
+    0.0195,
+    0.0509
+   ],
+   "real_over_p99": [
+    1.2552,
+    2.4894
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.001
+  },
+  "M19": {
+   "prediction": "Princeton build: W-diff beats no correction and the best learned map",
+   "plan": "syndet D4",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    7,
+    7
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    7,
+    7
+   ],
+   "equivalence": null,
+   "cases_recovered": 7,
+   "cases": 7,
+   "real_median": [
+    0.0837,
+    0.2853
+   ],
+   "null_median": [
+    0.027,
+    0.1206
+   ],
+   "null_p99": [
+    0.043,
+    0.1548
+   ],
+   "null_subtracted": [
+    0.0566,
+    0.1648
+   ],
+   "real_over_p99": [
+    1.7154,
+    2.1789
+   ],
+   "holds_null_rule": 7,
+   "largest_permutation_p": 0.001
+  },
+  "M20": {
+   "prediction": "W-diff predicts each half of the detector change (hybrids)",
+   "plan": "edgesplit",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    8,
+    8
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    8,
+    8
+   ],
+   "equivalence": null,
+   "cases_recovered": 8,
+   "cases": 8,
+   "real_median": [
+    0.0113,
+    0.0686
+   ],
+   "null_median": [
+    0.001,
+    0.0257
+   ],
+   "null_p99": [
+    0.0053,
+    0.0388
+   ],
+   "null_subtracted": [
+    0.0103,
+    0.0446
+   ],
+   "real_over_p99": [
+    1.1557,
+    2.2901
+   ],
+   "holds_null_rule": 8,
+   "largest_permutation_p": 0.002
+  },
+  "M21a": {
+   "prediction": "calibration sweep, informed: W-diff beats no correction",
+   "plan": "calib C1",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    21,
+    21
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    21,
+    21
+   ],
+   "equivalence": null,
+   "cases_recovered": 21,
+   "cases": 21,
+   "real_median": [
+    0.1129,
+    0.3032
+   ],
+   "null_median": [
+    0.0467,
+    0.0998
+   ],
+   "null_p99": [
+    0.0626,
+    0.1371
+   ],
+   "null_subtracted": [
+    0.0661,
+    0.2064
+   ],
+   "real_over_p99": [
+    1.6285,
+    2.2726
+   ],
+   "holds_null_rule": 21,
+   "largest_permutation_p": 0.001
+  },
+  "M21b": {
+   "prediction": "calibration sweep, nominal (scale wrong by 15 or 20 %)",
+   "plan": "calib C2",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    11,
+    11
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    11,
+    11
+   ],
+   "equivalence": null,
+   "cases_recovered": 11,
+   "cases": 11,
+   "real_median": [
+    0.1675,
+    0.2492
+   ],
+   "null_median": [
+    0.067,
+    0.0925
+   ],
+   "null_p99": [
+    0.0921,
+    0.1279
+   ],
+   "null_subtracted": [
+    0.0988,
+    0.1567
+   ],
+   "real_over_p99": [
+    1.6894,
+    2.1635
+   ],
+   "holds_null_rule": 11,
+   "largest_permutation_p": 0.001
+  },
+  "M22": {
+   "prediction": "model classes: W-diff beats no correction and the learned maps",
+   "plan": "modelclass MC1, MC2",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    20,
+    20
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    20,
+    20
+   ],
+   "equivalence": null,
+   "cases_recovered": 20,
+   "cases": 20,
+   "real_median": [
+    0.1465,
+    0.3684
+   ],
+   "null_median": [
+    0.0386,
+    0.1848
+   ],
+   "null_p99": [
+    0.064,
+    0.2565
+   ],
+   "null_subtracted": [
+    0.0907,
+    0.2319
+   ],
+   "real_over_p99": [
+    1.2858,
+    2.5082
+   ],
+   "holds_null_rule": 20,
+   "largest_permutation_p": 0.001
+  },
+  "M23a": {
+   "prediction": "five libraries: W-diff beats no correction and the best learned map",
+   "plan": "replib N1",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    34,
+    34
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    34,
+    34
+   ],
+   "equivalence": null,
+   "cases_recovered": 34,
+   "cases": 34,
+   "real_median": [
+    0.1399,
+    0.2446
+   ],
+   "null_median": [
+    0.0438,
+    0.1061
+   ],
+   "null_p99": [
+    0.0684,
+    0.1374
+   ],
+   "null_subtracted": [
+    0.0818,
+    0.1646
+   ],
+   "real_over_p99": [
+    1.5018,
+    2.2517
+   ],
+   "holds_null_rule": 34,
+   "largest_permutation_p": 0.001
+  },
+  "M23b": {
+   "prediction": "five libraries: needs the target's wiring",
+   "plan": "replib N2",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    40,
+    40
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    40,
+    40
+   ],
+   "equivalence": null,
+   "cases_recovered": 40,
+   "cases": 40,
+   "real_median": [
+    0.1155,
+    0.5695
+   ],
+   "null_median": [
+    0.0445,
+    0.2345
+   ],
+   "null_p99": [
+    0.0658,
+    0.2754
+   ],
+   "null_subtracted": [
+    0.07,
+    0.3484
+   ],
+   "real_over_p99": [
+    1.65,
+    2.2479
+   ],
+   "holds_null_rule": 40,
+   "largest_permutation_p": 0.001
+  },
+  "M24a": {
+   "prediction": "nerve cord V1: W-diff beats no correction",
+   "plan": "vnc V1",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.1686,
+    0.2447
+   ],
+   "null_median": [
+    0.0336,
+    0.0414
+   ],
+   "null_p99": [
+    0.0576,
+    0.0626
+   ],
+   "null_subtracted": [
+    0.1298,
+    0.2112
+   ],
+   "real_over_p99": [
+    2.8194,
+    4.2483
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.001
+  },
+  "M24b": {
+   "prediction": "nerve cord V2: W-diff beats the best learned map",
+   "plan": "vnc V2",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.1753,
+    0.2173
+   ],
+   "null_median": [
+    0.0132,
+    0.0276
+   ],
+   "null_p99": [
+    0.0362,
+    0.0478
+   ],
+   "null_subtracted": [
+    0.1477,
+    0.2028
+   ],
+   "real_over_p99": [
+    3.6828,
+    6.0028
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.001
+  },
+  "M24c": {
+   "prediction": "nerve cord V3: transfer loss below 0.03",
+   "plan": "vnc V3",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "not applicable: threshold criterion (equivalence test instead)",
+   "null_cases": null,
+   "equivalence": "held (4 of 4)"
+  },
+  "M24d": {
+   "prediction": "nerve cord V4: reduction, target wiring beats source wiring",
+   "plan": "vnc V4",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.2412,
+    0.2866
+   ],
+   "null_median": [
+    0.0326,
+    0.0591
+   ],
+   "null_p99": [
+    0.0576,
+    0.0826
+   ],
+   "null_subtracted": [
+    0.1995,
+    0.2297
+   ],
+   "real_over_p99": [
+    3.1308,
+    4.4497
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.001
+  },
+  "M24e": {
+   "prediction": "nerve cord V5: target wiring beats other side and restricted permutation",
+   "plan": "vnc V5",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    8,
+    8
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    8,
+    8
+   ],
+   "equivalence": null,
+   "cases_recovered": 8,
+   "cases": 8,
+   "real_median": [
+    0.1801,
+    0.6388
+   ],
+   "null_median": [
+    0.0307,
+    0.13
+   ],
+   "null_p99": [
+    0.0502,
+    0.1715
+   ],
+   "null_subtracted": [
+    0.143,
+    0.5088
+   ],
+   "real_over_p99": [
+    3.2743,
+    4.7222
+   ],
+   "holds_null_rule": 8,
+   "largest_permutation_p": 0.001
+  },
+  "M24f": {
+   "prediction": "nerve cord V6: change score above zero",
+   "plan": "vnc V6",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.6948,
+    0.7721
+   ],
+   "null_median": [
+    0.1299,
+    0.1388
+   ],
+   "null_p99": [
+    0.1811,
+    0.1928
+   ],
+   "null_subtracted": [
+    0.556,
+    0.6404
+   ],
+   "real_over_p99": [
+    3.6037,
+    4.2535
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.001
+  },
+  "M24g": {
+   "prediction": "nerve cord V7: change score needs the target's wiring",
+   "plan": "vnc V7",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.4772,
+    0.5734
+   ],
+   "null_median": [
+    0.0717,
+    0.1075
+   ],
+   "null_p99": [
+    0.1161,
+    0.1532
+   ],
+   "null_subtracted": [
+    0.3936,
+    0.5016
+   ],
+   "real_over_p99": [
+    3.6617,
+    4.9388
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.001
+  },
+  "M24h": {
+   "prediction": "nerve cord V8: reduction beats its linear version",
+   "plan": "vnc V8",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.085,
+    0.2455
+   ],
+   "null_median": [
+    0.0244,
+    0.0722
+   ],
+   "null_p99": [
+    0.0322,
+    0.09
+   ],
+   "null_subtracted": [
+    0.0604,
+    0.1775
+   ],
+   "real_over_p99": [
+    2.5758,
+    2.8316
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.001
+  },
+  "M25a": {
+   "prediction": "hemibrain Z0a: W-diff beats no correction",
+   "plan": "hemibrain Z0a",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.1292,
+    0.2236
+   ],
+   "null_median": [
+    0.0279,
+    0.0727
+   ],
+   "null_p99": [
+    0.0472,
+    0.1154
+   ],
+   "null_subtracted": [
+    0.0976,
+    0.1522
+   ],
+   "real_over_p99": [
+    1.9376,
+    2.7373
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.001
+  },
+  "M25b": {
+   "prediction": "hemibrain Z0b: W-diff beats the best learned map",
+   "plan": "hemibrain Z0b",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.0827,
+    0.2542
+   ],
+   "null_median": [
+    0.0154,
+    0.0662
+   ],
+   "null_p99": [
+    0.0347,
+    0.1141
+   ],
+   "null_subtracted": [
+    0.0615,
+    0.1957
+   ],
+   "real_over_p99": [
+    1.9144,
+    2.8991
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.001
+  },
+  "M25c": {
+   "prediction": "hemibrain Z1a: needs the target's wiring (restricted permutation)",
+   "plan": "hemibrain Z1a",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.3254,
+    0.4893
+   ],
+   "null_median": [
+    0.0766,
+    0.1419
+   ],
+   "null_p99": [
+    0.11,
+    0.1884
+   ],
+   "null_subtracted": [
+    0.2488,
+    0.3474
+   ],
+   "real_over_p99": [
+    2.4121,
+    2.9582
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.001
+  },
+  "M25d": {
+   "prediction": "hemibrain Z1b: needs the target's wiring (third animal)",
+   "plan": "hemibrain Z1b",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.0816,
+    0.1372
+   ],
+   "null_median": [
+    0.018,
+    0.0534
+   ],
+   "null_p99": [
+    0.0318,
+    0.0831
+   ],
+   "null_subtracted": [
+    0.0636,
+    0.0839
+   ],
+   "real_over_p99": [
+    1.6041,
+    2.566
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.001
+  },
+  "M25e": {
+   "prediction": "hemibrain R1a: transfer loss below 0.03 (failed in one direction)",
+   "plan": "hemibrain R1a",
+   "original": "failed",
+   "channel_level": "failed",
+   "channel_cases": [
+    3,
+    4
+   ],
+   "permutation_null": "not applicable: threshold criterion (equivalence test instead)",
+   "null_cases": null,
+   "equivalence": "failed (0 of 4)"
+  },
+  "M25f": {
+   "prediction": "hemibrain R1b: reduction, target wiring beats source wiring",
+   "plan": "hemibrain R1b",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.1678,
+    0.2475
+   ],
+   "null_median": [
+    0.0568,
+    0.0731
+   ],
+   "null_p99": [
+    0.0888,
+    0.1009
+   ],
+   "null_subtracted": [
+    0.111,
+    0.1785
+   ],
+   "real_over_p99": [
+    1.8642,
+    2.4775
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.001
+  },
+  "M25g": {
+   "prediction": "hemibrain C1: change score above zero",
+   "plan": "hemibrain C1",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.5277,
+    0.6241
+   ],
+   "null_median": [
+    0.1189,
+    0.1755
+   ],
+   "null_p99": [
+    0.1761,
+    0.2341
+   ],
+   "null_subtracted": [
+    0.3971,
+    0.4487
+   ],
+   "real_over_p99": [
+    2.6302,
+    3.1005
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.000999000999000999
+  },
+  "M25h": {
+   "prediction": "hemibrain C2a: change needs the target's wiring (restricted permutation)",
+   "plan": "hemibrain C2a",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.5784,
+    0.5981
+   ],
+   "null_median": [
+    0.1257,
+    0.1803
+   ],
+   "null_p99": [
+    0.1868,
+    0.2399
+   ],
+   "null_subtracted": [
+    0.416,
+    0.4526
+   ],
+   "real_over_p99": [
+    2.4856,
+    3.0964
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.000999000999000999
+  },
+  "M25i": {
+   "prediction": "hemibrain C2b: change needs the target's wiring (third animal)",
+   "plan": "hemibrain C2b",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.2289,
+    0.2797
+   ],
+   "null_median": [
+    0.0573,
+    0.0931
+   ],
+   "null_p99": [
+    0.0899,
+    0.1362
+   ],
+   "null_subtracted": [
+    0.1716,
+    0.2075
+   ],
+   "real_over_p99": [
+    1.964,
+    2.5462
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.000999000999000999
+  },
+  "M25j": {
+   "prediction": "hemibrain C3: change specific to the stimulus",
+   "plan": "hemibrain C3",
+   "original": "held",
+   "channel_level": null,
+   "channel_cases": null,
+   "permutation_null": "not applicable: itself a comparison against other stimuli of the fold",
+   "null_cases": null,
+   "equivalence": null
+  },
+  "M26": {
+   "prediction": "hemibrain: planned dry check of the change score",
+   "plan": "hemibrain check",
+   "original": "failed",
+   "channel_level": null,
+   "channel_cases": null,
+   "permutation_null": "not applicable: a check, not a prediction",
+   "null_cases": null,
+   "equivalence": null
+  },
+  "M27a": {
+   "prediction": "BANC library: reduction, target wiring beats source wiring",
+   "plan": "revision2_stats B-R1b",
+   "original": "held",
+   "channel_level": null,
+   "channel_cases": null,
+   "permutation_null": "not applicable: BANC library is outside the three pairs",
+   "null_cases": null,
+   "equivalence": null
+  },
+  "M27b": {
+   "prediction": "BANC library: transfer loss below 0.03",
+   "plan": "revision2_stats B-R1a",
+   "original": "failed",
+   "channel_level": null,
+   "channel_cases": null,
+   "permutation_null": "not applicable: threshold criterion (equivalence test instead)",
+   "null_cases": null,
+   "equivalence": "failed (7 of 12)"
+  },
+  "M28": {
+   "prediction": "stimulation chosen from the wiring (descriptive)",
+   "plan": "xstim X1-X3",
+   "original": "-",
+   "channel_level": null,
+   "channel_cases": null,
+   "permutation_null": "not applicable: not a score of a prediction against a target",
+   "null_cases": null,
+   "equivalence": null
+  },
+  "M29a": {
+   "prediction": "first learner study: W-diff ahead of the best learner at 1x",
+   "plan": "baselines B1 (best learner)",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.1706,
+    0.214
+   ],
+   "null_median": [
+    0.0651,
+    0.0957
+   ],
+   "null_p99": [
+    0.0896,
+    0.1287
+   ],
+   "null_subtracted": [
+    0.1021,
+    0.1206
+   ],
+   "real_over_p99": [
+    1.6628,
+    2.0725
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.001
+  },
+  "M29b": {
+   "prediction": "first learner study: W-diff ahead of the best learner at 4x",
+   "plan": "baselines B3",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    4,
+    4
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    4,
+    4
+   ],
+   "equivalence": null,
+   "cases_recovered": 4,
+   "cases": 4,
+   "real_median": [
+    0.1533,
+    0.2145
+   ],
+   "null_median": [
+    0.0637,
+    0.0803
+   ],
+   "null_p99": [
+    0.0847,
+    0.1085
+   ],
+   "null_subtracted": [
+    0.0896,
+    0.1342
+   ],
+   "real_over_p99": [
+    1.8099,
+    2.0816
+   ],
+   "holds_null_rule": 4,
+   "largest_permutation_p": 0.001
+  },
+  "M30": {
+   "prediction": "the hybrid (wired ridge) stays behind W-diff",
+   "plan": "baselines B4",
+   "original": "held",
+   "channel_level": "held",
+   "channel_cases": [
+    8,
+    8
+   ],
+   "permutation_null": "held",
+   "null_cases": [
+    8,
+    8
+   ],
+   "equivalence": null,
+   "cases_recovered": 8,
+   "cases": 8,
+   "real_median": [
+    0.1551,
+    0.2662
+   ],
+   "null_median": [
+    0.0636,
+    0.0863
+   ],
+   "null_p99": [
+    0.0883,
+    0.1222
+   ],
+   "null_subtracted": [
+    0.0865,
+    0.1799
+   ],
+   "real_over_p99": [
+    1.7291,
+    2.1869
+   ],
+   "holds_null_rule": 8,
+   "largest_permutation_p": 0.001
+  },
+  "M31a": {
+   "prediction": "failed: no learner beats no correction in three or more directions",
+   "plan": "baselines B2",
+   "original": "failed",
+   "channel_level": null,
+   "channel_cases": null,
+   "permutation_null": "not applicable: prediction of no gain",
+   "null_cases": null,
+   "equivalence": null
+  },
+  "M31b": {
+   "prediction": "failed: W-diff beats every learner at every size",
+   "plan": "baselines B1",
+   "original": "failed",
+   "channel_level": "failed",
+   "channel_cases": [
+    86,
+    94
+   ],
+   "permutation_null": "held where recovered (80 of 95 cases)",
+   "null_cases": [
+    80,
+    80
+   ],
+   "equivalence": null,
+   "cases_recovered": 80,
+   "cases": 95,
+   "real_median": [
+    0.1514,
+    0.4674
+   ],
+   "null_median": [
+    0.0589,
+    0.1667
+   ],
+   "null_p99": [
+    0.0792,
+    0.2221
+   ],
+   "null_subtracted": [
+    0.0894,
+    0.3007
+   ],
+   "real_over_p99": [
+    1.6535,
+    2.3964
+   ],
+   "holds_null_rule": 80,
+   "largest_permutation_p": 0.001
+  }
+ }
+}

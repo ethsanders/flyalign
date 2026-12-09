@@ -159,6 +159,7 @@ CHB_TXT = ('not valid: engine C does not reproduce the original hemibrain change
            'see "Engine C reproduction"')
 yn = lambda b: '-' if b is None else ('held' if b else 'failed')
 table, detail, changes, descriptive = [], [], [], []
+MASTER = {}                 # the master table and the null ranges by row, as data (results/revision3/master.json), for the figure captions
 for rid, lines, pred, pid, orig_file, how in SPEC:
     lines = PL.get(re.match(r'M(\d+)', rid).group(1), lines)
     cases = []
@@ -216,6 +217,8 @@ for rid, lines, pred, pid, orig_file, how in SPEC:
     if n_nu: hold_txt.append(f"null {n_nu[0]}/{n_nu[1]}")
     if eqs: hold_txt.append(f"equivalence {sum(bool(e['tost'].get('equivalent')) for e in eqs)}/{len(eqs)}")
     table.append(f"| {rid} | {lines} | {pred} | {pid} | {yn(orig)} | {yn(chl) if chl is not None else '-'} | {nul} | {eq or '-'} | {'; '.join(hold_txt) or '-'} |")
+    MASTER[rid] = dict(prediction=pred, plan=pid, original=yn(orig), channel_level=yn(chl) if chl is not None else None, channel_cases=list(n_ch) if n_ch else None,
+                       permutation_null=nul, null_cases=list(n_nu) if n_nu else None, equivalence=eq)
     # changes
     news = []
     if orig is not None:
@@ -239,9 +242,13 @@ for rid, lines, pred, pid, orig_file, how in SPEC:
             rm = [c['null']['real_median'] for c in rec]; nmed = [c['null']['null_median'] for c in rec]; p99 = [c['null']['null_p99'] for c in rec]
             ns = [c['null']['null_subtracted'] for c in rec]; pp = [c['null']['permutation_p'] for c in rec]
             dj = [c['null']['disjoint'] for c in rec if c['null'].get('disjoint')]
+            rt = [a / b for a, b in zip(rm, p99) if b > 0]          # real channel median over the null's 99th percentile (review 4, issue 5), where that percentile is positive
             detail.append(f"| {rid} | {len(rec)} of {len(allc)} | {f3(min(rm))} to {f3(max(rm))} | {f3(min(nmed))} to {f3(max(nmed))} | {f3(min(p99))} to {f3(max(p99))} | "
-                          f"{f3(min(ns))} to {f3(max(ns))} | {fp(max(pp))} | {sum(c['null']['holds_null_rule'] for c in rec)} of {len(rec)} | "
+                          f"{f3(min(ns))} to {f3(max(ns))} | {(f'{min(rt):.2f} to {max(rt):.2f}') if rt else '-'} | {fp(max(pp))} | {sum(c['null']['holds_null_rule'] for c in rec)} of {len(rec)} | "
                           f"{(str(sum(d['holds'] for d in dj)) + ' of ' + str(len(dj))) if dj else '-'} |")
+            MASTER[rid].update(cases_recovered=len(rec), cases=len(allc), real_median=[min(rm), max(rm)], null_median=[min(nmed), max(nmed)], null_p99=[min(p99), max(p99)],
+                               null_subtracted=[min(ns), max(ns)], real_over_p99=[round(min(rt), 4), round(max(rt), 4)] if rt else None,
+                               holds_null_rule=sum(bool(c['null']['holds_null_rule']) for c in rec), largest_permutation_p=max(pp))
 
 # ---------------------------------------------------------------------------------------------------------- write
 V = G['validity']; L = []
@@ -256,6 +263,11 @@ w('## Validity checks')
 w('')
 w(f"1. Identity permutation: largest deviation of a recomputed per-stimulus score from the captured one, engine G: {V['identity_max_dev']:.1e} "
   f"(score matrices against the scores the analyses computed: {V['max_diag_dev']:.1e}; recovered differences against the captured vectors: {V['real_vs_captured_max_dev']:.1e}).")
+ID_BAD = [r for r in ROWS if (r.get('identity_dev') or 0) > 1e-6]; ID_OK = max([r.get('identity_dev') or 0 for r in ROWS if r not in ID_BAD] + [0])
+w(f"   Where the deviation occurs (review 4, issue 5): {len(ID_BAD)} of {len(ROWS)} recovered comparisons deviate by more than 1e-6, "
+  + '; '.join(f"stage {r['stage']}, {nm_(r['direction'])}, keys {r['keys']}, aggregation {r['agg']}, deviation {r['identity_dev']:.1e}" for r in ID_BAD)
+  + f"; in every other comparison the largest deviation is {ID_OK:.1e}. The differences tested (real values) match the captured vectors in all comparisons; "
+  "the deviation lies between the score matrix recomputed from the captured predictions and the scores the analysis recorded, for these comparisons only. Its cause was not traced.")
 w(f"2. Revision-2 part-1 cases (per-stimulus vectors of the brain-pair studies): {V['part1_cases']}; joined to a recovered vector of this rerun: {V['part1_joined']}; "
   f"channel median reproduced to 1e-4: {V['part1_a_reproduced']}; not reproduced: {len(V['part1_a_not_reproduced'])}; joins to more than one distinct vector: {len(V['part1_inconsistent'])}.")
 v3 = [x for x in V['same_permutations_as_revision2'] if x.get('found')]
@@ -320,11 +332,11 @@ L += table
 w('')
 w('## Permutation null by prediction')
 w('')
-w('Ranges over the recovered cases of each prediction. Null-subtracted: real channel median minus the median of the null channel medians (review issue 4(i)). '
+w('Ranges over the recovered cases of each prediction. Null-subtracted: real channel median minus the median of the null channel medians (review issue 4(i)). Real / null 99th pct: the real channel median divided by the 99th percentile of the null (added for review 4, issue 5; cases with a positive percentile). '
   'Disjoint: the channel-disjoint null, descriptive (computed where every stimulus has a same-fold partner sharing no channel).')
 w('')
-w('| row | cases recovered | real channel median | null median | null 99th pct | null-subtracted effect | largest perm. p | hold, frozen null rule | hold, disjoint null (descriptive) |')
-w('|---|---|---|---|---|---|---|---|---|')
+w('| row | cases recovered | real channel median | null median | null 99th pct | null-subtracted effect | real / null 99th pct | largest perm. p | hold, frozen null rule | hold, disjoint null (descriptive) |')
+w('|---|---|---|---|---|---|---|---|---|---|')
 L += detail
 w('')
 w('### Change scores (engine C)')
@@ -370,5 +382,6 @@ w('- Nothing here rewrites an earlier verdict; the new verdicts stand beside the
 w('- The within-fold null keeps the stimuli of a fold, which share channels, so some real signal leaks into it (conservative); the channel-disjoint null removes most of '
   'that leak and is descriptive only.')
 w('- The four directions reuse four simulations; "all four directions" is a conjunction of dependent tests. The fold (five per direction) is the unit of independent fit.')
+Path('results/revision3/master.json').write_text(json.dumps(dict(source='scripts/r3_report.py', rows=MASTER), indent=1) + chr(10), encoding='utf-8', newline=chr(10))
 Path('docs/revision3_results.md').write_text('\n'.join(L) + '\n', encoding='utf-8', newline='\n')
 print('wrote docs/revision3_results.md;', len(table), 'rows;', len(changes), 'changed')
