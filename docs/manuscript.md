@@ -568,8 +568,8 @@ several freezes, as their plans provided (the vision pilot by four minutes). Com
 simulation was run and discarded before a freeze: the simulation result files record package versions, hardware, wall
 time and the SHA-256 of every input file, but no clock time and no code commit, and the job logs record no times. A
 third-party timestamp of the plans (for example a deposit at release) would be needed for more. Anything beyond a plan is labelled post hoc
-or exploratory. After the main results existed, an independent reviewer given the analysis code without our
-conclusions found no leakage of the target's activity into the wiring correction or across folds, but found weaknesses
+or exploratory. After the main results existed, an internal cold review (an AI reviewer given the analysis code without our
+conclusions; not journal peer review) found no leakage of the target's activity into the wiring correction or across folds, but found weaknesses
 (controls that could not fail, pseudoreplicated p-values, learned-map grids at their edge, an error in the
 three-connectome analysis, among others); the controls of section 3, the reduction, the checks of section 5,
 the test over channel sets, the post hoc three-connectome correction and the widened-grid study are the responses. The
@@ -582,7 +582,7 @@ Every change made after some results were known, with its date (git commit dates
 Supplementary Table 1) and reason. None changed a planned verdict; each planned verdict is reported as planned.
 
 1. *Lead predictor* (2026-12-08, plan `analysis_plan_revision.md`, 5bddbc4). The earlier plans made the wiring correction
-   the lead predictor and the reduction a comparator. After a cold review pointed out that the reduction scored within
+   the lead predictor and the reduction a comparator. After an internal cold review (not peer review) pointed out that the reduction scored within
    about 0.01 of the wiring correction in every direction (`docs/review_cold_2026-12-08.md`), the reduction became the
    lead. The earlier lead outcome, the wiring correction against no
    correction by the test over channel sets, held in all four directions (Table 1 note).
