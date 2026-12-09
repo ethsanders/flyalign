@@ -1,0 +1,108 @@
+{
+ "brain": "flywire",
+ "zones": [
+  "JO-A",
+  "JO-B"
+ ],
+ "rate": 80.0,
+ "trials": 4,
+ "seconds": 0.5,
+ "guard": 2000,
+ "n_driven": {
+  "JO-A": 99,
+  "JO-B": 259
+ },
+ "w_scale": 1.0,
+ "params": {
+  "dt": 0.0001,
+  "v_0": -0.052,
+  "v_rst": -0.052,
+  "v_th": -0.045,
+  "t_mbr": 0.02,
+  "tau": 0.005,
+  "t_rfc": 0.0022,
+  "t_dly": 0.0018,
+  "w_syn": 0.000275,
+  "f_poi": 250.0
+ },
+ "connectome": {
+  "path_comp": "Completeness_783.csv",
+  "path_con": "Connectivity_783.parquet",
+  "sha256_comp": "bbb847a4cc2caaa7a16349722d220c087317b946d148d4d592d94d250617a311",
+  "sha256_con": "efeb23fb99098e9c390f6869969b2a121a2ee92c833cfc45ecb2c1d8e1af0347",
+  "n_neurons": 138639,
+  "n_connections": 15091983,
+  "n_synapses": 54492922
+ },
+ "env": {
+  "python": "3.13.18",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pandas": "3.0.5",
+  "pyarrow": "26.0.1",
+  "brian2": null,
+  "flyalign": "0.1.0"
+ },
+ "device": "cuda",
+ "wall_s": 3.9,
+ "rows": [
+  {
+   "zone": "JO-A",
+   "trial": 0,
+   "ignited_at_step": null,
+   "spikes": 4109,
+   "active": 126
+  },
+  {
+   "zone": "JO-A",
+   "trial": 1,
+   "ignited_at_step": null,
+   "spikes": 4188,
+   "active": 139
+  },
+  {
+   "zone": "JO-A",
+   "trial": 2,
+   "ignited_at_step": null,
+   "spikes": 4174,
+   "active": 132
+  },
+  {
+   "zone": "JO-A",
+   "trial": 3,
+   "ignited_at_step": null,
+   "spikes": 4097,
+   "active": 135
+  },
+  {
+   "zone": "JO-B",
+   "trial": 0,
+   "ignited_at_step": null,
+   "spikes": 10975,
+   "active": 359
+  },
+  {
+   "zone": "JO-B",
+   "trial": 1,
+   "ignited_at_step": null,
+   "spikes": 10824,
+   "active": 350
+  },
+  {
+   "zone": "JO-B",
+   "trial": 2,
+   "ignited_at_step": null,
+   "spikes": 10885,
+   "active": 358
+  },
+  {
+   "zone": "JO-B",
+   "trial": 3,
+   "ignited_at_step": null,
+   "spikes": 10942,
+   "active": 350
+  }
+ ]
+}
