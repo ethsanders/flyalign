@@ -43,7 +43,7 @@ case $S in
   learners_[0-3])  python scripts/xa_learners.py --pair ${S#learners_} --out results/learners > /dev/null ;;
   vnc)       python scripts/vnc_analyze.py > /dev/null ;;
   hemibrain) FLYALIGN_HB_DRIVEN=results/hemibrain/driven_types.json python scripts/hb_analyze.py --out results/hemibrain/analysis > /dev/null ;;
-  vision)    FLYALIGN_XA_CLASSES=visual FLYALIGN_XA_RES=results/vision/rule1 FLYALIGN_SENSORY_SIGN=1 python scripts/vision_analyze.py > /dev/null ;;
+  vision)    FLYALIGN_VIS_DRA=1 FLYALIGN_XA_CLASSES=visual FLYALIGN_XA_RES=results/vision/rule1 FLYALIGN_SENSORY_SIGN=1 python scripts/vision_analyze.py > /dev/null ;;
   r2c_*)     st=${S#r2c_}; [ "$st" = central ] && export FLYALIGN_XA_DRIVEN=results/central/driven_types.json
              python scripts/r2c_analyze.py --study $st > /dev/null ;;
   *) echo "unknown stage $S"; exit 2 ;;

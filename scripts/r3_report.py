@@ -265,10 +265,12 @@ for r in G['unrecovered']: st.setdefault(r['stage'], [0, 0])[1] += 1
 w('Captured Wilcoxon tests per stage (engine G): recovered (decomposed into recorded scores) / not recovered (change scores, other metrics, stimulus-dependent units, '
   'tests without a captured vector): ' + '; '.join(f"{k} {v[0]}/{v[1]}" for k, v in sorted(st.items())) + '.')
 w('')
-w('Stages not run: hemibrain (the raw hemibrain files are no longer on the cluster; fetching them again needs a download or an access token, both outside '
-  'the campaign rules); learners and baselines (capture reruns stopped at the 2 h Slurm limit). Vision was rerun but left out: the rerun of `scripts/vision_analyze.py` on '
-  '<cluster-login-host> does not reproduce the committed `results/vision/results.json` (computed on another cluster, job 253046): medians differ in the third decimal and '
-  'V7 holds in 4 of 4 directions in the rerun against 3 of 4 committed. The rerun file is kept at `results/revision3/vision_rerun_results.json`; vision is outside the three pairs.')
+nr = ([] if HB_RAN else ['hemibrain (raw files not available to the run)']) + ([] if LB_RAN else ['learners and baselines (capture reruns did not finish)'])
+w('Stages not run: ' + ('; '.join(nr) if nr else 'none') + '. '
+  + ('Hemibrain data: the v1.2 files used by the hemibrain study, copied from the RG cluster; sha256 of neurons.csv, total-connections.csv, '
+     'traced-neurons.csv and the transmitter feather equal those recorded in `results/hemibrain/meta_hemibrain_right.json`. ' if HB_RAN else '')
+  + 'Vision is outside the three pairs and is not part of revision 3 (a first capture rerun lacked the flag FLYALIGN_VIS_DRA=1 that the vision plan requires; '
+  'with the flag the committed vision results reproduce, per the reproducibility stream).')
 w('')
 w('Engine C reproduction (central): the change-score channel medians match for FlyWire right -> male right and male left -> FlyWire left; for the other two directions '
   'they differ from `results/central/change` by the stimuli whose predicted change has no residual given the source, the difference already recorded in '
