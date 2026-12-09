@@ -5,6 +5,7 @@
 #   <cluster-login-host>: sbatch -p general --nodelist=nvidia-l40s -c 8 --mem=48G -t 60 -o logs/repro-%j.out scripts/repro_run.sh <cluster> <tag> <study> [VAR=value ...]
 #   RG:            bash -lc 'sbatch -p rg-nextgen-hpc --exclude=... -c 8 --mem=48G -t 60 -o logs/repro-%j.out scripts/repro_run.sh <cluster> <tag> <study> [VAR=value ...]'
 # study: vision | vision_dry | vnc | vnc_dry | hb | hb_dry | hb_dry_disjoint.  Extra VAR=value pairs are exported (e.g. FLYALIGN_VIS_DRA=1, REPRO_THREADS=1).
+# A data path is overridden by passing the FLYALIGN_ variable itself (e.g. FLYALIGN_HB_RAW=...); REPRO_HB_RAW works only when set in the environment.
 set -u
 cd "${SLURM_SUBMIT_DIR:-.}"; REPO=$PWD; CL=${1:?cluster}; TAG=${2:?tag}; ST=${3:?study}; shift 3
 set -a; source cluster/site.env; set +a; source "$VENV/bin/activate"
