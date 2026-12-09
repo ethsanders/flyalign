@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=18">
+<link rel="stylesheet" href="assets/style.css?v=25">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -22,13 +22,38 @@
 
 <main id="main">
 <section class="hero" id="top">
-  <div class="wrap hero-head">
-    <h1>A cell-type reduction of a whole-brain fly model transfers between connectomes and predicts where their simulated responses differ</h1>
-    <p class="lede">FlyWire (a female fly) and the male CNS are complete fruit-fly connectomes. Run through the same
-      spiking model (Shiu et al. 2024), they respond differently to the same touch or taste stimulus. The plot below
-      predicts one connectome's response from the other.</p>
+  <div class="brains3d" id="brains3d">
+    <div class="b3-head wrap">
+      <h1>A cell-type reduction of a whole-brain fly model transfers between connectomes and predicts where their simulated responses differ</h1>
+      <p class="lede">Two complete fruit-fly connectomes, FlyWire (female) and the male CNS, run through the same
+        spiking model (Shiu et al. 2024). The same touch or taste stimulus lights up different neurons in each.</p>
+    </div>
+    <div class="b3-stage">
+      <canvas tabindex="0" role="img" aria-label="The two brains in 3D, one point per neuron. Bright points fired for the stimulus shown. Drag or use the arrow keys to turn them."></canvas>
+      <div class="b3-tag b3-tag-l"><span class="b3-name">FlyWire</span><span class="b3-n" id="b3-n-flywire">0</span><span class="b3-unit">neurons fire</span></div>
+      <div class="b3-tag b3-tag-r"><span class="b3-name">male CNS</span><span class="b3-n" id="b3-n-male">0</span><span class="b3-unit">neurons fire</span></div>
+      <p class="b3-fallback">This view needs WebGL. The numbers below do not.</p>
+    </div>
+    <div class="b3-bar wrap">
+      <div class="b3-now"><span class="b3-stim" id="b3-stim"></span><span id="b3-rate"></span><span class="b3-ratio" id="b3-ratio" aria-live="polite"></span></div>
+      <div class="b3-ctl">
+        <div class="seg" role="group" aria-label="Stimulated side"><button type="button" data-side="left" aria-pressed="true">Left</button><button type="button" data-side="right" aria-pressed="false">Right</button></div>
+        <button type="button" class="ghost" id="b3-prev" aria-label="Previous stimulus">&#9664;</button>
+        <button type="button" class="ghost" id="b3-next" aria-label="Next stimulus">&#9654;</button>
+        <button type="button" class="ghost" id="b3-auto" aria-pressed="false">Auto-play</button>
+      </div>
+      <div class="b3-key"><span class="ramp" aria-hidden="true"></span><span>1</span><span>10</span><span>100+ spikes/s</span></div>
+    </div>
+    <div class="wrap"><p class="note b3-note">One point per neuron, at its cell body. Faint points: a sample of all neurons. Bright points:
+      neurons that fired in 0.5 s of simulation, coloured by rate; they flicker faster when they fire faster. Sensory and
+      ascending neurons have no cell body in the brain, so they are drawn at the centre of their targets' cell bodies (the
+      few with no such targets are not drawn). The two brains are scaled separately and not aligned: compare patterns, not
+      exact positions. Drag to turn.</p></div>
   </div>
   <div class="stage" id="scope">
+    <div class="wrap stage-head"><h2>Predicting one brain from the other</h2>
+      <p>Each dot is a cell type. Across: a prediction of its rate. Up: what the other connectome's simulation produced.
+        Dots on the dashed line are predicted exactly.</p></div>
     <div class="wrap scope">
       <figure class="scope-plot">
         <svg class="chart" id="scatter" role="img" aria-labelledby="scatter-title scatter-desc"><title id="scatter-title">Predicted against simulated response, one dot per cell type</title><desc id="scatter-desc"></desc></svg>
@@ -196,8 +221,9 @@ prereg-kit plans --plans "docs/analysis_plan*.md"
 prereg-kit numbers paper.md results/*.json --rounding</code></pre>
       </div>
     </div>
-    <p class="note">Connectome data are not redistributed. <code>flyalign download</code> fetches the official files and
-      checks their SHA-256. FlyWire data are released under CC BY-NC 4.0, the male CNS under CC BY 4.0, and the Shiu et al. model
+    <p class="note">Connectome data are not redistributed, apart from the rounded cell-body positions drawn in the 3D view
+      (a sample of 24,000 neurons per brain, plus those that fire). <code>flyalign download</code> fetches the official
+      files and checks their SHA-256. FlyWire data are released under CC BY-NC 4.0, the male CNS under CC BY 4.0, and the Shiu et al. model
       code under MIT. Cite the datasets' papers in any use.</p>
   </div>
 </section>
@@ -238,7 +264,9 @@ prereg-kit numbers paper.md results/*.json --rounding</code></pre>
     third-party requests.</p>
 </footer>
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
-<script src="data/site_data.js?v=18"></script>
-<script src="assets/app.js?v=18"></script>
+<script src="data/site_data.js?v=25"></script>
+<script src="data/brain3d.js?v=25"></script>
+<script src="assets/brain3d_view.js?v=25"></script>
+<script src="assets/app.js?v=25"></script>
 </body>
 </html>

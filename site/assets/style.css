@@ -1,28 +1,21 @@
-/* flyalign site.  An instrument, not a brochure: a condensed technical face for headings and readouts (the lettering
-   on lab equipment), a serif for reading, and one dark bench where the live figures sit.  Palette from the fly: wing
-   membrane (page), vein brown (rules), eye red (one accent), thin-film iridescence (amber / teal / violet, used only
-   for data series; validated for colour-vision deficiency on both surfaces).  No web fonts, no external requests. */
+/* flyalign site.  Night-sky field: a deep indigo page, two brains drawn in light, and activity in a violet-to-gold
+   ramp (the colour of a neuron firing harder). Data series (copy source / reduction / W-diff) are amber, cyan and pink,
+   validated for colour-vision deficiency on the panel surface #0F1533. Condensed technical face for headings and
+   readouts, a serif for reading. No web fonts, no external requests. */
 /* condensed display face from the system: Bahnschrift's condensed instance on Windows, DIN Condensed on macOS */
 @font-face { font-family: "FA Condensed"; font-weight: 600; src: local("Bahnschrift SemiBold Condensed"), local("BahnschriftSemiBoldCondensed"), local("Bahnschrift Condensed"), local("DIN Condensed Bold"), local("DINCondensed-Bold"), local("Roboto Condensed Bold"), local("Arial Narrow Bold"), local("ArialNarrow-Bold"); }
 :root {
-  --wing: #F4F7F6;  --wing-2: #E6EEEB;  --ink: #1D2421;  --ink-2: #4A544F;
-  --vein: #6B4F2E;  --vein-soft: #CFC3B0;  --eye: #A3242B;
-  --alike: #B07A1E;  --wiring: #00849E;  --stim: #7A52B8;
-  /* the bench: the dark surface the validated palette was also checked against */
-  --bench: #14191A; --bench-2: #1D2526; --bench-ink: #E7ECEA; --bench-ink-2: #A9B4B0; --bench-rule: #3A4442;
-  --b-alike: #C99335; --b-wiring: #169AB5; --b-stim: #AD86EE; --b-eye: #F08A84;
+  --wing: #0A0F26;  --wing-2: #131A3C;  --ink: #E9ECFA;  --ink-2: #A9B1D6;
+  --vein: #8C96D8;  --vein-soft: #283163;  --eye: #7FD8F2;
+  --alike: #D08A20;  --wiring: #22A6C8;  --stim: #EE5A9C;
+  --bench: #0F1533; --bench-2: #19214A; --bench-ink: #E9ECFA; --bench-ink-2: #A9B1D6; --bench-rule: #2E3870;
+  --b-alike: #D08A20; --b-wiring: #22A6C8; --b-stim: #EE5A9C; --b-eye: #7FD8F2;
+  --glow-a: #6B33F5; --glow-b: #E6429E; --glow-c: #FF8C42; --glow-d: #FFE673;
   --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, "Noto Serif", Georgia, serif;
   --display: "FA Condensed", "Bahnschrift Condensed", "DIN Condensed", "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
   --ui: Bahnschrift, "DIN Alternate", "Avenir Next", "Segoe UI", "Noto Sans", sans-serif;
   --measure: 64ch;
-  color-scheme: light dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --wing: #14191A; --wing-2: #1D2526; --ink: #E7ECEA; --ink-2: #A9B4B0; --vein: #C7AE8A; --vein-soft: #3A4442;
-    --eye: #F08A84; --alike: #C99335; --wiring: #169AB5; --stim: #AD86EE;
-    --bench: #0E1213; --bench-2: #182021;
-  }
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
@@ -191,3 +184,46 @@ footer p { max-width: 90ch; margin: 0; }
   .stage, .figbox { border: 1px solid CanvasText; }
 }
 @media print { nav, .controls, .seg, .stimrow, #h-auto, .builder { display: none; } .stage, .figbox { background: none; color: black; } }
+
+/* ---- 3D brains ---- */
+body { background: radial-gradient(120% 70% at 50% 0%, #1A1F5C 0%, #0F1440 38%, var(--wing) 75%) no-repeat, var(--wing); }
+.bar { background: color-mix(in srgb, var(--wing) 78%, transparent); backdrop-filter: blur(10px); }
+.brains3d { position: relative; padding-top: clamp(1.4rem, 3vw, 2.4rem); }
+.b3-head { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(1rem, 3vw, 3rem); align-items: end; }
+.b3-head h1 { color: #F4F5FF; }
+.b3-stage { position: relative; height: clamp(360px, 62vh, 640px); margin-top: .6rem; }
+.b3-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+.b3-stage canvas:active { cursor: grabbing; }
+.b3-stage canvas:focus-visible { outline: 2px solid var(--eye); outline-offset: -4px; }
+.b3-tag { position: absolute; top: 1rem; display: flex; flex-direction: column; pointer-events: none; font-family: var(--ui); line-height: 1.1; }
+.b3-tag-l { left: clamp(1rem, 6vw, 5rem); }  .b3-tag-r { right: clamp(1rem, 6vw, 5rem); text-align: right; }
+.b3-name { font-size: .95rem; letter-spacing: .02em; color: var(--ink-2); }
+.b3-n { font-family: var(--display); font-weight: 600; font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: .95;
+  background: linear-gradient(100deg, var(--glow-a), var(--glow-b) 40%, var(--glow-c) 75%, var(--glow-d)); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+.b3-unit { font-size: .9rem; color: var(--ink-2); }
+.b3-fallback { display: none; }
+.no-gl .b3-stage { height: auto; } .no-gl canvas { display: none; } .no-gl .b3-tag { position: static; } .no-gl .b3-fallback { display: block; color: var(--ink-2); }
+.b3-bar { display: flex; flex-wrap: wrap; gap: .8rem 1.6rem; align-items: center; justify-content: space-between; font-family: var(--ui); }
+.b3-now { display: flex; flex-direction: column; min-width: 16rem; }
+.b3-stim { font-family: var(--display); font-weight: 600; font-size: 1.9rem; line-height: 1; color: #F4F5FF; }
+.b3-now span:not(.b3-stim) { color: var(--ink-2); font-size: .95rem; }
+.b3-now .b3-ratio { color: var(--ink); }
+.b3-ctl { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.b3-key { display: grid; grid-template-columns: repeat(3, auto); gap: .15rem 1.4rem; font-size: .8rem; color: var(--ink-2); }
+.b3-key .ramp { grid-column: 1 / -1; height: 8px; border-radius: 4px; width: 14rem; background: linear-gradient(90deg, var(--glow-a), var(--glow-b) 40%, var(--glow-c) 75%, var(--glow-d)); }
+.b3-note { margin-top: .9rem; }
+.stage { margin-top: clamp(2rem, 5vw, 3.6rem); border-top: 1px solid var(--bench-rule); border-bottom: 1px solid var(--bench-rule);
+  background: linear-gradient(180deg, #121A45, var(--bench) 40%); }
+.stage-head { padding-top: clamp(1.4rem, 3vw, 2.2rem); }
+.stage-head h2 { margin: 0 0 .3rem; color: #F4F5FF; }
+.stage-head p { margin: 0 0 1rem; color: var(--bench-ink-2); max-width: var(--measure); }
+.figbox { border: 1px solid var(--bench-rule); border-radius: 10px; box-shadow: 0 0 0 1px rgba(127, 216, 242, .04), 0 18px 50px -20px rgba(107, 51, 245, .35); }
+h2 { background: linear-gradient(95deg, #F4F5FF 30%, #B9C4FF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (max-width: 900px) { .b3-head { grid-template-columns: 1fr; } .b3-stage { height: 720px; } .b3-tag { top: .6rem; } .b3-tag-r { top: calc(50% + .6rem); right: auto; left: clamp(1rem, 6vw, 5rem); text-align: left; } }
+@media (min-width: 700px) and (max-width: 900px) { .b3-stage { height: 480px; } .b3-tag-r { top: .6rem; left: auto; right: clamp(1rem, 6vw, 5rem); text-align: right; } }
+@media (forced-colors: active) { .b3-n, h2 { color: CanvasText; background: none; } }
+@media print { .b3-stage { display: none; } }
+#scatter .mv .alike { filter: drop-shadow(0 0 5px var(--b-alike)); }
+#scatter .mv .wiring { filter: drop-shadow(0 0 5px var(--b-wiring)); }
+#scatter .mv .stim { filter: drop-shadow(0 0 5px var(--b-stim)); }
+.readout .big { text-shadow: 0 0 28px currentColor; }
