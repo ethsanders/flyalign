@@ -1,0 +1,684 @@
+{
+ "groups": [
+  {
+   "id": "model",
+   "title": "Inside the model",
+   "sub": "Predictions about simulated activity: FlyWire against the male CNS, the nerve cords, the hemibrain and BANC.",
+   "source": "results/revision3/master.json (original verdict by the frozen plan)",
+   "items": [
+    {
+     "id": "M1",
+     "text": "the connectomes differ more than the two sides of either",
+     "plan": "revision T1",
+     "verdict": "none",
+     "null": "not applicable: not a paired test (different unit sets); not retested at channel level",
+     "equivalence": null
+    },
+    {
+     "id": "M2",
+     "text": "transfer loss below 0.03",
+     "plan": "revision R1a",
+     "verdict": "held",
+     "null": "not applicable: threshold criterion (equivalence test instead)",
+     "equivalence": "held (4 of 4)"
+    },
+    {
+     "id": "M3",
+     "text": "reduction: target wiring beats source wiring",
+     "plan": "revision R1b",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M4",
+     "text": "reduction beats its linear version",
+     "plan": "revision R2",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M5",
+     "text": "W-diff beats no correction",
+     "plan": "revision (K0)",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M6a",
+     "text": "W-diff beats the best learned map, widened grids, 1x data",
+     "plan": "learners L1",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M6b",
+     "text": "the same at 4x paired data",
+     "plan": "learners L2",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M6c",
+     "text": "learned gain stays below a quarter of W-diff's",
+     "plan": "learners L3",
+     "verdict": "held",
+     "null": "not applicable: ratio threshold",
+     "equivalence": null
+    },
+    {
+     "id": "M7a",
+     "text": "target wiring beats the source's other side",
+     "plan": "controls K1a",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M7b",
+     "text": "target wiring beats the restricted permutation",
+     "plan": "controls K1b",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M8a",
+     "text": "true wiring beats every shuffle (levels A, B, C, 20 seeds)",
+     "plan": "shuffle H1",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M8b",
+     "text": "shuffled (level C) keeps less than half the gain",
+     "plan": "shuffle H2",
+     "verdict": "held",
+     "null": "not applicable: ratio threshold",
+     "equivalence": null
+    },
+    {
+     "id": "M9a",
+     "text": "full wiring beats each coarse correction",
+     "plan": "coarse G1",
+     "verdict": "failed",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M9b",
+     "text": "each coarse correction keeps less than half the gain",
+     "plan": "coarse G2",
+     "verdict": "held",
+     "null": "not applicable: ratio threshold",
+     "equivalence": null
+    },
+    {
+     "id": "M10a",
+     "text": "high-confidence units: W-diff beats no correction",
+     "plan": "matching MT1",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M10b",
+     "text": "high-confidence units: W-diff beats the best learned map",
+     "plan": "matching MT2",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M10c",
+     "text": "high-confidence units keep at least half the gain",
+     "plan": "matching MT3",
+     "verdict": "held",
+     "null": "not applicable: ratio threshold",
+     "equivalence": null
+    },
+    {
+     "id": "M11",
+     "text": "the controls repeated for the reduction (level comparisons)",
+     "plan": "revision2_controls Q*",
+     "verdict": "none",
+     "null": "not recovered: scripts/r2c_analyze.py scores outside translate.primary, so engine G records no score matrices",
+     "equivalence": null
+    },
+    {
+     "id": "M12",
+     "text": "units without direct input: W-diff beats no correction and the best learned map",
+     "plan": "controls K4",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M13",
+     "text": "hops >= 2: the reduction beats no correction",
+     "plan": "revision2_stats H1",
+     "verdict": "held",
+     "null": "unit set depends on the stimulus: not recovered",
+     "equivalence": null
+    },
+    {
+     "id": "M14a",
+     "text": "change score above zero",
+     "plan": "change C1",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M14b",
+     "text": "change score needs the target's wiring",
+     "plan": "change C2",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M14c",
+     "text": "predicted change specific to the stimulus",
+     "plan": "change C3",
+     "verdict": "held",
+     "null": "not applicable: itself a comparison against other stimuli of the fold",
+     "equivalence": null
+    },
+    {
+     "id": "M15a",
+     "text": "non-sensory: W-diff beats no correction and the best learned map",
+     "plan": "central Z0",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M15b",
+     "text": "non-sensory: needs the target's wiring",
+     "plan": "central Z1",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M15c",
+     "text": "non-sensory: change above zero and needs the target's wiring",
+     "plan": "central Z2 (C1, C2)",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M16",
+     "text": "v630 predicts v783 better than the male CNS does",
+     "plan": "recon R1",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M17",
+     "text": "a detector change moves activity less than a connectome change",
+     "plan": "syndet D1",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M18",
+     "text": "W-diff predicts the detector change, both directions and sides",
+     "plan": "syndet D3",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M19",
+     "text": "Princeton build: W-diff beats no correction and the best learned map",
+     "plan": "syndet D4",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M20",
+     "text": "W-diff predicts each half of the detector change (hybrids)",
+     "plan": "edgesplit",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M21a",
+     "text": "calibration sweep, informed: W-diff beats no correction",
+     "plan": "calib C1",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M21b",
+     "text": "calibration sweep, nominal (scale wrong by 15 or 20 %)",
+     "plan": "calib C2",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M22",
+     "text": "model classes: W-diff beats no correction and the learned maps",
+     "plan": "modelclass MC1, MC2",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M23a",
+     "text": "five libraries: W-diff beats no correction and the best learned map",
+     "plan": "replib N1",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M23b",
+     "text": "five libraries: needs the target's wiring",
+     "plan": "replib N2",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M24a",
+     "text": "nerve cord V1: W-diff beats no correction",
+     "plan": "vnc V1",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M24b",
+     "text": "nerve cord V2: W-diff beats the best learned map",
+     "plan": "vnc V2",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M24c",
+     "text": "nerve cord V3: transfer loss below 0.03",
+     "plan": "vnc V3",
+     "verdict": "held",
+     "null": "not applicable: threshold criterion (equivalence test instead)",
+     "equivalence": "held (4 of 4)"
+    },
+    {
+     "id": "M24d",
+     "text": "nerve cord V4: reduction, target wiring beats source wiring",
+     "plan": "vnc V4",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M24e",
+     "text": "nerve cord V5: target wiring beats other side and restricted permutation",
+     "plan": "vnc V5",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M24f",
+     "text": "nerve cord V6: change score above zero",
+     "plan": "vnc V6",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M24g",
+     "text": "nerve cord V7: change score needs the target's wiring",
+     "plan": "vnc V7",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M24h",
+     "text": "nerve cord V8: reduction beats its linear version",
+     "plan": "vnc V8",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M25a",
+     "text": "hemibrain Z0a: W-diff beats no correction",
+     "plan": "hemibrain Z0a",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M25b",
+     "text": "hemibrain Z0b: W-diff beats the best learned map",
+     "plan": "hemibrain Z0b",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M25c",
+     "text": "hemibrain Z1a: needs the target's wiring (restricted permutation)",
+     "plan": "hemibrain Z1a",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M25d",
+     "text": "hemibrain Z1b: needs the target's wiring (third animal)",
+     "plan": "hemibrain Z1b",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M25e",
+     "text": "hemibrain R1a: transfer loss below 0.03 (failed in one direction)",
+     "plan": "hemibrain R1a",
+     "verdict": "failed",
+     "null": "not applicable: threshold criterion (equivalence test instead)",
+     "equivalence": "failed (0 of 4)"
+    },
+    {
+     "id": "M25f",
+     "text": "hemibrain R1b: reduction, target wiring beats source wiring",
+     "plan": "hemibrain R1b",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M25g",
+     "text": "hemibrain C1: change score above zero",
+     "plan": "hemibrain C1",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M25h",
+     "text": "hemibrain C2a: change needs the target's wiring (restricted permutation)",
+     "plan": "hemibrain C2a",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M25i",
+     "text": "hemibrain C2b: change needs the target's wiring (third animal)",
+     "plan": "hemibrain C2b",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M25j",
+     "text": "hemibrain C3: change specific to the stimulus",
+     "plan": "hemibrain C3",
+     "verdict": "held",
+     "null": "not applicable: itself a comparison against other stimuli of the fold",
+     "equivalence": null
+    },
+    {
+     "id": "M26",
+     "text": "hemibrain: planned dry check of the change score",
+     "plan": "hemibrain check",
+     "verdict": "failed",
+     "null": "not applicable: a check, not a prediction",
+     "equivalence": null
+    },
+    {
+     "id": "M27a",
+     "text": "BANC library: reduction, target wiring beats source wiring",
+     "plan": "revision2_stats B-R1b",
+     "verdict": "held",
+     "null": "not applicable: BANC library is outside the three pairs",
+     "equivalence": null
+    },
+    {
+     "id": "M27b",
+     "text": "BANC library: transfer loss below 0.03",
+     "plan": "revision2_stats B-R1a",
+     "verdict": "failed",
+     "null": "not applicable: threshold criterion (equivalence test instead)",
+     "equivalence": "failed (7 of 12)"
+    },
+    {
+     "id": "M28",
+     "text": "stimulation chosen from the wiring (descriptive)",
+     "plan": "xstim X1-X3",
+     "verdict": "none",
+     "null": "not applicable: not a score of a prediction against a target",
+     "equivalence": null
+    },
+    {
+     "id": "M29a",
+     "text": "first learner study: W-diff ahead of the best learner at 1x",
+     "plan": "baselines B1 (best learner)",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M29b",
+     "text": "first learner study: W-diff ahead of the best learner at 4x",
+     "plan": "baselines B3",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M30",
+     "text": "the hybrid (wired ridge) stays behind W-diff",
+     "plan": "baselines B4",
+     "verdict": "held",
+     "null": "held",
+     "equivalence": null
+    },
+    {
+     "id": "M31a",
+     "text": "failed: no learner beats no correction in three or more directions",
+     "plan": "baselines B2",
+     "verdict": "failed",
+     "null": "not applicable: prediction of no gain",
+     "equivalence": null
+    },
+    {
+     "id": "M31b",
+     "text": "failed: W-diff beats every learner at every size",
+     "plan": "baselines B1",
+     "verdict": "failed",
+     "null": "held where recovered (80 of 95 cases)",
+     "equivalence": null
+    }
+   ],
+   "counts": {
+    "held": 54,
+    "failed": 6,
+    "untestable": 0,
+    "none": 3
+   }
+  },
+  {
+   "id": "recordings",
+   "title": "Against recordings",
+   "sub": "Planned comparisons of the model with recorded fly activity.",
+   "source": "results/baker/results.json, results/pacheco/results.json, results/antennal_lobe/recorded.json",
+   "items": [
+    {
+     "id": "Baker P1",
+     "text": "the model's net input ranks recorded responses of 25 auditory cell types",
+     "stat": "-0.677 (one-sided p = 1, n = 25)",
+     "verdict": "failed"
+    },
+    {
+     "id": "Baker P2",
+     "text": "the same, beyond counting synaptic steps from the ear",
+     "stat": "-0.691 (one-sided p = 1, n = 25)",
+     "verdict": "failed"
+    },
+    {
+     "id": "Baker S1",
+     "text": "pulse-versus-sine song preference follows the model's index",
+     "stat": "+0.178 (one-sided p = 0.21, n = 23)",
+     "verdict": "failed"
+    },
+    {
+     "id": "Baker S2",
+     "text": "the female connectome fits these female recordings better than the male one",
+     "stat": "-0.229 (one-sided p = 0.83, n = 22)",
+     "verdict": "failed"
+    },
+    {
+     "id": "Pacheco P1",
+     "text": "the model puts sound-driven activity where it was recorded, across 36 neuropils",
+     "stat": "+0.366 (one-sided p = 0.015, n = 36)",
+     "verdict": "failed"
+    },
+    {
+     "id": "Pacheco P2",
+     "text": "the simulation adds to anatomy",
+     "stat": "+0.212 (one-sided p = 0.11, n = 36)",
+     "verdict": "failed"
+    },
+    {
+     "id": "Pacheco V1",
+     "text": "the model's difference between connectomes follows recorded variability between flies",
+     "stat": "-0.580 (one-sided p = 0.98, n = 12)",
+     "verdict": "failed"
+    },
+    {
+     "id": "Pacheco V2",
+     "text": "the same, controlling for distance from the periphery",
+     "stat": "-0.641 (one-sided p = 0.98, n = 12)",
+     "verdict": "failed"
+    },
+    {
+     "id": "Antennal lobe P1",
+     "text": "wiring spread across three connectomes follows recorded spread between 69 flies",
+     "stat": "+0.352 (one-sided p = 0.083, n = 17)",
+     "verdict": "failed"
+    }
+   ],
+   "counts": {
+    "held": 0,
+    "failed": 9,
+    "untestable": 0,
+    "none": 0
+   }
+  },
+  {
+   "id": "vision",
+   "title": "Vision",
+   "sub": "The same predictions for three photoreceptor channels.",
+   "source": "results/vision/results.json",
+   "items": [
+    {
+     "id": "Vision V1",
+     "text": "transfer loss below 0.03",
+     "stat": "held in 4 of 4 directions (all 4 required)",
+     "verdict": "held"
+    },
+    {
+     "id": "Vision V2",
+     "text": "reduction: target wiring beats source wiring",
+     "stat": "held in 3 of 4 directions (all 4 required)",
+     "verdict": "failed"
+    },
+    {
+     "id": "Vision V3",
+     "text": "W-diff beats no correction",
+     "stat": "held in 3 of 4 directions (all 4 required)",
+     "verdict": "failed"
+    },
+    {
+     "id": "Vision V4",
+     "text": "W-diff beats the best learned map",
+     "stat": "held in 3 of 4 directions (all 4 required)",
+     "verdict": "failed"
+    },
+    {
+     "id": "Vision V5",
+     "text": "target wiring beats the source's other side",
+     "stat": "held in 3 of 4 directions (all 4 required)",
+     "verdict": "failed"
+    },
+    {
+     "id": "Vision V6",
+     "text": "change score above zero",
+     "stat": "held in 3 of 4 directions (all 4 required)",
+     "verdict": "failed"
+    },
+    {
+     "id": "Vision V7",
+     "text": "change score needs the target's wiring",
+     "stat": "held in 3 of 4 directions (all 4 required)",
+     "verdict": "failed"
+    },
+    {
+     "id": "Vision V8",
+     "text": "reduction beats its linear version",
+     "stat": "held in 2 of 4 directions (all 4 required)",
+     "verdict": "failed"
+    }
+   ],
+   "counts": {
+    "held": 1,
+    "failed": 7,
+    "untestable": 0,
+    "none": 0
+   }
+  },
+  {
+   "id": "depth",
+   "title": "Beyond two synapses",
+   "sub": "A library built to reach three or more synapses from the input.",
+   "source": "results/depth/results.json",
+   "items": [
+    {
+     "id": "Depth D1",
+     "text": "the reduction beats no correction three synapses from the input",
+     "stat": "too few qualifying stimuli in the library built for it",
+     "verdict": "untestable"
+    },
+    {
+     "id": "Depth D2",
+     "text": "the same at four or more strong synapses",
+     "stat": "too few qualifying stimuli in the library built for it",
+     "verdict": "untestable"
+    },
+    {
+     "id": "Depth D3",
+     "text": "the reduction's score falls step by step with distance",
+     "stat": "too few qualifying stimuli in the library built for it",
+     "verdict": "untestable"
+    }
+   ],
+   "counts": {
+    "held": 0,
+    "failed": 0,
+    "untestable": 3,
+    "none": 0
+   }
+  }
+ ]
+}

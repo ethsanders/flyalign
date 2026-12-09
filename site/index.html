@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>flyalign: comparing fly connectome models</title>
-<meta name="description" content="FlyWire and the male CNS run through one whole-brain fly model: a cell-type reduction fitted on one connectome predicts the other's simulated response. Results, code and limits.">
+<title>flyalign: comparing simulated fly brains</title>
+<meta name="description" content="One whole-brain fly model run on several connectomes: how much the simulated responses differ, what causes it, and every planned test, including the ones that failed. Open tools.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=25">
+<link rel="stylesheet" href="assets/style.css?v=27">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <a class="brand" href="#top"><img src="assets/favicon.svg" alt="">flyalign</a>
   <nav aria-label="Sections"><ul>
-    <li><a href="#findings">Results</a></li><li><a href="#bench">Per cell type</a></li><li><a href="#run">Install</a></li>
+    <li><a href="#tests">Tests</a></li><li><a href="#findings">Results</a></li><li><a href="#failed">Did not hold</a></li><li><a href="#run">Install</a></li>
     <li><a href="#limits">Limits</a></li><li><a href="#cite">Cite</a></li>
   </ul></nav>
 </header>
@@ -24,9 +24,11 @@
 <section class="hero" id="top">
   <div class="brains3d" id="brains3d">
     <div class="b3-head wrap">
-      <h1>A cell-type reduction of a whole-brain fly model transfers between connectomes and predicts where their simulated responses differ</h1>
-      <p class="lede">Two complete fruit-fly connectomes, FlyWire (female) and the male CNS, run through the same
-        spiking model (Shiu et al. 2024). The same touch or taste stimulus lights up different neurons in each.</p>
+      <h1 data-title>How much do simulated responses differ between fly connectomes, and why: one spiking model in three connectome pairs</h1>
+      <p class="lede">Rerun a whole-brain fly model (Shiu et al. 2024) on a different connectome and the same stimulus
+        lights up different neurons. flyalign measures how much, and what causes it. It is a tool for comparing
+        simulated brains, not a realistic fly brain: every prediction was tested against a plan fixed in advance,
+        and the ones that failed are shown below with the ones that held.</p>
     </div>
     <div class="b3-stage">
       <canvas tabindex="0" role="img" aria-label="The two brains in 3D, one point per neuron. Bright points fired for the stimulus shown. Drag or use the arrow keys to turn them."></canvas>
@@ -79,6 +81,15 @@
   </div>
 </section>
 
+<section id="tests">
+  <div class="wrap">
+    <h2>Every planned test</h2>
+    <p class="intro">One square per prediction, each written into an analysis plan before its data were simulated or
+      compared. Point at a square to read it.</p>
+    <div id="board" class="board"></div>
+  </div>
+</section>
+
 <section id="findings">
   <div class="wrap">
     <h2>Results</h2>
@@ -128,6 +139,47 @@
         <p data-claim="detector"></p>
       </div>
       <div class="fig"><div class="figbox" id="fig-detector"></div></div>
+    </article>
+  </div>
+</section>
+
+<section id="failed">
+  <div class="wrap">
+    <h2>What did not hold</h2>
+  </div>
+  <div class="wrap steps">
+    <article class="step" id="f-baker">
+      <div class="text">
+        <h3>The model ranks auditory cell types in the opposite order to recordings</h3>
+        <p>Baker et al. (2022) recorded the response to courtship song of 25 identified auditory cell types in female
+          flies. Each type was mapped to FlyWire neurons, and the plan, fixed before any comparison, predicted that the
+          model's net synaptic input to a type would rank the recorded responses. Most of these types barely fire in the
+          model, hence net input rather than rate.</p>
+        <p>It ranked them the other way. The cause was not analysed. Every other planned test against recordings also
+          failed (see the scoreboard above).</p>
+      </div>
+      <div class="fig"><div class="figbox" id="fig-baker"></div></div>
+    </article>
+    <article class="step" id="f-banc">
+      <div class="text">
+        <h3>BANC's simulated brain switches into a second state</h3>
+        <p>In a third connectome, BANC, the reduction carried over only in part. An exploratory diagnosis after the
+          results found why: near a threshold, the simulated BANC switches at random into a state in which about two
+          to three thousand neurons fire, mostly in the central brain. FlyWire never does this here; the male CNS does,
+          on a smaller scale.</p>
+        <p>The reduction fails only on the switched trials. Any fix would be chosen after seeing the result, so no
+          further test was run.</p>
+      </div>
+      <div class="fig"><div class="figbox" id="fig-banc"></div></div>
+    </article>
+    <article class="step" id="f-other">
+      <div class="text">
+        <h3>Vision, depth and smell</h3>
+        <p>For three photoreceptor channels, the transfer held but the other planned predictions did not hold in all
+          four directions. A library built to reach three or more synapses from the input did not reach enough cell
+          types to run its tests. Smell could not be tested: olfactory input drives this model into runaway activity.
+          Details for each are in the scoreboard.</p>
+      </div>
     </article>
   </div>
 </section>
@@ -238,8 +290,7 @@ prereg-kit numbers paper.md results/*.json --rounding</code></pre>
 <section id="cite">
   <div class="wrap">
     <h2>Cite and links</h2>
-    <p>Ethan Sanders, Georgia Institute of Technology. Paper: <cite>A cell-type reduction of a whole-brain fly model
-      transfers between connectomes and predicts where their simulated responses differ</cite>. Preprint not yet
+    <p>Ethan Sanders, Georgia Institute of Technology. Paper: <cite data-title>How much do simulated responses differ between fly connectomes, and why: one spiking model in three connectome pairs</cite>. Preprint not yet
       posted.</p>
 <pre><code>@software{sanders_flyalign,
   author = {Sanders, Ethan},
@@ -264,9 +315,9 @@ prereg-kit numbers paper.md results/*.json --rounding</code></pre>
     third-party requests.</p>
 </footer>
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
-<script src="data/site_data.js?v=25"></script>
-<script src="data/brain3d.js?v=25"></script>
-<script src="assets/brain3d_view.js?v=25"></script>
-<script src="assets/app.js?v=25"></script>
+<script src="data/site_data.js?v=27"></script>
+<script src="data/brain3d.js?v=27"></script>
+<script src="assets/brain3d_view.js?v=27"></script>
+<script src="assets/app.js?v=27"></script>
 </body>
 </html>

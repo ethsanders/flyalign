@@ -1,15 +1,17 @@
 # flyalign
 
-Tools for comparing whole-brain *Drosophila* connectome models, built for a study of FlyWire (female) and the male
-CNS run through the leaky integrate-and-fire model of Shiu et al. 2024
-([paper](https://www.nature.com/articles/s41586-024-07763-9),
-[reference code](https://github.com/philshiu/Drosophila_brain_model)).
+Tools for comparing simulated fly brains: one whole-brain *Drosophila* model, the leaky integrate-and-fire model of
+Shiu et al. 2024 ([paper](https://www.nature.com/articles/s41586-024-07763-9),
+[reference code](https://github.com/philshiu/Drosophila_brain_model)), run on several connectomes (FlyWire, the male
+CNS, BANC, the hemibrain). The accompanying study asks how much the simulated responses differ between connectomes, and
+why.
 
-**What this is not.** All activity here is simulated with one model; nothing is recorded from flies. The study rests
-on one pair of connectomes, in which sex, individual animal and reconstruction method change together. Tests on a
-third connectome and against recorded activity did not pass. The headline numbers are in `site/data/claims.json`,
-generated from the result files (current claim of the 2026-12-08 revision); predictions are weak three or more
-synapses from the stimulus, and adding the source connectome's simulated activity does not improve them.
+**What this is not.** It is not a realistic fly brain. All activity is simulated with one model; the cell-type
+reduction in `flyalign predict` describes that model, not brains. None of the study's planned tests against recorded
+fly activity held, and for auditory cell types the model ranked responses in the opposite order to recordings. The
+reduction did not carry over to vision, carried over only in part into BANC's brain (whose simulation switches into a
+second activity state), and its accuracy beyond two synapses from the stimulus could not be tested. Every planned test
+and its verdict is listed on the site (`site/data/verdicts.json`, generated from the result files).
 
 ## Install and try it (CPU, no download, about a minute)
 
@@ -25,7 +27,7 @@ A walk-through is in [docs/tutorial.md](docs/tutorial.md).
 
 | Command | What it answers |
 |---|---|
-| `flyalign predict --source A --target B --stimulus TYPE[@HZ]` | If this stimulus is moved to the other connectome, which cell types respond differently, and by how much? Fits a two-parameter cell-type threshold-linear reduction on simulations of the source, predicts both connectomes from their cell-type wiring. `--evaluate` simulates both and scores the prediction. |
+| `flyalign predict --source A --target B --stimulus TYPE[@HZ]` | If this stimulus is moved to the other connectome, which cell types respond differently, and by how much? Fits a cell-type threshold-linear reduction (threshold, slope and input gain) on simulations of the source, predicts both connectomes from their cell-type wiring. `--evaluate` simulates both and scores the prediction. |
 | `flyalign validate [--device cuda]` | Checks the PyTorch simulator (`flyalign.sim_torch`) against the NumPy reference spike for spike. |
 | `flyalign check-sides A B` | Cell types whose left/right labels match between two connectomes only when exchanged. |
 | `flyalign match A B` | A confidence grade for each cell-type match (neuron counts, input pattern, side ambiguity). |

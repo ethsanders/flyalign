@@ -320,6 +320,89 @@
     upd();
   }
   function drawFindings() { figTransfer(); figThreshold(); figDistance(); figWdiff(); figDetector(); }
+  /* ---- title ---- */
+  function renderTitle() { for (const e of document.querySelectorAll("[data-title]")) e.textContent = D.title.title; }
+
+  /* ---- scoreboard: every planned test ---- */
+  const VERD = { held: ["Held", "✓"], failed: ["Did not hold", "✕"], untestable: ["Not testable", "–"], none: ["No single verdict", "○"] };
+  function drawScoreboard() {
+    const box = $("board"); if (!box) return; box.textContent = "";
+    for (const g of D.verdicts.groups) {
+      const sec = h("section", { class: "bgroup", "aria-labelledby": `bg-${g.id}` });
+      const head = h("div", { class: "bhead" }, [h("h3", { id: `bg-${g.id}`, text: g.title }), h("p", { text: g.sub })]);
+      const tally = h("p", { class: "tally" });
+      for (const v of ["held", "failed", "untestable", "none"]) if (g.counts[v]) tally.append(h("span", { class: `t-${v}` }, [h("b", { text: String(g.counts[v]) }), document.createTextNode(" " + VERD[v][0].toLowerCase())]));
+      head.append(tally); sec.append(head);
+      const grid = h("ul", { class: "tiles", role: "list" }); sec.append(grid);
+      const detail = h("p", { class: "bdetail", "aria-live": "polite" }); sec.append(detail);
+      const describe = (it) => {
+        detail.textContent = "";
+        detail.append(h("span", { class: `badge t-${it.verdict}`, text: VERD[it.verdict][0] }), h("b", { text: ` ${it.id}: ` }), document.createTextNode(it.text + "."));
+        const bits = [it.stat, it.plan && `plan ${it.plan}`, it.null && `permutation null: ${it.null}`, it.equivalence && `equivalence: ${it.equivalence}`].filter(Boolean);
+        if (bits.length) detail.append(h("span", { class: "bmeta", text: " " + bits.join("; ") + "." }));
+      };
+      g.items.forEach((it, i) => {
+        const b = h("button", { type: "button", class: `tile t-${it.verdict}`, "aria-label": `${it.id}: ${it.text}. ${VERD[it.verdict][0]}.` }, [h("span", { "aria-hidden": "true", text: VERD[it.verdict][1] })]);
+        b.style.setProperty("--i", i);
+        b.addEventListener("mouseenter", () => describe(it)); b.addEventListener("focus", () => describe(it)); b.addEventListener("click", () => describe(it));
+        grid.append(h("li", {}, [b]));
+      });
+      describe(g.items.find((x) => x.verdict === "failed") || g.items.find((x) => x.verdict !== "held") || g.items[0]);
+      sec.append(h("p", { class: "note", text: `Source: ${g.source}.` }));
+      box.append(sec);
+    }
+  }
+
+  /* ---- recordings: model ranking against recorded ranking (Baker et al. 2022) ---- */
+  function figBaker() {
+    const box = $("fig-baker"); if (!box) return; box.textContent = "";
+    const B = D.negatives.baker, cl = B.classes, n = cl.length;
+    const rank = (key) => { const o = cl.map((c, i) => [c[key], i]).sort((a, b) => a[0] - b[0]); const r = new Array(n); let i = 0;
+      while (i < n) { let j = i; while (j + 1 < n && o[j + 1][0] === o[i][0]) j++; for (let k = i; k <= j; k++) r[o[k][1]] = (i + j) / 2 + 1; i = j + 1; } return r; };
+    const rx = rank("input"), ry = rank("recorded");
+    const W = 440, H = 400, L = 46, Rm = 14, T = 16, Bm = 46;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img", "aria-label": `Rank of model input against rank of recorded response for ${n} auditory cell types; Spearman ${B.r.toFixed(3)}` }, box);
+    const X = (v) => L + ((v - 1) / (n - 1)) * (W - L - Rm), Y = (v) => H - Bm - ((v - 1) / (n - 1)) * (H - T - Bm);
+    for (const v of [1, 5, 10, 15, 20, 25]) { el("line", { x1: X(v), x2: X(v), y1: T, y2: H - Bm, class: "grid" }, svg); el("line", { x1: L, x2: W - Rm, y1: Y(v), y2: Y(v), class: "grid" }, svg);
+      el("text", { x: X(v), y: H - Bm + 16, "text-anchor": "middle", class: "tick" }, svg, v); el("text", { x: L - 6, y: Y(v) + 4, "text-anchor": "end", class: "tick" }, svg, v); }
+    el("line", { x1: X(1), y1: Y(1), x2: X(n), y2: Y(n), class: "diag" }, svg);
+    el("text", { x: X(n) - 4, y: Y(n) + 16, "text-anchor": "end", class: "tick" }, svg, "predicted order");
+    el("text", { x: (L + W - Rm) / 2, y: H - 8, "text-anchor": "middle", class: "axis" }, svg, "model: net input to the cell type (rank)");
+    el("text", { x: 0, y: 0, transform: `translate(13 ${(T + H - Bm) / 2}) rotate(-90)`, "text-anchor": "middle", class: "axis" }, svg, "recorded response to song (rank)");
+    cl.forEach((c, i) => {
+      const g = el("g", { tabindex: "0", class: "pt" }, svg);
+      el("circle", { cx: X(rx[i]), cy: Y(ry[i]), r: 6.5, class: "neg" }, g);
+      const info = () => `<strong>${c.cls}</strong><br>model net input ${c.input.toLocaleString("en")} (synapses × Hz)<br>recorded ΔF/F ${c.recorded.toFixed(3)}, ${c.flies} flies`;
+      g.addEventListener("mouseenter", (e) => showTip(e, info())); g.addEventListener("focus", (e) => showTip(e, info())); g.addEventListener("mouseleave", hideTip); g.addEventListener("blur", hideTip);
+    });
+    box.append(h("p", { class: "say" }, [document.createTextNode("Spearman "), h("b", { text: B.r.toFixed(3).replace("-", "−") }), document.createTextNode(` over ${n} cell types (${B.flies} flies). The model predicted points along the dashed line; they fall the other way. Source: ${B.source}.`)]));
+  }
+
+  /* ---- BANC: two activity states ---- */
+  function figBanc() {
+    const box = $("fig-banc"); if (!box) return; box.textContent = "";
+    const B = D.negatives.banc, names = { flywire: "FlyWire", male: "male CNS", banc: "BANC" };
+    const lab = B.edges.slice(0, -1).map((e, i) => (B.edges[i + 1] === "inf" ? `${e}+` : `${e}`));
+    const grid = h("div", { class: "hists" }); box.append(grid);
+    for (const b of ["flywire", "male", "banc"]) for (const s of ["left", "right"]) {
+      const it = B.instances[`${b}_${s}`], max = Math.max(...it.hist);
+      const W = 200, H = 110, bw = W / it.hist.length;
+      const fig = h("figure", { class: "hist" }); grid.append(fig);
+      const svg = el("svg", { viewBox: `0 0 ${W} ${H + 18}`, class: "chart", role: "img", "aria-label": `${names[b]} ${s}: ${it.on} of ${it.trials} trials above ${B.threshold} active neurons` }, fig);
+      it.hist.forEach((v, i) => {
+        const hh = (v / max) * (H - 8), on = B.edges[i] >= B.threshold;
+        el("rect", { x: i * bw + 1, y: H - hh, width: bw - 2, height: Math.max(hh, v ? 1 : 0), rx: 2, class: on ? "bar-on" : "bar-off" }, svg);
+      });
+      const tx = (B.edges.indexOf(B.threshold)) * bw; el("line", { x1: tx, x2: tx, y1: 0, y2: H, class: "thr" }, svg);
+      el("text", { x: 0, y: H + 14, class: "tick" }, svg, "0"); el("text", { x: tx, y: H + 14, "text-anchor": "middle", class: "tick" }, svg, String(B.threshold)); el("text", { x: W, y: H + 14, "text-anchor": "end", class: "tick" }, svg, lab[lab.length - 1]);
+      fig.append(h("figcaption", {}, [h("b", { text: `${names[b]}, ${s}` }), document.createTextNode(` ${it.on} of ${it.trials} trials switched`)]));
+    }
+    const o = B.own_right;
+    box.append(h("p", { class: "say" }, [document.createTextNode("Bars: trials by the number of neurons active; right of the line, the second state. BANC's right side, its own reduction: "),
+      h("b", { text: o.usual.toFixed(3) }), document.createTextNode(` on stimuli that stay in the usual state (${o.n_usual}), `), h("b", { text: o.switched.toFixed(3) }),
+      document.createTextNode(` where both trials switch (${o.n_switched}). Exploratory diagnosis. Source: ${B.source}.`)]));
+  }
+
 
   /* ---- command builder ---- */
   function initBuilder() {
@@ -502,7 +585,7 @@
   }
 
   if (!D) { document.body.insertAdjacentHTML("afterbegin", '<p class="note">data/site_data.js is missing: run site/build/build_site_data.py.</p>'); return; }
-  renderText(); initHero(); drawFindings(); initExplorer(); drawSummary(); initBuilder();
+  renderText(); renderTitle(); drawScoreboard(); figBaker(); figBanc(); initHero(); drawFindings(); initExplorer(); drawSummary(); initBuilder();
   let rt = null, lastW = innerWidth;
   addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(() => { if (R) { drawHero(); draw(); } drawFindings(); drawSummary(); }, 150); });
 })();

@@ -148,6 +148,71 @@ def driven():
     return dict(source="results/crossanimal_official/meta_{flywire,male}_{left,right}.json (items[].n_driven), library.json", by_brain_side=out)
 
 
+def verdicts():
+    """Every planned test with its verdict, grouped, for the scoreboard. Verdicts come from the result files named in
+    each group; only the one-line wording of each prediction is written here."""
+    m = J("results/revision3/master.json")["rows"]
+    V = {"held": "held", "failed": "failed"}
+    model = [dict(id=k, text=r["prediction"], plan=r["plan"], verdict=V.get(r["original"], "none"),
+                  null=r.get("permutation_null"), equivalence=r.get("equivalence")) for k, r in m.items()]
+    bk = J("results/baker/results.json"); pc = J("results/pacheco/results.json"); al = J("results/antennal_lobe/recorded.json")
+    st = lambda t, key="r": f"{t[key]:+.3f} (one-sided p = {t['p_one_sided']:.2g}, n = {t['n']})"
+    rec = [
+        dict(id="Baker P1", text="the model's net input ranks recorded responses of 25 auditory cell types", stat=st(bk["tests"]["P1"]), verdict="held" if bk["verdicts"]["P1"] else "failed"),
+        dict(id="Baker P2", text="the same, beyond counting synaptic steps from the ear", stat=st(bk["tests"]["P2"]), verdict="held" if bk["verdicts"]["P2"] else "failed"),
+        dict(id="Baker S1", text="pulse-versus-sine song preference follows the model's index", stat=st(bk["tests"]["S1"]), verdict="held" if bk["verdicts"]["S1"] else "failed"),
+        dict(id="Baker S2", text="the female connectome fits these female recordings better than the male one",
+             stat=f"{bk['tests']['S2']['difference']:+.3f} (one-sided p = {bk['tests']['S2']['p_one_sided']:.2g}, n = {bk['tests']['S2']['n']})", verdict="held" if bk["verdicts"]["S2"] else "failed"),
+        dict(id="Pacheco P1", text="the model puts sound-driven activity where it was recorded, across 36 neuropils", stat=st(pc["tests"]["P1"]), verdict="held" if pc["verdicts"]["P1"] else "failed"),
+        dict(id="Pacheco P2", text="the simulation adds to anatomy", stat=st(pc["tests"]["P2"]), verdict="held" if pc["verdicts"]["P2"] else "failed"),
+        dict(id="Pacheco V1", text="the model's difference between connectomes follows recorded variability between flies", stat=st(pc["tests"]["V1"]), verdict="held" if pc["verdicts"]["V1"] else "failed"),
+        dict(id="Pacheco V2", text="the same, controlling for distance from the periphery", stat=st(pc["tests"]["V2"]), verdict="held" if pc["verdicts"]["V2"] else "failed"),
+        dict(id="Antennal lobe P1", text="wiring spread across three connectomes follows recorded spread between 69 flies",
+             stat=st(al["P1"], "rho"), verdict="held" if al["P1"]["holds"] else "failed"),
+    ]
+    vis = J("results/vision/results.json")
+    vt = {"V1": "transfer loss below 0.03", "V2": "reduction: target wiring beats source wiring", "V3": "W-diff beats no correction",
+          "V4": "W-diff beats the best learned map", "V5": "target wiring beats the source's other side", "V6": "change score above zero",
+          "V7": "change score needs the target's wiring", "V8": "reduction beats its linear version"}
+    vision = [dict(id=f"Vision {k}", text=vt[k], stat=f"held in {vis['n_directions_holding'][k]} of 4 directions (all 4 required)",
+                   verdict="held" if vis["verdict"][k] else "failed") for k in vt]
+    dp = J("results/depth/results.json")["verdict"]
+    dt = {"D1": "the reduction beats no correction three synapses from the input", "D2": "the same at four or more strong synapses",
+          "D3": "the reduction's score falls step by step with distance"}
+    depth = [dict(id=f"Depth {k}", text=dt[k], stat="too few qualifying stimuli in the library built for it",
+                  verdict="untestable" if dp[k] == "untestable" else ("held" if dp[k] in ("holds", "held", True) else "failed")) for k in dt]
+    groups = [
+        dict(id="model", title="Inside the model", sub="Predictions about simulated activity: FlyWire against the male CNS, the nerve cords, the hemibrain and BANC.",
+             source="results/revision3/master.json (original verdict by the frozen plan)", items=model),
+        dict(id="recordings", title="Against recordings", sub="Planned comparisons of the model with recorded fly activity.",
+             source="results/baker/results.json, results/pacheco/results.json, results/antennal_lobe/recorded.json", items=rec),
+        dict(id="vision", title="Vision", sub="The same predictions for three photoreceptor channels.", source="results/vision/results.json", items=vision),
+        dict(id="depth", title="Beyond two synapses", sub="A library built to reach three or more synapses from the input.", source="results/depth/results.json", items=depth),
+    ]
+    for g in groups:
+        g["counts"] = {v: sum(1 for i in g["items"] if i["verdict"] == v) for v in ("held", "failed", "untestable", "none")}
+    return dict(groups=groups)
+
+
+def negatives():
+    """Data for the figures of results that did not hold."""
+    bk = J("results/baker/results.json")
+    baker = dict(source="results/baker/results.json", r=bk["tests"]["P1"]["r"], n=bk["tests"]["P1"]["n"], flies=bk["flies_used"],
+                 classes=[dict(cls=t["cls"], input=round(t["I_root"], 1), recorded=round(t["R"], 4), flies=t["flies"]) for t in bk["table"]])
+    d = J("results/banc_diag/diag.json")
+    inst = {k: dict(on=v["on_trials"], trials=v["trials"], hist=v["active_histogram"]) for k, v in d["instances"].items()}
+    own = d["reduction_by_state"]["flywire_right__banc_right/score/S_within_target"]
+    banc = dict(source="results/banc_diag/diag.json (exploratory)", edges=d["instances"]["flywire_left"]["histogram_edges"], instances=inst,
+                threshold=d["on_threshold_active_neurons"],
+                own_right=dict(usual=own["banc_on_in_0_trials"]["median"], switched=own["banc_on_in_2_trials"]["median"],
+                               n_usual=own["banc_on_in_0_trials"]["n"], n_switched=own["banc_on_in_2_trials"]["n"]))
+    return dict(baker=baker, banc=banc)
+
+
+def title():
+    return dict(title=(ROOT / "docs/manuscript.md").read_text(encoding="utf-8").splitlines()[0].lstrip("# ").strip(), source="docs/manuscript.md line 1")
+
+
 def facts():
     m = {b: J(f"results/crossanimal_official/meta_{b}_left.json")["connectome"]["n_neurons"] for b in ("flywire", "male")}
     return dict(neurons_flywire=f"{m['flywire']:,}", neurons_male=f"{m['male']:,}", n_plans=str(len(list((ROOT / "docs").glob("analysis_plan*.md")))),
@@ -164,7 +229,7 @@ def qc():
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True); allo = {}
-    for name, f in (("claims", claims), ("scores", scores), ("detector", detector), ("findings", findings), ("driven", driven), ("qc", qc), ("facts", facts)):
+    for name, f in (("claims", claims), ("scores", scores), ("detector", detector), ("findings", findings), ("verdicts", verdicts), ("negatives", negatives), ("title", title), ("driven", driven), ("qc", qc), ("facts", facts)):
         allo[name] = f(); json.dump(allo[name], open(OUT / f"{name}.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     rp = OUT / "responses.json"
     if rp.exists():
