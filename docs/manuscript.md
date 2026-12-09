@@ -244,7 +244,12 @@ correction of an analysis error. BANC's two sides agree with each other far less
 four directions of every pair (+0.123 to +0.343), but its transfer loss exceeds the threshold in one direction of each
 pair with BANC (up to +0.035), into BANC's right side it is not ahead of the best learned map (p = 0.68 and 0.74), and
 fitted on BANC's right side it describes that side poorly (0.538 and 0.5439). The generalisation to BANC's brain is
-therefore partial.
+therefore partial. An exploratory diagnosis after these results (`docs/banc_diagnosis.md`) finds the cause in the model's
+dynamics rather than the data: simulated BANC switches at random, near a threshold, into a second state in which about
+2,000 to 3,000 neurons fire, mostly of the central complex, whose cell types receive more input than in FlyWire after
+the single calibration scalar (FlyWire never does; the male CNS does so in a smaller form). On stimuli where BANC's right
+side stays in the usual state, its own reduction scores 0.852; where both trials switch, 0.381. Every remedy in view
+would be chosen after seeing the result, so we ran no further test.
 
 **Recorded activity.** Of four planned tests against recordings
 (P1, V1 and V2 of the auditory study; P1 of the antennal-lobe study) none held, and two pointed the wrong way. Driven
