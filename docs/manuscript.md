@@ -132,7 +132,7 @@ non-sensory cell types permuted, 0.298 to 0.357; with cell-type matches shuffled
 4e). Coarse information carries part of the gain: rescaling the source's wiring to the target's input per neuron for
 each cell type (*input totals*) keeps 0.239 to 0.383 of it (planned: less than half, held), and the prediction that
 the full wiring beats input totals in all four directions failed from male left to FlyWire left (p = 0.111, over
-single channels). On the 2,524
+single channels; it holds there by the channel-level test and the permutation null, `docs/revision3_results.md`). On the 2,524
 most reliably matched cell types the gain keeps 0.74 to 0.90 of its size (planned, held). Repeated for the reduction
 under a frozen plan, together with the comparisons across model classes (Figure 5a), libraries, calibration and the
 detector pair, every control held except one secondary comparison (the detector pair at scale 1, against the best
