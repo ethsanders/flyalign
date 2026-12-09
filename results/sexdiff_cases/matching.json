@@ -1,0 +1,1311 @@
+{
+ "plan": "docs/analysis_plan_sexdiff_cases.md",
+ "builds": {
+  "flywire": {
+   "path_comp": "Completeness_783.csv",
+   "path_con": "Connectivity_783.parquet",
+   "sha256_comp": "bbb847a4cc2caaa7a16349722d220c087317b946d148d4d592d94d250617a311",
+   "sha256_con": "efeb23fb99098e9c390f6869969b2a121a2ee92c833cfc45ecb2c1d8e1af0347",
+   "n_neurons": 138639,
+   "n_connections": 15091983,
+   "n_synapses": 54492922
+  },
+  "male": {
+   "source": "MaleCNS v1.0 official flat files (storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome, minconf 0.5)",
+   "sha256_annotations": "2177e246113e4cfbf1e7772ec37c6da1955ff22e8063d0b1f833101f99a9a3b2",
+   "sha256_neurotransmitters": "95c9289220663abeb3409f3ad9e5a7f8a53f8093f5139d15502cd08da8879621",
+   "sha256_weights": "e35da783d1c686b2b58b3b87cd6a403ae43bfcfba8bff28e08ef752c1a56afc1",
+   "drop_vnc": true,
+   "n_neurons": 146221,
+   "n_connections": 21884935,
+   "n_synapses": 101220515
+  }
+ },
+ "male_calibration": {
+  "reference": "flywire783",
+  "n_types": 6949,
+  "w_scale": 0.5583333333333333,
+  "iqr": [
+   0.42087737078326337,
+   0.7000726216412491
+  ]
+ },
+ "male_side_rule": "wiring_matched",
+ "male_side_relabelled_cluster_types": [],
+ "labels": {
+  "aSP-f": "Cachero 2010: aSP-f(?![\\w-])",
+  "aSP-g": "Cachero 2010: aSP-g(?![\\w-])",
+  "pC2l": "pC2l(?!\\w)",
+  "pC2m": "pC2m(?!\\w)",
+  "aDN": "Nojima 2021: aDN(?!\\w)"
+ },
+ "da1_types": [
+  "DA1_lPN",
+  "DA1_vPN"
+ ],
+ "git": "2b94a69e4e5ca1c0595dbbeac1100f944d3057b0",
+ "stage": "match (step 1, feasibility, before the plan was frozen)",
+ "matching": {
+  "aSP-f": {
+   "flywire": {
+    "left": 22,
+    "right": 22,
+    "no_side": 0,
+    "types": [
+     {
+      "cell_type": "SLP157",
+      "left": 2,
+      "right": 2,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "isomorphic"
+      ],
+      "fru_dsx": [
+       "fru"
+      ],
+      "also_in_other": true
+     },
+     {
+      "cell_type": "SLP160",
+      "left": 2,
+      "right": 4,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "isomorphic"
+      ],
+      "fru_dsx": [
+       "fru"
+      ],
+      "also_in_other": true
+     },
+     {
+      "cell_type": "SLP162a",
+      "left": 2,
+      "right": 0,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "isomorphic"
+      ],
+      "fru_dsx": [
+       "fru"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "aSP-f1A,aSP-f1B,aSP-f2",
+      "left": 7,
+      "right": 6,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "female-specific"
+      ],
+      "fru_dsx": [
+       "fru"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "aSP-f3",
+      "left": 4,
+      "right": 4,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "female-specific"
+      ],
+      "fru_dsx": [
+       "fru"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "aSP-f4",
+      "left": 5,
+      "right": 6,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "female-specific"
+      ],
+      "fru_dsx": [
+       "fru"
+      ],
+      "also_in_other": false
+     }
+    ]
+   },
+   "male": {
+    "left": 35,
+    "right": 35,
+    "no_side": 0,
+    "types": [
+     {
+      "cell_type": "AVLP753m",
+      "left": 5,
+      "right": 7,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "fru_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "LH001m",
+      "left": 2,
+      "right": 2,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "fru_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "LH002m",
+      "left": 4,
+      "right": 5,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "fru_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "LH003m",
+      "left": 3,
+      "right": 3,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "fru_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "LH006m",
+      "left": 4,
+      "right": 3,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "fru_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "LH008m",
+      "left": 6,
+      "right": 5,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "fru_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "PVLP205m",
+      "left": 4,
+      "right": 4,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "fru_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "SLP157",
+      "left": 2,
+      "right": 2,
+      "no_side": 0,
+      "how": [
+       "name match"
+      ],
+      "dimorphism": [],
+      "fru_dsx": [],
+      "also_in_other": true
+     },
+     {
+      "cell_type": "SLP160",
+      "left": 5,
+      "right": 4,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [],
+      "fru_dsx": [
+       "fru_low"
+      ],
+      "also_in_other": true
+     }
+    ]
+   },
+   "types_in_both": [
+    "SLP157",
+    "SLP160"
+   ],
+   "types_flywire_only": [
+    "SLP162a",
+    "aSP-f1A,aSP-f1B,aSP-f2",
+    "aSP-f3",
+    "aSP-f4"
+   ],
+   "types_male_only": [
+    "AVLP753m",
+    "LH001m",
+    "LH002m",
+    "LH003m",
+    "LH006m",
+    "LH008m",
+    "PVLP205m"
+   ]
+  },
+  "aSP-g": {
+   "flywire": {
+    "left": 12,
+    "right": 11,
+    "no_side": 0,
+    "types": [
+     {
+      "cell_type": "aSP-g1",
+      "left": 4,
+      "right": 3,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "female-specific"
+      ],
+      "fru_dsx": [
+       "fru"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "aSP-g2",
+      "left": 5,
+      "right": 5,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "female-specific"
+      ],
+      "fru_dsx": [
+       "fru"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "aSP-g3A",
+      "left": 1,
+      "right": 1,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "female-specific"
+      ],
+      "fru_dsx": [
+       "fru"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "aSP-g3B",
+      "left": 2,
+      "right": 2,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "female-specific"
+      ],
+      "fru_dsx": [
+       "fru"
+      ],
+      "also_in_other": false
+     }
+    ]
+   },
+   "male": {
+    "left": 10,
+    "right": 8,
+    "no_side": 0,
+    "types": [
+     {
+      "cell_type": "AVLP700m",
+      "left": 2,
+      "right": 3,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "fru_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "AVLP704m",
+      "left": 2,
+      "right": 1,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "fru_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "AVLP727m",
+      "left": 3,
+      "right": 2,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "fru_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "AVLP750m",
+      "left": 2,
+      "right": 1,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "fru_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "aSP-g3Am",
+      "left": 1,
+      "right": 1,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "fru_high"
+      ],
+      "also_in_other": false
+     }
+    ]
+   },
+   "types_in_both": [],
+   "types_flywire_only": [
+    "aSP-g1",
+    "aSP-g2",
+    "aSP-g3A",
+    "aSP-g3B"
+   ],
+   "types_male_only": [
+    "AVLP700m",
+    "AVLP704m",
+    "AVLP727m",
+    "AVLP750m",
+    "aSP-g3Am"
+   ]
+  },
+  "pC2l": {
+   "flywire": {
+    "left": 19,
+    "right": 19,
+    "no_side": 0,
+    "types": [
+     {
+      "cell_type": "AVLP567",
+      "left": 2,
+      "right": 2,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "sexually dimorphic"
+      ],
+      "fru_dsx": [
+       "dsx"
+      ],
+      "also_in_other": true
+     },
+     {
+      "cell_type": "AVLP568",
+      "left": 1,
+      "right": 1,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "female-specific"
+      ],
+      "fru_dsx": [
+       "dsx"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "AVLP569",
+      "left": 2,
+      "right": 2,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "female-specific"
+      ],
+      "fru_dsx": [
+       "dsx"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "AVLP570",
+      "left": 2,
+      "right": 2,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "female-specific"
+      ],
+      "fru_dsx": [
+       "dsx"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "CL313",
+      "left": 6,
+      "right": 5,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "potentially female-specific"
+      ],
+      "fru_dsx": [
+       "dsx"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "SIP200f",
+      "left": 1,
+      "right": 2,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "potentially female-specific"
+      ],
+      "fru_dsx": [
+       "dsx"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "SIP201f",
+      "left": 5,
+      "right": 5,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "potentially female-specific"
+      ],
+      "fru_dsx": [
+       "dsx"
+      ],
+      "also_in_other": false
+     }
+    ]
+   },
+   "male": {
+    "left": 18,
+    "right": 19,
+    "no_side": 0,
+    "types": [
+     {
+      "cell_type": "AVLP567",
+      "left": 2,
+      "right": 2,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "sexually dimorphic"
+      ],
+      "fru_dsx": [
+       "coexpress_high"
+      ],
+      "also_in_other": true
+     },
+     {
+      "cell_type": "AVLP713m",
+      "left": 1,
+      "right": 1,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "coexpress_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "AVLP715m",
+      "left": 1,
+      "right": 1,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "coexpress_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "AVLP716m",
+      "left": 1,
+      "right": 1,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "coexpress_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "AVLP718m",
+      "left": 1,
+      "right": 3,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "coexpress_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "AVLP735m",
+      "left": 1,
+      "right": 1,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "coexpress_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "AVLP736m",
+      "left": 1,
+      "right": 1,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "coexpress_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "AVLP737m",
+      "left": 1,
+      "right": 1,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "coexpress_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "AVLP738m",
+      "left": 1,
+      "right": 1,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "coexpress_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "PVLP204m",
+      "left": 2,
+      "right": 2,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "coexpress_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "PVLP209m",
+      "left": 1,
+      "right": 1,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "coexpress_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "PVLP210m",
+      "left": 2,
+      "right": 1,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "coexpress_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "SIP108m",
+      "left": 0,
+      "right": 1,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "coexpress_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "SIP109m",
+      "left": 1,
+      "right": 0,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "coexpress_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "SIP137m_a",
+      "left": 1,
+      "right": 1,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "coexpress_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "SIP137m_b",
+      "left": 1,
+      "right": 1,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "coexpress_high"
+      ],
+      "also_in_other": false
+     }
+    ]
+   },
+   "types_in_both": [
+    "AVLP567"
+   ],
+   "types_flywire_only": [
+    "AVLP568",
+    "AVLP569",
+    "AVLP570",
+    "CL313",
+    "SIP200f",
+    "SIP201f"
+   ],
+   "types_male_only": [
+    "AVLP713m",
+    "AVLP715m",
+    "AVLP716m",
+    "AVLP718m",
+    "AVLP735m",
+    "AVLP736m",
+    "AVLP737m",
+    "AVLP738m",
+    "PVLP204m",
+    "PVLP209m",
+    "PVLP210m",
+    "SIP108m",
+    "SIP109m",
+    "SIP137m_a",
+    "SIP137m_b"
+   ]
+  },
+  "pC2m": {
+   "flywire": {
+    "left": 2,
+    "right": 2,
+    "no_side": 0,
+    "types": [
+     {
+      "cell_type": "LAL144b",
+      "left": 2,
+      "right": 2,
+      "no_side": 0,
+      "how": [
+       "name match"
+      ],
+      "dimorphism": [
+       "isomorphic"
+      ],
+      "fru_dsx": [],
+      "also_in_other": true
+     }
+    ]
+   },
+   "male": {
+    "left": 38,
+    "right": 40,
+    "no_side": 0,
+    "types": [
+     {
+      "cell_type": "AVLP702m",
+      "left": 2,
+      "right": 2,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "dsx_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "AVLP705m",
+      "left": 4,
+      "right": 5,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "dsx_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "AVLP752m",
+      "left": 3,
+      "right": 3,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "dsx_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "LAL144b",
+      "left": 3,
+      "right": 3,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [],
+      "fru_dsx": [
+       "dsx_low"
+      ],
+      "also_in_other": true
+     },
+     {
+      "cell_type": "LAL300m",
+      "left": 2,
+      "right": 2,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "dsx_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "LAL301m",
+      "left": 2,
+      "right": 2,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "dsx_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "LAL302m",
+      "left": 4,
+      "right": 4,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "dsx_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "LAL303m",
+      "left": 2,
+      "right": 3,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "dsx_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "PVLP200m_a",
+      "left": 1,
+      "right": 1,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "dsx_low"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "PVLP200m_b",
+      "left": 1,
+      "right": 1,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "dsx_low"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "PVLP202m",
+      "left": 3,
+      "right": 3,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "dsx_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "SIP135m",
+      "left": 5,
+      "right": 5,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "dsx_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "VES203m",
+      "left": 3,
+      "right": 3,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "dsx_high"
+      ],
+      "also_in_other": false
+     },
+     {
+      "cell_type": "VES204m",
+      "left": 3,
+      "right": 3,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "dsx_high"
+      ],
+      "also_in_other": false
+     }
+    ]
+   },
+   "types_in_both": [
+    "LAL144b"
+   ],
+   "types_flywire_only": [],
+   "types_male_only": [
+    "AVLP702m",
+    "AVLP705m",
+    "AVLP752m",
+    "LAL300m",
+    "LAL301m",
+    "LAL302m",
+    "LAL303m",
+    "PVLP200m_a",
+    "PVLP200m_b",
+    "PVLP202m",
+    "SIP135m",
+    "VES203m",
+    "VES204m"
+   ]
+  },
+  "aDN": {
+   "flywire": {
+    "left": 2,
+    "right": 2,
+    "no_side": 0,
+    "types": [
+     {
+      "cell_type": "SMP029",
+      "left": 2,
+      "right": 2,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "female-specific"
+      ],
+      "fru_dsx": [
+       "coexpress"
+      ],
+      "also_in_other": false
+     }
+    ]
+   },
+   "male": {
+    "left": 2,
+    "right": 2,
+    "no_side": 0,
+    "types": [
+     {
+      "cell_type": "AOTU103m",
+      "left": 2,
+      "right": 2,
+      "no_side": 0,
+      "how": [
+       "label"
+      ],
+      "dimorphism": [
+       "male-specific"
+      ],
+      "fru_dsx": [
+       "coexpress_high"
+      ],
+      "also_in_other": false
+     }
+    ]
+   },
+   "types_in_both": [],
+   "types_flywire_only": [
+    "SMP029"
+   ],
+   "types_male_only": [
+    "AOTU103m"
+   ]
+  },
+  "DA1_PN": {
+   "flywire": {
+    "left": 9,
+    "right": 8,
+    "no_side": 0,
+    "types": [
+     {
+      "cell_type": "DA1_lPN",
+      "left": 8,
+      "right": 7,
+      "no_side": 0,
+      "how": [
+       "type"
+      ],
+      "dimorphism": [
+       "isomorphic"
+      ],
+      "fru_dsx": [
+       "fru"
+      ],
+      "also_in_other": true
+     },
+     {
+      "cell_type": "DA1_vPN",
+      "left": 1,
+      "right": 1,
+      "no_side": 0,
+      "how": [
+       "type"
+      ],
+      "dimorphism": [
+       "isomorphic"
+      ],
+      "fru_dsx": [],
+      "also_in_other": true
+     }
+    ]
+   },
+   "male": {
+    "left": 8,
+    "right": 7,
+    "no_side": 0,
+    "types": [
+     {
+      "cell_type": "DA1_lPN",
+      "left": 7,
+      "right": 6,
+      "no_side": 0,
+      "how": [
+       "type"
+      ],
+      "dimorphism": [],
+      "fru_dsx": [
+       "fru_high"
+      ],
+      "also_in_other": true
+     },
+     {
+      "cell_type": "DA1_vPN",
+      "left": 1,
+      "right": 1,
+      "no_side": 0,
+      "how": [
+       "type"
+      ],
+      "dimorphism": [],
+      "fru_dsx": [
+       "fru_low"
+      ],
+      "also_in_other": true
+     }
+    ]
+   },
+   "types_in_both": [
+    "DA1_lPN",
+    "DA1_vPN"
+   ],
+   "types_flywire_only": [],
+   "types_male_only": []
+  }
+ }
+}

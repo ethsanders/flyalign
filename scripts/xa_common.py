@@ -23,7 +23,36 @@ DRIVEN = os.environ.get('FLYALIGN_XA_DRIVEN', '')
 SIDE_RULE = os.environ.get('FLYALIGN_MALE_SIDE_RULE', 'wiring_matched')   # default since 2026-12-06 (docs/analysis_plan_sidefix.md); 'soma' reproduces results/published_soma_labels
 
 
+def _sensory_sign(brains):
+    """Vision study only (docs/analysis_plan_vision.md): FLYALIGN_SENSORY_SIGN='+1' or '-1' sets the sign of every
+    outgoing connection of the sensory neurons whose cell type is a candidate channel (candidate_channels) in both
+    brains.  Applied after calibration (which uses unsigned counts).  Unset in every other study."""
+    sg = os.environ.get('FLYALIGN_SENSORY_SIGN', '')
+    if not sg or 'male' not in brains: return brains
+    s = int(sg); ch = candidate_channels(brains['flywire'], brains['male'])
+    for b in brains.values():
+        m = np.isin(b.cell_type, ch) & b.sensory; C = b.con.counts.tocsr().copy(); C.sort_indices()
+        rows = np.repeat(np.arange(C.shape[0]), np.diff(C.indptr)); sel = m[rows]
+        b.info['sensory_sign'] = dict(sign=s, types=list(ch), neurons=int(m.sum()), flipped_connections=int((np.sign(C.data[sel]) != s).sum()))
+        C.data[sel] = np.abs(C.data[sel]) * s; b.con.counts = C
+    return brains
+
+
+def _dra_split(brains):
+    """Vision study only (docs/analysis_plan_vision.md): FLYALIGN_VIS_DRA=1 gives the dorsal-rim-area photoreceptors their
+    own channels, R7_DRA and R8_DRA: FlyWire R7/R8 with cell_sub_class 'DRA'; male CNS R7d/R8d (raw type, official
+    files).  All other R7 and R8 neurons keep their type (including the male's R7_unclear / R8_unclear).  Unset elsewhere."""
+    if os.environ.get('FLYALIGN_VIS_DRA', '') != '1': return brains
+    for name, b in brains.items():
+        ct = np.asarray(b.cell_type).astype(object).copy()
+        if name == 'flywire': dra = (np.asarray(b.info['cell_sub_class']) == 'DRA') & np.isin(ct, ['R7', 'R8']) & b.sensory
+        else: dra = np.isin(np.asarray(b.info['raw_type']), ['R7d', 'R8d']) & np.isin(ct, ['R7', 'R8']) & b.sensory
+        ct[dra] = ct[dra] + '_DRA'; b.cell_type = ct.astype(str); b.info['dra_relabelled'] = int(dra.sum())
+    return brains
+
+
 def _mark_driven(brains):
+    brains = _sensory_sign(_dra_split(brains))
     if not DRIVEN: return brains
     types = json.load(open(DRIVEN))['types']
     for b in brains.values():

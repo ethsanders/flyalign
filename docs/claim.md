@@ -6,7 +6,19 @@ ascending-neuron types exchanged (`docs/sidefix_results.md`); dated decision rec
 
 ## The claim
 
-**Current claim (2026-12-02).** When two fly connectomes (FlyWire, female; male CNS) are run through the same
+**Current claim (2026-12-08, by the framing rule of `docs/analysis_plan_revision.md`).** In the Shiu et al. model, a
+threshold-linear cell-type reduction with two fitted parameters (plus one input gain), fitted on one connectome,
+predicts the other connectome's response to held-out touch and taste channels as well as the same reduction fitted on
+that connectome itself (transfer loss -0.015 to +0.012; scores 0.890 to 0.906 against 0.885 to 0.913). Run through the
+first connectome's own wiring it scores 0.618 to 0.698 on the second, about no correction (0.633 to 0.696); the
+second's wiring is ahead by +0.197 to +0.254 over channels in all four directions. The prediction is accurate one and
+two synapses from the input and weak beyond; it gets the sign of changed units right for 0.964 to 1.000 and finds
+0.600 to 0.750 of the top 20 changing units. Adding the source's simulated activity (W-diff) does not improve on it.
+The synapse-detector part of the difference is mostly the strength of shared connections (share 0.869 to 1.002) rather
+than which connections exist (0.505 to 0.559). Sources: `docs/revision_results.md`, `docs/edgesplit_results.md`. The
+earlier claim below is kept as the record; its numbers remain correct.
+
+**Earlier claim (2026-12-02).** When two fly connectomes (FlyWire, female; male CNS) are run through the same
 whole-brain model, the difference between their wiring at the level of cell types predicts how their responses to
 unseen stimuli differ. A two-parameter group-level forward model, fitted on one connectome and given the other's
 wiring, predicts the other's activity on stimulus channels neither was fitted on (0.85 to 0.91 in median pattern

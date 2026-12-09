@@ -1,0 +1,382 @@
+{
+ "plan": "docs/analysis_plan_revision3.md",
+ "engine": "C",
+ "pair": "hemibrain",
+ "res": "results/hemibrain",
+ "n_permutations": 1000,
+ "seed": 20261209,
+ "n_channels": 34,
+ "directions": [
+  {
+   "direction": "flywire_left__hemibrain_right",
+   "direction_index": 0,
+   "n_stimuli_analysed": 190,
+   "n_units": 914,
+   "n_cross_fold_fallback": 0,
+   "comparisons": {
+    "C1: W_diff change score": {
+     "real_median": 0.6345,
+     "real_median_single_channel": 0.6898,
+     "n_channels": 34,
+     "n_better": 34,
+     "wilcoxon_p": 1.1641532182693481e-10,
+     "null_median": 0.1129,
+     "null_p95": 0.145,
+     "null_p99": 0.1624,
+     "null_subtracted": 0.5216,
+     "permutation_p": 0.001,
+     "holds_channel_level": true,
+     "holds_null_rule": true,
+     "disjoint": {
+      "null_median": 0.0018,
+      "null_p95": 0.0132,
+      "null_p99": 0.0196,
+      "permutation_p": 0.001,
+      "holds": true
+     }
+    },
+    "C2a: change, target wiring - restricted permutation": {
+     "real_median": 0.4342,
+     "real_median_single_channel": 0.3189,
+     "n_channels": 34,
+     "n_better": 33,
+     "wilcoxon_p": 3.4924596548080444e-10,
+     "null_median": 0.0745,
+     "null_p95": 0.1111,
+     "null_p99": 0.1267,
+     "null_subtracted": 0.3597,
+     "permutation_p": 0.001,
+     "holds_channel_level": true,
+     "holds_null_rule": true,
+     "disjoint": {
+      "null_median": 0.0036,
+      "null_p95": 0.0135,
+      "null_p99": 0.0194,
+      "permutation_p": 0.001,
+      "holds": true
+     }
+    },
+    "C2b: change, target wiring - third animal": {
+     "real_median": 0.1903,
+     "real_median_single_channel": 0.1677,
+     "n_channels": 34,
+     "n_better": 28,
+     "wilcoxon_p": 5.767447873950005e-06,
+     "null_median": 0.0442,
+     "null_p95": 0.0699,
+     "null_p99": 0.0812,
+     "null_subtracted": 0.1461,
+     "permutation_p": 0.001,
+     "holds_channel_level": true,
+     "holds_null_rule": true,
+     "disjoint": {
+      "null_median": 0.0076,
+      "null_p95": 0.0172,
+      "null_p99": 0.0234,
+      "permutation_p": 0.001,
+      "holds": true
+     }
+    }
+   },
+   "reproduction": {
+    "C1: W_diff change score": {
+     "reference": 0.6241,
+     "here": 0.6345,
+     "holds": false
+    },
+    "C2a: change, target wiring - restricted permutation": {
+     "reference": 0.5963,
+     "here": 0.4342,
+     "holds": false
+    },
+    "C2b: change, target wiring - third animal": {
+     "reference": 0.2796,
+     "here": 0.1903,
+     "holds": false
+    }
+   }
+  },
+  {
+   "direction": "flywire_right__hemibrain_right",
+   "direction_index": 1,
+   "n_stimuli_analysed": 190,
+   "n_units": 914,
+   "n_cross_fold_fallback": 0,
+   "comparisons": {
+    "C1: W_diff change score": {
+     "real_median": 0.6144,
+     "real_median_single_channel": 0.6463,
+     "n_channels": 34,
+     "n_better": 34,
+     "wilcoxon_p": 1.1641532182693481e-10,
+     "null_median": 0.1145,
+     "null_p95": 0.1462,
+     "null_p99": 0.1646,
+     "null_subtracted": 0.4999,
+     "permutation_p": 0.001,
+     "holds_channel_level": true,
+     "holds_null_rule": true,
+     "disjoint": {
+      "null_median": 0.0061,
+      "null_p95": 0.0185,
+      "null_p99": 0.0254,
+      "permutation_p": 0.001,
+      "holds": true
+     }
+    },
+    "C2a: change, target wiring - restricted permutation": {
+     "real_median": 0.3665,
+     "real_median_single_channel": 0.2936,
+     "n_channels": 34,
+     "n_better": 32,
+     "wilcoxon_p": 3.841705620288849e-09,
+     "null_median": 0.0741,
+     "null_p95": 0.105,
+     "null_p99": 0.1199,
+     "null_subtracted": 0.2924,
+     "permutation_p": 0.001,
+     "holds_channel_level": true,
+     "holds_null_rule": true,
+     "disjoint": {
+      "null_median": 0.0089,
+      "null_p95": 0.0232,
+      "null_p99": 0.0306,
+      "permutation_p": 0.001,
+      "holds": true
+     }
+    },
+    "C2b: change, target wiring - third animal": {
+     "real_median": 0.2298,
+     "real_median_single_channel": 0.1685,
+     "n_channels": 34,
+     "n_better": 26,
+     "wilcoxon_p": 0.0011152849765494466,
+     "null_median": 0.0437,
+     "null_p95": 0.0669,
+     "null_p99": 0.0774,
+     "null_subtracted": 0.1862,
+     "permutation_p": 0.001,
+     "holds_channel_level": true,
+     "holds_null_rule": true,
+     "disjoint": {
+      "null_median": 0.0116,
+      "null_p95": 0.0252,
+      "null_p99": 0.0296,
+      "permutation_p": 0.001,
+      "holds": true
+     }
+    }
+   },
+   "reproduction": {
+    "C1: W_diff change score": {
+     "reference": 0.5989,
+     "here": 0.6144,
+     "holds": false
+    },
+    "C2a: change, target wiring - restricted permutation": {
+     "reference": 0.5981,
+     "here": 0.3665,
+     "holds": false
+    },
+    "C2b: change, target wiring - third animal": {
+     "reference": 0.2675,
+     "here": 0.2298,
+     "holds": false
+    }
+   }
+  },
+  {
+   "direction": "hemibrain_right__flywire_left",
+   "direction_index": 2,
+   "n_stimuli_analysed": 190,
+   "n_units": 914,
+   "n_cross_fold_fallback": 0,
+   "comparisons": {
+    "C1: W_diff change score": {
+     "real_median": 0.6591,
+     "real_median_single_channel": 0.6833,
+     "n_channels": 34,
+     "n_better": 34,
+     "wilcoxon_p": 1.1641532182693481e-10,
+     "null_median": 0.1001,
+     "null_p95": 0.1282,
+     "null_p99": 0.1409,
+     "null_subtracted": 0.559,
+     "permutation_p": 0.001,
+     "holds_channel_level": true,
+     "holds_null_rule": true,
+     "disjoint": {
+      "null_median": -0.0023,
+      "null_p95": -0.0009,
+      "null_p99": -0.0005,
+      "permutation_p": 0.001,
+      "holds": true
+     }
+    },
+    "C2a: change, target wiring - restricted permutation": {
+     "real_median": 0.2942,
+     "real_median_single_channel": 0.1273,
+     "n_channels": 34,
+     "n_better": 34,
+     "wilcoxon_p": 1.1641532182693481e-10,
+     "null_median": 0.0298,
+     "null_p95": 0.05,
+     "null_p99": 0.0597,
+     "null_subtracted": 0.2644,
+     "permutation_p": 0.001,
+     "holds_channel_level": true,
+     "holds_null_rule": true,
+     "disjoint": {
+      "null_median": -0.0018,
+      "null_p95": -0.0004,
+      "null_p99": 0.0001,
+      "permutation_p": 0.001,
+      "holds": true
+     }
+    },
+    "C2b: change, target wiring - third animal": {
+     "real_median": 0.2096,
+     "real_median_single_channel": 0.1809,
+     "n_channels": 34,
+     "n_better": 33,
+     "wilcoxon_p": 5.820766091346741e-10,
+     "null_median": 0.0255,
+     "null_p95": 0.0386,
+     "null_p99": 0.0444,
+     "null_subtracted": 0.1842,
+     "permutation_p": 0.001,
+     "holds_channel_level": true,
+     "holds_null_rule": true,
+     "disjoint": {
+      "null_median": -0.0002,
+      "null_p95": 0.0006,
+      "null_p99": 0.0011,
+      "permutation_p": 0.001,
+      "holds": true
+     }
+    }
+   },
+   "reproduction": {
+    "C1: W_diff change score": {
+     "reference": 0.546,
+     "here": 0.6591,
+     "holds": false
+    },
+    "C2a: change, target wiring - restricted permutation": {
+     "reference": 0.5784,
+     "here": 0.2942,
+     "holds": false
+    },
+    "C2b: change, target wiring - third animal": {
+     "reference": 0.2289,
+     "here": 0.2096,
+     "holds": false
+    }
+   }
+  },
+  {
+   "direction": "hemibrain_right__flywire_right",
+   "direction_index": 3,
+   "n_stimuli_analysed": 190,
+   "n_units": 914,
+   "n_cross_fold_fallback": 0,
+   "comparisons": {
+    "C1: W_diff change score": {
+     "real_median": 0.6457,
+     "real_median_single_channel": 0.6893,
+     "n_channels": 34,
+     "n_better": 34,
+     "wilcoxon_p": 1.1641532182693481e-10,
+     "null_median": 0.0983,
+     "null_p95": 0.1271,
+     "null_p99": 0.1387,
+     "null_subtracted": 0.5473,
+     "permutation_p": 0.001,
+     "holds_channel_level": true,
+     "holds_null_rule": true,
+     "disjoint": {
+      "null_median": -0.0036,
+      "null_p95": -0.0019,
+      "null_p99": -0.0011,
+      "permutation_p": 0.001,
+      "holds": true
+     }
+    },
+    "C2a: change, target wiring - restricted permutation": {
+     "real_median": 0.3628,
+     "real_median_single_channel": 0.3954,
+     "n_channels": 34,
+     "n_better": 32,
+     "wilcoxon_p": 8.149072527885437e-10,
+     "null_median": 0.0454,
+     "null_p95": 0.0732,
+     "null_p99": 0.0846,
+     "null_subtracted": 0.3174,
+     "permutation_p": 0.001,
+     "holds_channel_level": true,
+     "holds_null_rule": true,
+     "disjoint": {
+      "null_median": -0.0026,
+      "null_p95": -0.0003,
+      "null_p99": 0.0007,
+      "permutation_p": 0.001,
+      "holds": true
+     }
+    },
+    "C2b: change, target wiring - third animal": {
+     "real_median": 0.212,
+     "real_median_single_channel": 0.1695,
+     "n_channels": 34,
+     "n_better": 29,
+     "wilcoxon_p": 8.870847523212433e-08,
+     "null_median": 0.0262,
+     "null_p95": 0.0462,
+     "null_p99": 0.055,
+     "null_subtracted": 0.1857,
+     "permutation_p": 0.001,
+     "holds_channel_level": true,
+     "holds_null_rule": true,
+     "disjoint": {
+      "null_median": -0.0003,
+      "null_p95": 0.001,
+      "null_p99": 0.0015,
+      "permutation_p": 0.001,
+      "holds": true
+     }
+    }
+   },
+   "reproduction": {
+    "C1: W_diff change score": {
+     "reference": 0.5277,
+     "here": 0.6457,
+     "holds": false
+    },
+    "C2a: change, target wiring - restricted permutation": {
+     "reference": 0.5819,
+     "here": 0.3628,
+     "holds": false
+    },
+    "C2b: change, target wiring - third animal": {
+     "reference": 0.2797,
+     "here": 0.212,
+     "holds": false
+    }
+   }
+  }
+ ],
+ "verdict_null_rule": {
+  "C1: W_diff change score": true,
+  "C2a: change, target wiring - restricted permutation": true,
+  "C2b: change, target wiring - third animal": true
+ },
+ "verdict_channel_level": {
+  "C1: W_diff change score": true,
+  "C2a: change, target wiring - restricted permutation": true,
+  "C2b: change, target wiring - third animal": true
+ },
+ "validity": {
+  "reproduction_ok": false,
+  "same_permutations_as_revision2": null
+ },
+ "wall_s": 53.0
+}

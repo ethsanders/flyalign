@@ -45,7 +45,8 @@ class Brain:
         con = Connectome.from_shiu_files(d / files[0], d / files[1])
         ann = Annotations.load(annot_tsv, con); t = ann.table
         ct = t["cell_type"].fillna("").astype(str).values
-        info = dict(dataset=f"FlyWire v{version} (Shiu et al. files), annotations Schlegel et al.", cell_class=t["cell_class"].fillna("").astype(str).values)
+        info = dict(dataset=f"FlyWire v{version} (Shiu et al. files), annotations Schlegel et al.", cell_class=t["cell_class"].fillna("").astype(str).values,
+                    cell_sub_class=t["cell_sub_class"].fillna("").astype(str).values)
         return cls(f"flywire{version}", con, ct, ann.side(), (t["super_class"] == "sensory").values, 1.0, info)
 
     @classmethod
@@ -127,7 +128,8 @@ class Brain:
         side = nodes["somaSide"].combine_first(nodes["rootSide"]).map({"L": 0, "R": 1}).fillna(-1).astype(int).to_numpy()[ki]
         ct = nodes["flywireType"].combine_first(nodes["type"]).fillna("").astype(str).to_numpy(dtype=str)[ki]
         root_side = nodes["rootSide"].map({"L": 0, "R": 1}).fillna(-1).astype(int).to_numpy()[ki]
-        info = dict(dataset="MaleCNS v1.0 (Berg et al. 2026), official flat files", superclass=sc[ki], root_side=root_side)
+        info = dict(dataset="MaleCNS v1.0 (Berg et al. 2026), official flat files", superclass=sc[ki], root_side=root_side,
+                    raw_type=nodes["type"].fillna("").astype(str).to_numpy(dtype=str)[ki])
         return cls("malecns1.0", con, ct, side, np.char.find(sc[ki], "sensory") >= 0, 1.0, info)
 
     @classmethod
@@ -167,6 +169,127 @@ class Brain:
         side = pd.Series(s("side")[ki]).map({"left": 0, "right": 1}).fillna(-1).astype(int).to_numpy()
         info = dict(dataset="BANC v888 (Bates, Phelps, Kim, Yang et al. 2026)", superclass=sc[ki], region=region[ki])
         return cls("banc888", con, cell_type, side, np.char.find(sc[ki], "sensory") >= 0, 1.0, info)
+
+    @classmethod
+    def hemibrain(cls, raw_dir) -> "Brain":
+        """Hemibrain v1.2 (Scheffer et al. 2020; one female, most of the right central brain, cut at the volume
+        boundary) from the public files at storage.googleapis.com/hemibrain/v1.2 (no login):
+        hemibrain-v1.2-all-traced-adjacencies (neurons.csv, total-connections.csv), exported-traced-adjacencies-v1.2
+        (traced-neurons.csv: the non-cropped traced neurons) and hemibrain-v1.2-body-mean-neurotransmitters.feather
+        (Eckstein et al. 2024 predictions, mean over each body's synapses).
+        Rules: neurons = every body of the all-traced table (traced and cropped); a cropped neuron (one that leaves the
+        volume, not in traced-neurons.csv) is modelled with its synapses inside the volume only, and nothing is added for
+        the part outside; info['cropped'] marks them.  Connections: published total synapse counts between those
+        bodies, autapses dropped.  Sign: predicted transmitter gaba, glutamate or histamine inhibitory, everything else
+        (and no prediction) excitatory, as for the other loaders.  Cell type = hemibrain type ('' if none); side from
+        the instance name, an underscore-delimited token R or L ('_R', '_L_C7', ...), else -1.  No neuron is marked
+        sensory here (flyalign hb_common does it through the FlyWire match)."""
+        import re
+        import pyarrow.feather as feather
+        raw = Path(raw_dir); d_all = raw / "hemibrain-v1.2-all-traced-adjacencies"; d_nc = raw / "exported-traced-adjacencies-v1.2"
+        f_nodes, f_edges = d_all / "neurons.csv", d_all / "total-connections.csv"
+        f_nc, f_nt = d_nc / "traced-neurons.csv", raw / "hemibrain-v1.2-body-mean-neurotransmitters.feather"
+        nodes = pd.read_csv(f_nodes).drop_duplicates("bodyId").sort_values("bodyId")
+        ids = nodes["bodyId"].to_numpy(np.int64); n = len(ids)
+        noncrop = np.isin(ids, pd.read_csv(f_nc)["bodyId"].to_numpy(np.int64))
+        nt = feather.read_table(f_nt).to_pandas()
+        nt = (nt.set_index("body") if "body" in nt.columns else nt)["predicted_nt"]
+        nt = nt[~nt.index.duplicated()].reindex(ids).fillna("").astype(str).to_numpy(dtype=str)
+        sign = np.where(np.isin(nt, ["gaba", "glutamate", "histamine"]), -1, 1).astype(np.int32)
+        e = pd.read_csv(f_edges, dtype={"bodyId_pre": np.int64, "bodyId_post": np.int64, "weight": np.int32})
+        pre, post, w = e["bodyId_pre"].to_numpy(), e["bodyId_post"].to_numpy(), e["weight"].to_numpy(); del e
+        ip = np.searchsorted(ids, pre); ip[ip == n] = 0; iq = np.searchsorted(ids, post); iq[iq == n] = 0
+        ok = (ids[ip] == pre) & (ids[iq] == post) & (pre != post) & (w > 0)
+        C = sp.csr_matrix((w[ok] * sign[ip[ok]], (ip[ok], iq[ok])), shape=(n, n), dtype=np.int32); C.sort_indices()
+        prov = dict(source="hemibrain v1.2 public files (storage.googleapis.com/hemibrain/v1.2: hemibrain-v1.2-all-traced-adjacencies, exported-traced-adjacencies-v1.2, hemibrain-v1.2-body-mean-neurotransmitters)",
+                    sha256_neurons=sha256_file(f_nodes), sha256_connections=sha256_file(f_edges), sha256_noncropped=sha256_file(f_nc), sha256_nt=sha256_file(f_nt),
+                    n_neurons=int(n), n_noncropped=int(noncrop.sum()), n_connections=int(C.nnz), n_synapses=int(np.abs(C.data).sum()),
+                    edges_dropped=int((~ok).sum()), nt_missing=int((nt == "").sum()))
+        con = Connectome(ids=ids, counts=C, provenance=prov)
+        inst = nodes["instance"].fillna("").astype(str).to_numpy(dtype=str)
+        tok = lambda s: set(s.split("_")[1:])
+        side = np.array([1 if "R" in tok(s) and "L" not in tok(s) else 0 if "L" in tok(s) and "R" not in tok(s) else -1 for s in inst])
+        ct = nodes["type"].fillna("").astype(str).to_numpy(dtype=str)
+        info = dict(dataset="hemibrain v1.2 (Scheffer et al. 2020), public files", cropped=~noncrop, instance=inst, hemibrain_type=ct.copy(), predicted_nt=nt)
+        return cls("hemibrain1.2", con, ct, side, np.zeros(n, bool), 1.0, info)
+
+    # ---- nerve cords (docs/analysis_plan_vnc.md) --------------------------------------------------------
+    # The ventral nerve cord of each animal, built by the rules of the brain loaders above with the selection reversed:
+    # nerve-cord neurons plus ascending and descending neurons (descending axons are kept without their brain inputs,
+    # as the brain builds keep ascending axons without their cord inputs).  Cell type = the MANC-matched type where the
+    # dataset gives one (the nerve-cord counterpart of the FlyWire-matched type the brain loaders use), else the
+    # dataset's own type; BANC matches prefixed 'auto:' are automatic and are not used.
+    @staticmethod
+    def _vnc_keep(superclass: np.ndarray, in_cord: np.ndarray) -> np.ndarray:
+        sc = np.asarray(superclass, dtype=str)
+        return in_cord | (np.char.find(sc, "ascending") >= 0) | (np.char.find(sc, "descending") >= 0)
+
+    @classmethod
+    def malecns_vnc_official(cls, raw_dir) -> "Brain":
+        """Male CNS v1.0 nerve cord from the official flat files (minconf 0.5).  Neurons: annotated bodies whose
+        superclass starts with 'vnc' or contains 'ascending' or 'descending'.  Signs, connections and sides exactly as
+        in malecns_official; cell type = mancType where given, else type."""
+        import pyarrow.feather as feather
+        raw = Path(raw_dir)
+        f_ann = raw / "body-annotations-male-cns-v1.0-minconf-0.5.feather"
+        f_nt = raw / "body-neurotransmitters-male-cns-v1.0.feather"
+        f_w = raw / "connectome-weights-male-cns-v1.0-minconf-0.5.feather"
+        nodes = feather.read_table(f_ann, columns=["bodyId", "superclass", "mancType", "type", "somaSide", "rootSide", "class", "subclass", "entryNerve"]).to_pandas()
+        nodes = nodes[nodes["superclass"].fillna("") != ""].drop_duplicates("bodyId").sort_values("bodyId")
+        sc0 = nodes["superclass"].astype(str).to_numpy(dtype=str)
+        nodes = nodes[cls._vnc_keep(sc0, np.char.startswith(sc0, "vnc"))].set_index("bodyId")
+        ids = nodes.index.to_numpy(np.int64); n = len(ids)
+        nt = feather.read_table(f_nt, columns=["body", "consensus_nt"]).to_pandas()
+        nt = nt.drop_duplicates("body").set_index("body")["consensus_nt"].reindex(ids).fillna("unclear").str.lower()
+        sign = np.where(nt.str.contains("gaba|glutamate|histamine").to_numpy(dtype=bool), -1, 1).astype(np.int32)
+        tab = feather.read_table(f_w, columns=["body_pre", "body_post", "weight"], memory_map=True)
+        pre, post, w = (tab.column(c).to_numpy() for c in ("body_pre", "body_post", "weight"))
+        ip = np.searchsorted(ids, pre); ip[ip == n] = 0; iq = np.searchsorted(ids, post); iq[iq == n] = 0
+        ok = (ids[ip] == pre) & (ids[iq] == post)
+        C = sp.csr_matrix((w[ok].astype(np.int32) * sign[ip[ok]], (ip[ok], iq[ok])), shape=(n, n), dtype=np.int32); C.sort_indices()
+        del tab, pre, post, w, ip, iq, ok
+        sc = nodes["superclass"].astype(str).to_numpy(dtype=str)
+        prov = dict(source="MaleCNS v1.0 official flat files (storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome, minconf 0.5), nerve cord",
+                    sha256_annotations=sha256_file(f_ann), sha256_neurotransmitters=sha256_file(f_nt), sha256_weights=sha256_file(f_w),
+                    region="vnc", n_neurons=int(n), n_connections=int(C.nnz), n_synapses=int(np.abs(C.data).sum()))
+        con = Connectome(ids=ids, counts=C, provenance=prov)
+        side = nodes["somaSide"].combine_first(nodes["rootSide"]).map({"L": 0, "R": 1}).fillna(-1).astype(int).to_numpy()
+        ct = nodes["mancType"].replace("", np.nan).combine_first(nodes["type"]).fillna("").astype(str).to_numpy(dtype=str)
+        f = lambda c: nodes[c].fillna("").astype(str).to_numpy(dtype=str)
+        info = dict(dataset="MaleCNS v1.0 (Berg et al. 2026), official flat files, nerve cord", superclass=sc, cell_class=f("class"), subclass=f("subclass"),
+                    entry_nerve=f("entryNerve"), own_type=f("type"))
+        return cls("malecns1.0_vnc", con, ct, side, np.char.find(sc, "sensory") >= 0, 1.0, info)
+
+    @classmethod
+    def banc_vnc(cls, raw_dir, min_count: int = 1) -> "Brain":
+        """BANC v888 nerve cord from the two compiled tables.  Neurons: rows with a super_class other than glia, trachea
+        or not_a_neuron whose region is ventral_nerve_cord or whose super_class contains 'ascending' or 'descending'.
+        Signs, connections and sides exactly as in banc; cell type = manc_cell_type where given and not 'auto:',
+        else cell_type."""
+        import pyarrow.feather as feather
+        raw = Path(raw_dir); f_meta = raw / "banc_888_meta.feather"; f_edge = raw / "banc_888_edgelist_simple_v2.feather"
+        cols = ["banc_888_id", "super_class", "region", "side", "cell_type", "manc_cell_type", "neurotransmitter_predicted", "cell_class", "cell_sub_class", "body_part_sensory", "nerve"]
+        m = feather.read_table(f_meta, columns=cols).to_pandas(); s = lambda c: m[c].fillna("").astype(str).to_numpy(dtype=str)
+        sc, region = s("super_class"), s("region")
+        keep = ~np.isin(sc, ["", "glia", "trachea", "not_a_neuron"]) & cls._vnc_keep(sc, region == "ventral_nerve_cord")
+        ids_all = m["banc_888_id"].astype(np.int64).to_numpy(); o = np.argsort(ids_all[keep], kind="stable"); ki = np.flatnonzero(keep)[o]
+        ids = ids_all[ki]; n = len(ids); assert len(np.unique(ids)) == n
+        nt = s("neurotransmitter_predicted")[ki]; sign = np.where(np.isin(nt, ["gaba", "glutamate", "histamine"]), -1, 1).astype(np.int32)
+        e = feather.read_table(f_edge, columns=["pre", "post", "count"]).to_pandas()
+        pre, post, w = e["pre"].astype(np.int64).to_numpy(), e["post"].astype(np.int64).to_numpy(), e["count"].to_numpy(); del e
+        ip = np.searchsorted(ids, pre); ip[ip == n] = 0; iq = np.searchsorted(ids, post); iq[iq == n] = 0
+        ok = (ids[ip] == pre) & (ids[iq] == post) & (w >= min_count) & (pre != post)
+        C = sp.csr_matrix((w[ok].astype(np.int32) * sign[ip[ok]], (ip[ok], iq[ok])), shape=(n, n), dtype=np.int32); C.sort_indices()
+        prov = dict(source="BANC v888 compiled tables (gs://lee-lab_brain-and-nerve-cord-fly-connectome/compiled_data/banc_888, CC BY 4.0), v2 synapses, nerve cord",
+                    sha256_meta=sha256_file(f_meta), sha256_edgelist=sha256_file(f_edge), region="vnc", min_count=min_count,
+                    n_neurons=int(n), n_connections=int(C.nnz), n_synapses=int(np.abs(C.data).sum()))
+        con = Connectome(ids=ids, counts=C, provenance=prov)
+        mt, ct = s("manc_cell_type")[ki], s("cell_type")[ki]; use = (mt != "") & ~np.char.startswith(mt, "auto:")
+        cell_type = np.where(use, mt, ct).astype(str)
+        side = pd.Series(s("side")[ki]).map({"left": 0, "right": 1}).fillna(-1).astype(int).to_numpy()
+        info = dict(dataset="BANC v888 (Bates, Phelps, Kim, Yang et al. 2026), nerve cord", superclass=sc[ki], region=region[ki], cell_class=s("cell_class")[ki],
+                    subclass=s("cell_sub_class")[ki], body_part=s("body_part_sensory")[ki], nerve=s("nerve")[ki], own_type=ct)
+        return cls("banc888_vnc", con, cell_type, side, np.char.find(sc[ki], "sensory") >= 0, 1.0, info)
 
     # ---- groups ----------------------------------------------------------------------------------------
     def group_matrix(self, types: np.ndarray, which: str = "all"):
