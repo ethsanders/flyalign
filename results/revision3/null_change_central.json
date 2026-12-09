@@ -1,0 +1,276 @@
+{
+ "plan": "docs/analysis_plan_revision3.md",
+ "engine": "C",
+ "pair": "central",
+ "res": "results/central",
+ "n_permutations": 1000,
+ "seed": 20261209,
+ "n_channels": 37,
+ "directions": [
+  {
+   "direction": "flywire_left__male_left",
+   "direction_index": 0,
+   "n_stimuli_analysed": 203,
+   "n_units": 2107,
+   "n_cross_fold_fallback": 0,
+   "comparisons": {
+    "C1: W_diff change score": {
+     "real_median": 0.6248,
+     "real_median_single_channel": 0.5776,
+     "n_channels": 37,
+     "n_better": 36,
+     "wilcoxon_p": 2.9103830456733704e-11,
+     "null_median": 0.1027,
+     "null_p95": 0.1382,
+     "null_p99": 0.1528,
+     "null_subtracted": 0.5222,
+     "permutation_p": 0.001,
+     "holds_channel_level": true,
+     "holds_null_rule": true,
+     "disjoint": {
+      "null_median": -0.0023,
+      "null_p95": -0.001,
+      "null_p99": -0.0001,
+      "permutation_p": 0.001,
+      "holds": true
+     }
+    },
+    "C2: change score, target wiring - source other side": {
+     "real_median": 0.3488,
+     "real_median_single_channel": 0.2576,
+     "n_channels": 37,
+     "n_better": 36,
+     "wilcoxon_p": 5.398760549724102e-09,
+     "null_median": 0.0621,
+     "null_p95": 0.0893,
+     "null_p99": 0.0994,
+     "null_subtracted": 0.2866,
+     "permutation_p": 0.001,
+     "holds_channel_level": true,
+     "holds_null_rule": true,
+     "disjoint": {
+      "null_median": -0.0007,
+      "null_p95": 0.0,
+      "null_p99": 0.0005,
+      "permutation_p": 0.001,
+      "holds": true
+     }
+    }
+   },
+   "reproduction": {
+    "C1: W_diff change score": {
+     "reference_single_channel": 0.408,
+     "here": 0.5776,
+     "holds": false
+    },
+    "C2: change score, target wiring - source other side": {
+     "reference_single_channel": 0.246,
+     "here": 0.2576,
+     "holds": false
+    }
+   }
+  },
+  {
+   "direction": "flywire_right__male_right",
+   "direction_index": 1,
+   "n_stimuli_analysed": 204,
+   "n_units": 2127,
+   "n_cross_fold_fallback": 0,
+   "comparisons": {
+    "C1: W_diff change score": {
+     "real_median": 0.6632,
+     "real_median_single_channel": 0.6478,
+     "n_channels": 37,
+     "n_better": 37,
+     "wilcoxon_p": 1.4551915228366852e-11,
+     "null_median": 0.1163,
+     "null_p95": 0.1505,
+     "null_p99": 0.1617,
+     "null_subtracted": 0.5468,
+     "permutation_p": 0.001,
+     "holds_channel_level": true,
+     "holds_null_rule": true,
+     "disjoint": {
+      "null_median": -0.0023,
+      "null_p95": -0.0008,
+      "null_p99": 0.0004,
+      "permutation_p": 0.001,
+      "holds": true
+     }
+    },
+    "C2: change score, target wiring - source other side": {
+     "real_median": 0.4758,
+     "real_median_single_channel": 0.268,
+     "n_channels": 37,
+     "n_better": 36,
+     "wilcoxon_p": 2.9103830456733704e-11,
+     "null_median": 0.0703,
+     "null_p95": 0.1036,
+     "null_p99": 0.1149,
+     "null_subtracted": 0.4055,
+     "permutation_p": 0.001,
+     "holds_channel_level": true,
+     "holds_null_rule": true,
+     "disjoint": {
+      "null_median": -0.0022,
+      "null_p95": -0.0012,
+      "null_p99": -0.0009,
+      "permutation_p": 0.001,
+      "holds": true
+     }
+    }
+   },
+   "reproduction": {
+    "C1: W_diff change score": {
+     "reference_single_channel": 0.6478,
+     "here": 0.6478,
+     "holds": true
+    },
+    "C2: change score, target wiring - source other side": {
+     "reference_single_channel": 0.268,
+     "here": 0.268,
+     "holds": true
+    }
+   }
+  },
+  {
+   "direction": "male_left__flywire_left",
+   "direction_index": 2,
+   "n_stimuli_analysed": 203,
+   "n_units": 2107,
+   "n_cross_fold_fallback": 0,
+   "comparisons": {
+    "C1: W_diff change score": {
+     "real_median": 0.6041,
+     "real_median_single_channel": 0.485,
+     "n_channels": 37,
+     "n_better": 37,
+     "wilcoxon_p": 1.4551915228366852e-11,
+     "null_median": 0.1274,
+     "null_p95": 0.1656,
+     "null_p99": 0.1832,
+     "null_subtracted": 0.4766,
+     "permutation_p": 0.001,
+     "holds_channel_level": true,
+     "holds_null_rule": true,
+     "disjoint": {
+      "null_median": 0.0003,
+      "null_p95": 0.004,
+      "null_p99": 0.0058,
+      "permutation_p": 0.001,
+      "holds": true
+     }
+    },
+    "C2: change score, target wiring - source other side": {
+     "real_median": 0.5019,
+     "real_median_single_channel": 0.3141,
+     "n_channels": 37,
+     "n_better": 36,
+     "wilcoxon_p": 1.4551915228366852e-10,
+     "null_median": 0.1048,
+     "null_p95": 0.1444,
+     "null_p99": 0.1584,
+     "null_subtracted": 0.3971,
+     "permutation_p": 0.001,
+     "holds_channel_level": true,
+     "holds_null_rule": true,
+     "disjoint": {
+      "null_median": 0.0006,
+      "null_p95": 0.0022,
+      "null_p99": 0.003,
+      "permutation_p": 0.001,
+      "holds": true
+     }
+    }
+   },
+   "reproduction": {
+    "C1: W_diff change score": {
+     "reference_single_channel": 0.485,
+     "here": 0.485,
+     "holds": true
+    },
+    "C2: change score, target wiring - source other side": {
+     "reference_single_channel": 0.3004,
+     "here": 0.3141,
+     "holds": false
+    }
+   }
+  },
+  {
+   "direction": "male_right__flywire_right",
+   "direction_index": 3,
+   "n_stimuli_analysed": 204,
+   "n_units": 2127,
+   "n_cross_fold_fallback": 0,
+   "comparisons": {
+    "C1: W_diff change score": {
+     "real_median": 0.6974,
+     "real_median_single_channel": 0.6883,
+     "n_channels": 37,
+     "n_better": 36,
+     "wilcoxon_p": 2.9103830456733704e-11,
+     "null_median": 0.1349,
+     "null_p95": 0.1724,
+     "null_p99": 0.1919,
+     "null_subtracted": 0.5625,
+     "permutation_p": 0.001,
+     "holds_channel_level": true,
+     "holds_null_rule": true,
+     "disjoint": {
+      "null_median": -0.0004,
+      "null_p95": 0.0024,
+      "null_p99": 0.0037,
+      "permutation_p": 0.001,
+      "holds": true
+     }
+    },
+    "C2: change score, target wiring - source other side": {
+     "real_median": 0.4489,
+     "real_median_single_channel": 0.3128,
+     "n_channels": 37,
+     "n_better": 37,
+     "wilcoxon_p": 1.4551915228366852e-11,
+     "null_median": 0.0888,
+     "null_p95": 0.1173,
+     "null_p99": 0.1305,
+     "null_subtracted": 0.3602,
+     "permutation_p": 0.001,
+     "holds_channel_level": true,
+     "holds_null_rule": true,
+     "disjoint": {
+      "null_median": 0.0014,
+      "null_p95": 0.0036,
+      "null_p99": 0.0046,
+      "permutation_p": 0.001,
+      "holds": true
+     }
+    }
+   },
+   "reproduction": {
+    "C1: W_diff change score": {
+     "reference_single_channel": 0.6589,
+     "here": 0.6883,
+     "holds": false
+    },
+    "C2: change score, target wiring - source other side": {
+     "reference_single_channel": 0.3128,
+     "here": 0.3128,
+     "holds": true
+    }
+   }
+  }
+ ],
+ "verdict_null_rule": {
+  "C1: W_diff change score": true,
+  "C2: change score, target wiring - source other side": true
+ },
+ "verdict_channel_level": {
+  "C1: W_diff change score": true,
+  "C2: change score, target wiring - source other side": true
+ },
+ "validity": {
+  "reproduction_ok": false,
+  "same_permutations_as_revision2": null
+ },
+ "wall_s": 41.9
+}
