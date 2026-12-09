@@ -41,6 +41,7 @@ w(f"Plan: `{R['plan']}` (frozen before any of these quantities was computed on r
   f"on existing simulations; side rule {R['side_rule']}.\n")
 w(f"**Validity checks** (recomputed medians equal the original result files to 1e-4): **{'all passed' if V['checks_all_pass'] else 'NOT ALL PASSED; see below'}**. "
   + ', '.join(f"{k} {'ok' if v else 'FAILED'}" for k, v in CK.items()) + '.\n')
+for k, v in V.get('check_notes', {}).items(): w(f'- Cause of the failed check "{k}" (found before its results were read): {v}\n')
 w('Test throughout: the channel-level test of `docs/analysis_plan_revision.md` (R3): per-channel mean of the per-stimulus difference over the analysed '
   'held-out stimuli containing the channel; median over channels with bootstrap 95 % interval; channels better / worse; Wilcoxon p. It holds when the '
   'median is positive and p < 0.01; a prediction holds when that is so in all four directions. The channel-set test is given after "sets" for comparison '

@@ -391,6 +391,14 @@ def merge():
                   **{f'{s}:{k}': e['reproduction']['holds'] for s in ('replib', 'calib', 'mismatch', 'modelclass') for k, e in P[s]['result'].items()},
                   central=ce_['reproduction']['holds'] and ce_['reproduction_change']['holds'], **{f'syndet:{k}': v['holds'] for k, v in P['syndet']['result']['reproduction'].items()})
     V['checks_all_pass'] = bool(all(checks.values()))
+    # Cause of the one failed check, found before the central results were read (debug run on <cluster-login-host>, direction
+    # FlyWire left -> male left): xa_change.py scores two single-channel stimuli (f0s001, f1s055) on which the reduction's
+    # predicted change has no residual given the source trial; its score there is rounding noise (5e-14 and -0.274).
+    # Here those stimuli are undefined (12 -> 14 undefined of 203).  Inputs and every other stimulus agree exactly.
+    notes = {} if a.dry else dict(central='change-score check: differs from results/central/change only by stimuli whose predicted change has no '
+                                         'residual given the source; xa_change.py scores rounding noise there, this script leaves them undefined '
+                                         '(verified per stimulus for FlyWire left -> male left: 2 stimuli, f0s001 and f1s055). Level checks pass.')
+    V['check_notes'] = notes
     V['Q0_S_forward_beats_r0_and_best_learned'] = allr(rows, 'S_forward - r0', 'S_forward - best learned')
     V['QK1_target_wiring_beats_K1a_and_K1b'] = allr(rows, 'S_forward - K1a_source_other_side', 'S_forward - K1b_restricted_permutation')
     sh = lambda r, lev: [x for x in r['shuffles'] if x['level'] == lev]
