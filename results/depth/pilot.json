@@ -1,0 +1,405 @@
+{
+ "plan": "docs/analysis_plan_depth.md",
+ "rule": {
+  "max_excluded_fraction": 0.2,
+  "target_expected": 100,
+  "floor": 50,
+  "min_blocks": 4,
+  "max_blocks": 20,
+  "stimuli_per_block": 50
+ },
+ "conditions": {
+  "C1": {
+   "window_s": 0.5,
+   "rates_hz": [
+    20.0,
+    100.0
+   ],
+   "directions": {
+    "flywire_left->male_left": {
+     "n": 50,
+     "excluded": 1,
+     "excluded_fraction": 0.02,
+     "D1": {
+      "qualifying": 6,
+      "fraction_of_analysed": 0.1224,
+      "channels": 6
+     },
+     "D2": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     },
+     "any_ge4": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     }
+    },
+    "male_left->flywire_left": {
+     "n": 50,
+     "excluded": 1,
+     "excluded_fraction": 0.02,
+     "D1": {
+      "qualifying": 9,
+      "fraction_of_analysed": 0.1837,
+      "channels": 9
+     },
+     "D2": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     },
+     "any_ge4": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     }
+    },
+    "flywire_right->male_right": {
+     "n": 50,
+     "excluded": 0,
+     "excluded_fraction": 0.0,
+     "D1": {
+      "qualifying": 5,
+      "fraction_of_analysed": 0.1,
+      "channels": 5
+     },
+     "D2": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     },
+     "any_ge4": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     }
+    },
+    "male_right->flywire_right": {
+     "n": 50,
+     "excluded": 0,
+     "excluded_fraction": 0.0,
+     "D1": {
+      "qualifying": 8,
+      "fraction_of_analysed": 0.16,
+      "channels": 7
+     },
+     "D2": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     },
+     "any_ge4": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     }
+    }
+   },
+   "admissible": true,
+   "min_qualifying_per_block": {
+    "D1": 5,
+    "D2": 0
+   },
+   "criterion": 0.0
+  },
+  "C2": {
+   "window_s": 1.0,
+   "rates_hz": [
+    20.0,
+    100.0
+   ],
+   "directions": {
+    "flywire_left->male_left": {
+     "n": 50,
+     "excluded": 0,
+     "excluded_fraction": 0.0,
+     "D1": {
+      "qualifying": 7,
+      "fraction_of_analysed": 0.14,
+      "channels": 6
+     },
+     "D2": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     },
+     "any_ge4": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     }
+    },
+    "male_left->flywire_left": {
+     "n": 50,
+     "excluded": 0,
+     "excluded_fraction": 0.0,
+     "D1": {
+      "qualifying": 14,
+      "fraction_of_analysed": 0.28,
+      "channels": 12
+     },
+     "D2": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     },
+     "any_ge4": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     }
+    },
+    "flywire_right->male_right": {
+     "n": 50,
+     "excluded": 0,
+     "excluded_fraction": 0.0,
+     "D1": {
+      "qualifying": 7,
+      "fraction_of_analysed": 0.14,
+      "channels": 6
+     },
+     "D2": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     },
+     "any_ge4": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     }
+    },
+    "male_right->flywire_right": {
+     "n": 50,
+     "excluded": 0,
+     "excluded_fraction": 0.0,
+     "D1": {
+      "qualifying": 11,
+      "fraction_of_analysed": 0.22,
+      "channels": 10
+     },
+     "D2": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     },
+     "any_ge4": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     }
+    }
+   },
+   "admissible": true,
+   "min_qualifying_per_block": {
+    "D1": 7,
+    "D2": 0
+   },
+   "criterion": 0.0
+  },
+  "C3": {
+   "window_s": 1.0,
+   "rates_hz": [
+    100.0,
+    200.0
+   ],
+   "directions": {
+    "flywire_left->male_left": {
+     "n": 50,
+     "excluded": 2,
+     "excluded_fraction": 0.04,
+     "D1": {
+      "qualifying": 12,
+      "fraction_of_analysed": 0.25,
+      "channels": 11
+     },
+     "D2": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     },
+     "any_ge4": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     }
+    },
+    "male_left->flywire_left": {
+     "n": 50,
+     "excluded": 2,
+     "excluded_fraction": 0.04,
+     "D1": {
+      "qualifying": 24,
+      "fraction_of_analysed": 0.5,
+      "channels": 19
+     },
+     "D2": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     },
+     "any_ge4": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     }
+    },
+    "flywire_right->male_right": {
+     "n": 50,
+     "excluded": 1,
+     "excluded_fraction": 0.02,
+     "D1": {
+      "qualifying": 11,
+      "fraction_of_analysed": 0.2245,
+      "channels": 12
+     },
+     "D2": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     },
+     "any_ge4": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     }
+    },
+    "male_right->flywire_right": {
+     "n": 50,
+     "excluded": 1,
+     "excluded_fraction": 0.02,
+     "D1": {
+      "qualifying": 25,
+      "fraction_of_analysed": 0.5102,
+      "channels": 18
+     },
+     "D2": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     },
+     "any_ge4": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     }
+    }
+   },
+   "admissible": true,
+   "min_qualifying_per_block": {
+    "D1": 11,
+    "D2": 0
+   },
+   "criterion": 0.0
+  },
+  "C4": {
+   "window_s": 2.0,
+   "rates_hz": [
+    100.0,
+    200.0
+   ],
+   "directions": {
+    "flywire_left->male_left": {
+     "n": 50,
+     "excluded": 2,
+     "excluded_fraction": 0.04,
+     "D1": {
+      "qualifying": 22,
+      "fraction_of_analysed": 0.4583,
+      "channels": 21
+     },
+     "D2": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     },
+     "any_ge4": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     }
+    },
+    "male_left->flywire_left": {
+     "n": 50,
+     "excluded": 2,
+     "excluded_fraction": 0.04,
+     "D1": {
+      "qualifying": 28,
+      "fraction_of_analysed": 0.5833,
+      "channels": 23
+     },
+     "D2": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     },
+     "any_ge4": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     }
+    },
+    "flywire_right->male_right": {
+     "n": 50,
+     "excluded": 2,
+     "excluded_fraction": 0.04,
+     "D1": {
+      "qualifying": 11,
+      "fraction_of_analysed": 0.2292,
+      "channels": 13
+     },
+     "D2": {
+      "qualifying": 1,
+      "fraction_of_analysed": 0.0208,
+      "channels": 1
+     },
+     "any_ge4": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     }
+    },
+    "male_right->flywire_right": {
+     "n": 50,
+     "excluded": 2,
+     "excluded_fraction": 0.04,
+     "D1": {
+      "qualifying": 24,
+      "fraction_of_analysed": 0.5,
+      "channels": 20
+     },
+     "D2": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     },
+     "any_ge4": {
+      "qualifying": 0,
+      "fraction_of_analysed": 0.0,
+      "channels": 0
+     }
+    }
+   },
+   "admissible": true,
+   "min_qualifying_per_block": {
+    "D1": 11,
+    "D2": 0
+   },
+   "criterion": 0.0
+  }
+ },
+ "decision": {
+  "condition": "C1",
+  "n_blocks": 20,
+  "testable_before_main": {
+   "D1": true,
+   "D2": false
+  },
+  "blocks_needed_per_prediction": {
+   "D1": 20,
+   "D2": null
+  }
+ }
+}
