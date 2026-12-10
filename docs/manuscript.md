@@ -152,7 +152,10 @@ The wiring correction scores 0.846 to 0.910 and is ahead of no correction by +0.
 restricted to single-channel stimuli, a secondary aggregation, missed p < 0.01 from male left to FlyWire left, p =
 0.012). It is not ahead of the reduction in any direction (-0.036 to -0.008): significantly behind from FlyWire right to
 male right (-0.036, p = 1e-05), nearly so from male right to FlyWire right (-0.031, p = 0.011), and indistinguishable in
-the other two; in the change score neither is ahead. The source's simulated activity adds nothing we could show, so the
+the other two. In the change score neither is ahead when the reduction's change is taken, like the wiring
+correction's, against the source activity; taken as its output through the target's wiring minus that through the
+source's (the version plotted in Figure 4), the wiring correction is ahead in all four directions by the channel-level
+test (`docs/revision2_stats_results.md`, T13). The source's simulated activity adds nothing we could show, so the
 claim is limited, as planned, to predicting the difference given the stimulus.
 
 Maps learned from paired responses reproduce the target almost to the ceiling on channels they were fitted on (0.969 to
