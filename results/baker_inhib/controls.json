@@ -1,0 +1,103 @@
+{
+ "plan": "docs/analysis_plan_baker_inhibition.md",
+ "rule": "GABAergic majority (top_nt), no synapse onto the 293 mapped Baker neurons, active (mean rate > 0) in the scored 80 Hz run, not a hub; nearest total outgoing synapse count, without replacement, ties alphabetical",
+ "eligible_types": 2,
+ "eligibility_counts": {
+  "types": 8845,
+  "gaba_majority": 1538,
+  "active": 116,
+  "gaba_and_active": 42,
+  "gaba_active_not_onto_baker": 2
+ },
+ "eligible": [
+  {
+   "type": "CB0527",
+   "neurons": 2,
+   "out_synapses": 9347,
+   "gaba_share": 1.0,
+   "mean_rate_hz": 0.5,
+   "synapse_onto_baker_neurons": false,
+   "hop_min": 2,
+   "hop_mean": 2.0
+  },
+  {
+   "type": "CB0677",
+   "neurons": 2,
+   "out_synapses": 5514,
+   "gaba_share": 1.0,
+   "mean_rate_hz": 0.5,
+   "synapse_onto_baker_neurons": false,
+   "hop_min": 2,
+   "hop_mean": 2.5
+  }
+ ],
+ "mapped_neurons": 293,
+ "hubs": [
+  "CB3911",
+  "AN_multi_33",
+  "CB3882"
+ ],
+ "controls": [
+  "CB0677",
+  "CB0527"
+ ],
+ "pairs": [
+  {
+   "hub": {
+    "type": "CB3911",
+    "neurons": 1,
+    "out_synapses": 5871,
+    "gaba_share": 1.0,
+    "mean_rate_hz": 56.0,
+    "synapse_onto_baker_neurons": true,
+    "hop_min": 1,
+    "hop_mean": 1.0
+   },
+   "control": {
+    "type": "CB0677",
+    "neurons": 2,
+    "out_synapses": 5514,
+    "gaba_share": 1.0,
+    "mean_rate_hz": 0.5,
+    "synapse_onto_baker_neurons": false,
+    "hop_min": 2,
+    "hop_mean": 2.5
+   }
+  },
+  {
+   "hub": {
+    "type": "AN_multi_33",
+    "neurons": 2,
+    "out_synapses": 4337,
+    "gaba_share": 1.0,
+    "mean_rate_hz": 12.0,
+    "synapse_onto_baker_neurons": true,
+    "hop_min": 1,
+    "hop_mean": 1.0
+   },
+   "control": {
+    "type": "CB0527",
+    "neurons": 2,
+    "out_synapses": 9347,
+    "gaba_share": 1.0,
+    "mean_rate_hz": 0.5,
+    "synapse_onto_baker_neurons": false,
+    "hop_min": 2,
+    "hop_mean": 2.0
+   }
+  },
+  {
+   "hub": {
+    "type": "CB3882",
+    "neurons": 1,
+    "out_synapses": 4532,
+    "gaba_share": 1.0,
+    "mean_rate_hz": 49.5,
+    "synapse_onto_baker_neurons": true,
+    "hop_min": 1,
+    "hop_mean": 1.0
+   },
+   "control": null
+  }
+ ]
+}

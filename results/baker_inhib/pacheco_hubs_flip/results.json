@@ -1,0 +1,630 @@
+{
+ "plan": "docs/analysis_plan_pacheco.md",
+ "rates": [
+  20.0,
+  40.0,
+  80.0
+ ],
+ "trials_tripping_guard": {
+  "20.0": {
+   "flywire": 0,
+   "male": 0
+  },
+  "40.0": {
+   "flywire": 0,
+   "male": 0
+  },
+  "80.0": {
+   "flywire": 0,
+   "male": 0
+  }
+ },
+ "driven": {
+  "flywire": {
+   "JO-A": [
+    48,
+    51
+   ],
+   "JO-B": [
+    156,
+    103
+   ]
+  },
+  "male": {
+   "JO-A": [
+    18,
+    32
+   ],
+   "JO-B": [
+    59,
+    29
+   ]
+  }
+ },
+ "testable": true,
+ "rate_used": 80.0,
+ "n_neuropils": 36,
+ "neuropils_unmatched": [
+  "mALT",
+  "GC",
+  "WEDC",
+  "iSADC",
+  "sSADC"
+ ],
+ "model": {
+  "flywire_neurons_active": 573,
+  "flywire_neurons": 138639,
+  "male_neurons_active": 403,
+  "male_neurons": 146221,
+  "reached_within_2_hops": 7132,
+  "shared_types": 7175
+ },
+ "tests": {
+  "P1": {
+   "n": 36,
+   "r": 0.3451,
+   "p_one_sided": 0.02115565479153734,
+   "df": 33
+  },
+  "P2": {
+   "n": 36,
+   "r": 0.1643,
+   "p_one_sided": 0.17663808228291725,
+   "df": 32
+  },
+  "anatomy_alone": {
+   "n": 36,
+   "r": 0.3079,
+   "p_one_sided": 0.03599435665701525,
+   "df": 33
+  },
+  "P1_stimulated_neurons_excluded": {
+   "n": 36,
+   "r": 0.3381,
+   "p_one_sided": 0.023477242355789515,
+   "df": 33
+  },
+  "raw_spearman_where": {
+   "n": 36,
+   "r": 0.5026,
+   "p_one_sided": 0.0008918213760193402,
+   "df": 34
+  },
+  "V1": {
+   "n": 14,
+   "r": -0.3495,
+   "p_one_sided": 0.8896550011267763,
+   "df": 12
+  },
+  "V2": {
+   "n": 14,
+   "r": -0.1206,
+   "p_one_sided": 0.6455840263747226,
+   "df": 10
+  },
+  "variability_vs_hop": {
+   "n": 22,
+   "r": 0.8193,
+   "p_one_sided": 1.5512480397347904e-06,
+   "df": 20
+  },
+  "model_difference_vs_hop": {
+   "n": 20,
+   "r": 0.1684,
+   "p_one_sided": 0.23891433789821523,
+   "df": 18
+  }
+ },
+ "verdicts": {
+  "P1": false,
+  "P2": false,
+  "V1": false,
+  "V2": false
+ },
+ "table": [
+  {
+   "neuropil": "AMMC",
+   "regions": 1304,
+   "size": 587632.0,
+   "model_where": 141211.0,
+   "model_share": 0.2403,
+   "anatomy_share": 0.8274,
+   "mean_hop": 1.825,
+   "flies": 31,
+   "recorded_variability": 0.3505,
+   "median_regions_per_fly": 44.0,
+   "model_difference": 0.7368,
+   "types": 175
+  },
+  {
+   "neuropil": "SAD",
+   "regions": 728,
+   "size": 1876468.0,
+   "model_where": 209851.0,
+   "model_share": 0.1118,
+   "anatomy_share": 0.5954,
+   "mean_hop": 2.422,
+   "flies": 23,
+   "recorded_variability": 0.3348,
+   "median_regions_per_fly": 21.0,
+   "model_difference": 0.7614,
+   "types": 194
+  },
+  {
+   "neuropil": "GNG",
+   "regions": 851,
+   "size": 9855470.0,
+   "model_where": 122134.0,
+   "model_share": 0.0124,
+   "anatomy_share": 0.2178,
+   "mean_hop": 3.161,
+   "flies": 14,
+   "recorded_variability": 0.2015,
+   "median_regions_per_fly": 52.5,
+   "model_difference": 0.4228,
+   "types": 167
+  },
+  {
+   "neuropil": "WED",
+   "regions": 1091,
+   "size": 1734509.0,
+   "model_where": 196432.0,
+   "model_share": 0.1132,
+   "anatomy_share": 0.6046,
+   "mean_hop": 2.378,
+   "flies": 27,
+   "recorded_variability": 0.4568,
+   "median_regions_per_fly": 18.0,
+   "model_difference": 0.5407,
+   "types": 194
+  },
+  {
+   "neuropil": "AVLP",
+   "regions": 1485,
+   "size": 13105411.0,
+   "model_where": 560387.0,
+   "model_share": 0.0428,
+   "anatomy_share": 0.3778,
+   "mean_hop": 2.646,
+   "flies": 26,
+   "recorded_variability": 0.5579,
+   "median_regions_per_fly": 41.0,
+   "model_difference": 0.4674,
+   "types": 162
+  },
+  {
+   "neuropil": "PVLP",
+   "regions": 436,
+   "size": 5024414.0,
+   "model_where": 90515.0,
+   "model_share": 0.018,
+   "anatomy_share": 0.2108,
+   "mean_hop": 2.846,
+   "flies": 23,
+   "recorded_variability": 0.6125,
+   "median_regions_per_fly": 14.0,
+   "model_difference": 0.2672,
+   "types": 140
+  },
+  {
+   "neuropil": "PLP",
+   "regions": 898,
+   "size": 5417262.0,
+   "model_where": 25874.0,
+   "model_share": 0.0048,
+   "anatomy_share": 0.1755,
+   "mean_hop": 2.968,
+   "flies": 31,
+   "recorded_variability": 0.6406,
+   "median_regions_per_fly": 20.0,
+   "model_difference": 0.2038,
+   "types": 90
+  },
+  {
+   "neuropil": "AOTU",
+   "regions": 102,
+   "size": 1238023.0,
+   "model_where": 0.0,
+   "model_share": 0.0,
+   "anatomy_share": 0.0441,
+   "mean_hop": 3.236,
+   "flies": 8,
+   "recorded_variability": null,
+   "median_regions_per_fly": null,
+   "model_difference": null,
+   "types": 3
+  },
+  {
+   "neuropil": "AL",
+   "regions": 1479,
+   "size": 4344318.0,
+   "model_where": 3292.0,
+   "model_share": 0.0008,
+   "anatomy_share": 0.062,
+   "mean_hop": 3.225,
+   "flies": 19,
+   "recorded_variability": 0.6436,
+   "median_regions_per_fly": 32.0,
+   "model_difference": 0.3076,
+   "types": 39
+  },
+  {
+   "neuropil": "MB_VL",
+   "regions": 245,
+   "size": 537700.0,
+   "model_where": 0.0,
+   "model_share": 0.0,
+   "anatomy_share": 0.0038,
+   "mean_hop": 3.727,
+   "flies": 14,
+   "recorded_variability": 0.6786,
+   "median_regions_per_fly": 12.5,
+   "model_difference": null,
+   "types": 3
+  },
+  {
+   "neuropil": "MB_ML",
+   "regions": 479,
+   "size": 1462245.0,
+   "model_where": 0.0,
+   "model_share": 0.0,
+   "anatomy_share": 0.002,
+   "mean_hop": 3.765,
+   "flies": 14,
+   "recorded_variability": 0.7707,
+   "median_regions_per_fly": 30.0,
+   "model_difference": null,
+   "types": 1
+  },
+  {
+   "neuropil": "MB_PED",
+   "regions": 189,
+   "size": 680624.0,
+   "model_where": 101.0,
+   "model_share": 0.0001,
+   "anatomy_share": 0.0271,
+   "mean_hop": 3.484,
+   "flies": 11,
+   "recorded_variability": 0.6944,
+   "median_regions_per_fly": 14.0,
+   "model_difference": null,
+   "types": 11
+  },
+  {
+   "neuropil": "MB_CA",
+   "regions": 553,
+   "size": 1504407.0,
+   "model_where": 0.0,
+   "model_share": 0.0,
+   "anatomy_share": 0.0149,
+   "mean_hop": 3.333,
+   "flies": 23,
+   "recorded_variability": 0.7246,
+   "median_regions_per_fly": 24.0,
+   "model_difference": null,
+   "types": 0
+  },
+  {
+   "neuropil": "LH",
+   "regions": 723,
+   "size": 5435735.0,
+   "model_where": 7950.0,
+   "model_share": 0.0015,
+   "anatomy_share": 0.0596,
+   "mean_hop": 3.289,
+   "flies": 19,
+   "recorded_variability": 0.7358,
+   "median_regions_per_fly": 37.0,
+   "model_difference": 1.2766,
+   "types": 20
+  },
+  {
+   "neuropil": "EB",
+   "regions": 25,
+   "size": 721990.0,
+   "model_where": 0.0,
+   "model_share": 0.0,
+   "anatomy_share": 0.0,
+   "mean_hop": 3.931,
+   "flies": 1,
+   "recorded_variability": null,
+   "median_regions_per_fly": null,
+   "model_difference": null,
+   "types": 0
+  },
+  {
+   "neuropil": "FB",
+   "regions": 96,
+   "size": 2667654.0,
+   "model_where": 16.0,
+   "model_share": 0.0,
+   "anatomy_share": 0.0015,
+   "mean_hop": 3.85,
+   "flies": 5,
+   "recorded_variability": null,
+   "median_regions_per_fly": null,
+   "model_difference": null,
+   "types": 14
+  },
+  {
+   "neuropil": "PB",
+   "regions": 18,
+   "size": 260154.0,
+   "model_where": 2.0,
+   "model_share": 0.0,
+   "anatomy_share": 0.011,
+   "mean_hop": 3.651,
+   "flies": 0,
+   "recorded_variability": null,
+   "median_regions_per_fly": null,
+   "model_difference": null,
+   "types": 3
+  },
+  {
+   "neuropil": "NO",
+   "regions": 5,
+   "size": 240682.0,
+   "model_where": 8.0,
+   "model_share": 0.0,
+   "anatomy_share": 0.0121,
+   "mean_hop": 3.67,
+   "flies": 0,
+   "recorded_variability": null,
+   "median_regions_per_fly": null,
+   "model_difference": null,
+   "types": 9
+  },
+  {
+   "neuropil": "BU",
+   "regions": 22,
+   "size": 54891.0,
+   "model_where": 3.0,
+   "model_share": 0.0001,
+   "anatomy_share": 0.0206,
+   "mean_hop": 3.701,
+   "flies": 0,
+   "recorded_variability": null,
+   "median_regions_per_fly": null,
+   "model_difference": null,
+   "types": 5
+  },
+  {
+   "neuropil": "LAL",
+   "regions": 291,
+   "size": 3227288.0,
+   "model_where": 4518.0,
+   "model_share": 0.0014,
+   "anatomy_share": 0.1604,
+   "mean_hop": 2.919,
+   "flies": 15,
+   "recorded_variability": 0.5521,
+   "median_regions_per_fly": 9.0,
+   "model_difference": 0.0737,
+   "types": 52
+  },
+  {
+   "neuropil": "SLP",
+   "regions": 666,
+   "size": 6691740.0,
+   "model_where": 1799.0,
+   "model_share": 0.0003,
+   "anatomy_share": 0.0258,
+   "mean_hop": 3.543,
+   "flies": 16,
+   "recorded_variability": 0.7749,
+   "median_regions_per_fly": 22.5,
+   "model_difference": null,
+   "types": 11
+  },
+  {
+   "neuropil": "SIP",
+   "regions": 206,
+   "size": 1885750.0,
+   "model_where": 323.0,
+   "model_share": 0.0002,
+   "anatomy_share": 0.0435,
+   "mean_hop": 3.331,
+   "flies": 10,
+   "recorded_variability": 0.7213,
+   "median_regions_per_fly": 10.5,
+   "model_difference": null,
+   "types": 14
+  },
+  {
+   "neuropil": "SMP",
+   "regions": 229,
+   "size": 7905446.0,
+   "model_where": 0.0,
+   "model_share": 0.0,
+   "anatomy_share": 0.0176,
+   "mean_hop": 3.511,
+   "flies": 11,
+   "recorded_variability": 0.7536,
+   "median_regions_per_fly": 19.0,
+   "model_difference": null,
+   "types": 4
+  },
+  {
+   "neuropil": "CRE",
+   "regions": 285,
+   "size": 2705407.0,
+   "model_where": 0.0,
+   "model_share": 0.0,
+   "anatomy_share": 0.0248,
+   "mean_hop": 3.379,
+   "flies": 10,
+   "recorded_variability": 0.7992,
+   "median_regions_per_fly": 21.5,
+   "model_difference": null,
+   "types": 5
+  },
+  {
+   "neuropil": "SCL",
+   "regions": 204,
+   "size": 2388072.0,
+   "model_where": 2000.0,
+   "model_share": 0.0008,
+   "anatomy_share": 0.0823,
+   "mean_hop": 3.135,
+   "flies": 9,
+   "recorded_variability": null,
+   "median_regions_per_fly": null,
+   "model_difference": 0.5536,
+   "types": 26
+  },
+  {
+   "neuropil": "ICL",
+   "regions": 248,
+   "size": 2760937.0,
+   "model_where": 14953.0,
+   "model_share": 0.0054,
+   "anatomy_share": 0.1359,
+   "mean_hop": 2.989,
+   "flies": 10,
+   "recorded_variability": 0.6956,
+   "median_regions_per_fly": 15.0,
+   "model_difference": 0.2409,
+   "types": 47
+  },
+  {
+   "neuropil": "IB",
+   "regions": 64,
+   "size": 1344717.0,
+   "model_where": 933.0,
+   "model_share": 0.0007,
+   "anatomy_share": 0.1064,
+   "mean_hop": 3.014,
+   "flies": 3,
+   "recorded_variability": null,
+   "median_regions_per_fly": null,
+   "model_difference": 1.1314,
+   "types": 33
+  },
+  {
+   "neuropil": "ATL",
+   "regions": 3,
+   "size": 349382.0,
+   "model_where": 1.0,
+   "model_share": 0.0,
+   "anatomy_share": 0.1167,
+   "mean_hop": 3.069,
+   "flies": 0,
+   "recorded_variability": null,
+   "median_regions_per_fly": null,
+   "model_difference": null,
+   "types": 2
+  },
+  {
+   "neuropil": "VES",
+   "regions": 155,
+   "size": 2244628.0,
+   "model_where": 11424.0,
+   "model_share": 0.0051,
+   "anatomy_share": 0.216,
+   "mean_hop": 2.891,
+   "flies": 15,
+   "recorded_variability": 0.5463,
+   "median_regions_per_fly": 7.0,
+   "model_difference": 0.7231,
+   "types": 68
+  },
+  {
+   "neuropil": "EPA",
+   "regions": 18,
+   "size": 416079.0,
+   "model_where": 8064.0,
+   "model_share": 0.0194,
+   "anatomy_share": 0.3802,
+   "mean_hop": 2.624,
+   "flies": 0,
+   "recorded_variability": null,
+   "median_regions_per_fly": null,
+   "model_difference": 0.1833,
+   "types": 78
+  },
+  {
+   "neuropil": "GOR",
+   "regions": 19,
+   "size": 608470.0,
+   "model_where": 11148.0,
+   "model_share": 0.0183,
+   "anatomy_share": 0.2955,
+   "mean_hop": 2.744,
+   "flies": 0,
+   "recorded_variability": null,
+   "median_regions_per_fly": null,
+   "model_difference": 0.2772,
+   "types": 62
+  },
+  {
+   "neuropil": "SPS",
+   "regions": 349,
+   "size": 4812210.0,
+   "model_where": 53481.0,
+   "model_share": 0.0111,
+   "anatomy_share": 0.277,
+   "mean_hop": 2.773,
+   "flies": 16,
+   "recorded_variability": 0.6133,
+   "median_regions_per_fly": 10.5,
+   "model_difference": 0.3526,
+   "types": 122
+  },
+  {
+   "neuropil": "IPS",
+   "regions": 186,
+   "size": 3677607.0,
+   "model_where": 65439.0,
+   "model_share": 0.0178,
+   "anatomy_share": 0.3975,
+   "mean_hop": 2.688,
+   "flies": 10,
+   "recorded_variability": 0.5379,
+   "median_regions_per_fly": 10.0,
+   "model_difference": 0.3512,
+   "types": 119
+  },
+  {
+   "neuropil": "FLA",
+   "regions": 6,
+   "size": 1040412.0,
+   "model_where": 579.0,
+   "model_share": 0.0006,
+   "anatomy_share": 0.0406,
+   "mean_hop": 3.717,
+   "flies": 0,
+   "recorded_variability": null,
+   "median_regions_per_fly": null,
+   "model_difference": 0.9723,
+   "types": 21
+  },
+  {
+   "neuropil": "CAN",
+   "regions": 26,
+   "size": 132736.0,
+   "model_where": 2061.0,
+   "model_share": 0.0155,
+   "anatomy_share": 0.2055,
+   "mean_hop": 2.867,
+   "flies": 0,
+   "recorded_variability": null,
+   "median_regions_per_fly": null,
+   "model_difference": 0.866,
+   "types": 29
+  },
+  {
+   "neuropil": "PRW",
+   "regions": 7,
+   "size": 1418615.0,
+   "model_where": 0.0,
+   "model_share": 0.0,
+   "anatomy_share": 0.0045,
+   "mean_hop": 3.879,
+   "flies": 0,
+   "recorded_variability": null,
+   "median_regions_per_fly": null,
+   "model_difference": null,
+   "types": 2
+  }
+ ]
+}
