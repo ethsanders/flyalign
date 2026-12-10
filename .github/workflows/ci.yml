@@ -24,3 +24,15 @@ jobs:
           python-version: "3.12"
       - run: pip install ./tools/prereg-kit pytest
       - run: pytest -q tools/prereg-kit/tests
+  site-data:
+    # the website's data must be regenerable from the committed result files, byte for byte
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: python site/build/build_site_data.py
+      - run: git diff --exit-code -- site/data
+      - run: node --check site/assets/app.js && node --check site/assets/brain3d_view.js
