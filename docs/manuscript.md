@@ -331,7 +331,13 @@ activity is across 36 neuropils: the planned partial correlation, with neuropil 
 = 0.015, short of the planned 0.01; Figure 8c), against +0.308 for anatomy alone, and the simulation is not shown to add to
 anatomy (+0.212, p = 0.11); the uncontrolled correlation, not a planned test, is +0.514. The model's difference between the
 connectomes went the wrong way against recorded variability between flies (V1, Spearman -0.580; V2, -0.641; n = 12
-neuropils; `docs/pacheco_results.md`). In the antennal lobe, wiring spread across the three connectomes was not related
+neuropils; `docs/pacheco_results.md`). An exploratory diagnosis under a plan frozen before it ran
+(`docs/diag_pacheco_results.md`) found the P1 shortfall consistent with two choices fixed in the plan, the drive rate
+(P1 +0.554 at 20 Hz, +0.400 at 40 Hz, +0.366 at 80 Hz, the planned rate) and pooling the three recorded stimuli
+(pulse +0.474, sine +0.374, white noise +0.537); these are post hoc and do not change the verdict. No candidate
+explained V1 and V2: one neuropil, transmitter signs, near-silent types, the unequal number of driven Johnston's-organ
+neurons and pooling the sexes were each ruled out, name mapping was not decided, and the V1 coefficient changes sign across pairs of
+drive rates (-0.580 to +0.327), so at 12 neuropils it is not a stable property of the model. In the antennal lobe, wiring spread across the three connectomes was not related
 to recorded spread between 69 flies (Churgin et al. 2025; 17 glomeruli, 0.352, one-sided p = 0.083), in a test of low
 power: for a true rank correlation of 0.7 the design calculation gives 0.22 to 0.39 with 13 glomeruli and 0.29 to 0.54
 with 20 (it was not run at 17; `docs/review4_results.md`). Of five planned case checks against recorded sex
@@ -351,7 +357,10 @@ signs are mixed, mostly excitatory for R1-6 and R8 but 0.636 to 0.704 inhibitory
 excitatory in both (a rule stated in the frozen plan after seeing that), the reduction's transfer loss stayed small, but
 the other planned predictions held in only three of four directions and the linear comparison in two of four, with
 most failures from male left to FlyWire left (`docs/vision_results.md`); the result does not extend to vision in this
-model, and Poisson drive of photoreceptor types is not light. In an exploratory check (`results/channel_sign_check.json`, no generated report), all 26 touch and taste
+model, and Poisson drive of photoreceptor types is not light. An exploratory diagnosis (`docs/diag_vision_results.md`)
+found no cause: the sign rule was applied as intended, and neither downstream sign disagreement, the dorsal-rim grouping
+nor unequal photoreceptor counts tracks the failures; the closest candidate, few active target units where comparisons
+fail, fell short of its planned threshold (Spearman -0.478 against -0.5). In an exploratory check (`results/channel_sign_check.json`, no generated report), all 26 touch and taste
 candidate channels are excitatory in both connectomes (at most 0.037 of one channel's output inhibitory). Smell was not
 testable: of 51 olfactory channels, one stayed below the ignition guard where ten were required (Supplementary note 7).
 
