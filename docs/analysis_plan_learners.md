@@ -1,7 +1,7 @@
 # Plan: learned maps with widened grids and clipped predictions (audit finding 7)
 
 Written 2026-12-03 and frozen by the commit that carries this sentence. Before freezing, nothing below had been run
-on brain data except the dry run described in its own section (job 23642, from the draft commit 9fec13b): the seven
+on brain data except the dry run described in its own section (job 23642, from the draft commit b28f5e9): the seven
 unit tests passed, and the settings the frozen grids select for `ridge_cf` and `kernel_ridge` in fold 0 equal those
 stored in `results/baselines`. Every score that run printed was computed on shuffled targets.
 

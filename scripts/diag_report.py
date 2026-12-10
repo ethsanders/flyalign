@@ -16,7 +16,7 @@ def table(rows, head):
 P = json.load(open('results/diag_pacheco/results.json')); L = []
 w = L.append
 w('# Why the Pacheco et al. 2021 checks failed: exploratory diagnosis, results\n')
-w('Plan: `docs/analysis_plan_diag_pacheco.md` (frozen in commit b83566d before any computation). Written by `scripts/diag_report.py` from '
+w('Plan: `docs/analysis_plan_diag_pacheco.md` (frozen in commit d38915d before any computation). Written by `scripts/diag_report.py` from '
   '`results/diag_pacheco/results.json` (`scripts/diag_pacheco.py`, run on <cluster-login-host>, CPU). **Exploratory diagnosis, not a test. No failed test is '
   're-scored: P1, P2, V1 and V2 of `docs/pacheco_results.md` did not hold and still do not.** No p-value is given for any modified statistic. ' + CHANCE + '\n')
 c0 = P['check0']; w(f"**Check 0 (reproduction):** {'passed' if c0['passed'] else 'FAILED'}: `scripts/pa_analyze.py` rerun gives "
@@ -57,7 +57,7 @@ PL = L
 # ===================================================================================================== Vision
 V = json.load(open('results/diag_vision/results.json')); L = []; w = L.append
 w('# Why the vision comparisons failed: exploratory diagnosis, results\n')
-w('Plan: `docs/analysis_plan_diag_vision.md` (frozen in commit b83566d before any computation). Written by `scripts/diag_report.py` from '
+w('Plan: `docs/analysis_plan_diag_vision.md` (frozen in commit d38915d before any computation). Written by `scripts/diag_report.py` from '
   '`results/diag_vision/results.json` (`scripts/diag_vision.py`, run on <cluster-login-host>, CPU, with `FLYALIGN_VIS_DRA=1`, `FLYALIGN_SENSORY_SIGN=1`, '
   '`FLYALIGN_XA_RES=results/vision/rule1`). **Exploratory diagnosis, not a test. No failed test is re-scored: the verdicts of `docs/vision_results.md` '
   'stand.** ' + CHANCE + '\n')
@@ -155,7 +155,7 @@ w('### E3. Dorsal rim\n')
 L += table([(x['direction'], x['comparison'], x['channel'], x['committed'], x['no_split']) for x in E3a['sign_changes']], ['direction', 'comparison', 'channel', 'committed mean', 'without split']); w('')
 L += table([(k.replace('|', ' '), v['neurons'], v['dra_share']) for k, v in E3b['groups'].items()], ['group', 'neurons', 'share of output onto DRA types']); w('')
 w('## Deviations and notes\n')
-w('- `scripts/diag_vision.py` first failed on a variable-name clash after check 0 (a boolean reused the name of the reference results); fixed in 157ee99 without changing any computation, then rerun.')
+w('- `scripts/diag_vision.py` first failed on a variable-name clash after check 0 (a boolean reused the name of the reference results); fixed in 8d6de1d without changing any computation, then rerun.')
 w('- E3b compares R7_unclear with R7d and R8_unclear with R8d (the plan says "R7d/R8d").')
 w('- E3a uses the existing no-split analysis (`results/repro/cluster_a/vis_nodra.json`); no simulation drove the dorsal-rim neurons.\n')
 Path('docs/diag_vision_results.md').write_text('\n'.join(L) + '\n', encoding='utf-8', newline='\n')

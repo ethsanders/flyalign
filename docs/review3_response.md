@@ -1,6 +1,6 @@
 # Response to the cold review of 2026-12-09 (`docs/review_cold_2026-12-09b.md`)
 
-Point by point. "Main" means the fixes already committed before this revision (8999b1f, bdb9138); "this revision"
+Point by point. "Main" means the fixes already committed before this revision (fe6f135, 1c3b85a); "this revision"
 means the restructuring commit that adds this file. Main text (Abstract to the end of the Discussion) went from 7,058
 to 4,721 words; the supplement went from 2,316 to 3,905 words and now has seven notes after Supplementary Table 1, in
 `docs/manuscript.md` (one build, one number check).

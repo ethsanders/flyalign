@@ -19,7 +19,7 @@ Nothing here rewrites an earlier verdict. The new verdicts are reported next to 
 
 ## Source list: the cited planned predictions
 
-Manuscript at commit bdb9138 (`docs/manuscript.md`). `grep -n "(planned" docs/manuscript.md` returns 23 lines: 117, 126,
+Manuscript at commit 1c3b85a (`docs/manuscript.md`). `grep -n "(planned" docs/manuscript.md` returns 23 lines: 117, 126,
 133, 135, 139, 149, 160, 163, 170, 210, 224, 233, 241, 242, 243, 245, 259, 268, 271, 340, 369, 724, 725. The grep
 finds no line in section 7 (nerve cord) or section 8 (hemibrain), whose planned verdicts are written as "All eight
 planned predictions held" (line 293) and "all as planned" (lines 316 to 318). Because task (a) names those two pairs,

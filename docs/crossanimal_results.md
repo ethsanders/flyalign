@@ -13,7 +13,7 @@
 > median and verdict below is unchanged. The numbers in this document are superseded by that one as the source to
 > cite; they happen to be identical.
 
-Plan: `docs/analysis_plan_crossanimal.md` (frozen in commit 948af73, before the pilot). Every number below is
+Plan: `docs/analysis_plan_crossanimal.md` (frozen in commit 4def5e3, before the pilot). Every number below is
 written by a script from `results/crossanimal/results.json` and `exploratory.json`; regenerate with
 `scripts/xa_run.py` (pilot, then mix, four instances), `scripts/xa_library.py`, `scripts/xa_analyze.py`,
 `scripts/xa_exploratory.py`.

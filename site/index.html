@@ -210,14 +210,14 @@
             neurons, input from undriven Johnston's organ neurons (the balance between the driven zones was not
             decided), neuron size, the scale of the calcium signal and rebound
             responses were each ruled out.
-            <a href="{{REPO_URL}}/blob/main/docs/baker_diag_results.md">Diagnosis results</a>.</dd>
+            <a href="https://github.com/ethsanders/flyalign/blob/main/docs/baker_diag_results.md">Diagnosis results</a>.</dd>
           <dt>Tested</dt><dd>A test in the full spiking model, planned after the diagnosis, removed the outgoing synapses
             of the three hub inhibitory types (four neurons). The ranking moved most of the way to zero but stopped short
             of the planned threshold, a partial result; the matched control was uninformative: its only eligible cell types barely fire, and removing
             them changed nothing. This is consistent with the
             reversal arising from the model's inhibition by a few neurons. Whether these neurons inhibit these cell types
             in real flies is not tested here, and the verdict above stands.
-            <a href="{{REPO_URL}}/blob/main/docs/baker_inhibition_results.md">Test results</a>.</dd>
+            <a href="https://github.com/ethsanders/flyalign/blob/main/docs/baker_inhibition_results.md">Test results</a>.</dd>
         </dl>
       </div>
       <div class="fig"><div class="figbox" id="fig-baker"></div></div>
@@ -238,7 +238,7 @@
             comparison between connectomes no cause was found: one neuropil, transmitter signs, near-silent cell types,
             unequal numbers of driven ear neurons and pooling the sexes were each ruled out, and the name mapping was not
             decided. The coefficient changes sign between drive rates, so at 12 neuropils it is not a stable property of the model.
-            <a href="{{REPO_URL}}/blob/main/docs/diag_pacheco_results.md">Diagnosis results</a>.</dd>
+            <a href="https://github.com/ethsanders/flyalign/blob/main/docs/diag_pacheco_results.md">Diagnosis results</a>.</dd>
         </dl>
       </div>
       <div class="fig"><div class="figbox" id="fig-pacheco"></div></div>
@@ -270,7 +270,7 @@
             disagreement in downstream signs, the grouping of dorsal-rim photoreceptors nor unequal photoreceptor counts
             tracks the failures. The closest candidate, few active target cell types where comparisons fail, fell just
             short of its planned threshold.
-            <a href="{{REPO_URL}}/blob/main/docs/diag_vision_results.md">Diagnosis results</a>.</dd>
+            <a href="https://github.com/ethsanders/flyalign/blob/main/docs/diag_vision_results.md">Diagnosis results</a>.</dd>
         </dl>
       </div>
       <div class="fig"><div class="figbox" id="fig-vision"></div></div>
@@ -315,7 +315,7 @@
           <dt>Checked</dt><dd data-neg="hemibrain-dry"></dd>
           <dt>Means</dt><dd>The two female connectomes agree less than FlyWire and the male CNS on the same cell types,
             which by the plan cannot rank sex against truncation.
-            <a href="{{REPO_URL}}/blob/main/docs/hemibrain_results.md">Results</a>.</dd>
+            <a href="https://github.com/ethsanders/flyalign/blob/main/docs/hemibrain_results.md">Results</a>.</dd>
         </dl>
       </div>
     </article>
@@ -357,7 +357,7 @@
     <h2>Install and run</h2>
     <p><code>flyalign</code> is a Python package. Its tests run on a CPU in about a minute on small synthetic
       connectomes, with no data to download.</p>
-<pre><code>pip install "flyalign[gpu] @ git+{{REPO_URL}}"      # or: pip install -e ".[gpu,test]" in a clone</code></pre>
+<pre><code>pip install "flyalign[gpu] @ git+https://github.com/ethsanders/flyalign"      # or: pip install -e ".[gpu,test]" in a clone</code></pre>
     <div class="builder">
       <form class="builder-form" id="builder" aria-labelledby="builder-h">
         <h3 id="builder-h">Build a prediction command</h3>
@@ -432,13 +432,13 @@ prereg-kit numbers paper.md results/*.json --rounding</code></pre>
 <pre><code>@software{sanders_flyalign,
   author = {Sanders, Ethan S.},
   title  = {flyalign: comparing whole-brain Drosophila connectome models},
-  url    = {{{REPO_URL}}},
+  url    = {https://github.com/ethsanders/flyalign},
   note   = {Software; cite the preprint when available}
 }</code></pre>
     <p>Please also cite the model and the data: Shiu et al. 2024 (Nature 634, 210&ndash;219); FlyWire (Dorkenwald et
       al. 2024; Schlegel et al. 2024); the male CNS (Berg et al. 2026).</p>
     <ul class="links">
-      <li><a href="{{REPO_URL}}">Source code and documentation</a></li>
+      <li><a href="https://github.com/ethsanders/flyalign">Source code and documentation</a></li>
       <li><a href="https://github.com/philshiu/Drosophila_brain_model">Shiu et al. reference model</a></li>
       <li><a href="https://flywire.ai/">FlyWire</a> and <a href="https://male-cns.janelia.org/">the male CNS</a></li>
     </ul>

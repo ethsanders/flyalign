@@ -7,7 +7,7 @@ simulation), `scripts/bi_analyze.py` (analysis), `scripts/bi_report.py`; output 
 ## Where the hypothesis comes from, and what this can and cannot say
 
 - **The hypothesis was chosen after seeing the data.** It comes from the exploratory diagnosis
-  (`docs/analysis_plan_diag_baker.md`, results `docs/baker_diag_results.md`, commit 3408ebf). There, in the net
+  (`docs/analysis_plan_diag_baker.md`, results `docs/baker_diag_results.md`, commit 98edbdb). There, in the net
   input the model gave the 25 recorded Baker classes, three GABAergic FlyWire types carried the most inhibitory
   input: CB3911, AN_multi_33 and CB3882 (check 5b). Removing their synapses at first order, with the rates of the
   scored run held fixed, moved rho from -0.677 to -0.087 (check 5c). That number was seen before this plan was

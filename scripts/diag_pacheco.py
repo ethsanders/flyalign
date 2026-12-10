@@ -1,4 +1,4 @@
-"""Exploratory diagnosis of the Pacheco checks, exactly as frozen in docs/analysis_plan_diag_pacheco.md (b83566d).
+"""Exploratory diagnosis of the Pacheco checks, exactly as frozen in docs/analysis_plan_diag_pacheco.md (d38915d).
   (environment of cluster/job_pacheco.sh)  python scripts/diag_pacheco.py --h5 FILE --neuropil DIR
 -> results/diag_pacheco/results.json  (and results/diag_pacheco/repro/results.json, the reproduction of pa_analyze).
 Runs scripts/pa_analyze.py unchanged (output redirected) for the shared definitions, then the checks.  No p-values for
@@ -15,7 +15,7 @@ sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 inputs = [a.h5, f'{a.neuropil}/per_neuron_neuropil_count_pre_783.feather', f'{a.neuropil}/per_neuron_neuropil_count_post_783.feather',
           'results/pacheco/sim/counts_flywire.npz', 'results/pacheco/sim/counts_male.npz', 'results/pacheco/sim/driven_flywire.npy', 'results/pacheco/sim/driven_male.npy',
           'results/baker/sim/counts_flywire_zones.npz', 'results/baker/mapping.json', 'results/baker/results.json', 'results/pacheco/results.json']
-R = dict(plan='docs/analysis_plan_diag_pacheco.md', plan_commit='b83566d', inputs={p: sha(p) for p in inputs})
+R = dict(plan='docs/analysis_plan_diag_pacheco.md', plan_commit='d38915d', inputs={p: sha(p) for p in inputs})
 
 # ---- check 0: run pa_analyze.py unchanged into results/diag_pacheco/repro --------------------------------------------
 sys.argv = ['pa_analyze.py', '--h5', a.h5, '--neuropil', a.neuropil, '--out', str(OUT / 'repro')]

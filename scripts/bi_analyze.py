@@ -1,4 +1,4 @@
-"""Analysis for docs/analysis_plan_baker_inhibition.md (frozen, commit 9a23f35).  CPU job on <cluster-login-host>
+"""Analysis for docs/analysis_plan_baker_inhibition.md (frozen, commit ba74487).  CPU job on <cluster-login-host>
   python -I scripts/bi_analyze.py --baker                       -> results/baker_inhib/analysis.json
   python -I scripts/bi_analyze.py --pacheco --h5 F --neuropil D -> results/baker_inhib/pacheco_<condition>/results.json (scripts/pa_analyze.py, unchanged)"""
 import sys, os, argparse, json, runpy

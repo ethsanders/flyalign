@@ -1,6 +1,6 @@
 # Why the vision comparisons failed: exploratory diagnosis, results
 
-Plan: `docs/analysis_plan_diag_vision.md` (frozen in commit b83566d before any computation). Written by `scripts/diag_report.py` from `results/diag_vision/results.json` (`scripts/diag_vision.py`, run on <cluster-login-host>, CPU, with `FLYALIGN_VIS_DRA=1`, `FLYALIGN_SENSORY_SIGN=1`, `FLYALIGN_XA_RES=results/vision/rule1`). **Exploratory diagnosis, not a test. No failed test is re-scored: the verdicts of `docs/vision_results.md` stand.** With this many checks and thresholds, some "supports" readings are expected by chance alone; none was corrected for multiplicity. A supported cause is written "consistent with"; a cause would be called confirmed only after a conditional GPU resimulation supports it.
+Plan: `docs/analysis_plan_diag_vision.md` (frozen in commit d38915d before any computation). Written by `scripts/diag_report.py` from `results/diag_vision/results.json` (`scripts/diag_vision.py`, run on <cluster-login-host>, CPU, with `FLYALIGN_VIS_DRA=1`, `FLYALIGN_SENSORY_SIGN=1`, `FLYALIGN_XA_RES=results/vision/rule1`). **Exploratory diagnosis, not a test. No failed test is re-scored: the verdicts of `docs/vision_results.md` stand.** With this many checks and thresholds, some "supports" readings are expected by chance alone; none was corrected for multiplicity. A supported cause is written "consistent with"; a cause would be called confirmed only after a conditional GPU resimulation supports it.
 
 **Check 0 (reproduction):** passed: the instrumented rerun of `scripts/vision_analyze.py` equals `results/vision/results.json` in every value to 4 decimals (0 differences).
 
@@ -95,7 +95,7 @@ Types present in both connectomes: 7175; with opposite majority output sign: 176
 
 ## Deviations and notes
 
-- `scripts/diag_vision.py` first failed on a variable-name clash after check 0 (a boolean reused the name of the reference results); fixed in 157ee99 without changing any computation, then rerun.
+- `scripts/diag_vision.py` first failed on a variable-name clash after check 0 (a boolean reused the name of the reference results); fixed in 8d6de1d without changing any computation, then rerun.
 - E3b compares R7_unclear with R7d and R8_unclear with R8d (the plan says "R7d/R8d").
 - E3a uses the existing no-split analysis (`results/repro/cluster_a/vis_nodra.json`); no simulation drove the dorsal-rim neurons.
 

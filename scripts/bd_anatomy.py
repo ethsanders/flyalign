@@ -1,4 +1,4 @@
-"""Exploratory diagnosis of the Baker inversion, docs/analysis_plan_diag_baker.md (frozen, commit 0832ef0):
+"""Exploratory diagnosis of the Baker inversion, docs/analysis_plan_diag_baker.md (frozen, commit 2551b89):
 step 0 and candidates 1 to 7 and 9.  Local, CPU, no brain simulation (2e runs the project's simulator on a
 three-neuron toy network only).
   python -I scripts/bd_anatomy.py [--out results/baker_diag]

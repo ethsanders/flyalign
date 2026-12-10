@@ -1528,8 +1528,8 @@ read in full are to be read before submission.
    - Done. Introduction: the 30 % figure no longer says "between brains". Discussion: the Randi et al. sentence
      now says what the abstract says and that only the abstract was read.
    - Open. "Every analysis followed a plan committed before" still has no commit hashes as its source. The
-     documents give a hash for some plans only (crossanimal 948af73, wiring 1df202a, the first ladder 3e4ccfb,
-     stress a1e4b67, stimulation 62885e6); the others must be taken from the repository history.
+     documents give a hash for some plans only (crossanimal 4def5e3, wiring fcf5342, the first ladder 7f22c01,
+     stress a7bb92f, stimulation 5bfe443); the others must be taken from the repository history.
    - Done. The shuffle control (section 3, Supplementary note 3) written from `shuffle_results.md` and
      `analysis_plan_shuffle.md`. The abstract, the introduction and the Discussion now use it, with its caveats.
    - Done. The olfactory section (now in Supplementary note 1) and the Limits paragraph on smell rewritten against

@@ -29,7 +29,7 @@ cannot be made with a translation result in view.
     (interquartile range 1.44 to 2.98 with all connections, 2.61 to 9.01 at 5).
   - 1.7 % of BANC's output synapses come from neurons without a transmitter prediction.
 - What each rule below does to the wiring (no simulation; printed by loading the brains under each rule, code at
-  commit `e06c1a4`):
+  commit `34068cc`):
 
 | rule | animal | signs changed | connections | calibration |
 |---|---|---|---|---|

@@ -1,4 +1,4 @@
-"""Second-state sensitivity of the primary brain pair, as frozen in docs/analysis_plan_state_sensitivity.md (commit 628304a).
+"""Second-state sensitivity of the primary brain pair, as frozen in docs/analysis_plan_state_sensitivity.md (commit c656f17).
 Exploratory.  Analysis only; no simulation.  Reuses the official pipeline: the setup and predictor functions of
 scripts/xa_controls.py (which reproduced results/crossanimal_official/results.json and wrote results/controls/results.json)
 are loaded from that file unchanged; only the per-stimulus scores are kept so that medians can be taken on subsets.
@@ -80,7 +80,7 @@ for s_k, t_k in pairs:
                           published_in='results/crossanimal_official/results.json' if k != 'S_forward' else 'results/controls/results.json',
                           n_reproduced=n, n_published=published_n[k], n_units=nu, n_units_published=pr['n_units'], match=bool(med == published[k])))
 
-result = dict(plan='docs/analysis_plan_state_sensitivity.md', plan_commit='628304a', exploratory=True, simulations=str(res).replace('\\', '/'),
+result = dict(plan='docs/analysis_plan_state_sensitivity.md', plan_commit='c656f17', exploratory=True, simulations=str(res).replace('\\', '/'),
               on_threshold_active_neurons=ON, histogram_edges=EDGES[:-1] + ['inf'], step1_instances=step1,
               step2_reproduction=dict(rows=check, holds=bool(all(r['match'] for r in check))))
 if not result['step2_reproduction']['holds']:

@@ -104,8 +104,8 @@ Fix:
   p < 0.01 on data with target responses reassigned, in 3 to 4 of 4 directions for most predictions. The hemibrain
   dry check failed for the same reason.
 - The permutation null added afterwards was applied only to six or seven headline comparisons per pair. The
-  analysis was otherwise sound: the plan was frozen after the nerve-cord finding (commit 2199cae, 18:37, after
-  72db30b at 18:35), and the brain and cord pairs exceed all 1,000 permutations.
+  analysis was otherwise sound: the plan was frozen after the nerve-cord finding (commit 8b45442, 18:37, after
+  6ccc978 at 18:35), and the brain and cord pairs exceed all 1,000 permutations.
 - Every other "held" verdict that uses the channel-level test still rests on a test shown to pass on null data.
   That covers the 44 of 45 controls repeated for the reduction, the hemibrain Z and C predictions, the BANC
   reduction comparisons, the hop-2 test and the edge-split tests.
@@ -135,12 +135,12 @@ Fix:
   `analysis_plan_vision.md`, `analysis_plan_sexdiff_cases.md`, `analysis_plan_revision2_stats.md`,
   `analysis_plan_revision2_controls.md` and `analysis_plan_revision2_null.md`.
 - I spot-checked six plans and each was committed before its results:
-  - vnc 161026b at 18:26, before results at 18:35;
-  - hemibrain 90f42cf at 18:27, before 429d663 at 18:54;
-  - revision2_controls 735990b at 18:32, before 1f8b1d7 at 19:09;
-  - revision2_null 2199cae at 18:37, before 1a185e8 at 19:12;
-  - vision 9276130 at 18:19, before acb4f17 at 18:37;
-  - revision 5bddbc4 at 17:43, before d27f1d4 at 17:49.
+  - vnc a93e8e9 at 18:26, before results at 18:35;
+  - hemibrain 07ecce4 at 18:27, before 548555a at 18:54;
+  - revision2_controls 1340941 at 18:32, before a7ce36a at 19:09;
+  - revision2_null 8b45442 at 18:37, before a044bd7 at 19:12;
+  - vision 78df38b at 18:19, before 2b231bf at 18:37;
+  - revision 8572362 at 17:43, before 83b9edb at 17:49.
 - A stale commit deleted the hemibrain plan, and a later commit restored it. The restored file is byte-identical to
   the frozen one.
 - The freeze times are local, self-attested git timestamps in an unpublished repository. The Code section reads
@@ -234,7 +234,7 @@ Fix:
    under the reversed cluster assignment, and the paper says Kohl et al.'s full text was not checked. Check it, or
    drop the paragraph. As written it is a coin-flip presented as agreement.
 9. Line 377: "All 26 touch and taste candidate channels are excitatory … (at most 0.037 …)". This comes from an
-   exploratory result file (`results/channel_sign_check.json`, commit baf6d4d) with no generated report. Label it
+   exploratory result file (`results/channel_sign_check.json`, commit c88b601) with no generated report. Label it
    exploratory and cite the file.
 10. Line 458: "a GPU implementation reproduces the NumPy one (1,010 stimuli compared, none differed)". I could not
     find this in any results report. Cite the validation output.
@@ -320,4 +320,4 @@ Verdicts: ✓ matches the report; ✗ wrong or inconsistent; ? not found in any 
 
 Plan-before-results spot checks (git): vnc, hemibrain (deleted then restored byte-identical), vision, revision,
 revision2_controls and revision2_null were all committed before their results. Of these, only the revision2_null
-plan changed after freezing: a disclosed descriptive addendum, 254b377, committed before computing.
+plan changed after freezing: a disclosed descriptive addendum, 8d2f894, committed before computing.

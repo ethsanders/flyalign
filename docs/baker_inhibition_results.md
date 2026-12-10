@@ -1,6 +1,6 @@
 # Does inhibition from three hub GABAergic types produce the inverted Baker ranking in the model? Results
 
-Plan: `docs/analysis_plan_baker_inhibition.md` (frozen in commit 9a23f35 before any simulation). Written by `scripts/bi_report.py` from `results/baker_inhib/analysis.json` (`scripts/bi_analyze.py`), the simulations of `scripts/bi_run.py` (`results/baker_inhib/sim_*`), `results/baker_inhib/controls.json` and `results/baker_inhib/pacheco_*`.
+Plan: `docs/analysis_plan_baker_inhibition.md` (frozen in commit ba74487 before any simulation). Written by `scripts/bi_report.py` from `results/baker_inhib/analysis.json` (`scripts/bi_analyze.py`), the simulations of `scripts/bi_run.py` (`results/baker_inhib/sim_*`), `results/baker_inhib/controls.json` and `results/baker_inhib/pacheco_*`.
 
 **Scope.** The three types (CB3911, AN_multi_33, CB3882) were chosen after seeing the exploratory diagnosis, which used the recordings. This tests the **model's** mechanism only. It cannot say whether these neurons are inhibitory in real flies. **No failed test is re-scored:** P1, P2, S1 and S2 of `docs/baker_results.md` and the Pacheco verdicts stand. Every p value below is descriptive.
 

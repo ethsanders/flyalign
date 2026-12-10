@@ -1,6 +1,6 @@
 # Second-state sensitivity of the primary brain pair (exploratory)
 
-Written by `scripts/state_sensitivity.py` from `results/state_sensitivity/results.json`. Plan: `docs/analysis_plan_state_sensitivity.md`, frozen at commit 628304a before any computation. **Exploratory throughout**: it changes no planned verdict. Data: `results/crossanimal_official` (the simulations behind the published primary numbers); no new simulation was run. The official pipeline was reused: the setup and predictor functions of `scripts/xa_controls.py` were executed unchanged from that file, and the medians were taken with `flyalign.translate.summarise` as in the published analysis.
+Written by `scripts/state_sensitivity.py` from `results/state_sensitivity/results.json`. Plan: `docs/analysis_plan_state_sensitivity.md`, frozen at commit c656f17 before any computation. **Exploratory throughout**: it changes no planned verdict. Data: `results/crossanimal_official` (the simulations behind the published primary numbers); no new simulation was run. The official pipeline was reused: the setup and predictor functions of `scripts/xa_controls.py` were executed unchanged from that file, and the medians were taken with `flyalign.translate.summarise` as in the published analysis.
 
 **Outcome under the plan's rule: at least one median moves by 0.02 or more.** Largest absolute change 0.0275. Medians moving by 0.02 or more: flywire_right -> male_right r0_anatomical +0.0275; male_left -> flywire_left r0_anatomical +0.0204.
 

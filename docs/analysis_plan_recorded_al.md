@@ -12,7 +12,7 @@ claim in either direction (see "Consequences").
   names, array shapes, the value range of a few arrays printed while inspecting file structure, the glomerulus label
   strings and how many flies carry each label, and the authors' analysis script `PN_analysis/evaluate_allData.m`.
   No response has been summarised by glomerulus, fly or odour.
-- Of the connectomes: the full wiring inventory `results/antennal_lobe/inspect.json` (commit `07acf16`). The wiring
+- Of the connectomes: the full wiring inventory `results/antennal_lobe/inspect.json` (commit `d32e961`). The wiring
   rules below were written knowing it. That is permitted here because the wiring is the predictor and the recorded
   responses are the outcome; it is still a choice made with the predictor in view, and is said so.
 - Simulated power (`results/antennal_lobe/power.json`): with at most 20 glomeruli and three animals a true rank

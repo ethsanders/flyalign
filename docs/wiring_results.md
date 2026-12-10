@@ -1,6 +1,6 @@
 # Wiring-informed translation and synthetic individuals: results
 
-Plan: `docs/analysis_plan_wiring.md` (commit 1df202a, frozen before the analyses). Numbers:
+Plan: `docs/analysis_plan_wiring.md` (commit fcf5342, frozen before the analyses). Numbers:
 `results/mixtures/wiring_results.json` (`scripts/wiring_translation.py`) and
 `results/synthetic/synthetic_results.json` (`scripts/synthetic_run.py`, `scripts/synthetic_analyze.py`).
 

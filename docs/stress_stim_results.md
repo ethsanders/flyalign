@@ -1,6 +1,6 @@
 # Stress tests of the wiring result, and the first stimulation rung: results
 
-Plans: `docs/analysis_plan_stress.md` (commit a1e4b67) and `docs/analysis_plan_stim.md` (commit 62885e6),
+Plans: `docs/analysis_plan_stress.md` (commit a7bb92f) and `docs/analysis_plan_stim.md` (commit 5bfe443),
 both frozen before their analyses. Numbers: `results/mixtures/wiring_results*.json`,
 `results/mixtures_litsigns/`, `results/stim/stim_results.json`.
 

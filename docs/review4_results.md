@@ -8,12 +8,12 @@ Times are git commit times in the project repository (author dates). "Pilot": th
 
 | study | plan frozen | pilot output | simulations | results document | plan to simulations (min) | simulation wall time (s) |
 |---|---|---|---|---|---|---|
-| official rerun (brain pair) | ba7eced 2026-12-01 12:59 | 760e3cb 2026-12-01 14:19 | 760e3cb 2026-12-01 14:19 | 760e3cb 2026-12-01 14:19 | 80 | 50 (4 files) |
-| nerve cords (male CNS, BANC) | 161026b 2026-12-08 18:26 | 772660b 2026-12-08 18:26 | 72db30b 2026-12-08 18:35 | 72db30b 2026-12-08 18:35 | 9 | 124 (4 files) |
-| vision | 9276130 2026-12-08 18:19 | a31b287 2026-12-08 18:15 | 70a51f8 2026-12-08 18:33 | acb4f17 2026-12-08 18:37 | 14 | 225 (4 files) |
-| hemibrain against FlyWire | 90f42cf 2026-12-08 18:27 | 46bc8aa 2026-12-08 18:27 | 36c6e8c 2026-12-08 18:43 | 429d663 2026-12-08 18:54 | 16 | 295 (4 files) |
-| Baker et al. 2022 cell types | b0282fd 2026-12-08 23:22 | 2f57b46 2026-12-08 23:22 | eec9c90 2026-12-08 23:44 | eec9c90 2026-12-08 23:44 | 22 | 4 (1 files) |
-| depth | 3364dec 2026-12-08 23:15 | add1360 2026-12-08 23:36 | 9de31e9 2026-12-09 00:42 | 9de31e9 2026-12-09 00:42 | 87 | 1742 (4 files) |
+| official rerun (brain pair) | 0765874 2026-12-01 12:59 | 63bc4d1 2026-12-01 14:19 | 63bc4d1 2026-12-01 14:19 | 63bc4d1 2026-12-01 14:19 | 80 | 50 (4 files) |
+| nerve cords (male CNS, BANC) | a93e8e9 2026-12-08 18:26 | b46a88e 2026-12-08 18:26 | 6ccc978 2026-12-08 18:35 | 6ccc978 2026-12-08 18:35 | 9 | 124 (4 files) |
+| vision | 78df38b 2026-12-08 18:19 | 2afd40c 2026-12-08 18:15 | b24b1a8 2026-12-08 18:33 | 2b231bf 2026-12-08 18:37 | 14 | 225 (4 files) |
+| hemibrain against FlyWire | 07ecce4 2026-12-08 18:27 | b864656 2026-12-08 18:27 | 1d4a282 2026-12-08 18:43 | 548555a 2026-12-08 18:54 | 16 | 295 (4 files) |
+| Baker et al. 2022 cell types | 2d3b581 2026-12-08 23:22 | bca53af 2026-12-08 23:22 | 8ee065e 2026-12-08 23:44 | 8ee065e 2026-12-08 23:44 | 22 | 4 (1 files) |
+| depth | 1412bdd 2026-12-08 23:15 | e4ba5f3 2026-12-08 23:36 | 2c37cb0 2026-12-09 00:42 | 2c37cb0 2026-12-09 00:42 | 87 | 1742 (4 files) |
 
 Result files scanned for a field naming a time, date, commit or hash: 972 JSON files under `results/`; files with such a field: 4 (results/repro/cluster_a/env_and_inputs.json: sha256./localscratch/<user>/flyalign/data/Drosophila_brain_model..git/HEAD, sha256./localscratch/<user>/flyalign/data/Drosophila_brain_model..git/config, sha256./localscratch/<user>/flyalign/data/Drosophila_brain_model..git/description; results/repro/rg/env_and_inputs.json: sha256./nethome/<user>/flyalign_scratch/data/Drosophila_brain_model..git/HEAD, sha256./nethome/<user>/flyalign_scratch/data/Drosophila_brain_model..git/config, sha256./nethome/<user>/flyalign_scratch/data/Drosophila_brain_model..git/description; results/sexdiff_cases/matching.json: git; results/sexdiff_cases/results.json: git). Meta files record package versions, platform, GPU model and wall time, and the input files' SHA-256, but no clock time and no code commit.
 

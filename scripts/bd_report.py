@@ -29,7 +29,7 @@ trigG1 = [k for k, v in [('1b 0.5', c1['1b_flip_low_inhibitory_0.5']), ('1b 0.7'
 trigG2 = c4['verdict'] in ('SUPPORTED', 'NOT DECIDED')
 L = []; w = L.append
 w('# Why the model inverts the Baker et al. 2022 ranking: exploratory diagnosis (results)\n')
-w('Plan: `docs/analysis_plan_diag_baker.md` (frozen in commit 0832ef0 before any of these computations). Written by `scripts/bd_report.py` from '
+w('Plan: `docs/analysis_plan_diag_baker.md` (frozen in commit 2551b89 before any of these computations). Written by `scripts/bd_report.py` from '
   '`results/baker_diag/anatomy.json` (`scripts/bd_anatomy.py`, local CPU), `results/baker_diag/record.json` (`scripts/bd_record.py`, <cluster-login-host> CPU job) and '
   '`results/baker_diag/record_stats.json`.\n')
 w('**Exploratory diagnosis. No failed test is re-scored: P1, P2, S1 and S2 of `docs/baker_results.md` keep their verdicts (all did not hold).** Every correlation here is descriptive '

@@ -1,6 +1,6 @@
 # Why the model inverts the Baker et al. 2022 ranking: exploratory diagnosis (results)
 
-Plan: `docs/analysis_plan_diag_baker.md` (frozen in commit 0832ef0 before any of these computations). Written by `scripts/bd_report.py` from `results/baker_diag/anatomy.json` (`scripts/bd_anatomy.py`, local CPU), `results/baker_diag/record.json` (`scripts/bd_record.py`, <cluster-login-host> CPU job) and `results/baker_diag/record_stats.json`.
+Plan: `docs/analysis_plan_diag_baker.md` (frozen in commit 2551b89 before any of these computations). Written by `scripts/bd_report.py` from `results/baker_diag/anatomy.json` (`scripts/bd_anatomy.py`, local CPU), `results/baker_diag/record.json` (`scripts/bd_record.py`, <cluster-login-host> CPU job) and `results/baker_diag/record_stats.json`.
 
 **Exploratory diagnosis. No failed test is re-scored: P1, P2, S1 and S2 of `docs/baker_results.md` keep their verdicts (all did not hold).** Every correlation here is descriptive (Spearman; 95 % bootstrap interval over classes, 10,000 resamples; two-sided permutation p, 10,000 permutations).
 

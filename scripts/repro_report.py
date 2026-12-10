@@ -138,7 +138,7 @@ for r in [r for r in runs if r.get('fit_rank')]:
     FIND.append(f'- **Forced runner-up in every fit, {r["tag"]} (rank {r["fit_rank"]}; extreme, includes fits where the alternative is far worse).** Max median difference '
                 f'{v["max_median_abs_diff"]:.4f}; verdict changes: {", ".join(x["path"].split("/")[-1] for x in v["top_verdict_changes"]) or "none"}; directions holding '
                 f'(committed, rerun): {"; ".join(f"{k} {a}->{b}" for k, (a, b) in v["n_directions_holding"].items()) or "unchanged"}.')
-FIND.append('- **Which analyses ran on RG.** From commit messages and logs: vision analysis and dry run (jobs 253046, 253044; commit acb4f17), nerve-cord analysis and dry run '
+FIND.append('- **Which analyses ran on RG.** From commit messages and logs: vision analysis and dry run (jobs 253046, 253044; commit 2b231bf), nerve-cord analysis and dry run '
             '(job 253043, logs/vnc_analyze.log, logs/vnc_dry.log), hemibrain analysis and dry runs (jobs 253047 to 253050, logs/hb/). Revision 2 and 3 analyses ran on '
             '<cluster-login-host> and already reproduced the main study there (docs/revision3_results.md). Simulations were not rerun.')
 

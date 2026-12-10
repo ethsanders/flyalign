@@ -185,7 +185,7 @@ this down to "is driven by units tied at zero".
 13. Line 409 is one 70-word sentence that defines the headline predictor. Move the reduction's definition first and
 give it its own short paragraph and equation.
 14. Supplementary Table 1 and lines 462-463. For `analysis_plan_official_rerun.md` the "frozen in" and "first results"
-commits are the same (ba7eced), and that commit's change to `crossanimal_results.md` records a defect, not the rerun's
+commits are the same (0765874), and that commit's change to `crossanimal_results.md` records a defect, not the rerun's
 results. `scripts/prereg_table.py` uses `git merge-base --is-ancestor`, which is true for the same commit, and takes
 the first results document that mentions the plan's name. Require strict precedence, and point to the document that
 reports the plan's outcome.

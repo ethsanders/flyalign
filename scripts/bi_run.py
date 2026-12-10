@@ -1,4 +1,4 @@
-"""docs/analysis_plan_baker_inhibition.md (frozen, commit 9a23f35).
+"""docs/analysis_plan_baker_inhibition.md (frozen, commit ba74487).
   python -I scripts/bi_run.py --pick-controls                 -> results/baker_inhib/controls.json   (CPU; no recording used)
   python -I scripts/bi_run.py --sim [--device cuda]           -> results/baker_inhib/sim_<condition>/counts_<brain>.npz, meta_<brain>.json, driven_<brain>.npy
 The simulation is scripts/pa_run.py with one change: before the simulator is built, the outgoing synapses (rows of the

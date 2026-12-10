@@ -1,4 +1,4 @@
-"""Exploratory diagnosis of the vision comparisons, exactly as frozen in docs/analysis_plan_diag_vision.md (b83566d).
+"""Exploratory diagnosis of the vision comparisons, exactly as frozen in docs/analysis_plan_diag_vision.md (d38915d).
   FLYALIGN_XA_RES=results/vision/rule1 FLYALIGN_SENSORY_SIGN=1 FLYALIGN_VIS_DRA=1 (cluster/vision.sh)  python scripts/diag_vision.py
 -> results/diag_vision/results.json (and results/diag_vision/repro_results.json, the instrumented rerun of the analysis).
 Check 0 runs scripts/vision_analyze.py with three textual patches only: output folder, output file name, and one line
@@ -12,7 +12,7 @@ assert os.environ.get('FLYALIGN_VIS_DRA') == '1' and os.environ.get('FLYALIGN_SE
 OUT = Path('results/diag_vision'); OUT.mkdir(parents=True, exist_ok=True)
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest(); RES = Path('results/vision/rule1')
 inputs = sorted(str(p).replace('\\', '/') for p in RES.iterdir()) + ['results/vision/results.json', 'results/repro/cluster_a/vis_nodra.json']
-R = dict(plan='docs/analysis_plan_diag_vision.md', plan_commit='b83566d', env={k: v for k, v in os.environ.items() if k.startswith('FLYALIGN_')}, inputs={p: sha(p) for p in inputs})
+R = dict(plan='docs/analysis_plan_diag_vision.md', plan_commit='d38915d', env={k: v for k, v in os.environ.items() if k.startswith('FLYALIGN_')}, inputs={p: sha(p) for p in inputs})
 
 # ---- check 0: instrumented rerun ------------------------------------------------------------------------------------
 src = open('scripts/vision_analyze.py', encoding='utf-8').read()

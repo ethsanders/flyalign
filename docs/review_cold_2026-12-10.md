@@ -1,7 +1,7 @@
 # Referee report (cold read), PLOS Computational Biology
 
 Manuscript: "Differences in cell-type wiring predict how simulated responses differ between fly connectomes: tests in
-three connectome pairs" (`docs/manuscript.md`, HEAD eb6743f; PDF `paper/manuscript.pdf`).
+three connectome pairs" (`docs/manuscript.md`, HEAD f1dc172; PDF `paper/manuscript.pdf`).
 Reviewer stance: independent; earlier review files, the review-3 response and the campaign documents were not read.
 Spot checks: generated reports in `docs/*_results.md`, `banc_diagnosis.md`, `repro_results.md`, `preregistration_table.md`,
 and git history for eight plans (baker, depth, revision3, hemibrain, vnc, revision2_null, vision, pacheco).
@@ -65,7 +65,7 @@ that it falls from about 0.9 at one synapse to 0.62–0.85 at two. Report the ho
 **3. The equivalence test exists but is not reported, and the transfer claim rests on a point threshold.** (Abstract
 "as well as when fitted there"; §2 lines 104–107; §8 line 232; Methods Statistics.)
 "Transfer loss below 0.03" is a threshold on a median, not an equivalence test. `revision3_results.md` (frozen plan
-82f2e52) ran TOST, margin ±0.03 at α = 0.01. Results:
+1ef930d) ran TOST, margin ±0.03 at α = 0.01. Results:
 - brain pair: 4/4;
 - nerve cords: 4/4;
 - hemibrain: 0/4, not "one of four";
@@ -83,8 +83,8 @@ the Statistics section should say so plainly.** (Lines 67–77, 428–439, 441�
 - The primary test changed from tests over channel sets or stimuli to a channel-level Wilcoxon.
 - The nerve-cord dry run then showed that the channel-level Wilcoxon passes on reassigned data, and the hemibrain
   planned dry check failed.
-- The permutation null that now guards the headline was frozen after the nerve-cord results (plan 2199cae, 18:37,
-  after vnc results 72db30b, 18:35) and applied to them post hoc.
+- The permutation null that now guards the headline was frozen after the nerve-cord results (plan 8b45442, 18:37,
+  after vnc results 6ccc978, 18:35) and applied to them post hoc.
 All of this is disclosed piecemeal. Taken together, the decision rule behind the headline was fixed after the data.
 The hemibrain plan also said the change analysis is "not reported until the cause is understood"
 (`hemibrain_results.md`), and §8 reports it.
@@ -222,14 +222,14 @@ the rate network (modelclass_results.md gives 15 channels but not "of 26" explic
 
 | plan | frozen | first results | order |
 |---|---|---|---|
-| baker | b0282fd 12-08 23:22 | eec9c90 23:44 | plan first; not in Supp. Table 1 |
-| depth | 3364dec 12-08 23:15 | 9de31e9 12-09 00:42 | plan first; not in Supp. Table 1 |
-| revision3 | 82f2e52 12-08 19:35 | 8f4d723 23:20 | plan first; not in Supp. Table 1 |
-| hemibrain | 90f42cf 18:27 | sims 36c6e8c 18:43; results 429d663 18:54 | plan first; plan deleted and restored byte-identical (disclosed) |
-| vnc | 161026b 18:26 | 72db30b 18:35 (simulations and results in one commit) | plan first by 9 min |
-| revision2_null | 2199cae 18:37 | 1a185e8 19:12 | plan after vnc results (post hoc for vnc, as disclosed) |
-| vision | 9276130 18:19 | acb4f17 18:37 | plan first |
-| pacheco | 9af02c5 12-02 11:33 | f90beee 11:39 | plan first |
+| baker | 2d3b581 12-08 23:22 | 8ee065e 23:44 | plan first; not in Supp. Table 1 |
+| depth | 1412bdd 12-08 23:15 | 2c37cb0 12-09 00:42 | plan first; not in Supp. Table 1 |
+| revision3 | 1ef930d 12-08 19:35 | 033108b 23:20 | plan first; not in Supp. Table 1 |
+| hemibrain | 07ecce4 18:27 | sims 1d4a282 18:43; results 548555a 18:54 | plan first; plan deleted and restored byte-identical (disclosed) |
+| vnc | a93e8e9 18:26 | 6ccc978 18:35 (simulations and results in one commit) | plan first by 9 min |
+| revision2_null | 8b45442 18:37 | a044bd7 19:12 | plan after vnc results (post hoc for vnc, as disclosed) |
+| vision | 78df38b 18:19 | 2b231bf 18:37 | plan first |
+| pacheco | 81d51a2 12-02 11:33 | 30955b6 11:39 | plan first |
 
 In every case the plan was committed before its results. Commit order cannot show that the simulations were run
 after the freeze (major 6).

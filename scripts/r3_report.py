@@ -319,7 +319,7 @@ for p_ in sorted(CH_BAD):
     w('')
 w('## Master verdict table')
 w('')
-w('One row per planned prediction cited in `docs/manuscript.md` (commit bdb9138), mapped in the plan. *Original*: the verdict by the test the plan fixed, from the study\'s '
+w('One row per planned prediction cited in `docs/manuscript.md` (commit 1c3b85a), mapped in the plan. *Original*: the verdict by the test the plan fixed, from the study\'s '
   'result file (or, where the file gives none, from every case of revision-2 part 1). *Channel-level*: the channel-level test (a) (revision-2 part 1, or the study\'s own '
   'channel-level test); for transfer-loss rows the channel median against 0.03. *Null*: the frozen rule of `analysis_plan_revision2_null.md` (real channel median positive, '
   'p < 0.01 and above the 99th percentile of the within-fold permutation null) in every case. *Cases*: cases holding of cases (a case is one per-stimulus vector: a '
