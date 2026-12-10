@@ -1055,7 +1055,7 @@ def main():
                     help='include internal material: working sections, source comments, [CHECK: ...] marks')
     ap.add_argument('--exclude-heading', action='append', metavar='REGEX',
                     help='further heading pattern to treat as internal (repeatable)')
-    ap.add_argument('--author', default='Ethan Sanders')
+    ap.add_argument('--author', default='Ethan S. Sanders')
     ap.add_argument('--affiliation',
                     default='School of Electrical and Computer Engineering, Georgia Institute of Technology')
     ap.add_argument('--date', default=None, help='date for the footer (default: today)')

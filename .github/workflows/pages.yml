@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Refuse unfilled placeholders
         run: |
-          if grep -rl "{{REPO_URL}}" site/; then echo "site/ still has {{REPO_URL}}: run release/export_public.py --repo-url"; exit 1; fi
+          if grep -rl "{{REPO_""URL}}" site/; then echo "site/ still has the repository placeholder: run release/export_public.py --repo-url"; exit 1; fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,6 +1,6 @@
 # How much do simulated responses differ between fly connectomes, and why: one spiking model in three connectome pairs
 
-Ethan Sanders, School of Electrical and Computer Engineering, Georgia Institute of Technology, Atlanta, GA, USA
+Ethan S. Sanders, School of Electrical and Computer Engineering, Georgia Institute of Technology, Atlanta, GA, USA
 
 ## Abstract
 

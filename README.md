@@ -1,5 +1,7 @@
 # flyalign
 
+**[Website: results, figures and an interactive 3D brain](https://ethsanders.github.io/flyalign/)**
+
 Run one whole-brain *Drosophila* model on different connectomes and measure how much, and why, the simulated
 responses differ.
 
