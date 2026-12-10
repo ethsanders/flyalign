@@ -9,6 +9,7 @@
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css?v=43">
+<link rel="stylesheet" href="assets/hero.css?v=43">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -22,11 +23,29 @@
 
 <main id="main">
 <section class="hero" id="top">
-  <div class="brains3d" id="brains3d">
-    <div class="b3-head wrap">
-      <h1 data-title>How much do simulated responses differ between fly connectomes, and why: one spiking model in three connectome pairs</h1>
-      <p class="lede" data-claim="lede"></p>
+  <div class="hx" id="hx">
+    <div class="hx-layer" aria-hidden="true">
+      <canvas class="hx-canvas"></canvas>
+      <span class="hx-label hx-label-fw">FlyWire<small>female brain</small></span>
+      <span class="hx-label hx-label-m">male CNS<small>male brain and nerve cord</small></span>
     </div>
+    <div class="hx-pin">
+      <div class="hx-copy wrap">
+        <p class="hx-kicker">Simulated activity &middot; positions are real neurons</p>
+        <h1 id="hx-title">How much do simulated responses differ between fly connectomes, and why: one spiking model in three connectome pairs</h1>
+        <p class="hx-sub">One whole-brain spiking model (Shiu et al. 2024), run unchanged on each connectome.</p>
+        <p class="hx-key" id="hx-key" hidden></p>
+      </div>
+      <p class="hx-cue" id="hx-cue" aria-hidden="true">Scroll to separate the two connectomes</p>
+      <p class="hx-note"><span class="hx-sw hx-sw-fw"></span>FlyWire <span class="hx-sw hx-sw-m"></span>male CNS.
+        Simulated activity; positions are real neurons (cell bodies, a sample per connectome). Bright points fired in the
+        simulation of <span id="hx-stim">the stimulus shown below</span>; they flicker faster when the simulated rate is
+        higher, but the flicker is not spike timing. The two brains are scaled separately and not registered; where they
+        overlap, that is for display only.</p>
+    </div>
+  </div>
+  <div class="brains3d" id="brains3d">
+    <h2 class="vh">The two simulated connectomes in 3D</h2>
     <div class="b3-stage">
       <canvas tabindex="0" role="img" aria-label="The two connectomes in 3D, one point per neuron. Bright points fired in the simulation of the stimulus shown. Drag or use the arrow keys to turn them."></canvas>
       <div class="b3-tag b3-tag-l"><span class="b3-name">FlyWire</span><span class="b3-n" id="b3-n-flywire">0</span><span class="b3-unit">neurons fire (simulated)</span></div>
@@ -49,6 +68,7 @@
       few with no such targets are not drawn). The two brains are scaled separately and not aligned: compare patterns, not
       exact positions. The two maps differ in sex, animal and reconstruction at once, so the difference shown cannot be
       attributed to sex alone. Drag to turn.</p></div>
+    <div class="wrap hx-abstract"><h2>Summary</h2><p class="lede" data-claim="lede"></p></div>
   </div>
   <div class="stage" id="scope">
     <div class="wrap stage-head"><h2>Predicting one simulated connectome from the other</h2>
@@ -117,8 +137,8 @@
     <p class="intro">One square per planned test or check. Squares inside the model test the model against itself:
       the four directions share their simulations and are not independent, the comparisons with learned maps and with
       wrong wiring are expected to hold by construction, and the lead over learned maps is the part that does not
-      survive every weight scale. Each study's plan was committed before its simulations or
-      comparisons ran, but some tests were set at later revisions, after earlier results were known: the lead predictor,
+      survive every weight scale. Each study's plan was committed no later than its first results (one in the same commit, and one
+      addendum after its results, applied post hoc), and some tests were set at later revisions, after earlier results were known: the lead predictor,
       the primary test and two statistical safeguards. Analyses without a plan are labelled exploratory and are not
       squares here. The planned test of hub inhibition is under "What did not hold"; of five planned case checks
       against recorded sex differences, four were not testable in this model and the fifth rests on an unverified
@@ -457,5 +477,6 @@ prereg-kit numbers paper.md results/*.json --rounding</code></pre>
 <script src="data/brain3d.js?v=43"></script>
 <script src="assets/brain3d_view.js?v=43"></script>
 <script src="assets/app.js?v=43"></script>
+<script src="assets/hero.js?v=43"></script>
 </body>
 </html>

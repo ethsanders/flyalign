@@ -1,0 +1,73 @@
+/* flyalign: the opening view. The canvas is drawn by assets/hero.js; colours follow the site's ramp:
+   FlyWire violet (--glow-a towards #A27BFF), male CNS orange to gold (--glow-c to --glow-d). */
+:root { --fw: #8F6BFF; --fw-2: #B9A0FF; --mc: #FF8C42; --mc-2: #FFD36B; }
+.hero.hero { padding-top: 0 !important; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.hx { position: relative; }
+.hx-layer { pointer-events: none; }
+.hx-canvas { display: block; width: 100%; height: 100%; }
+.hx-label { position: absolute; top: 0; display: flex; flex-direction: column; margin-top: 1rem; font-family: var(--display);
+  font-weight: 600; font-size: clamp(1.6rem, 2.6vw, 2.3rem); line-height: 1; opacity: 0; will-change: transform, opacity; }
+.hx-label small { font-family: var(--ui); font-weight: 400; font-size: .9rem; letter-spacing: .02em; color: var(--ink-2); margin-top: .3rem; }
+.hx-label-fw { left: clamp(1rem, 6vw, 5rem); color: var(--fw-2); }
+.hx-label-m { right: clamp(1rem, 6vw, 5rem); text-align: right; color: var(--mc-2); }
+
+.hx-copy { position: relative; }
+.hx-kicker { font-family: var(--ui); font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: #C9CEF2; margin: 0 0 1rem; }
+.hx h1 { font-size: clamp(2.3rem, 4.3vw, 4.1rem); line-height: .98; letter-spacing: -.012em; max-width: 17ch; color: #F6F7FF;
+  text-shadow: 0 2px 24px rgba(8, 11, 34, .9), 0 0 2px rgba(8, 11, 34, .8); }
+.hx-title-2 { display: block; margin-top: .35em; font-size: .56em; line-height: 1.08; letter-spacing: 0; color: #C9CEF2; max-width: 30ch; }
+.hx-sub { font-family: var(--ui); font-size: clamp(1rem, 1.25vw, 1.15rem); color: #D5D9F5; margin: 1.3rem 0 0; max-width: 46ch;
+  text-shadow: 0 1px 12px rgba(8, 11, 34, .95); }
+.hx-key { font-size: clamp(1.02rem, 1.3vw, 1.2rem); line-height: 1.5; color: #E9ECFA; margin: 1rem 0 0; max-width: 50ch;
+  padding-left: .9rem; border-left: 2px solid; border-image: linear-gradient(180deg, var(--fw), var(--mc)) 1;
+  text-shadow: 0 1px 12px rgba(8, 11, 34, .95); }
+.hx-key b { font-family: var(--display); font-weight: 600; font-size: 1.32em; letter-spacing: .01em; color: #fff; white-space: nowrap; }
+.hx-note { font-family: var(--ui); font-size: .8rem; line-height: 1.45; color: #B4BBE0; max-width: 78ch; margin: 0; }
+.hx-sw { display: inline-block; width: .7em; height: .7em; border-radius: 50%; margin: 0 .3em 0 0; vertical-align: -.02em; }
+.hx-sw-fw { background: linear-gradient(135deg, #6B33F5, var(--fw-2)); }
+.hx-sw-m { background: linear-gradient(135deg, var(--mc), var(--mc-2)); margin-left: .5em; }
+.hx-cue { font-family: var(--ui); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: #9FA7D4; margin: 0; }
+.hx-cue::after { content: ""; display: block; width: 1px; height: 1.6rem; margin: .5rem auto 0; background: linear-gradient(#9FA7D4, transparent); }
+.hx-abstract { padding-top: clamp(2.2rem, 5vw, 3.4rem); }
+.hx-abstract h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+.hx-abstract .lede { font-size: 1.12rem; line-height: 1.7; max-width: 68ch; color: #D5D9F5; }
+
+/* scroll choreography (wide screens, motion allowed): a fixed canvas behind a sticky text panel */
+.hx-scroll .hx { height: 210vh; }
+.hx-scroll .hx-layer { position: fixed; inset: 0; z-index: -1; }
+.hx-scroll .hx-pin { position: sticky; top: var(--bar, 3rem); height: calc(100vh - var(--bar, 3rem)); display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 0 1.4rem; }
+.hx-scroll .hx-copy { width: 100%; margin-bottom: auto; margin-top: auto; padding-top: 1.5rem;
+  opacity: calc(1 - var(--p, 0) * 3.4); transform: translate3d(0, calc(var(--p, 0) * -22vh), 0); will-change: transform, opacity; }
+.hx-scroll .hx-pin::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1;
+  background: linear-gradient(90deg, rgba(10, 15, 38, .78) 0%, rgba(10, 15, 38, .45) 34%, rgba(10, 15, 38, 0) 58%);
+  opacity: calc(1 - var(--p, 0) * 3.4); }
+.hx-scroll .hx-note { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem); }
+.hx-scroll .hx-cue { text-align: center; margin: 1rem auto 1.1rem; max-width: none; }
+.hx-scroll #brains3d .b3-stage { margin-top: 0; }
+.hx-scroll #brains3d { padding-top: 0; margin-top: -40vh; position: relative; }   /* rises while the hero is still pinned */
+
+/* still or narrow: one screen, no pinning */
+.hx-static .hx { min-height: calc(100vh - 3rem); display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 1.6rem; }
+.hx-static .hx-layer { position: absolute; inset: 0; z-index: -2; }
+.hx-static .hx-label, .hx-static .hx-cue { display: none; }
+.hx-static .hx-copy { padding-top: 3rem; }
+.hx-static .hx-note { padding: 1.2rem clamp(1rem, 4vw, 3rem) 0; max-width: 1180px; margin: 0 auto; width: 100%; }
+.hx-static .hx-pin { position: relative; }
+.hx-static .hx::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1;
+  background: linear-gradient(90deg, rgba(10, 15, 38, .75), rgba(10, 15, 38, .3) 45%, rgba(10, 15, 38, 0) 65%); }
+@media (max-width: 699px) {
+  .hx-static .hx { min-height: 0; padding-top: 60vw; }
+  .hx-static .hx::before { display: none; }
+  .hx h1 { font-size: 2.15rem; }
+  .hx-key b { font-size: 1.18em; }
+}
+.hx-nogl .hx { height: auto; min-height: 0; }
+.hx-nogl .hx-layer, .hx-nogl .hx-cue { display: none; }
+.hx-nogl .hx-pin { position: relative; height: auto; padding-top: 2rem; }
+.hx-nogl .hx-copy { opacity: 1; transform: none; }
+.hx-nogl #brains3d .b3-stage { opacity: 1 !important; }
+@media (forced-colors: active) { .hx h1, .hx-key b { color: CanvasText; text-shadow: none; } .hx-pin::before, .hx::before { display: none; } }
+@media print { .hx-layer, .hx-cue { display: none; } .hx-scroll .hx { height: auto; } .hx-scroll .hx-pin { position: static; height: auto; } }

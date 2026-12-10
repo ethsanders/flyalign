@@ -80,6 +80,8 @@
   }
   const ST = { side: "left", i: 0, t0: performance.now(), yaw: 0, pitch: 0.18, drag: null, lastDrag: -1e9, auto: !reduced, timer: null };
   const list = () => B.stimuli.filter((s) => s.side === ST.side);
+  // read-only view of the camera and stimulus, for the opening hero (hero.js), so its hand-off lines up with this view
+  window.FLYALIGN_B3_STATE = () => ({ yaw: ST.yaw, pitch: ST.pitch, t0: ST.t0, rec: list()[ST.i] });
 
   /* ---- matrices ---- */
   function persp(f, asp, n, fa) { const t = 1 / Math.tan(f / 2); return [t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, (2 * fa * n) / (n - fa), 0]; }
@@ -118,8 +120,13 @@
       gl.uniform1f(U.uActive, 0); gl.uniform1f(U.uSize, Math.max(1.6, vh / dpr / 260)); bind(outline[b]); gl.drawArrays(gl.POINTS, 0, outline[b].n);
       if (rec) { const a = active(rec, b); gl.uniform1f(U.uActive, 1); gl.uniform1f(U.uSize, Math.max(2.2, vh / dpr / 170)); bind(a); gl.drawArrays(gl.POINTS, 0, a.n); }
     });
-    if (!reduced || ST.dirty) { ST.dirty = false; requestAnimationFrame(frame); }
+    if (reduced) { if (ST.dirty) { ST.dirty = false; requestAnimationFrame(frame); } return; }
+    if (onscreen && !document.hidden) requestAnimationFrame(frame); else running = false;   // paused off-screen
   }
+  let onscreen = true, running = true;
+  const wake = () => { if (!reduced && !running && onscreen && !document.hidden) { running = true; requestAnimationFrame(frame); } };
+  if ("IntersectionObserver" in window) new IntersectionObserver((es) => { onscreen = es[es.length - 1].isIntersecting; wake(); }).observe(canvas);
+  document.addEventListener("visibilitychange", wake);
 
   /* ---- controls and readout ---- */
   const nf = (n) => n.toLocaleString("en");
