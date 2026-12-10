@@ -372,6 +372,7 @@
     cl.forEach((c, i) => {
       const g = el("g", { tabindex: "0", class: "pt" }, svg);
       el("circle", { cx: X(rx[i]), cy: Y(ry[i]), r: 6.5, class: "neg" }, g);
+      if (B.top4 && B.top4.some((t) => t.cls === c.cls)) { el("circle", { cx: X(rx[i]), cy: Y(ry[i]), r: 11, class: "ring" }, g); el("text", { x: X(rx[i]) + 14, y: Y(ry[i]) + 4, class: "tick" }, g, c.cls); }
       const info = () => `<strong>${c.cls}</strong><br>model net input ${c.input.toLocaleString("en")} (synapses × Hz)<br>recorded ΔF/F ${c.recorded.toFixed(3)}, ${c.flies} flies`;
       g.addEventListener("mouseenter", (e) => showTip(e, info())); g.addEventListener("focus", (e) => showTip(e, info())); g.addEventListener("mouseleave", hideTip); g.addEventListener("blur", hideTip);
     });
@@ -403,6 +404,110 @@
       document.createTextNode(` where both trials switch (${o.n_switched}). Exploratory diagnosis. Source: ${B.source}.`)]));
   }
 
+
+  /* ---- the failures: text and figures, all from D.negatives ---- */
+  const m3 = (v) => (v < 0 ? "−" : "+") + Math.abs(v).toFixed(3);
+  const pf = (p) => (p < 0.001 ? "p < 0.001" : `p = ${p < 0.01 ? p.toPrecision(1) : p.toFixed(p < 0.1 ? 3 : 2)}`);
+  const DIR = { flywire_left: "FlyWire left", male_left: "male left", flywire_right: "FlyWire right", male_right: "male right" };
+  function fillNeg(key, parts) {
+    const dd = document.querySelector(`[data-neg="${key}"]`); if (!dd) return; dd.textContent = "";
+    for (const p of parts) dd.append(typeof p === "string" ? document.createTextNode(p) : h("b", { text: p.b }));
+  }
+  function tipOn(g, info) { g.addEventListener("mouseenter", (e) => showTip(e, info())); g.addEventListener("focus", (e) => showTip(e, info())); g.addEventListener("mouseleave", hideTip); g.addEventListener("blur", hideTip); }
+  function scatter(box, pts, o) {
+    const W = o.W || 420, H = o.H || 300, L = 46, R = 12, T = 22, Bm = 40;
+    const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
+    const x0 = o.x0 ?? Math.min(...xs), x1 = o.x1 ?? Math.max(...xs), y0 = o.y0 ?? Math.min(0, ...ys), y1 = o.y1 ?? Math.max(...ys);
+    const X = (v) => L + ((v - x0) / (x1 - x0 || 1)) * (W - L - R), Y = (v) => H - Bm - ((v - y0) / (y1 - y0 || 1)) * (H - T - Bm);
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img", "aria-label": o.aria }, box);
+    if (o.title) el("text", { x: L, y: 13, class: "axis" }, svg, o.title);
+    for (const t of o.xt) { el("line", { x1: X(t), x2: X(t), y1: T, y2: H - Bm, class: "grid" }, svg); el("text", { x: X(t), y: H - Bm + 15, "text-anchor": "middle", class: "tick" }, svg, String(t)); }
+    for (const t of o.yt) { el("line", { x1: L, x2: W - R, y1: Y(t), y2: Y(t), class: "grid" }, svg); el("text", { x: L - 6, y: Y(t) + 4, "text-anchor": "end", class: "tick" }, svg, String(t)); }
+    el("text", { x: (L + W - R) / 2, y: H - 6, "text-anchor": "middle", class: "axis" }, svg, o.xlab);
+    el("text", { x: 0, y: 0, transform: `translate(12 ${(T + H - Bm) / 2}) rotate(-90)`, "text-anchor": "middle", class: "axis" }, svg, o.ylab);
+    for (const p of pts) { const g = el("g", { tabindex: "0", class: "pt" }, svg); el("circle", { cx: X(p.x), cy: Y(p.y), r: 5.5, class: o.cls || "neg" }, g); tipOn(g, () => p.tip); }
+    return svg;
+  }
+
+  function negText() {
+    const N = D.negatives, B = N.baker, P = N.pacheco, S = N.smell, V = N.vision, Dp = N.depth;
+    fillNeg("baker-what", ["The order came out reversed: Spearman ", { b: m3(B.r) }, ` over ${B.n} cell types (${B.flies} flies). The four strongest responders in the recordings (${B.top4.map((t) => t.cls).join(", ")}) all receive net inhibition in the model. ${B.silent} of the ${B.n} types barely fire in the model (below 1 Hz).`]);
+    fillNeg("baker-checked", [`The test is not broken: on 1,000 shuffles of the flies' labels it gave p < 0.05 in ${(B.dry_share05 * 100).toFixed(1)}% of cases, as it should. Anatomy alone (share of input within two synapses of the ear) does not rank the responses either (${m3(B.anatomy_r)}). The recordings come from female flies, but the female FlyWire model fits them no better than the male CNS model (${m3(B.female_rho)} against ${m3(B.male_rho)}). And the two connectomes disagree on whether a cell type's input is net excitatory or net inhibitory for `, { b: `${B.sign_opposite} of ${B.sign_pairs}` }, " types."]);
+    fillNeg("pacheco-what", ["Where: Spearman ", { b: m3(P.p1.r) }, ` (one-sided ${pf(P.p1.p_one_sided)}, ${P.p1.n} regions): missed the bar of 0.01. Between connectomes: the regions where the two simulations differ most are, if anything, those where real flies differ least (`, { b: m3(P.v1.r) }, `, ${P.v1.n} regions).`]);
+    fillNeg("pacheco-checked", [`Anatomy alone, the region's input within two synapses, already gets ${m3(P.anatomy.r)}; with anatomy controlled for, the simulation adds ${m3(P.p2.r)} (one-sided ${pf(P.p2.p_one_sided)}), not distinguishable from nothing. Real flies differ more in regions further from the ear (${m3(P.var_hop.r)}, ${P.var_hop.n} regions); the difference between the two simulated connectomes does not follow distance (${m3(P.diff_hop.r)}, ${P.diff_hop.n} regions).`]);
+    const pw = S.power.filter((r) => r.glomeruli === 20).map((r) => r.power);
+    fillNeg("smell-what", ["No relation detected: Spearman ", { b: m3(S.p1.rho) }, ` (one-sided ${pf(S.p1.p_one_sided)}) over ${S.p1.n} glomeruli, ${S.n_flies} flies. This is uninformative rather than negative: in the plan's power calculation, even a strong true relation (0.7) would be detected in only ${Math.round(Math.min(...pw) * 100)}% to ${Math.round(Math.max(...pw) * 100)}% of studies with 20 glomeruli.`]);
+    const hold = (d, k) => (k === "V1" ? d.v1.holds : d.tests[k].holds);
+    const keys = ["V1", ...Object.keys(V.directions[0].tests)];
+    const allHold = keys.filter((k) => V.directions.every((d) => hold(d, k))), worst = V.directions.slice().sort((a, b) => keys.filter((k) => !hold(a, k)).length - keys.filter((k) => !hold(b, k)).length).pop();
+    fillNeg("vision-what", [`Only ${allHold.length === 1 ? "the transfer (V1)" : allHold.join(", ")} held in all four directions. Most failures are in one direction, `, { b: `${DIR[worst.src]} → ${DIR[worst.tgt]}` }, `, where ${keys.filter((k) => !hold(worst, k)).length} of ${keys.length} predictions failed. With three channels a prediction holds only if every channel agrees. Point at a square in the grid for each channel's value.`]);
+    const ch = Dp.directions.map((d) => d.channels), h3 = Dp.directions.map((d) => d.by_hop["3"]);
+    fillNeg("depth-what", [`The plan needed ${Dp.min_channels} input channels whose activity reaches three synapses; only ${Math.min(...ch)} to ${Math.max(...ch)} did, and no stimulus reached four. So no planned test ran. Described only: the reduction's median score falls from about `, { b: Math.min(...Dp.directions.map((d) => d.by_hop["1"])).toFixed(2) }, " at one synapse to between ", { b: m3(Math.min(...h3)) }, " and ", { b: m3(Math.max(...h3)) }, " at three."]);
+    const st = (window.FLYALIGN_BRAIN3D || {}).stimuli || [], sw = st.filter((s) => s.male.switched), swf = st.filter((s) => s.flywire.switched);
+    fillNeg("banc-male", [`The male CNS does the same on a smaller scale. Of the ${st.length} single-channel stimuli in the 3D view, `, { b: String(sw.length) }, ` switched in the male CNS (${sw.map((s) => `${s.channel} ${s.side}`).join(", ")}) and ${swf.length} in FlyWire. The 3D view marks them.`]);
+  }
+
+  function figPacheco() {
+    const box = $("fig-pacheco"); if (!box) return; box.textContent = "";
+    const P = D.negatives.pacheco, wrap = h("div", { class: "pair2" }); box.append(wrap);
+    const a = h("div"), b = h("div"); wrap.append(a, b);
+    const rv = P.neuropils.filter((t) => t.recorded_var != null), md = P.neuropils.filter((t) => t.model_diff != null);
+    const xt = [1, 2, 3, 4];
+    scatter(a, rv.map((t) => ({ x: t.hop, y: t.recorded_var, tip: `<strong>${t.np}</strong><br>${t.hop.toFixed(2)} synapses from the ear<br>recorded variability between flies ${t.recorded_var.toFixed(3)}` })),
+      { W: 260, H: 240, x0: 1, x1: 4, y0: 0, xt, yt: [0, 0.5, 1], xlab: "synapses from the ear", ylab: "between flies", title: "Real flies", cls: "pos", aria: `Recorded variability against distance, ${rv.length} regions` });
+    scatter(b, md.map((t) => ({ x: t.hop, y: t.model_diff, tip: `<strong>${t.np}</strong><br>${t.hop.toFixed(2)} synapses from the ear<br>difference between the simulated connectomes ${t.model_diff.toFixed(3)}` })),
+      { W: 260, H: 240, x0: 1, x1: 4, y0: 0, xt, yt: [0, 0.5, 1], xlab: "synapses from the ear", ylab: "between connectomes", title: "Two simulated connectomes", aria: `Model difference against distance, ${md.length} regions` });
+    box.append(h("p", { class: "say" }, [document.createTextNode("Real flies differ more further from the ear ("), h("b", { text: m3(P.var_hop.r) }), document.createTextNode("); the simulations do not ("), h("b", { text: m3(P.diff_hop.r) }), document.createTextNode(`). Source: ${P.source}.`)]));
+  }
+
+  function figSmell() {
+    const box = $("fig-smell"); if (!box) return; box.textContent = "";
+    const S = D.negatives.smell, g = S.glomeruli;
+    scatter(box, g.map((t) => ({ x: t.wiring, y: t.recorded, tip: `<strong>${t.g}</strong><br>wiring spread across 3 connectomes ${t.wiring.toFixed(2)}<br>recorded spread between flies ${t.recorded.toFixed(2)} (${t.flies} flies)` })),
+      { x0: 0, x1: 1.2, y0: 0, y1: 0.8, xt: [0, 0.4, 0.8, 1.2], yt: [0, 0.4, 0.8], xlab: "wiring spread across FlyWire, male CNS, BANC", ylab: "recorded spread between flies", aria: `Wiring spread against recorded spread, ${g.length} glomeruli` });
+    box.append(h("p", { class: "say" }, [document.createTextNode("Spearman "), h("b", { text: m3(S.p1.rho) }), document.createTextNode(` over ${g.length} glomeruli; ${pf(S.p1.p_one_sided)}. Source: ${S.source}.`)]));
+  }
+
+  function figVision() {
+    const box = $("fig-vision"); if (!box) return; box.textContent = "";
+    const V = D.negatives.vision, keys = ["V1", ...Object.keys(V.directions[0].tests)];
+    const plain = { V1: "carries over", V2: "target wiring beats source wiring", V3: "wiring correction beats none", V4: "beats the best learned model", V5: "beats the source's other side", V6: "predicts which cell types change", V7: "right wiring beats other wiring", V8: "reduction beats a linear model" };
+    const t = h("table", { class: "vgrid" }); box.append(t);
+    const hr = h("tr", {}, [h("th", { text: "" })]); keys.forEach((k) => hr.append(h("th", { scope: "col", text: k, title: plain[k] || "" }))); t.append(hr);
+    for (const d of V.directions) {
+      const tr = h("tr", {}, [h("th", { scope: "row", text: `${DIR[d.src]} → ${DIR[d.tgt]}` })]); t.append(tr);
+      for (const k of keys) {
+        const ok = k === "V1" ? d.v1.holds : d.tests[k].holds;
+        const td = h("td", { class: ok ? "held" : "failed", tabindex: "0", text: ok ? "✓" : "✕" }); tr.append(td);
+        tipOn(td, () => k === "V1" ? `<strong>V1 ${plain.V1}</strong><br>transfer loss ${d.v1.transfer_loss_median.toFixed(3)} (needs ≤ 0.03)` :
+          `<strong>${k} ${plain[k]}</strong><br>${Object.entries(d.tests[k].per_channel).map(([c, v]) => `${c}: ${m3(v)}`).join("<br>")}<br><span class="muted">holds only if every channel is positive</span>`);
+      }
+    }
+    const leg = h("p", { class: "say" }, [document.createTextNode("Columns: " + keys.map((k) => `${k} ${plain[k]}`).join("; ") + `. Source: ${V.source}.`)]); box.append(leg);
+  }
+
+  function figDepth() {
+    const box = $("fig-depth"); if (!box) return; box.textContent = "";
+    const Dp = D.negatives.depth, W = 440, H = 300, L = 46, R = 120, T = 16, Bm = 40;
+    const X = (v) => L + ((v - 1) / 2) * (W - L - R), Y = (v) => H - Bm - ((v + 0.1) / 1.1) * (H - T - Bm);
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img", "aria-label": "Median score of the reduction at one, two and three synapses from the input, four directions" }, box);
+    for (const v of [0, 0.5, 1]) { el("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), class: "grid" }, svg); el("text", { x: L - 6, y: Y(v) + 4, "text-anchor": "end", class: "tick" }, svg, String(v)); }
+    for (const v of [1, 2, 3]) el("text", { x: X(v), y: H - Bm + 16, "text-anchor": "middle", class: "tick" }, svg, String(v));
+    el("text", { x: (L + W - R) / 2, y: H - 6, "text-anchor": "middle", class: "axis" }, svg, "synapses from the stimulated neurons");
+    el("text", { x: 0, y: 0, transform: `translate(12 ${(T + H - Bm) / 2}) rotate(-90)`, "text-anchor": "middle", class: "axis" }, svg, "reduction's score (median)");
+    const ends = [];
+    Dp.directions.forEach((d) => {
+      const side = d.src.endsWith("left") ? "left" : "right", fw = d.src.startsWith("flywire");
+      const pts = [1, 2, 3].map((k) => [X(k), Y(d.by_hop[String(k)])]);
+      const g = el("g", { tabindex: "0", class: `dline ${side}${fw ? "" : " dash"}` }, svg);
+      el("path", { d: "M" + pts.map((p) => p.join(",")).join("L") }, g); pts.forEach(([x, y]) => el("circle", { cx: x, cy: y, r: 4.5 }, g));
+      tipOn(g, () => `<strong>${DIR[d.src]} → ${DIR[d.tgt]}</strong><br>${[1, 2, 3].map((k) => `${k} synapse${k > 1 ? "s" : ""}: ${m3(d.by_hop[String(k)])}`).join("<br>")}<br>${d.channels} channels reach 3 synapses`);
+      ends.push({ y: pts[2][1], t: `${DIR[d.src]} → ${DIR[d.tgt].replace(/ (left|right)$/, "")}`, cls: side });
+    });
+    ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 14);
+    ends.forEach((e) => el("text", { x: X(3) + 10, y: e.y + 4, class: "tick" }, svg, e.t));
+    box.append(h("p", { class: "say" }, [document.createTextNode(`Descriptive only: the plan needed ${Dp.min_channels} channels at three synapses and had at most ${Math.max(...Dp.directions.map((d) => d.channels))}. Solid lines start from FlyWire, dashed from the male CNS. Source: ${Dp.source}.`)]));
+  }
 
   /* ---- command builder ---- */
   function initBuilder() {
@@ -585,7 +690,7 @@
   }
 
   if (!D) { document.body.insertAdjacentHTML("afterbegin", '<p class="note">data/site_data.js is missing: run site/build/build_site_data.py.</p>'); return; }
-  renderText(); renderTitle(); drawScoreboard(); figBaker(); figBanc(); initHero(); drawFindings(); initExplorer(); drawSummary(); initBuilder();
+  renderText(); renderTitle(); drawScoreboard(); figBaker(); figBanc(); negText(); figPacheco(); figSmell(); figVision(); figDepth(); initHero(); drawFindings(); initExplorer(); drawSummary(); initBuilder();
   let rt = null, lastW = innerWidth;
   addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(() => { if (R) { drawHero(); draw(); } drawFindings(); drawSummary(); }, 150); });
 })();

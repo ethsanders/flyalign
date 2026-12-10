@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=27">
+<link rel="stylesheet" href="assets/style.css?v=29">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -146,40 +146,98 @@
 <section id="failed">
   <div class="wrap">
     <h2>What did not hold</h2>
+    <p class="lede-sm">Inside the model, most planned tests held. Every test against recordings from real flies failed, and
+      three extensions failed or could not be run. Each is below: what was predicted, what happened, what was checked to
+      make sure the failure is real, and what might explain it. The explanations are untested unless a result is given.</p>
   </div>
   <div class="wrap steps">
     <article class="step" id="f-baker">
       <div class="text">
-        <h3>The model ranks auditory cell types in the opposite order to recordings</h3>
-        <p>Baker et al. (2022) recorded the response to courtship song of 25 identified auditory cell types in female
-          flies. Each type was mapped to FlyWire neurons, and the plan, fixed before any comparison, predicted that the
-          model's net synaptic input to a type would rank the recorded responses. Most of these types barely fire in the
-          model, hence net input rather than rate.</p>
-        <p>It ranked them the other way. The cause was not analysed. Every other planned test against recordings also
-          failed (see the scoreboard above).</p>
+        <h3>Auditory cell types: the model ranks them backwards</h3>
+        <dl class="post">
+          <dt>Predicted</dt><dd>Baker et al. (2022) recorded how strongly 25 identified auditory cell types respond to
+            courtship song. The plan, fixed before any comparison, predicted that the more net synaptic input the model
+            gives a cell type, the stronger its recorded response.</dd>
+          <dt>Happened</dt><dd data-neg="baker-what"></dd>
+          <dt>Checked</dt><dd data-neg="baker-checked"></dd>
+          <dt>Might explain it</dt><dd>Calcium imaging measures calcium, not spikes, and some of these neurons may signal
+            without spiking. Transmitter identity in both connectomes is predicted from electron-microscope images; a wrong
+            sign on a few strong inputs would flip a cell type's net input. Each recorded line maps to only part of its
+            cell type. Half a second of random input stands for ten seconds of song.</dd>
+          <dt>Would test it</dt><dd>Rerunning with the transmitter signs of the strongest inhibitory inputs to the
+            top responders reversed, under a new frozen plan.</dd>
+        </dl>
       </div>
       <div class="fig"><div class="figbox" id="fig-baker"></div></div>
     </article>
+    <article class="step" id="f-pacheco">
+      <div class="text">
+        <h3>Auditory brain regions: close, but no better than anatomy</h3>
+        <dl class="post">
+          <dt>Predicted</dt><dd>Pacheco et al. (2021) imaged where in the brain sound evokes activity, across 36 brain
+            regions. The model should put its sound-driven activity in the same regions (needs p &lt; 0.01), and the
+            regions where the two connectomes' simulations differ most should be those where real flies differ most.</dd>
+          <dt>Happened</dt><dd data-neg="pacheco-what"></dd>
+          <dt>Checked</dt><dd data-neg="pacheco-checked"></dd>
+          <dt>Might explain it</dt><dd>Each fly was imaged over only a quarter of the brain, and the recorded regions
+            are those the authors classed as auditory. Neuropil calcium is not spike rate. One simulated stimulus stands
+            for three recorded ones.</dd>
+        </dl>
+      </div>
+      <div class="fig"><div class="figbox" id="fig-pacheco"></div></div>
+    </article>
+    <article class="step" id="f-smell">
+      <div class="text">
+        <h3>Smell: could not be simulated, and the wiring test was too weak</h3>
+        <dl class="post">
+          <dt>Simulation</dt><dd>Olfactory input puts this model, in both connectomes, either into next to no response
+            or into one state of several thousand active neurons, the same for every odour channel. So no comparison
+            between connectomes was run for smell.</dd>
+          <dt>Predicted</dt><dd>Without simulation: glomeruli whose wiring differs most between FlyWire, the male CNS and
+            BANC should also be the ones whose recorded responses (Churgin et al. 2025) differ most between flies.</dd>
+          <dt>Happened</dt><dd data-neg="smell-what"></dd>
+        </dl>
+      </div>
+      <div class="fig"><div class="figbox" id="fig-smell"></div></div>
+    </article>
+    <article class="step" id="f-vision">
+      <div class="text">
+        <h3>Vision: held in some directions, not in all four</h3>
+        <dl class="post">
+          <dt>Predicted</dt><dd>The study's predictions, repeated for three photoreceptor channels, each required to
+            hold in all four directions (FlyWire to male CNS and back, left and right).</dd>
+          <dt>Happened</dt><dd data-neg="vision-what"></dd>
+          <dt>A condition</dt><dd>Real photoreceptors inhibit their targets. Under the published signs the male model
+            does not respond to them at all, so photoreceptor outputs were made excitatory in both connectomes. Nothing
+            here is about vision in the fly.</dd>
+        </dl>
+      </div>
+      <div class="fig"><div class="figbox" id="fig-vision"></div></div>
+    </article>
+    <article class="step" id="f-depth">
+      <div class="text">
+        <h3>Deeper in the brain: could not be tested</h3>
+        <dl class="post">
+          <dt>Predicted</dt><dd>That the reduction still works three or more synapses from the stimulated neurons.</dd>
+          <dt>Happened</dt><dd data-neg="depth-what"></dd>
+          <dt>Means</dt><dd>The study's results are about neurons within two synapses of the input. Whether the
+            reduction works further in is not known.</dd>
+        </dl>
+      </div>
+      <div class="fig"><div class="figbox" id="fig-depth"></div></div>
+    </article>
     <article class="step" id="f-banc">
       <div class="text">
-        <h3>BANC's simulated brain switches into a second state</h3>
-        <p>In a third connectome, BANC, the reduction carried over only in part. An exploratory diagnosis after the
-          results found why: near a threshold, the simulated BANC switches at random into a state in which about two
-          to three thousand neurons fire, mostly in the central brain. FlyWire never does this here; the male CNS does,
-          on a smaller scale.</p>
-        <p>The reduction fails only on the switched trials. Any fix would be chosen after seeing the result, so no
-          further test was run.</p>
+        <h3>A third connectome, BANC: the simulation switches state</h3>
+        <dl class="post">
+          <dt>Happened</dt><dd>In BANC the reduction carried over only in part. An exploratory diagnosis, done after the
+            results, found why: near a threshold, the simulated BANC switches at random into a state in which about two
+            to three thousand neurons fire, mostly in the central brain. The reduction fails on those trials.</dd>
+          <dt>Also</dt><dd data-neg="banc-male"></dd>
+          <dt>Next</dt><dd>Any fix would be chosen after seeing the result, so none was tested.</dd>
+        </dl>
       </div>
       <div class="fig"><div class="figbox" id="fig-banc"></div></div>
-    </article>
-    <article class="step" id="f-other">
-      <div class="text">
-        <h3>Vision, depth and smell</h3>
-        <p>For three photoreceptor channels, the transfer held but the other planned predictions did not hold in all
-          four directions. A library built to reach three or more synapses from the input did not reach enough cell
-          types to run its tests. Smell could not be tested: olfactory input drives this model into runaway activity.
-          Details for each are in the scoreboard.</p>
-      </div>
     </article>
   </div>
 </section>
@@ -315,9 +373,9 @@ prereg-kit numbers paper.md results/*.json --rounding</code></pre>
     third-party requests.</p>
 </footer>
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
-<script src="data/site_data.js?v=27"></script>
-<script src="data/brain3d.js?v=27"></script>
-<script src="assets/brain3d_view.js?v=27"></script>
-<script src="assets/app.js?v=27"></script>
+<script src="data/site_data.js?v=29"></script>
+<script src="data/brain3d.js?v=29"></script>
+<script src="assets/brain3d_view.js?v=29"></script>
+<script src="assets/app.js?v=29"></script>
 </body>
 </html>

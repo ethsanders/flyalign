@@ -206,7 +206,34 @@ def negatives():
                 threshold=d["on_threshold_active_neurons"],
                 own_right=dict(usual=own["banc_on_in_0_trials"]["median"], switched=own["banc_on_in_2_trials"]["median"],
                                n_usual=own["banc_on_in_0_trials"]["n"], n_switched=own["banc_on_in_2_trials"]["n"]))
-    return dict(baker=baker, banc=banc)
+    # Baker: which side of zero the model puts each class, and whether the two connectomes agree on that sign
+    both = [t for t in bk["table"] if t["I_fw_type"] not in (None, 0) and t["I_male_type"] not in (None, 0)]
+    top = sorted(bk["table"], key=lambda t: -t["R"])[:4]
+    baker.update(top4=[dict(cls=t["cls"], input=round(t["I_root"], 1), recorded=round(t["R"], 4)) for t in top],
+                 silent=bk["tests"]["rate_descriptive"]["silent_below_1Hz"], anatomy_r=bk["tests"]["anatomy_alone"]["r"],
+                 female_rho=bk["tests"]["S2"]["rho_female_model"], male_rho=bk["tests"]["S2"]["rho_male_model"],
+                 sign_pairs=len(both), sign_opposite=sum((t["I_fw_type"] > 0) != (t["I_male_type"] > 0) for t in both),
+                 dry_share05=J("results/baker/dryrun.json")["share_p_below_0_05"])
+    pc = J("results/pacheco/results.json"); pt = pc["tests"]
+    pacheco = dict(source="results/pacheco/results.json", p1=pt["P1"], p2=pt["P2"], anatomy=pt["anatomy_alone"], raw=pt["raw_spearman_where"],
+                   v1=pt["V1"], var_hop=pt["variability_vs_hop"], diff_hop=pt["model_difference_vs_hop"],
+                   neuropils=[dict(np=t["neuropil"], hop=t["mean_hop"], recorded_var=t["recorded_variability"], model_diff=t["model_difference"])
+                              for t in pc["table"]])
+    al = J("results/antennal_lobe/recorded.json"); pw = J("results/antennal_lobe/power.json")
+    smell = dict(source="results/antennal_lobe/recorded.json, power.json", p1=al["P1"], n_flies=al["flies"],
+                 glomeruli=[dict(g=g, wiring=v["wiring_spread"], recorded=v["spread"], flies=v["flies"])
+                            for g, v in al["per_glomerulus"].items() if g in al["glomeruli_analysed"]],
+                 power=[r for r in pw["rows"] if r["rho"] == 0.7 and r["animals"] == 3])
+    vs = J("results/vision/results.json")
+    vision = dict(source="results/vision/results.json", directions=[dict(src=d["source"], tgt=d["target"],
+                  tests={k.split(":")[0]: dict(name=k.split(": ", 1)[1], holds=t["holds"], per_channel=t["per_channel"])
+                         for k, t in d["tests"].items() if k[:1] == "V"}, v1=d["V1"]) for d in vs["directions"]])
+    dp = J("results/depth/results.json")
+    depth = dict(source="results/depth/results.json", min_channels=dp["thresholds"]["min_channels"], min_stimuli=dp["thresholds"]["min_stimuli"],
+                 directions=[dict(src=d["source"], tgt=d["target"], channels=d["tests"]["D3"]["steps"]["1>2"]["n_channels"],
+                                  by_hop=d["tests"]["D3"]["channel_level_medians"], d2_stimuli=d["tests"]["D2"].get("n_stimuli", 0))
+                             for d in dp["directions"]])
+    return dict(baker=baker, banc=banc, pacheco=pacheco, smell=smell, vision=vision, depth=depth)
 
 
 def title():

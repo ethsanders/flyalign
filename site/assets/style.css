@@ -261,3 +261,27 @@ h2 { background: linear-gradient(95deg, #F4F5FF 30%, #B9C4FF); -webkit-backgroun
 .chart .bar-off { fill: #4D5AA8; } .chart .bar-on { fill: var(--failed); filter: drop-shadow(0 0 4px var(--failed)); }
 .chart .thr { stroke: var(--bench-ink-2); stroke-dasharray: 3 3; }
 @media (forced-colors: active) { .tile { border: 1px solid CanvasText; } }
+.b3-switched .b3-ratio { color: #FFB3BB; }
+.b3-switched .b3-ratio::before { content: "⚠ "; }
+/* failures */
+.lede-sm { max-width: 68ch; color: var(--muted, #B9BEDD); margin: .4rem 0 0; }
+dl.post { margin: 0; display: grid; align-items: start; grid-template-columns: max-content minmax(0, 1fr); gap: .55rem 1rem; }
+dl.post dt { font-family: var(--ui); font-size: .82rem; color: #9AA3D6; padding-top: .18rem; }
+dl.post dd { margin: 0; }
+dl.post dd b { font-variant-numeric: tabular-nums; color: #FFB3BB; }
+@media (max-width: 520px) { dl.post { grid-template-columns: 1fr; gap: .1rem; } dl.post dd { margin-bottom: .6rem; } }
+.pair2 { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.chart circle.pos { fill: #22A6C8; fill-opacity: .85; stroke: #0F1533; stroke-width: 2; }
+.chart circle.ring { fill: none; stroke: #FFE673; stroke-width: 1.5; stroke-opacity: .8; }
+.vgrid { border-collapse: separate; border-spacing: 4px; width: 100%; font-family: var(--ui); font-size: .85rem; }
+.vgrid th { font-weight: 500; color: #9AA3D6; text-align: center; }
+.vgrid th[scope=row] { text-align: right; white-space: nowrap; padding-right: .4rem; }
+.vgrid td { text-align: center; height: 2.2rem; border-radius: 4px; font-size: 1rem; cursor: default; }
+.vgrid td.held { background: rgba(61, 214, 140, .22); color: #3DD68C; }
+.vgrid td.failed { background: rgba(255, 94, 108, .22); color: #FF5E6C; }
+.vgrid td:focus { outline: 2px solid #FFE673; }
+.chart .dline path { fill: none; stroke-width: 2; }
+.chart .dline circle { stroke: #0F1533; stroke-width: 2; }
+.chart .dline.left path { stroke: #22A6C8; } .chart .dline.left circle { fill: #22A6C8; }
+.chart .dline.right path { stroke: #EE5A9C; } .chart .dline.right circle { fill: #EE5A9C; }
+.chart .dline.dash path { stroke-dasharray: 5 4; }

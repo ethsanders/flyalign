@@ -124,7 +124,13 @@
     $("b3-rate").textContent = `${rec.rate_hz} Hz into each ${rec.side}-side sensory neuron`;
     BRAINS.forEach(([b]) => { $(`b3-n-${b}`).textContent = nf(rec[b].n_active); });
     const f = rec.flywire.n_active, m = rec.male.n_active, r = m / Math.max(f, 1);
-    $("b3-ratio").textContent = r >= 1.5 ? `${r.toFixed(1)} times as many neurons fire in the male CNS.` : r <= 1 / 1.5 ? `${(1 / r).toFixed(1)} times as many neurons fire in FlyWire.` : "A similar number of neurons fire in both.";
+    const sw = BRAINS.filter(([b]) => rec[b].switched);
+    if (sw.length) {
+      const [b, name] = sw[0], t = rec[b].trial_active.map(nf).join(" and ");
+      $("b3-ratio").textContent = `In the ${name}, this stimulus tipped the simulation into its second, busier state (neurons active in the two runs: ${t}). The difference here is mostly that switch, not wiring; see BANC below.`;
+      root.classList.add("b3-switched");
+    } else root.classList.remove("b3-switched");
+    if (!sw.length) $("b3-ratio").textContent = r >= 1.5 ? `${r.toFixed(1)} times as many neurons fire in the male CNS.` : r <= 1 / 1.5 ? `${(1 / r).toFixed(1)} times as many neurons fire in FlyWire.` : "A similar number of neurons fire in both.";
     ST.t0 = performance.now(); if (reduced) { ST.dirty = true; requestAnimationFrame(frame); }
   }
   function step(k) { const n = list().length; ST.i = (ST.i + k + n) % n; show(); }
@@ -154,6 +160,7 @@
     if (reduced) { ST.dirty = true; requestAnimationFrame(frame); }
   });
   window.addEventListener("resize", () => { resize(); if (reduced) { ST.dirty = true; requestAnimationFrame(frame); } });
-  ST.i = Math.max(0, list().findIndex((s) => s.channel === "BM_InOm"));
+  // open on the stimulus that lights the most neurons without either brain switching into the busy state
+  { let best = 0, bi = 0; list().forEach((s, i) => { const v = s.flywire.n_active + s.male.n_active; if (!s.flywire.switched && !s.male.switched && v > best) { best = v; bi = i; } }); ST.i = bi; }
   resize(); show(); setAuto(ST.auto); requestAnimationFrame(frame);
 })();
