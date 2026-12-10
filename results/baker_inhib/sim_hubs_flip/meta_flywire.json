@@ -1,0 +1,169 @@
+{
+ "brain": "flywire",
+ "condition": "hubs_flip",
+ "change": {
+  "types": [
+   "CB3911",
+   "AN_multi_33",
+   "CB3882"
+  ],
+  "mode": "flip",
+  "neurons": 4,
+  "synapses_changed": 14740,
+  "connections_changed": 1831,
+  "per_type": {
+   "CB3911": 1,
+   "AN_multi_33": 2,
+   "CB3882": 1
+  }
+ },
+ "rates": [
+  20.0,
+  40.0,
+  80.0
+ ],
+ "trials": 4,
+ "seconds": 0.5,
+ "guard": 2000,
+ "zones": [
+  "JO-A",
+  "JO-B"
+ ],
+ "driven_per_zone_left_right": {
+  "JO-A": [
+   48,
+   51
+  ],
+  "JO-B": [
+   156,
+   103
+  ]
+ },
+ "n_driven": 358,
+ "w_scale": 1.0,
+ "calibration": null,
+ "regime": {
+  "rule": "none"
+ },
+ "params": {
+  "dt": 0.0001,
+  "v_0": -0.052,
+  "v_rst": -0.052,
+  "v_th": -0.045,
+  "t_mbr": 0.02,
+  "tau": 0.005,
+  "t_rfc": 0.0022,
+  "t_dly": 0.0018,
+  "w_syn": 0.000275,
+  "f_poi": 250.0
+ },
+ "connectome": {
+  "path_comp": "Completeness_783.csv",
+  "path_con": "Connectivity_783.parquet",
+  "sha256_comp": "bbb847a4cc2caaa7a16349722d220c087317b946d148d4d592d94d250617a311",
+  "sha256_con": "efeb23fb99098e9c390f6869969b2a121a2ee92c833cfc45ecb2c1d8e1af0347",
+  "n_neurons": 138639,
+  "n_connections": 15091983,
+  "n_synapses": 54492922
+ },
+ "env": {
+  "python": "3.13.18",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pandas": "3.0.5",
+  "pyarrow": "26.0.1",
+  "brian2": null,
+  "flyalign": "0.1.0"
+ },
+ "device": "cuda",
+ "gpu": "NVIDIA L40S",
+ "wall_s": 3.7,
+ "rows": [
+  {
+   "rate": 20.0,
+   "trial": 0,
+   "ignited_at_step": null,
+   "spikes": 3532,
+   "active": 363
+  },
+  {
+   "rate": 20.0,
+   "trial": 1,
+   "ignited_at_step": null,
+   "spikes": 3549,
+   "active": 363
+  },
+  {
+   "rate": 20.0,
+   "trial": 2,
+   "ignited_at_step": null,
+   "spikes": 3630,
+   "active": 367
+  },
+  {
+   "rate": 20.0,
+   "trial": 3,
+   "ignited_at_step": null,
+   "spikes": 3632,
+   "active": 366
+  },
+  {
+   "rate": 40.0,
+   "trial": 0,
+   "ignited_at_step": null,
+   "spikes": 7444,
+   "active": 441
+  },
+  {
+   "rate": 40.0,
+   "trial": 1,
+   "ignited_at_step": null,
+   "spikes": 7286,
+   "active": 430
+  },
+  {
+   "rate": 40.0,
+   "trial": 2,
+   "ignited_at_step": null,
+   "spikes": 7463,
+   "active": 427
+  },
+  {
+   "rate": 40.0,
+   "trial": 3,
+   "ignited_at_step": null,
+   "spikes": 7361,
+   "active": 451
+  },
+  {
+   "rate": 80.0,
+   "trial": 0,
+   "ignited_at_step": null,
+   "spikes": 15525,
+   "active": 580
+  },
+  {
+   "rate": 80.0,
+   "trial": 1,
+   "ignited_at_step": null,
+   "spikes": 15533,
+   "active": 536
+  },
+  {
+   "rate": 80.0,
+   "trial": 2,
+   "ignited_at_step": null,
+   "spikes": 15305,
+   "active": 566
+  },
+  {
+   "rate": 80.0,
+   "trial": 3,
+   "ignited_at_step": null,
+   "spikes": 15638,
+   "active": 560
+  }
+ ]
+}
