@@ -593,9 +593,9 @@ neurons per side and only net excitatory neurons (241 types; 40 drawn; 37 surviv
 ### Planning and checking
 
 Each study's plan (question, simulations, analysis, predictions, meaning of each outcome) was committed before the
-simulation or analysis it describes. Supplementary Table 1 lists the 42 plans with the commit and date of each freeze (freeze times are git commit
+simulation or analysis it describes. Supplementary Table 1 lists the 47 plans with the commit and date of each freeze (freeze times are git commit
 times in the project repository);
-for all 41 with a results document the freeze precedes the first results. What a reader can check is commit order:
+for all 46 with a results document the freeze precedes the first results. What a reader can check is commit order:
 for the nerve-cord, vision, hemibrain, Baker and depth studies and the official rerun, the commit adding the frozen plan
 precedes the first commit adding the main simulation output by 9 to 87 minutes, and the simulations those commits hold
 ran for 4 to 1742 seconds of recorded wall time (`docs/review4_results.md`). Pilot runs and wiring censuses preceded
@@ -748,6 +748,7 @@ results document fixes predictions for a future experiment in flies.
 |---|---|---|---|---|---|---|
 | `analysis_plan.md` | Analysis plan: correction ladder between mirror twins (frozen before the mixture runs) | 3e4ccfb | 2026-12-01 |  | ladder_results.md (2026-12-01, 800b025) | yes |
 | `analysis_plan_baker.md` | Plan: the model against recorded auditory responses of identified cell types (Baker et al. 2022) | b0282fd | 2026-12-08 |  | baker_results.md (2026-12-08, eec9c90) | yes |
+| `analysis_plan_baker_inhibition.md` | Plan: does inhibition from three hub GABAergic types produce the inverted Baker ranking in the model? (confirmatory test of an in-model mechanism) | 9a23f35 | 2026-12-09 |  | baker_inhibition_results.md (2026-12-09, f8a9b0d) | yes |
 | `analysis_plan_baselines.md` | Analysis plan: stronger learned baselines and a learning curve | 7e39b67 | 2026-12-01 |  | baselines_results.md (2026-12-01, a2644f0) | yes |
 | `analysis_plan_calib.md` | Plan: how the main result depends on the male brain's weight scale | c64f389 | 2026-12-02 |  | calib_results.md (2026-12-03, 7935afa) | yes |
 | `analysis_plan_central.md` | Analysis plan: central cell types as stimulus channels | 3b931b3 | 2026-12-04 |  | central_change_results.md (2026-12-04, 92bb3b7) | yes |
@@ -756,6 +757,9 @@ results document fixes predictions for a future experiment in flies.
 | `analysis_plan_controls.md` | Plan: controls for the two-animal result (FlyWire and male CNS) | 0e73bad | 2026-12-02 |  | controls_results.md (2026-12-02, c2a46e6) | yes |
 | `analysis_plan_crossanimal.md` | Analysis plan: translation between two different animals (frozen before any cross-animal simulation) | 948af73 | 2026-12-01 |  | crossanimal_results.md (2026-12-01, f9a0acb) | yes |
 | `analysis_plan_depth.md` | Analysis plan: a pre-registered test of depth (stream S1) | 3364dec | 2026-12-08 |  | depth_results.md (2026-12-09, 9de31e9) | yes |
+| `analysis_plan_diag_baker.md` | Plan: why the model inverts the Baker et al. 2022 ranking (exploratory diagnosis) | 0832ef0 | 2026-12-09 |  | baker_diag_results.md (2026-12-09, 3408ebf) | yes |
+| `analysis_plan_diag_pacheco.md` | Plan: why the Pacheco et al. 2021 checks failed (EXPLORATORY DIAGNOSIS) | b83566d | 2026-12-09 |  | diag_pacheco_results.md (2026-12-09, 54a8786) | yes |
+| `analysis_plan_diag_vision.md` | Plan: why the vision comparisons failed (EXPLORATORY DIAGNOSIS) | b83566d | 2026-12-09 |  | diag_vision_results.md (2026-12-09, 54a8786) | yes |
 | `analysis_plan_edgesplit.md` | Analysis plan: which connections exist, or how strong they are? (synapse-detector split) | 8000051 | 2026-12-08 |  | edgesplit_results.md (2026-12-08, 6059999) | yes |
 | `analysis_plan_hemibrain.md` | Analysis plan: a same-sex pair, hemibrain (female) against FlyWire (female), central channels | 90f42cf | 2026-12-08 |  | hemibrain_results.md (2026-12-08, 429d663) | yes |
 | `analysis_plan_learners.md` | Plan: learned maps with widened grids and clipped predictions (audit finding 7) | 9fec13b | 2026-12-03 |  | learners_results.md (2026-12-03, 602a989) | yes |
@@ -778,6 +782,7 @@ results document fixes predictions for a future experiment in flies.
 | `analysis_plan_sexpred.md` | Analysis plan: pre-registered predictions of female-versus-male response differences | bc3e9be | 2026-12-06 |  |  |  |
 | `analysis_plan_shuffle.md` | Plan: cell-type matches shuffled between the two connectomes | 7bdc347 | 2026-12-04 |  | shuffle_results.md (2026-12-04, 614445c) | yes |
 | `analysis_plan_sidefix.md` | Analysis plan: left/right labels of ascending neurons, and what they do to the main result | 49f545e | 2026-12-06 | 2 | sidefix_results.md (2026-12-06, f37da3f) | yes |
+| `analysis_plan_state_sensitivity.md` | Analysis plan: second-state sensitivity of the primary brain pair (frozen 2026-12-09, before any computation) | 628304a | 2026-12-09 |  | state_sensitivity_results.md (2026-12-09, 525970a) | yes |
 | `analysis_plan_stim.md` | Analysis plan: first open-loop stimulation rung (frozen before running) | 62885e6 | 2026-12-01 |  | stress_stim_results.md (2026-12-01, a8331fc) | yes |
 | `analysis_plan_stress.md` | Analysis plan: trying to break the wiring-informed translation result (frozen before running) | a1e4b67 | 2026-12-01 |  | stress_stim_results.md (2026-12-01, a8331fc) | yes |
 | `analysis_plan_syndet.md` | Plan: a synapse-detection pair on FlyWire v783 | 6ec1a2a | 2026-12-02 |  | syndet_results.md (2026-12-02, 90aacb5) | yes |
@@ -788,7 +793,6 @@ results document fixes predictions for a future experiment in flies.
 | `analysis_plan_vnc.md` | Analysis plan: a second female-male pair, the ventral nerve cords of the male CNS and BANC (stream C) | 161026b | 2026-12-08 |  | vnc_results.md (2026-12-08, 72db30b) | yes |
 | `analysis_plan_wiring.md` | Analysis plan: wiring-informed translation and synthetic individuals (frozen before running) | 1df202a | 2026-12-01 |  | wiring_results.md (2026-12-01, 144d08d) | yes |
 | `analysis_plan_xstim.md` | Analysis plan: stimulation across animals | 8e5e35b | 2026-12-01 |  | xstim_results.md (2026-12-01, ac39dbe) | yes |
-
 ## Supplementary note 1: maps learned from paired activity
 
 The first channel-fold study tuned five learners at a quarter to four times the paired data of the main study, with
