@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=42">
+<link rel="stylesheet" href="assets/style.css?v=43">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -47,8 +47,8 @@
       neurons that fired in 0.5 s of simulation, coloured by rate; they flicker faster when they fire faster. Sensory and
       ascending neurons have no cell body in the brain, so they are drawn at the centre of their targets' cell bodies (the
       few with no such targets are not drawn). The two brains are scaled separately and not aligned: compare patterns, not
-      exact positions. The two maps differ in sex, animal and reconstruction at once, so the difference shown is not a
-      difference between the sexes. Drag to turn.</p></div>
+      exact positions. The two maps differ in sex, animal and reconstruction at once, so the difference shown cannot be
+      attributed to sex alone. Drag to turn.</p></div>
   </div>
   <div class="stage" id="scope">
     <div class="wrap stage-head"><h2>Predicting one simulated connectome from the other</h2>
@@ -63,9 +63,12 @@
         <dt>Spiking model</dt><dd>A simulation in which each neuron adds up its synaptic input and fires a spike when
           that crosses a threshold. Here one such model (Shiu et al. 2024) is run unchanged on each connectome.</dd>
         <dt>Learned map</dt><dd>A baseline that learns, from stimuli where both connectomes' simulated responses are
-          known, how one maps onto the other (for example a ridge regression), without using the wiring.</dd>
-        <dt>Transfer loss</dt><dd>How much worse the reduction scores when fitted on one connectome and run through the
-          other's wiring than when fitted on the target itself; negative means the moved reduction did better.</dd>
+          known, how one maps onto the other, from activity alone (for example a ridge regression); one hybrid also uses the
+          wiring.</dd>
+        <dt>Channel</dt><dd>One group of sensory neurons stimulated together, such as one class of taste or touch
+          neurons; a stimulus drives one or more channels.</dd>
+        <dt>Direction</dt><dd>Which connectome is predicted from which, and on which side: FlyWire left to male CNS left,
+          and so on, four directions in all.</dd>
         <dt>Synapse</dt><dd>A connection through which one neuron excites or inhibits another.</dd>
         <dt>Cell type</dt><dd>A group of neurons with the same shape and connections, named so that the same type can be
           found in another fly. Cell types are what is compared between connectomes.</dd>
@@ -75,9 +78,11 @@
           cell types and passes activity through a connectome's cell-type wiring with one rule: rate = slope &times;
           max(input &minus; threshold, 0). Its three numbers, the threshold, the slope and an input gain, are fitted on
           the source alone; to predict the target it runs through the target's wiring.</dd>
+        <dt>Transfer loss</dt><dd>How much worse the reduction scores when fitted on one connectome and run through the
+          other's wiring than when fitted on the target itself; negative means the moved reduction did better.</dd>
         <dt>W-diff</dt><dd>The wiring correction: adds to the source's activity the difference the same rule gives
           through the target's wiring and through the source's.</dd>
-        <dt>Score</dt><dd>Correlation across cell types with the target's simulated response; 1 is a perfect pattern.
+        <dt>Score (pattern correlation)</dt><dd>Correlation across cell types with the target's simulated response; 1 is a perfect pattern.
           Two runs of one connectome, which differ only in their random input, agree at about 0.99; the model has no
           other noise, so this is not a biological ceiling.</dd>
       </dl></div>
@@ -448,9 +453,9 @@ prereg-kit numbers paper.md results/*.json --rounding</code></pre>
     third-party requests.</p>
 </footer>
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
-<script src="data/site_data.js?v=42"></script>
-<script src="data/brain3d.js?v=42"></script>
-<script src="assets/brain3d_view.js?v=42"></script>
-<script src="assets/app.js?v=42"></script>
+<script src="data/site_data.js?v=43"></script>
+<script src="data/brain3d.js?v=43"></script>
+<script src="assets/brain3d_view.js?v=43"></script>
+<script src="assets/app.js?v=43"></script>
 </body>
 </html>

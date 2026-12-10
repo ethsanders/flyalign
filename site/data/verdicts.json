@@ -285,7 +285,7 @@
      "verdict": "held",
      "null": "held",
      "equivalence": null,
-     "plain": "Does the wiring correction predict what a change of synapse detector does?"
+     "plain": "Does the wiring correction predict each part of a detector change separately (which connections exist, and how strong they are)?"
     },
     {
      "id": "M21a",
@@ -579,7 +579,7 @@
      "verdict": "failed",
      "null": "held where recovered (80 of 95 cases)",
      "equivalence": null,
-     "plain": "Does the wiring correction beat maps learned from paired activity?"
+     "plain": "Does the wiring correction beat every learned map at every amount of paired data?"
     }
    ],
    "counts": {
@@ -651,19 +651,19 @@
    "items": [
     {
      "id": "Metric M1 Q1",
-     "text": "under correlation of log rates, W-diff beats no correction",
+     "text": "under correlation of log(1 + rate), W-diff beats no correction",
      "plan": "metrics Q1",
      "stat": "held in 4 of 4 directions (all 4 required)",
      "verdict": "held",
-     "plain": "Scored by correlation of log rates, does the wiring correction beat no correction?"
+     "plain": "Scored by correlation of log(1 + rate), does the wiring correction beat no correction?"
     },
     {
      "id": "Metric M1 Q2",
-     "text": "under correlation of log rates, W-diff beats the best learned map",
+     "text": "under correlation of log(1 + rate), W-diff beats the best learned map",
      "plan": "metrics Q2",
      "stat": "held in 4 of 4 directions (all 4 required)",
      "verdict": "held",
-     "plain": "Scored by correlation of log rates, does the wiring correction beat the best learned map?"
+     "plain": "Scored by correlation of log(1 + rate), does the wiring correction beat the best learned map?"
     },
     {
      "id": "Metric M2 Q1",
@@ -856,7 +856,7 @@
     },
     {
      "id": "Pacheco V2",
-     "text": "the same, controlling for distance from the periphery",
+     "text": "the same, controlling for distance from the periphery and regions per fly",
      "stat": "-0.641 (one-sided p = 0.98, n = 12)",
      "verdict": "failed",
      "plain": null

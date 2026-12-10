@@ -233,7 +233,7 @@
       const k = st.mode === "thr" ? "across" : st.mode === "lin1" ? "linear_best" : "linear";
       s.place(m, FD.map((d) => d[k]));
       say.innerHTML = st.mode === "thr" ? `With the threshold: <b>${span(FD.map((d) => d.across))}</b>`
-        : st.mode === "lin1" ? `Without it, best linear version (two drive computations): <b>${span(FD.map((d) => d.linear_best))}</b>`
+        : st.mode === "lin1" ? `Without it, best linear version (two drive computations, i.e. two steps of passing activity along the wiring): <b>${span(FD.map((d) => d.linear_best))}</b>`
         : `Without it, linear version with three drive computations: <b>${span(FD.map((d) => d.linear))}</b>`;
     }
     requestAnimationFrame(upd);
@@ -487,7 +487,7 @@
   function figVision() {
     const box = $("fig-vision"); if (!box) return; box.textContent = "";
     const V = D.negatives.vision, keys = ["V1", ...Object.keys(V.directions[0].tests)];
-    const plain = { V1: "carries over", V2: "target wiring beats source wiring", V3: "wiring correction beats none", V4: "beats the best learned model", V5: "beats the source's other side", V6: "change score above zero", V7: "right wiring beats other wiring", V8: "reduction beats a linear model" };
+    const plain = { V1: "carries over", V2: "target wiring beats source wiring", V3: "wiring correction beats none", V4: "beats the best learned model", V5: "beats the source's other side", V6: "change score above zero", V7: "change score needs the target's wiring", V8: "reduction beats a linear model" };
     const t = h("table", { class: "vgrid" }); box.append(h("div", { class: "vscroll" }, [t]));
     const hr = h("tr", {}, [h("th", { text: "" })]); keys.forEach((k) => hr.append(h("th", { scope: "col", text: k, title: plain[k] || "" }))); t.append(hr);
     for (const d of V.directions) {

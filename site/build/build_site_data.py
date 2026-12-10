@@ -61,8 +61,15 @@ def fmt(v, how):
     if how.startswith("value"):
         return f"{v:.{int(how[-1])}f}"
     if how == "int":
+        if isinstance(v, list):
+            assert len(set(v)) == 1, v
+            v = v[0]
         return f"{int(v):,}"
     if how == "percent0":
+        if isinstance(v, list):
+            vals = {f"{100 * x:.0f} %" for x in v}
+            assert len(vals) == 1, vals
+            return vals.pop()
         return f"{100 * v:.0f} %"
     raise ValueError(how)
 
@@ -75,7 +82,14 @@ def claims():
             v = get(s["source"]) if s["source"] else None
             vals[k] = fmt(v, s["format"]); srcs[k] = s["source"]
         out.append(dict(id=c["id"], text=c["text"].format(**vals), pending=c.get("pending"), sources=srcs))
-    return dict(status=spec["status"], claims=out, limits=spec["limits"], generated_by="site/build/build_site_data.py")
+    def val(s):     # optional "where": keep the list elements whose fields match (the source's [*] runs over a list of records)
+        if "where" not in s:
+            return get(s["source"])
+        base, _, field = s["source"].rpartition(".")
+        return [r[field] for r in get(base) if all(r[k] == w for k, w in s["where"].items())]
+    lim = [L if isinstance(L, str) else L["text"].format(**{k: fmt(val(s), s["format"]) for k, s in L["values"].items()})
+           for L in spec["limits"]]
+    return dict(status=spec["status"], claims=out, limits=lim, generated_by="site/build/build_site_data.py")
 
 
 def scores():
@@ -175,6 +189,7 @@ PLAIN = [
     (r"controls repeated for the reduction", "Do the wiring controls also hold for the reduction?"),
     (r"v630 predicts v783", "Does further proofreading of one brain change its simulated response less than switching to the other connectome?"),
     (r"detector change moves activity less", "With weights calibrated, does a change of synapse detector move the response less than a change of connectome?"),
+    (r"each half of the detector change", "Does the wiring correction predict each part of a detector change separately (which connections exist, and how strong they are)?"),
     (r"predicts (each half of )?the detector change", "Does the wiring correction predict what a change of synapse detector does?"),
     (r"calibration sweep", "Does the result survive a weight scale set differently?"),
     (r"model classes", "With both connectomes rerun in three other neuron-model classes, does the wiring correction still beat no correction?"),
@@ -182,6 +197,7 @@ PLAIN = [
     (r"4x paired data", "Does the wiring correction still beat learned maps given four times the paired data?"),
     (r"beats no correction and (the )?(best )?learned", "Does the wiring correction beat both assuming no difference and maps learned from paired activity?"),
     (r"change above zero and needs", "Does it predict how each cell type changes, and does that need the target's wiring?"),
+    (r"every learner at every size", "Does the wiring correction beat every learned map at every amount of paired data?"),
     (r"no learner beats no correction", "Predicted that no map learned from paired activity would beat assuming no difference."),
     (r"hybrid", "Does a learned map that is also given the wiring catch up with the wiring correction?"),
     (r"learned gain stays below", "Do maps learned from paired activity gain much less than the wiring correction?"),
@@ -264,7 +280,7 @@ def verdicts():
         dict(id="Pacheco P1", text="the model puts sound-driven activity where it was recorded, across 36 neuropils", stat=st(pc["tests"]["P1"]), verdict="held" if pc["verdicts"]["P1"] else "failed"),
         dict(id="Pacheco P2", text="the simulation adds to anatomy", stat=st(pc["tests"]["P2"]), verdict="held" if pc["verdicts"]["P2"] else "failed"),
         dict(id="Pacheco V1", text="the model's difference between connectomes follows recorded variability between flies", stat=st(pc["tests"]["V1"]), verdict="held" if pc["verdicts"]["V1"] else "failed"),
-        dict(id="Pacheco V2", text="the same, controlling for distance from the periphery", stat=st(pc["tests"]["V2"]), verdict="held" if pc["verdicts"]["V2"] else "failed"),
+        dict(id="Pacheco V2", text="the same, controlling for distance from the periphery and regions per fly", stat=st(pc["tests"]["V2"]), verdict="held" if pc["verdicts"]["V2"] else "failed"),
         dict(id="Antennal lobe P1", text="wiring spread across three connectomes follows recorded spread between 69 flies",
              stat=st(al["P1"], "rho"), verdict="held" if al["P1"]["holds"] else "failed"),
     ]
@@ -305,7 +321,7 @@ def verdicts():
                              verdict="held" if n_ok == len(r) else "failed"))
     # the metrics study: Q1 (beats no correction) and Q2 (beats the best learned map) under each planned metric
     ms = J("results/metrics/summary.json")
-    MN = {"M1_pearson_log_rate": "correlation of log rates", "M2_spearman": "rank correlation",
+    MN = {"M1_pearson_log_rate": "correlation of log(1 + rate)", "M2_spearman": "rank correlation",
           "M3a_pearson_without_20_loudest": "correlation without the 20 loudest units",
           "M3b_pearson_without_100_loudest": "correlation without the 100 loudest units",
           "M4_median_abs_log_error": "median absolute log error"}

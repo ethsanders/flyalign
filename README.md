@@ -94,7 +94,7 @@ arrays are not included and the scripts named in each results document regenerat
 analysis plan was committed no later than the first results citing it (the same commit counts), and that every number in a manuscript occurs in a
 reference or result file. See its README.
 
-`.github/workflows/ci.yml` runs the tests, the prereg-kit tests, and a check that the website's data and the
+`.github/workflows/ci.yml` runs the tests, the prereg-kit tests, and a check that the website's data (except the 3D view and the per-cell-type responses) and the
 documents index regenerate unchanged from the committed files.
 
 ## Layout
@@ -104,7 +104,8 @@ src/flyalign/     the library
 scripts/          one script per analysis step; each results document names the scripts that wrote it
 results/          result files (JSON, small tables) cited by the paper
 docs/             the paper, analysis plans, results, index (docs/README.md)
-site/             the website; site/build/ regenerates site/data/ from results/
+site/             the website; site/build/ regenerates site/data/ from results/ (the 3D view and the
+                  per-cell-type responses also need the downloaded connectomes)
 tools/prereg-kit/ plan-before-results and number checks, usable on other projects
 cluster/          Slurm setup used for the GPU runs
 tests/            library tests, including spike-for-spike checks against Brian2 when it is installed

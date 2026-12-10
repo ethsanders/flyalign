@@ -132,11 +132,11 @@
     const sw = BRAINS.filter(([b]) => rec[b].switched);
     if (sw.length) {
       const [b, name] = sw[0], t = rec[b].trial_active.map(nf).join(" and ");
-      $("b3-ratio").textContent = `In the ${name}, this stimulus tipped the simulation into its second, busier state (neurons active in the two runs: ${t}). Part of the difference between the connectomes is associated with this state (an exploratory finding); see BANC below.`;
+      $("b3-ratio").textContent = `In the ${name}, the simulation of this stimulus switched at random into its second, busier state in one run (neurons active in the two runs: ${t}). Part of the difference between the connectomes is associated with this state (an exploratory finding); see BANC below.`;
       root.classList.add("b3-switched");
     } else root.classList.remove("b3-switched");
     if (!sw.length) $("b3-ratio").textContent = r >= 1.5 ? `In these simulations, ${r.toFixed(1)} times as many neurons fire in the male CNS for this stimulus.` : r <= 1 / 1.5 ? `In these simulations, ${(1 / r).toFixed(1)} times as many neurons fire in FlyWire for this stimulus.` : "In these simulations, a similar number of neurons fire in both.";
-    if (!sw.length) $("b3-ratio").textContent += " The two maps differ in sex, animal and reconstruction at once, so this is not a difference between the sexes.";
+    if (!sw.length) $("b3-ratio").textContent += " The two maps differ in sex, animal and reconstruction at once, so the difference shown cannot be attributed to sex alone.";
     ST.t0 = performance.now(); if (reduced) { ST.dirty = true; requestAnimationFrame(frame); }
   }
   function step(k) { const n = list().length; ST.i = (ST.i + k + n) % n; show(); }
