@@ -10,9 +10,10 @@
      "id": "M1",
      "text": "the connectomes differ more than the two sides of either",
      "plan": "revision T1",
-     "verdict": "none",
+     "verdict": "held",
      "null": "not applicable: not a paired test (different unit sets); not retested at channel level",
      "equivalence": null,
+     "stat": "planned, held; medians over different unit sets, not a paired test",
      "plain": "Do the two connectomes differ more than the two sides of one brain?"
     },
     {
@@ -21,7 +22,7 @@
      "plan": "revision R1a",
      "verdict": "held",
      "null": "not applicable: threshold criterion (equivalence test instead)",
-     "equivalence": "held (4 of 4)",
+     "equivalence": "held (equivalent in 4 of 4 directions)",
      "plain": "Does the reduction lose almost nothing when moved to the other connectome?"
     },
     {
@@ -220,7 +221,7 @@
      "verdict": "held",
      "null": "held",
      "equivalence": null,
-     "plain": "Driving non-sensory cell types: does the wiring correction beat maps learned from paired activity?"
+     "plain": "Driving non-sensory cell types: does the wiring correction beat both assuming no difference and maps learned from paired activity?"
     },
     {
      "id": "M15b",
@@ -238,7 +239,7 @@
      "verdict": "held",
      "null": "held",
      "equivalence": null,
-     "plain": "Driving non-sensory cell types: does the prediction need the target's actual wiring, not other wiring?"
+     "plain": "Driving non-sensory cell types: does it predict how each cell type changes, and does that need the target's wiring?"
     },
     {
      "id": "M16",
@@ -274,7 +275,7 @@
      "verdict": "held",
      "null": "held",
      "equivalence": null,
-     "plain": "FlyWire rebuilt with another synapse detector: does the wiring correction beat maps learned from paired activity?"
+     "plain": "FlyWire rebuilt with another synapse detector: does the wiring correction beat both assuming no difference and maps learned from paired activity?"
     },
     {
      "id": "M20",
@@ -319,7 +320,7 @@
      "verdict": "held",
      "null": "held",
      "equivalence": null,
-     "plain": "Five more stimulus libraries: does the wiring correction beat maps learned from paired activity?"
+     "plain": "Five more stimulus libraries: does the wiring correction beat both assuming no difference and maps learned from paired activity?"
     },
     {
      "id": "M23b",
@@ -354,7 +355,7 @@
      "plan": "vnc V3",
      "verdict": "held",
      "null": "not applicable: threshold criterion (equivalence test instead)",
-     "equivalence": "held (4 of 4)",
+     "equivalence": "held (equivalent in 4 of 4 directions)",
      "plain": "Nerve cords: does the reduction lose almost nothing when moved to the other connectome?"
     },
     {
@@ -444,7 +445,7 @@
      "plan": "hemibrain R1a",
      "verdict": "failed",
      "null": "not applicable: threshold criterion (equivalence test instead)",
-     "equivalence": "failed (0 of 4)",
+     "equivalence": "failed (equivalent in 0 of 4 directions)",
      "plain": "Hemibrain against FlyWire: does the reduction lose almost nothing when moved to the other connectome?"
     },
     {
@@ -516,16 +517,17 @@
      "plan": "revision2_stats B-R1a",
      "verdict": "failed",
      "null": "not applicable: threshold criterion (equivalence test instead)",
-     "equivalence": "failed (7 of 12)",
+     "equivalence": "failed (equivalent in 7 of 12 directions)",
      "plain": "BANC: does the reduction lose almost nothing when moved to the other connectome?"
     },
     {
      "id": "M28",
-     "text": "stimulation chosen from the wiring (descriptive)",
+     "text": "stimulation chosen from the wiring improves agreement on units that receive no drive",
      "plan": "xstim X1-X3",
-     "verdict": "none",
+     "verdict": "failed",
      "null": "not applicable: not a score of a prediction against a target",
      "equivalence": null,
+     "stat": "primary outcome (X1) held in 1 of 4 directions; beating all three controls (X2) in 2 of 4",
      "plain": "Can stimulation chosen from the wiring difference make one connectome respond more like the other?"
     },
     {
@@ -575,10 +577,10 @@
     }
    ],
    "counts": {
-    "held": 54,
-    "failed": 6,
+    "held": 55,
+    "failed": 7,
     "untestable": 0,
-    "none": 3
+    "none": 1
    }
   },
   {
@@ -737,21 +739,21 @@
     {
      "id": "Depth D1",
      "text": "the reduction beats no correction three synapses from the input",
-     "stat": "too few qualifying stimuli in the library built for it",
+     "stat": "105 to 122 qualifying stimuli per direction (at least 50 needed) but only 10 to 12 channels (at least 15 needed)",
      "verdict": "untestable",
      "plain": null
     },
     {
      "id": "Depth D2",
      "text": "the same at four or more strong synapses",
-     "stat": "too few qualifying stimuli in the library built for it",
+     "stat": "no stimulus qualified at this distance in any direction",
      "verdict": "untestable",
      "plain": null
     },
     {
      "id": "Depth D3",
      "text": "the reduction's score falls step by step with distance",
-     "stat": "too few qualifying stimuli in the library built for it",
+     "stat": "depends on the three-synapse step, which had 105 to 122 qualifying stimuli per direction (at least 50 needed) but only 10 to 12 channels (at least 15 needed)",
      "verdict": "untestable",
      "plain": null
     }

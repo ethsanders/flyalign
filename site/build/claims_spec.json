@@ -1,10 +1,10 @@
 {
- "status": "Current claim after the 2026-12-08 revision (framing rule frozen in docs/analysis_plan_revision.md). Numbers are filled from results/revision/results.json, results/edgesplit/results.json and earlier result files; see docs/revision_results.md and docs/edgesplit_results.md.",
+ "status": "Current claim after the paper checks of 2026-12-09 and 2026-12-10 (manuscript on main). Numbers are filled from the result files named with each claim; the plans and deviations are listed in the manuscript's Methods.",
  "how_it_works": "Every {name} in a claim's text is filled from a result file by build_site_data.py; no number is typed here. A source is 'file.json:path', where the path uses dots, [i] and [*] (all elements); 'format' is one of value2, value3, range2, range3, srange3 (signed), int, minint, percent0, prange0 (fractions as a percent range), intrange20 (fractions of 20 as counts).",
  "claims": [
   {
    "id": "lede",
-   "text": "Run one whole-brain fly model (Shiu et al. 2024) on two different connectomes, give both the same stimulus, and different neurons fire. Most of that difference can be predicted without simulating the second brain: the stimulus, the second connectome's wiring and three numbers fitted on the first brain's simulation reproduce its response at a correlation of {across}. Changing only how synapses were detected in one connectome, before calibration, shifts the response about as much as switching to another animal ({det_uncal}, against {male_uncal}). These are statements about the model, not about real flies: none of the planned comparisons with recordings held.",
+   "text": "Run one whole-brain fly model (Shiu et al. 2024) on two connectomes, maps of every connection in a fly's brain, give both the same stimulus, and different neurons fire. A much simpler model that only follows activity from cell type to cell type, fitted on the first connectome's simulation and run through the second's wiring, reproduces the second's response at a correlation of {across}. That transfer is expected, since both simulations share their neuron model, and its accuracy is established only within two synapses of the stimulated neurons. Rebuilding one connectome with a different synapse detector, without recalibrating overall synapse strength, shifts the response about as much as switching to the other connectome ({det_uncal}, against {male_uncal}). These are statements about the model, not about real flies: none of the planned comparisons with recordings held.",
    "values": {
     "across": {
      "source": "results/revision/results.json:directions[*].medians.S_forward",
@@ -80,7 +80,7 @@
   },
   {
    "id": "wdiff",
-   "text": "Adding the source connectome's simulated activity to the reduction (W-diff) scores {wd}. Its median difference from the reduction over channels is {diff}.",
+   "text": "The wiring correction (W-diff) adds to the source's simulated activity the difference the reduction's rule gives through the target's wiring and through the source's. It scores {wd} and is not ahead of the reduction in any direction: its median difference over channels is {diff}. The source's simulated activity adds nothing we could show.",
    "values": {
     "wd": {
      "source": "results/revision/results.json:directions[*].medians.W_diff",
@@ -152,7 +152,7 @@
   },
   {
    "id": "detector",
-   "text": "On the same FlyWire neurons, switching from one synapse table to the other changes the response about as much as switching to the male CNS when weights are not calibrated ({det_uncal}, against {male_uncal}). With calibration the two builds agree at {det_cal}. The larger share of the change is in how strong shared connections are ({hw} of it); which connections exist produces about half on its own ({he}), and the two overlap.",
+   "text": "On the same FlyWire neurons, switching from one synapse table to the other changes the response about as much as switching to the male CNS when weights are not calibrated ({det_uncal}, against {male_uncal}). With calibration the two builds agree at {det_cal}. In calibrated hybrids (planned, descriptive), the larger share of the change is in how strong shared connections are ({hw} of it); which connections exist produces about half on its own ({he}), and the two overlap.",
    "values": {
     "det_uncal": {
      "source": "results/syndet/results.json:secondary.sides[*].medians.detector",
@@ -178,7 +178,7 @@
   },
   {
    "id": "sides",
-   "text": "Between FlyWire and the male CNS, {n_flip} of {n_judged} cell types have left and right labels that match only when swapped; {n_an} of them are ascending neurons.",
+   "text": "Between FlyWire and the male CNS, {n_flip} of {n_judged} cell types have an input pattern that matches FlyWire only with left and right exchanged; {n_an} of them are ascending neurons.",
    "values": {
     "n_flip": {
      "source": "results/sideflip/results.json:n_flipped",
@@ -199,10 +199,11 @@
   "All activity is simulated with one model (Shiu et al. 2024). The reduction describes this model; it is not evidence about how brains work.",
   "None of the nine planned tests against recorded fly activity held. For auditory cell types the model ranked responses in the opposite order to the recordings.",
   "Accuracy is established only within two synapses of the stimulus. The test further out could not be run.",
-  "The reduction did not carry over to vision, carried over only in part into BANC's brain, and not equivalently with the hemibrain.",
-  "In every pair, sex, individual animal and reconstruction differ together, so their effects cannot be separated.",
+  "The reduction's transfer loss stayed small in vision, but the other planned vision predictions failed, so the result does not extend to vision in this model. It carried over only in part into BANC's brain, and not equivalently with the hemibrain.",
+  "In each female-male pair, sex, individual animal and reconstruction differ together, so their effects cannot be separated; the same-sex pair with the hemibrain cannot separate sex from truncation.",
   "A stimulation pattern chosen from the wiring difference did not reliably make one connectome respond more like the other.",
-  "Smell could not be tested: olfactory input drives this model into runaway activity.",
+  "Smell could not be simulated as planned: olfactory input drives this model into runaway activity. The one smell test that could run, on wiring against recordings, had low power and did not hold.",
+  "The results depend on one calibration scalar per connectome, computed from wiring; across weight scales, the wiring correction's lead over learned maps is the fragile part. Transmitter signs and cell-type matches carry errors.",
   "Some analysis choices were made after some results were known (the lead predictor, the primary test and two statistical safeguards). The paper's Methods lists every such change."
  ]
 }

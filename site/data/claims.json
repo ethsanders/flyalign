@@ -1,9 +1,9 @@
 {
- "status": "Current claim after the 2026-12-08 revision (framing rule frozen in docs/analysis_plan_revision.md). Numbers are filled from results/revision/results.json, results/edgesplit/results.json and earlier result files; see docs/revision_results.md and docs/edgesplit_results.md.",
+ "status": "Current claim after the paper checks of 2026-12-09 and 2026-12-10 (manuscript on main). Numbers are filled from the result files named with each claim; the plans and deviations are listed in the manuscript's Methods.",
  "claims": [
   {
    "id": "lede",
-   "text": "Run one whole-brain fly model (Shiu et al. 2024) on two different connectomes, give both the same stimulus, and different neurons fire. Most of that difference can be predicted without simulating the second brain: the stimulus, the second connectome's wiring and three numbers fitted on the first brain's simulation reproduce its response at a correlation of 0.890 to 0.906. Changing only how synapses were detected in one connectome, before calibration, shifts the response about as much as switching to another animal (0.64 to 0.74, against 0.64 to 0.70). These are statements about the model, not about real flies: none of the planned comparisons with recordings held.",
+   "text": "Run one whole-brain fly model (Shiu et al. 2024) on two connectomes, maps of every connection in a fly's brain, give both the same stimulus, and different neurons fire. A much simpler model that only follows activity from cell type to cell type, fitted on the first connectome's simulation and run through the second's wiring, reproduces the second's response at a correlation of 0.890 to 0.906. That transfer is expected, since both simulations share their neuron model, and its accuracy is established only within two synapses of the stimulated neurons. Rebuilding one connectome with a different synapse detector, without recalibrating overall synapse strength, shifts the response about as much as switching to the other connectome (0.64 to 0.74, against 0.64 to 0.70). These are statements about the model, not about real flies: none of the planned comparisons with recordings held.",
    "pending": null,
    "sources": {
     "across": "results/revision/results.json:directions[*].medians.S_forward",
@@ -44,7 +44,7 @@
   },
   {
    "id": "wdiff",
-   "text": "Adding the source connectome's simulated activity to the reduction (W-diff) scores 0.846 to 0.910. Its median difference from the reduction over channels is −0.036 to −0.008.",
+   "text": "The wiring correction (W-diff) adds to the source's simulated activity the difference the reduction's rule gives through the target's wiring and through the source's. It scores 0.846 to 0.910 and is not ahead of the reduction in any direction: its median difference over channels is −0.036 to −0.008. The source's simulated activity adds nothing we could show.",
    "pending": null,
    "sources": {
     "wd": "results/revision/results.json:directions[*].medians.W_diff",
@@ -53,7 +53,7 @@
   },
   {
    "id": "distance",
-   "text": "Scores fall with distance from the stimulated neurons: 0.925 to 0.936 for cell types one synapse away and 0.666 to 0.846 at two. At three synapses few stimuli qualify (-0.011 to 0.826, the wide range coming mostly from one direction). Copying the source scores 0.726 to 0.735, 0.187 to 0.377 and -0.019 to 0.022. A study built to test three or more synapses out could not run its tests, so beyond two synapses accuracy is not established.",
+   "text": "Scores fall with distance from the stimulated neurons: 0.925 to 0.936 for cell types one synapse away and 0.666 to 0.846 at two. At three synapses few stimuli qualify (−0.011 to 0.826, the wide range coming mostly from one direction). Copying the source scores 0.726 to 0.735, 0.187 to 0.377 and −0.019 to 0.022. A study built to test three or more synapses out could not run its tests, so beyond two synapses accuracy is not established.",
    "pending": null,
    "sources": {
     "h1": "results/revision/results.json:directions[*].R4.distance.any.1.S_forward",
@@ -84,7 +84,7 @@
   },
   {
    "id": "detector",
-   "text": "On the same FlyWire neurons, switching from one synapse table to the other changes the response about as much as switching to the male CNS when weights are not calibrated (0.64 to 0.74, against 0.64 to 0.70). With calibration the two builds agree at 0.85 to 0.93. The larger share of the change is in how strong shared connections are (87 to 100 % of it); which connections exist produces about half on its own (51 to 56 %), and the two overlap.",
+   "text": "On the same FlyWire neurons, switching from one synapse table to the other changes the response about as much as switching to the male CNS when weights are not calibrated (0.64 to 0.74, against 0.64 to 0.70). With calibration the two builds agree at 0.85 to 0.93. In calibrated hybrids (planned, descriptive), the larger share of the change is in how strong shared connections are (87 to 100 % of it); which connections exist produces about half on its own (51 to 56 %), and the two overlap.",
    "pending": null,
    "sources": {
     "det_uncal": "results/syndet/results.json:secondary.sides[*].medians.detector",
@@ -96,7 +96,7 @@
   },
   {
    "id": "sides",
-   "text": "Between FlyWire and the male CNS, 132 of 6,935 cell types have left and right labels that match only when swapped; 127 of them are ascending neurons.",
+   "text": "Between FlyWire and the male CNS, 132 of 6,935 cell types have an input pattern that matches FlyWire only with left and right exchanged; 127 of them are ascending neurons.",
    "pending": null,
    "sources": {
     "n_flip": "results/sideflip/results.json:n_flipped",
@@ -109,10 +109,11 @@
   "All activity is simulated with one model (Shiu et al. 2024). The reduction describes this model; it is not evidence about how brains work.",
   "None of the nine planned tests against recorded fly activity held. For auditory cell types the model ranked responses in the opposite order to the recordings.",
   "Accuracy is established only within two synapses of the stimulus. The test further out could not be run.",
-  "The reduction did not carry over to vision, carried over only in part into BANC's brain, and not equivalently with the hemibrain.",
-  "In every pair, sex, individual animal and reconstruction differ together, so their effects cannot be separated.",
+  "The reduction's transfer loss stayed small in vision, but the other planned vision predictions failed, so the result does not extend to vision in this model. It carried over only in part into BANC's brain, and not equivalently with the hemibrain.",
+  "In each female-male pair, sex, individual animal and reconstruction differ together, so their effects cannot be separated; the same-sex pair with the hemibrain cannot separate sex from truncation.",
   "A stimulation pattern chosen from the wiring difference did not reliably make one connectome respond more like the other.",
-  "Smell could not be tested: olfactory input drives this model into runaway activity.",
+  "Smell could not be simulated as planned: olfactory input drives this model into runaway activity. The one smell test that could run, on wiring against recordings, had low power and did not hold.",
+  "The results depend on one calibration scalar per connectome, computed from wiring; across weight scales, the wiring correction's lead over learned maps is the fragile part. Transmitter signs and cell-type matches carry errors.",
   "Some analysis choices were made after some results were known (the lead predictor, the primary test and two statistical safeguards). The paper's Methods lists every such change."
  ],
  "generated_by": "site/build/build_site_data.py"

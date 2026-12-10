@@ -5,6 +5,7 @@
   const D = window.FLYALIGN_DATA;
   const NS = "http://www.w3.org/2000/svg";
   const $ = (id) => document.getElementById(id);
+  const nm = (x) => (/^FlyWire/.test(x) ? x : `the ${x}`);   // "FlyWire left", "the male CNS"
   const el = (tag, attrs, parent, text) => {
     const e = document.createElementNS(NS, tag);
     for (const k in attrs || {}) e.setAttribute(k, attrs[k]);
@@ -15,7 +16,7 @@
   const fmt = (v, d = 2) => (v === null || v === undefined || Number.isNaN(v) ? "undefined" : v.toFixed(d));
   const SERIES = [
     { key: "alike", field: "source_hz", score: "assume_alike", med: "r0_anatomical", label: "Copy the source's rates", short: "Copy source", shape: "circle" },
-    { key: "wiring", field: "wiring_model_hz", score: "wiring_model", med: "W_diff", label: "Reduction + source activity (W-diff)", short: "W-diff", shape: "diamond" },
+    { key: "wiring", field: "wiring_model_hz", score: "wiring_model", med: "W_diff", label: "Wiring correction (W-diff)", short: "W-diff", shape: "diamond" },
     { key: "stim", field: "stimulus_only_hz", score: "stimulus_only", med: "S_forward", label: "Reduction (stimulus + target wiring)", short: "Reduction", shape: "square" },
   ];
   const shown = { alike: true, wiring: true, stim: true };
@@ -176,8 +177,8 @@
     $("h-stim").textContent = `${s.channel} (${R.channels[s.channel]?.cell_class || "sensory"}), ${s.rate_hz} Hz`;
     $("h-dir").value = H0.dir;
     $("h-note").textContent = `Dots: the ${s.units.length} most active cell types for this stimulus in either connectome or prediction, on both sides of the brain. ` +
-      `Horizontal: predicted rate. Vertical: the ${dir.target}'s simulated rate. The correlation is over all ${dir.n_units.toLocaleString("en")} cell-type units, not only the dots. ` +
-      `This channel was not used for fitting. Two repeated runs of the ${dir.target} agree at ${r3(s.scores.trial_to_trial)}. Simulated activity, not recordings.`;
+      `Horizontal: predicted rate. Vertical: ${nm(dir.target)}'s simulated rate. The correlation is over all ${dir.n_units.toLocaleString("en")} cell-type units, not only the dots. ` +
+      `This channel was not used for fitting. Two repeated runs of ${nm(dir.target)} agree at ${r3(s.scores.trial_to_trial)}. Simulated activity, not recordings.`;
     requestAnimationFrame(updateHero);
   }
   function updateHero() {
@@ -188,14 +189,12 @@
     $("h-med").textContent = `${p.label}: median ${r2(dir.medians[p.med])} over ${fd ? `all ${fd.n_stimuli}` : "all"} held-out stimuli in this direction.`;
     $("scatter-desc").textContent = `${p.label} for ${s.channel}; match ${r2(s.scores[p.score])}.`;
     // caption: input sizes, and how many of the dots shown sit on an axis (silent in one of the two)
-    const [na, nb] = drivenPair(dir, s), pv = s[p.field], tv = s.target_hz, src = p.value === "alike" ? dir.source : "the prediction";
+    const [na, nb] = drivenPair(dir, s), pv = s[p.field], tv = s.target_hz, src = p.value === "alike" ? nm(dir.source) : "the prediction";
     const offT = tv.filter((t, i) => t < 0.5 && pv[i] >= 0.5).length, offP = tv.filter((t, i) => t >= 0.5 && pv[i] < 0.5).length;
     const parts = [];
-    if (na && nb) parts.push(`${s.channel} drives ${na} sensory neurons in ${dir.source} and ${nb} in the ${dir.target}.`);
-    if (offT) parts.push(`${offT} of the ${tv.length} cell types shown ${offT === 1 ? "is" : "are"} active in ${src} but silent in the ${dir.target} (bottom axis).`);
-    if (offP) parts.push(`${offP} ${offP === 1 ? "fires" : "fire"} in the ${dir.target} but ${offP === 1 ? "is" : "are"} silent in ${src} (left axis).`);
-    if (na && nb && nb / na < 0.8) parts.push(`With ${Math.round(100 * (1 - nb / na))} % fewer input neurons, the ${dir.target} leaves more cell types below threshold.`);
-    if (na && nb && nb / na > 1.25) parts.push(`With ${Math.round(100 * (nb / na - 1))} % more input neurons, the ${dir.target} drives cell types that stay silent in ${dir.source}.`);
+    if (na && nb) parts.push(`${s.channel} drives ${na} sensory neurons in ${nm(dir.source)} and ${nb} in ${nm(dir.target)}.`);
+    if (offT) parts.push(`${offT} of the ${tv.length} cell types shown ${offT === 1 ? "is" : "are"} active in ${src} but silent in ${nm(dir.target)} (bottom axis).`);
+    if (offP) parts.push(`${offP} ${offP === 1 ? "fires" : "fire"} in ${nm(dir.target)} but ${offP === 1 ? "is" : "are"} silent in ${src} (left axis).`);
     $("h-cnt").textContent = parts.join(" ");
   }
 
@@ -224,15 +223,18 @@
   function figThreshold() {
     const box = $("fig-threshold"); box.textContent = ""; FIG.threshold = FIG.threshold || { mode: "thr" };
     const st = FIG.threshold, ctl = h("div", { class: "controls" }); box.append(ctl);
-    seg(ctl, "Transfer function", [{ value: "thr", label: "Threshold-linear" }, { value: "lin", label: "Linear" }], st.mode, (v) => { st.mode = v; upd(); });
+    seg(ctl, "Transfer function", [{ value: "thr", label: "Threshold-linear" }, { value: "lin1", label: "Linear, best" }, { value: "lin", label: "Linear, three steps" }], st.mode, (v) => { st.mode = v; upd(); });
     const s = strip(box, { rows: FD }); s.tick(FD.map((d) => d.ceiling));
     s.place(s.mark("circle", "alike", 6), FD.map((d) => d.alike));
     const m = s.mark("square", "stim", 6.5);
     const say = h("p", { class: "say", "aria-live": "polite" }); box.append(say);
     keyList(box, [["circle", "alike", "Copy source"], ["square", "stim", "Reduction, moved across"], ["tick", "", "Repeat runs"]]);
     function upd() {
-      s.place(m, FD.map((d) => (st.mode === "thr" ? d.across : d.linear)));
-      say.innerHTML = st.mode === "thr" ? `With the threshold: <b>${span(FD.map((d) => d.across))}</b>` : `Without it: <b>${span(FD.map((d) => d.linear))}</b>`;
+      const k = st.mode === "thr" ? "across" : st.mode === "lin1" ? "linear_best" : "linear";
+      s.place(m, FD.map((d) => d[k]));
+      say.innerHTML = st.mode === "thr" ? `With the threshold: <b>${span(FD.map((d) => d.across))}</b>`
+        : st.mode === "lin1" ? `Without it, best linear version (two drive computations): <b>${span(FD.map((d) => d.linear_best))}</b>`
+        : `Without it, linear version with three drive computations: <b>${span(FD.map((d) => d.linear))}</b>`;
     }
     requestAnimationFrame(upd);
   }
@@ -260,13 +262,13 @@
     s.place(s.mark("circle", "alike", 6), FD.map((d) => d.alike));
     const red = s.mark("square", "stim", 6.5), wd = s.mark("diamond", "wiring", 5.5);
     s.place(red, FD.map((d) => d.across)); s.place(wd, FD.map((d) => d.wdiff));
-    seg(ctl, "Show", [{ value: "red", label: "Reduction", icon: icon("square", "stim") }, { value: "wd", label: "+ source activity (W-diff)", icon: icon("diamond", "wiring") }], st.mode, (v) => { st.mode = v; upd(); });
+    seg(ctl, "Show", [{ value: "red", label: "Reduction", icon: icon("square", "stim") }, { value: "wd", label: "Wiring correction (W-diff)", icon: icon("diamond", "wiring") }], st.mode, (v) => { st.mode = v; upd(); });
     const say = h("p", { class: "say", "aria-live": "polite" }); box.append(say);
     keyList(box, [["circle", "alike", "Copy source"], ["square", "stim", "Reduction"], ["diamond", "wiring", "W-diff"], ["tick", "", "Repeat runs"]]);
     function upd() {
       red.forEach((g) => g.classList.toggle("ghosted", st.mode !== "red")); wd.forEach((g) => g.classList.toggle("ghosted", st.mode !== "wd"));
       say.innerHTML = st.mode === "red" ? `Reduction alone: <b>${span(FD.map((d) => d.across))}</b>`
-        : `With the source's simulated activity: <b>${span(FD.map((d) => d.wdiff))}</b>. Median difference from the reduction over channels: ${sspan(FD.map((d) => d.wdiff_minus_reduction))}.`;
+        : `Wiring correction: <b>${span(FD.map((d) => d.wdiff))}</b>. Median difference from the reduction over channels: ${sspan(FD.map((d) => d.wdiff_minus_reduction))}.`;
     }
     upd();
   }
@@ -395,11 +397,11 @@
       });
       const tx = (B.edges.indexOf(B.threshold)) * bw; el("line", { x1: tx, x2: tx, y1: 0, y2: H, class: "thr" }, svg);
       el("text", { x: 0, y: H + 14, class: "tick" }, svg, "0"); el("text", { x: tx, y: H + 14, "text-anchor": "middle", class: "tick" }, svg, String(B.threshold)); el("text", { x: W, y: H + 14, "text-anchor": "end", class: "tick" }, svg, lab[lab.length - 1]);
-      fig.append(h("figcaption", {}, [h("b", { text: `${names[b]}, ${s}` }), document.createTextNode(` ${it.on} of ${it.trials} trials switched`)]));
+      fig.append(h("figcaption", {}, [h("b", { text: `${names[b]}, ${s}` }), document.createTextNode(` ${it.on} of ${it.trials} trials switched (BANC stimulus library)`)]));
     }
     const o = B.own_right;
-    box.append(h("p", { class: "say" }, [document.createTextNode("Bars: trials by the number of neurons active; right of the line, the second state. BANC's right side, its own reduction: "),
-      h("b", { text: o.usual.toFixed(3) }), document.createTextNode(` on stimuli that stay in the usual state (${o.n_usual}), `), h("b", { text: o.switched.toFixed(3) }),
+    box.append(h("p", { class: "say" }, [document.createTextNode("Bars: trials by the number of neurons active; right of the line, the second state. BANC's right side, its own reduction (two fits, from the pairs with FlyWire and with the male CNS): "),
+      h("b", { text: `${o.usual.toFixed(3)} and ${o.usual2.toFixed(3)}` }), document.createTextNode(` on stimuli that stay in the usual state (${o.n_usual}), `), h("b", { text: `${o.switched.toFixed(3)} and ${o.switched2.toFixed(3)}` }),
       document.createTextNode(` where both trials switch (${o.n_switched}). Exploratory diagnosis. Source: ${B.source}.`)]));
   }
 
@@ -433,17 +435,22 @@
     fillNeg("baker-what", ["The order came out reversed: Spearman ", { b: m3(B.r) }, ` over ${B.n} cell types (${B.flies} flies). Most of these types barely fire in the model, which is why net input rather than rate was compared.`]);
     fillNeg("baker-checked", ["The result stays reversed with anatomy controlled for (", { b: m3(B.p2) }, "). The female connectome does not fit these recordings from female flies better than the male one."]);
     fillNeg("pacheco-what", ["Where: Spearman ", { b: m3(P.p1.r) }, ` with neuropil size controlled (one-sided ${pf(P.p1.p_one_sided)}, ${P.p1.n} regions), short of the planned 0.01. Between connectomes: the model's difference between the two connectomes went the wrong way against recorded variability between flies (`, { b: m3(P.v1.r) }, `, ${P.v1.n} regions; figure).`]);
-    fillNeg("pacheco-checked", [`Anatomy alone, controlled the same way, gets ${m3(P.anatomy.r)}, and the simulation adds nothing to anatomy (${m3(P.p2.r)}, one-sided ${pf(P.p2.p_one_sided)}).`]);
+    fillNeg("pacheco-checked", [`Anatomy alone, controlled the same way, gets ${m3(P.anatomy.r)}, and the second prediction, that the simulation adds to anatomy, did not hold: it is not shown to add (${m3(P.p2.r)}, one-sided ${pf(P.p2.p_one_sided)}).`]);
     const pw = S.power.filter((r) => r.glomeruli === 20).map((r) => r.power);
-    fillNeg("smell-what", ["No relation detected: Spearman ", { b: m3(S.p1.rho) }, ` (one-sided ${pf(S.p1.p_one_sided)}) over ${S.p1.n} glomeruli, ${S.n_flies} flies. This is uninformative rather than negative: in the plan's power calculation, even a strong true relation (0.7) would be detected in only ${Math.round(Math.min(...pw) * 100)}% to ${Math.round(Math.max(...pw) * 100)}% of studies with 20 glomeruli.`]);
+    fillNeg("smell-what", ["No relation detected: Spearman ", { b: m3(S.p1.rho) }, ` (one-sided ${pf(S.p1.p_one_sided)}) over ${S.p1.n} glomeruli, ${S.n_flies} flies. A test of low power: for a true rank correlation of 0.7, the design calculation gives ${Math.round(Math.min(...pw) * 100)}% to ${Math.round(Math.max(...pw) * 100)}% with 20 glomeruli (it was not run at ${S.p1.n}).`]);
     const hold = (d, k) => (k === "V1" ? d.v1.holds : d.tests[k].holds);
     const keys = ["V1", ...Object.keys(V.directions[0].tests)];
     const allHold = keys.filter((k) => V.directions.every((d) => hold(d, k))), worst = V.directions.slice().sort((a, b) => keys.filter((k) => !hold(a, k)).length - keys.filter((k) => !hold(b, k)).length).pop();
-    fillNeg("vision-what", [`Only ${allHold.length === 1 ? "the transfer (V1)" : allHold.join(", ")} held in all four directions. Most failures are in one direction, `, { b: `${DIR[worst.src]} → ${DIR[worst.tgt]}` }, `. With three channels a prediction holds only if every channel agrees. Point at a square in the grid for each channel's value.`]);
+    fillNeg("vision-what", [`Only ${allHold.length === 1 ? "the transfer (V1)" : allHold.join(", ")} held in all four directions. Most failures are in one direction, `, { b: `${DIR[worst.src]} → ${DIR[worst.tgt]}` }, `. With three channels a prediction holds only if every channel agrees. The transfer loss stayed small, but the other planned predictions failed, so the result does not extend to vision in this model. Point at a square in the grid for each channel's value.`]);
+    const vg = D.verdicts.groups.find((g) => g.id === "vision");
+    if (vg && $("vision-h")) $("vision-h").textContent = `Vision: ${vg.counts.failed} of ${vg.items.length} planned predictions failed`;
+    const HB = N.hemibrain;
+    fillNeg("hemibrain-what", [`The transfer loss stayed below 0.03 in ${HB.n_dir - HB.n_fail} of ${HB.n_dir} directions; it was `, { b: HB.worst }, ` from the hemibrain to FlyWire left. The equivalence test added later finds the transfer equivalent in `, { b: `${HB.eq_held} of ${HB.eq_n}` }, ` directions. Fitted on the truncated hemibrain itself, the reduction describes the hemibrain less well (${HB.within_hb.toFixed(3)}) than when fitted on FlyWire.`]);
+    fillNeg("hemibrain-dry", [`The planned dry check of the change score failed: with target responses reassigned at random, ${HB.dry_held} of ${HB.dry_n} change-score comparisons still held. By the plan's own rule the change results of this pair would have been withheld; they are reported with that caveat.`]);
     const ch = Dp.directions.map((d) => d.channels);
-    fillNeg("depth-what", [`A study with a larger library, planned to test three and four synapses out, could test neither. At three synapses only ${Math.min(...ch)} to ${Math.max(...ch)} channels qualified, short of the ${Dp.min_channels} required; at four synapses, none.`]);
+    fillNeg("depth-what", [`A study with a larger library, planned to test three and four synapses out, could test neither. At three synapses only ${Math.min(...ch)} to ${Math.max(...ch)} channels qualified, short of the ${Dp.min_channels} required; at four synapses along strong connections, none.`]);
     const SS = N.state;
-    fillNeg("banc-male", [`The male CNS simulation also sometimes switches into a second, high-activity state: in the main FlyWire and male CNS comparison, ${SS.male_left.on} of ${SS.male_left.trials} trials on the left and ${SS.male_right.on} of ${SS.male_right.trials} on the right. Without the affected stimuli the two brains agree slightly more (`, { b: SS.r0_unaff }, " instead of ", { b: SS.r0_all }, `); the corrections move by at most ${SS.corr_max}. Exploratory; source: ${SS.source}.`]);
+    fillNeg("banc-male", [`The male CNS simulation also sometimes switches into a second, high-activity state: in the main FlyWire and male CNS stimulus library, ${SS.male_left.on} of ${SS.male_left.trials} trials on the left and ${SS.male_right.on} of ${SS.male_right.trials} on the right. Part of the difference between the two is associated with this state: without the affected stimuli, copying the source scores `, { b: SS.r0_unaff }, " instead of ", { b: SS.r0_all }, `; the corrections move by at most ${SS.corr_max}. Exploratory; source: ${SS.source}.`]);
   }
 
   function figPacheco() {
@@ -525,7 +532,7 @@
       const pre = syn ? [] : ["flyalign download flywire783 --dest data", "flyalign download malecns1.0 --dest data"];
       if ($("b-gpu").checked) pre.push("flyalign validate --device cuda");
       $("b-cmd").textContent = [...pre, parts.join(" \\\n  ")].join("\n");
-      const help = [syn ? "The synthetic pair runs in seconds on a CPU." : "The downloads are about 1.2 GB, fetched once and checked against pinned SHA-256 sums. Loading the male CNS needs 16 GB of RAM or more."];
+      const help = [syn ? "The synthetic pair runs in seconds on a CPU." : "The downloads are about 1.3 GB, fetched once and checked against pinned SHA-256 sums. Loading the male CNS needs 16 GB of RAM or more."];
       if ($("b-eval").checked && !syn) help.push("With --evaluate both whole brains are simulated: minutes per stimulus on a CPU.");
       if ($("b-gpu").checked) help.push("Trust GPU results only after validate prints VALIDATION PASSED.");
       help.push("Output: change.csv, every cell type with its predicted rate in each connectome, sorted by the size of the difference.");
@@ -558,7 +565,7 @@
 
   function stimuli() { return R.directions[dirI].stimuli; }
   function initExplorer() {
-    if (!R) { $("explore").querySelector(".chartbox").innerHTML = '<p class="note">The per-cell-type data (data/responses.json) have not been generated. Run site/build/extract_responses.py where the connectome files are available.</p>'; return; }
+    if (!R) { $("bench").querySelector(".chartbox").innerHTML = '<p class="note">The per-cell-type data (data/responses.json) have not been generated. Run site/build/extract_responses.py where the connectome files are available.</p>'; return; }
     R.directions.forEach((d, i) => dirSel.add(new Option(`${the(d.target)} from ${the(d.source)}, ${d.side} side stimulated`, i)));
     const leg = $("legend");
     const li0 = document.createElement("li"); li0.append(legendIcon("ring"), document.createTextNode("Target's simulated response")); leg.appendChild(li0);
@@ -624,7 +631,7 @@
       g.addEventListener("focus", (e) => showTip(e, html)); g.addEventListener("blur", hideTip);
     });
     const [na, nb] = drivenPair(dir, s);
-    note.textContent = `${s.channel}, ${s.rate_hz} Hz per sensory neuron, ${dir.side} side` + (na && nb ? ` (${na} neurons driven in ${dir.source}, ${nb} in the ${dir.target}).` : ".") + ` Showing the ${rows.length} most active of ${s.n_active_units} responding cell-type units` +
+    note.textContent = `${s.channel}, ${s.rate_hz} Hz per sensory neuron, ${dir.side} side` + (na && nb ? ` (${na} neurons driven in ${nm(dir.source)}, ${nb} in ${nm(dir.target)}).` : ".") + ` Showing the ${rows.length} most active of ${s.n_active_units} responding cell-type units` +
       ` (${dir.n_units.toLocaleString("en")} units analysed in this direction). Not used for fitting.`;
     drawScores(dir, s); drawTable(dir, rows);
   }

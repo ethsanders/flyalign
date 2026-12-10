@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>flyalign: comparing simulated fly brains</title>
-<meta name="description" content="One whole-brain fly model run on several connectomes: how much the simulated responses differ, what causes it, and every planned test, including the ones that failed. Open tools.">
+<meta name="description" content="One whole-brain fly model run on several connectomes: how much the simulated responses differ, what produces it, and every planned test, including the ones that failed. Open tools.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=36">
+<link rel="stylesheet" href="assets/style.css?v=37">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,7 +31,7 @@
       <canvas tabindex="0" role="img" aria-label="The two brains in 3D, one point per neuron. Bright points fired for the stimulus shown. Drag or use the arrow keys to turn them."></canvas>
       <div class="b3-tag b3-tag-l"><span class="b3-name">FlyWire</span><span class="b3-n" id="b3-n-flywire">0</span><span class="b3-unit">neurons fire</span></div>
       <div class="b3-tag b3-tag-r"><span class="b3-name">male CNS</span><span class="b3-n" id="b3-n-male">0</span><span class="b3-unit">neurons fire</span></div>
-      <p class="b3-fallback">This view needs WebGL. The numbers below do not.</p>
+      <p class="b3-fallback">This view needs WebGL, which this browser does not provide. Everything below works without it.</p>
     </div>
     <div class="b3-bar wrap">
       <div class="b3-now"><span class="b3-stim" id="b3-stim"></span><span id="b3-rate"></span><span class="b3-ratio" id="b3-ratio" aria-live="polite"></span></div>
@@ -54,6 +54,11 @@
       <p>Each dot is a cell type. Across: a prediction of its rate. Up: what the other connectome's simulation produced.
         Dots on the dashed line are predicted exactly.</p>
       <dl class="terms">
+        <dt>Connectome</dt><dd>A map of every neuron in one fly's brain and the synapses between them, reconstructed from
+          electron microscopy. FlyWire is a female brain; the male CNS is a male brain and nerve cord.</dd>
+        <dt>Synapse</dt><dd>A connection through which one neuron excites or inhibits another.</dd>
+        <dt>Cell type</dt><dd>A group of neurons with the same shape and connections, named so that the same type can be
+          found in another fly. Cell types are what is compared between connectomes.</dd>
         <dt>Source, target</dt><dd>One connectome's simulation (the source) is used to predict another's (the target).</dd>
         <dt>Copy source</dt><dd>No correction: the source's activity, matched by cell type, taken as the prediction.</dd>
         <dt>Reduction</dt><dd>A much simpler model that treats each cell type as one unit. It drives the stimulated
@@ -91,9 +96,12 @@
 
 <section id="tests">
   <div class="wrap">
-    <h2>Every planned test</h2>
-    <p class="intro">One square per prediction, each written into an analysis plan before its data were simulated or
-      compared. Point at a square to read it.</p>
+    <h2>Planned tests</h2>
+    <p class="intro">One square per planned prediction. Each study's plan was committed before its simulations or
+      comparisons ran, but some tests were set at later revisions, after earlier results were known: the lead predictor,
+      the primary test and two statistical safeguards. Analyses without a plan are labelled exploratory and are not
+      squares here; the planned test of hub inhibition and five case checks against recorded sex differences are in the
+      text. Point at a square to read it.</p>
     <div id="board" class="board"></div>
   </div>
 </section>
@@ -152,8 +160,9 @@
 <section id="failed">
   <div class="wrap">
     <h2>What did not hold</h2>
-    <p class="lede-sm">Inside the model, most planned tests held. Every test against recordings from real flies failed, and
-      three extensions failed or could not be run. The recording tests asked whether the model matches real flies. The
+    <p class="lede-sm">Every planned test against recordings from real flies failed. Inside the model, the result did not
+      extend to vision, held only in part in a third connectome (BANC), was not equivalent in a same-sex pair with the
+      hemibrain, and could not be tested beyond two synapses; smell could not be simulated. The recording tests asked whether the model matches real flies. The
       main results are about how simulations on different connectomes differ, and they do not depend on these tests;
       what the failures rule out is reading the model's responses as predictions for real flies. All of this is
       simulated, and that is the main limit.</p>
@@ -165,15 +174,16 @@
       <div class="text">
         <h3>Auditory cell types: the model ranks them backwards</h3>
         <dl class="post">
-          <dt>Predicted</dt><dd>Baker et al. (2022) recorded how strongly 25 identified auditory cell types respond to
-            courtship song. The plan, fixed before any comparison, predicted that the more net synaptic input the model
+          <dt>Predicted</dt><dd>Baker et al. (2022) recorded how strongly identified auditory cell types respond to
+            courtship song; 25 of their 39 recorded lines could be mapped to FlyWire neurons. The plan, fixed before any comparison, predicted that the more net synaptic input the model
             gives a cell type, the stronger its recorded response.</dd>
           <dt>Happened</dt><dd data-neg="baker-what"></dd>
           <dt>Checked</dt><dd data-neg="baker-checked"></dd>
           <dt>Diagnosis</dt><dd>An exploratory diagnosis, with its plan fixed before it ran, found the reversal consistent
             with the model reaching the most responsive cell types through inhibition: the more strongly a type responds
             in the recordings, the more inhibitory input it gets in the model, and much of that input comes from a few
-            GABAergic neurons, chiefly CB3911. Low-confidence transmitter predictions, the mapping of cell types to
+            GABAergic neurons, chiefly CB3911. Low-confidence transmitter predictions (at the plan's primary threshold; not decided at the secondary
+            one), the mapping of cell types to
             neurons, which Johnston's organ neurons are driven, neuron size, the scale of the calcium signal and rebound
             responses were each ruled out.
             <a href="{{REPO_URL}}/blob/main/docs/baker_diag_results.md">Diagnosis results</a>.</dd>
@@ -189,11 +199,12 @@
     </article>
     <article class="step" id="f-pacheco">
       <div class="text">
-        <h3>Auditory brain regions: close, but no better than anatomy</h3>
+        <h3>Auditory brain regions: none of the four predictions held</h3>
         <dl class="post">
           <dt>Predicted</dt><dd>Pacheco et al. (2021) imaged where in the brain sound evokes activity, across 36 brain
-            regions. The model should put its sound-driven activity in the same regions (needs p &lt; 0.01), and the
-            regions where the two connectomes' simulations differ most should be those where real flies differ most.</dd>
+            regions. The model should put its sound-driven activity in the same regions (needs p &lt; 0.01), should add
+            to what region size alone predicts, and the regions where the two connectomes' simulations differ most should be
+            those where real flies differ most (with and without controlling for distance from the ear).</dd>
           <dt>Happened</dt><dd data-neg="pacheco-what"></dd>
           <dt>Checked</dt><dd data-neg="pacheco-checked"></dd>
           <dt>Diagnosis</dt><dd>An exploratory diagnosis, with its plan fixed before it ran, found the shortfall in where
@@ -201,7 +212,7 @@
             pooling the three recorded stimuli. Both readings are after the fact, and the verdict stands. For the
             comparison between connectomes no cause was found: one neuropil, transmitter signs, near-silent cell types,
             unequal numbers of driven ear neurons and pooling the sexes were each ruled out, and the name mapping was not
-            decided. The coefficient changes sign between drive rates, so it is not a stable property of the model.
+            decided. The coefficient changes sign between drive rates, so at 12 neuropils it is not a stable property of the model.
             <a href="{{REPO_URL}}/blob/main/docs/diag_pacheco_results.md">Diagnosis results</a>.</dd>
         </dl>
       </div>
@@ -222,14 +233,14 @@
     </article>
     <article class="step" id="f-vision">
       <div class="text">
-        <h3>Vision: held in some directions, not in all four</h3>
+        <h3 id="vision-h">Vision: most planned predictions failed</h3>
         <dl class="post">
           <dt>Predicted</dt><dd>The study's predictions, repeated for three photoreceptor channels, each required to
             hold in all four directions (FlyWire to male CNS and back, left and right).</dd>
           <dt>Happened</dt><dd data-neg="vision-what"></dd>
           <dt>A condition</dt><dd>The connectomes sign photoreceptors differently: all output is inhibitory in the male
-            CNS, mixed in FlyWire. Photoreceptor outputs were made excitatory in both, and random input to photoreceptor
-            types is not light, so the result does not extend to vision in this model.</dd>
+            CNS, mixed in FlyWire. Photoreceptor outputs were made excitatory in both, a rule stated in the plan after seeing
+            that. Separately, random input to photoreceptor types is not light.</dd>
           <dt>Diagnosis</dt><dd>An exploratory diagnosis found no cause. The sign rule was applied as intended, and neither
             disagreement in downstream signs, the grouping of dorsal-rim photoreceptors nor unequal photoreceptor counts
             tracks the failures. The closest candidate, few active target cell types where comparisons fail, fell just
@@ -252,16 +263,36 @@
     </article>
     <article class="step" id="f-banc">
       <div class="text">
-        <h3>A third connectome, BANC: the simulation switches state</h3>
+        <h3>A third connectome, BANC: carried over only in part</h3>
         <dl class="post">
-          <dt>Happened</dt><dd>In BANC the reduction carried over only in part. An exploratory diagnosis, done after the
-            results, found why: near a threshold, the simulated BANC switches at random into a state in which about two
-            to three thousand neurons fire, mostly in the central brain. The reduction fails on those trials.</dd>
+          <dt>Happened</dt><dd>In the pairs with BANC's brain the wiring correction did not beat the best learned map in
+            every direction (planned, failed), and the reduction's transfer loss exceeded the threshold in one direction of
+            each pair. Into BANC's right side it is not shown to be ahead of the best learned map.</dd>
+          <dt>Diagnosis</dt><dd>An exploratory diagnosis, done after the results, located the poor fit in a state of the
+            model's dynamics, without testing that the state causes it: near a threshold, the simulated BANC switches at
+            random into a state in which about two to three thousand neurons fire, mostly in the central brain. On stimuli
+            where BANC's right side stays in the usual state its own reduction describes it well; where both trials
+            switch, poorly (figure).</dd>
           <dt>Also</dt><dd data-neg="banc-male"></dd>
           <dt>Next</dt><dd>Any fix would be chosen after seeing the result, so none was tested.</dd>
         </dl>
       </div>
       <div class="fig"><div class="figbox" id="fig-banc"></div></div>
+    </article>
+    <article class="step" id="f-hemibrain">
+      <div class="text">
+        <h3>A same-sex pair, the hemibrain: not equivalent</h3>
+        <dl class="post">
+          <dt>Predicted</dt><dd>FlyWire paired with the hemibrain, also female. The hemibrain covers most of one side of
+            the central brain and cuts neurons at its boundary. The plan required the reduction's transfer loss to stay
+            below 0.03 in all four directions.</dd>
+          <dt>Happened</dt><dd data-neg="hemibrain-what"></dd>
+          <dt>Checked</dt><dd data-neg="hemibrain-dry"></dd>
+          <dt>Means</dt><dd>The two female connectomes agree less than FlyWire and the male CNS on the same cell types,
+            which by the plan cannot rank sex against truncation.
+            <a href="{{REPO_URL}}/blob/main/docs/hemibrain_results.md">Results</a>.</dd>
+        </dl>
+      </div>
     </article>
   </div>
 </section>
@@ -344,8 +375,7 @@
         <p><code>flyalign.sim_torch</code> runs many brains or stimuli as one batched run, on a CPU or a GPU, with
           per-instance weights, a guard that stops runaway activity, and an integer delivery mode whose output is
           identical from run to run and device to device. Its tests check it spike for spike against the NumPy simulator,
-          which is checked against the authors' Brian2 code. Other GPU implementations of this model exist; see
-          <a href="{{REPO_URL}}#related-implementations">related implementations</a>.</p>
+          which is checked against the authors' Brian2 code.</p>
         <h3>Pre-registration integrity kit</h3>
         <p><code>prereg-kit</code> is not specific to this project. From git history it checks that each analysis plan
           was committed before the first result that cites it, and it checks that each number in a manuscript appears in a
@@ -392,14 +422,15 @@ prereg-kit numbers paper.md results/*.json --rounding</code></pre>
 </main>
 <footer>
   <img src="assets/fly.svg" alt="" class="footfly">
-  <p>All activity on this page is simulated. Figures are generated from the project's result files by
-    <code>site/build/build_site_data.py</code> and <code>site/build/extract_responses.py</code>. No cookies, trackers or
+  <p>All model activity on this page is simulated; the figures under "What did not hold" also plot recorded data from
+    the cited studies. Figures are generated from the project's result files by <code>site/build/build_site_data.py</code>,
+    <code>site/build/extract_responses.py</code> and <code>site/build/extract_brain3d.py</code>. No cookies, trackers or
     third-party requests.</p>
 </footer>
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
-<script src="data/site_data.js?v=36"></script>
-<script src="data/brain3d.js?v=36"></script>
-<script src="assets/brain3d_view.js?v=36"></script>
-<script src="assets/app.js?v=36"></script>
+<script src="data/site_data.js?v=37"></script>
+<script src="data/brain3d.js?v=37"></script>
+<script src="assets/brain3d_view.js?v=37"></script>
+<script src="assets/app.js?v=37"></script>
 </body>
 </html>

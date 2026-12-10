@@ -10,7 +10,9 @@
   if (!root) return;
   const canvas = root.querySelector("canvas");
   const gl = B && canvas.getContext("webgl", { antialias: true, premultipliedAlpha: false, alpha: true });
-  if (!B || !gl) { root.classList.add("no-gl"); return; }
+  const noGL = () => { root.classList.add("no-gl"); };   // CSS hides the canvas and the counts and shows the fallback text
+  if (!B || !gl) { noGL(); return; }
+  canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); noGL(); });
   const $ = (id) => document.getElementById(id);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const BRAINS = [["flywire", "FlyWire"], ["male", "male CNS"]];
@@ -48,8 +50,9 @@
     }`;
   function shader(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
   const prog = gl.createProgram();
-  gl.attachShader(prog, shader(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { root.classList.add("no-gl"); return; }
+  try { gl.attachShader(prog, shader(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FS)); } catch (e) { noGL(); return; }
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { noGL(); return; }
   gl.useProgram(prog);
   const A = { pos: gl.getAttribLocation(prog, "aPos"), t: gl.getAttribLocation(prog, "aT"), seed: gl.getAttribLocation(prog, "aSeed") };
   const U = {}; ["uMVP", "uSize", "uTime", "uAge", "uActive", "uDpr", "uDust", "uDist"].forEach((k) => (U[k] = gl.getUniformLocation(prog, k)));
@@ -127,10 +130,10 @@
     const sw = BRAINS.filter(([b]) => rec[b].switched);
     if (sw.length) {
       const [b, name] = sw[0], t = rec[b].trial_active.map(nf).join(" and ");
-      $("b3-ratio").textContent = `In the ${name}, this stimulus tipped the simulation into its second, busier state (neurons active in the two runs: ${t}). The difference here is mostly that switch, not wiring; see BANC below.`;
+      $("b3-ratio").textContent = `In the ${name}, this stimulus tipped the simulation into its second, busier state (neurons active in the two runs: ${t}). Part of the difference between the connectomes is associated with this state (an exploratory finding); see BANC below.`;
       root.classList.add("b3-switched");
     } else root.classList.remove("b3-switched");
-    if (!sw.length) $("b3-ratio").textContent = r >= 1.5 ? `${r.toFixed(1)} times as many neurons fire in the male CNS.` : r <= 1 / 1.5 ? `${(1 / r).toFixed(1)} times as many neurons fire in FlyWire.` : "A similar number of neurons fire in both.";
+    if (!sw.length) $("b3-ratio").textContent = r >= 1.5 ? `In these simulations, ${r.toFixed(1)} times as many neurons fire in the male CNS for this stimulus.` : r <= 1 / 1.5 ? `In these simulations, ${(1 / r).toFixed(1)} times as many neurons fire in FlyWire for this stimulus.` : "In these simulations, a similar number of neurons fire in both.";
     ST.t0 = performance.now(); if (reduced) { ST.dirty = true; requestAnimationFrame(frame); }
   }
   function step(k) { const n = list().length; ST.i = (ST.i + k + n) % n; show(); }

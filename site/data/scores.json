@@ -1,5 +1,5 @@
 {
- "source": "results/controls/results.json (medians over test stimuli), results/crossanimal_official/results.json (ceilings), results/revision/results.json (within-target reference)",
+ "source": "results/controls/results.json (medians over test stimuli), results/learners/ (best learned map, widened grids, as in Table 1), results/crossanimal_official/results.json (ceilings), results/revision/results.json (within-target reference)",
  "metric": "Pearson correlation across cell-type units between prediction and simulated target response; median over stimuli of channels not used for fitting",
  "directions": [
   {
@@ -11,13 +11,13 @@
    "ceiling": 0.9928,
    "predictors": {
     "assume_alike": 0.6909,
-    "best_learned_map": 0.6939,
+    "best_learned_map": 0.7113,
     "wiring_model": 0.8811,
     "stimulus_only": 0.8984,
     "wrong_wiring_source_other_side": 0.6874,
     "shuffled_wiring": 0.3224
    },
-   "best_learned_map_name": "ridge_cf",
+   "best_learned_map_name": "reduced_rank__ext",
    "within_target": 0.9133,
    "source_wiring_on_target": 0.6967,
    "wiring_minus_alike_over_channel_sets": 0.1548
@@ -31,13 +31,13 @@
    "ceiling": 0.9892,
    "predictors": {
     "assume_alike": 0.6328,
-    "best_learned_map": 0.6758,
+    "best_learned_map": 0.684,
     "wiring_model": 0.8463,
     "stimulus_only": 0.8905,
     "wrong_wiring_source_other_side": 0.696,
     "shuffled_wiring": 0.3574
    },
-   "best_learned_map_name": "kernel_ridge",
+   "best_learned_map_name": "ridge_cf__frozen_clipped",
    "within_target": 0.8873,
    "source_wiring_on_target": 0.672,
    "wiring_minus_alike_over_channel_sets": 0.1725
@@ -51,13 +51,13 @@
    "ceiling": 0.9934,
    "predictors": {
     "assume_alike": 0.6955,
-    "best_learned_map": 0.7294,
+    "best_learned_map": 0.736,
     "wiring_model": 0.9097,
     "stimulus_only": 0.9056,
     "wrong_wiring_source_other_side": 0.7279,
     "shuffled_wiring": 0.3279
    },
-   "best_learned_map_name": "kernel_ridge",
+   "best_learned_map_name": "ridge_cf__ext",
    "within_target": 0.8931,
    "source_wiring_on_target": 0.6982,
    "wiring_minus_alike_over_channel_sets": 0.1625
@@ -71,13 +71,13 @@
    "ceiling": 0.991,
    "predictors": {
     "assume_alike": 0.6354,
-    "best_learned_map": 0.6354,
+    "best_learned_map": 0.6624,
     "wiring_model": 0.8778,
     "stimulus_only": 0.8908,
     "wrong_wiring_source_other_side": 0.6929,
     "shuffled_wiring": 0.2981
    },
-   "best_learned_map_name": "r1_global_gain",
+   "best_learned_map_name": "gain_cf__frozen",
    "within_target": 0.8852,
    "source_wiring_on_target": 0.6179,
    "wiring_minus_alike_over_channel_sets": 0.195

@@ -35,7 +35,8 @@ def fmt(v, how):
         return "[pending]"
     if how.startswith("range"):
         d = int(how[-1]); lo, hi = min(v), max(v)
-        return f"{lo:.{d}f}" if round(lo, d) == round(hi, d) else f"{lo:.{d}f} to {hi:.{d}f}"
+        s = f"{lo:.{d}f}" if round(lo, d) == round(hi, d) else f"{lo:.{d}f} to {hi:.{d}f}"
+        return s.replace("-", "−")          # the same minus sign as srange
     if how.startswith("srange"):
         d = int(how[-1]); lo, hi = min(v), max(v); sg = lambda x: f"{x:+.{d}f}".replace("-", "−") if round(x, d) != 0 else f"{0:.{d}f}"
         return sg(lo) if round(lo, d) == round(hi, d) else f"{sg(lo)} to {sg(hi)}"
@@ -73,18 +74,24 @@ def scores():
     name = dict(flywire="FlyWire", male="male CNS"); d = []
     for c, o in zip(ctrl, off):
         assert (c["source"], c["target"]) == (o["source"], o["target"])
-        bl = c["comparisons"]["K0_W_diff_vs_best_learned"]["best_learned"]; m = c["medians"]
+        m = c["medians"]
+        # best learned map as in the paper's Table 1: the best activity-only map of the widened-grid study (results/learners)
+        lk = f'{c["source"]}__{c["target"]}'
+        short = dict(flywire="FlyWire", male="male"); sp = lambda u: f'{short[u.split("_")[0]]} {u.split("_")[1]}'
+        lname = f'{sp(c["source"])} -> {sp(c["target"])}'
+        bl = J("results/learners/summary.json")["best_learned"]["x1"][lname]
+        bl_score = J(f"results/learners/pair_{lk}.json")["sizes"]["x1"]["stimulus_level"][bl]["median"]
         s, t = c["source"].split("_"), c["target"].split("_")
         d.append(dict(source=name[s[0]], target=name[t[0]], side=s[1], n_units=c["n_units"], n_channel_sets=c["n_channel_sets"],
                       ceiling=o["noise_ceiling"]["new"],
-                      predictors=dict(assume_alike=m["r0_anatomical"], best_learned_map=m[bl], wiring_model=m["W_diff"],
+                      predictors=dict(assume_alike=m["r0_anatomical"], best_learned_map=bl_score, wiring_model=m["W_diff"],
                                       stimulus_only=m["S_forward"], wrong_wiring_source_other_side=m["K1a_source_other_side"],
                                       shuffled_wiring=m["K1b_restricted_permutation"]),
                       best_learned_map_name=bl,
                       within_target=rv[(c["source"], c["target"])]["S_within_target"],
                       source_wiring_on_target=rv[(c["source"], c["target"])]["S_source_wiring_on_target"],
                       wiring_minus_alike_over_channel_sets=c["comparisons"]["K0_W_diff_vs_r0"]["median"]))
-    return dict(source="results/controls/results.json (medians over test stimuli), results/crossanimal_official/results.json (ceilings), results/revision/results.json (within-target reference)",
+    return dict(source="results/controls/results.json (medians over test stimuli), results/learners/ (best learned map, widened grids, as in Table 1), results/crossanimal_official/results.json (ceilings), results/revision/results.json (within-target reference)",
                 metric="Pearson correlation across cell-type units between prediction and simulated target response; median over stimuli of channels not used for fitting",
                 directions=d)
 
@@ -116,10 +123,10 @@ def findings():
         pu = d["R4"]["per_unit"]["S_forward"]
         dirs.append(dict(source=name[s[0]], target=name[t[0]], side=s[1], n_units=d["n_units"], n_stimuli=d["n_stimuli"],
                          ceiling=d["ceiling"]["target"], alike=m["r0_anatomical"], within=m["S_within_target"], across=m["S_forward"],
-                         source_wiring=m["S_source_wiring_on_target"], wdiff=m["W_diff"], linear=m["linear_2"],
+                         source_wiring=m["S_source_wiring_on_target"], wdiff=m["W_diff"], linear=m["linear_2"], linear_best=m["linear_1"],
                          transfer_loss=d["R1a"]["transfer_loss_median"],
                          wdiff_minus_reduction=d["tests"]["W_diff - S_forward"]["channel_level"]["median"],
-                         sign_right=pu["sign_agreement_median"], top20=pu["precision_at_20_median"], chance=pu["chance_precision"],
+                         reduction_sign_right=pu["sign_agreement_median"], reduction_top20=pu["precision_at_20_median"], chance=pu["chance_precision"],
                          distance=dist))
     prim = {x["side"]: x["medians"] for x in sd["primary"]["sides"]}; sec = {x["side"]: x["medians"] for x in sd["secondary"]["sides"]}
     det = []
@@ -162,6 +169,8 @@ PLAIN = [
     (r"model classes", "Does the result hold with other kinds of neuron model?"),
     (r"units without direct input", "Does it work for cell types the stimulus does not reach directly?"),
     (r"4x paired data", "Does the wiring correction still beat learned maps given four times the paired data?"),
+    (r"beats no correction and (the )?(best )?learned", "Does the wiring correction beat both assuming no difference and maps learned from paired activity?"),
+    (r"change above zero and needs", "Does it predict how each cell type changes, and does that need the target's wiring?"),
     (r"no learner beats no correction", "Predicted that no map learned from paired activity would beat assuming no difference."),
     (r"hybrid", "Does a learned map that is also given the wiring catch up with the wiring correction?"),
     (r"learned gain stays below", "Do maps learned from paired activity gain much less than the wiring correction?"),
@@ -201,6 +210,18 @@ def verdicts():
     V = {"held": "held", "failed": "failed"}
     model = [dict(id=k, text=r["prediction"], plan=r["plan"], verdict=V.get(r["original"], "none"),
                   null=r.get("permutation_null"), equivalence=r.get("equivalence")) for k, r in m.items()]
+    for it in model:
+        if it.get("equivalence"):      # "failed (0 of 4)" counts directions that are equivalent
+            it["equivalence"] = re.sub(r"[(](\d+) of (\d+)[)]", lambda q: f"(equivalent in {q[1]} of {q[2]} directions)", it["equivalence"])
+    xs = J("results/xstim/results.json")["pairs"]; n = len(xs)
+    for it in model:
+        if it["id"] == "M1":   # planned and held; master.json leaves it blank because it is not a paired test
+            it.update(verdict="held", stat="planned, held; medians over different unit sets, not a paired test")
+        if it["id"] == "M28":
+            x1, x2 = sum(p["X1"] for p in xs), sum(p["X2"] for p in xs)
+            it.update(text="stimulation chosen from the wiring improves agreement on units that receive no drive",
+                      verdict="held" if x1 == n else "failed",
+                      stat=f"primary outcome (X1) held in {x1} of {n} directions; beating all three controls (X2) in {x2} of {n}")
     bk = J("results/baker/results.json"); pc = J("results/pacheco/results.json"); al = J("results/antennal_lobe/recorded.json")
     st = lambda t, key="r": f"{t[key]:+.3f} (one-sided p = {t['p_one_sided']:.2g}, n = {t['n']})"
     rec = [
@@ -222,10 +243,19 @@ def verdicts():
           "V7": "change score needs the target's wiring", "V8": "reduction beats its linear version"}
     vision = [dict(id=f"Vision {k}", text=vt[k], stat=f"held in {vis['n_directions_holding'][k]} of 4 directions (all 4 required)",
                    verdict="held" if vis["verdict"][k] else "failed") for k in vt]
-    dp = J("results/depth/results.json")["verdict"]
+    dpr = J("results/depth/results.json"); dp = dpr["verdict"]; th = dpr["thresholds"]
+    def depth_reason(k):
+        t = [d["tests"]["D1" if k == "D3" else k] for d in dpr["directions"]]
+        st_, ch = [x["n_stimuli"] for x in t], [x["n_channels"] for x in t]
+        rg = lambda v: f"{min(v)}" if min(v) == max(v) else f"{min(v)} to {max(v)}"
+        if max(st_) == 0:
+            return "no stimulus qualified at this distance in any direction"
+        why = (f"{rg(st_)} qualifying stimuli per direction (at least {th['min_stimuli']} needed) but only {rg(ch)} channels "
+               f"(at least {th['min_channels']} needed)")
+        return ("depends on the three-synapse step, which had " + why) if k == "D3" else why
     dt = {"D1": "the reduction beats no correction three synapses from the input", "D2": "the same at four or more strong synapses",
           "D3": "the reduction's score falls step by step with distance"}
-    depth = [dict(id=f"Depth {k}", text=dt[k], stat="too few qualifying stimuli in the library built for it",
+    depth = [dict(id=f"Depth {k}", text=dt[k], stat=depth_reason(k),
                   verdict="untestable" if dp[k] == "untestable" else ("held" if dp[k] in ("holds", "held", True) else "failed")) for k in dt]
     groups = [
         dict(id="model", title="Inside the model", sub="Predictions about simulated activity: FlyWire against the male CNS, the nerve cords, the hemibrain and BANC.",
@@ -250,10 +280,12 @@ def negatives():
     d = J("results/banc_diag/diag.json")
     inst = {k: dict(on=v["on_trials"], trials=v["trials"], hist=v["active_histogram"]) for k, v in d["instances"].items()}
     own = d["reduction_by_state"]["flywire_right__banc_right/score/S_within_target"]
+    own2 = d["reduction_by_state"]["male_right__banc_right/score/S_within_target"]   # the second fit (pair with the male CNS)
     banc = dict(source="results/banc_diag/diag.json (exploratory)", edges=d["instances"]["flywire_left"]["histogram_edges"], instances=inst,
                 threshold=d["on_threshold_active_neurons"],
                 own_right=dict(usual=own["banc_on_in_0_trials"]["median"], switched=own["banc_on_in_2_trials"]["median"],
-                               n_usual=own["banc_on_in_0_trials"]["n"], n_switched=own["banc_on_in_2_trials"]["n"]))
+                               n_usual=own["banc_on_in_0_trials"]["n"], n_switched=own["banc_on_in_2_trials"]["n"],
+                               usual2=own2["banc_on_in_0_trials"]["median"], switched2=own2["banc_on_in_2_trials"]["median"]))
     # Baker: which side of zero the model puts each class, and whether the two connectomes agree on that sign
     both = [t for t in bk["table"] if t["I_fw_type"] not in (None, 0) and t["I_male_type"] not in (None, 0)]
     top = sorted(bk["table"], key=lambda t: -t["R"])[:4]
@@ -288,7 +320,17 @@ def negatives():
     state = dict(source="results/state_sensitivity/results.json", **{b: dict(on=inst[b]["on_trials"], trials=inst[b]["trials"]) for b in ("male_left", "male_right")},
                  r0_all=rng([x["median_all"] for x in r0]), r0_unaff=rng([x["median_unaffected"] for x in r0]),
                  corr_max=f'{max(abs(x["difference"]) for x in ss["step3_unaffected"] if x["predictor"] != "r0_anatomical"):.3f}')
-    return dict(baker=baker, banc=banc, pacheco=pacheco, smell=smell, vision=vision, depth=depth, state=state)
+    hb = J("results/hemibrain/analysis/results.json"); hd = J("results/hemibrain/analysis_dry/results.json")
+    hm = J("results/revision3/master.json")["rows"]
+    loss = [dict(src=d["source"], tgt=d["target"], loss=d["R1a"]["transfer_loss_median"], holds=d["R1a"]["holds"]) for d in hb["primary"]]
+    worst = max(loss, key=lambda x: x["loss"])
+    eq = re.search(r"\((\d+) of (\d+)\)", hm["M25e"]["equivalence"])
+    hemibrain = dict(source="results/hemibrain/analysis/results.json, analysis_dry/results.json, results/revision3/master.json",
+                     n_fail=sum(not x["holds"] for x in loss), n_dir=len(loss), worst=f'{worst["loss"]:+.3f}',
+                     worst_dir=f'{worst["src"]} to {worst["tgt"]}', eq_held=int(eq.group(1)), eq_n=int(eq.group(2)),
+                     dry_held=sum(bool(hd["verdict"][k]) for k in ("C1", "C2a", "C2b", "C3")), dry_n=4,
+                     within_hb=hb["primary"][2]["medians"]["S_within_source"] if hb["primary"][2]["source"] == "hemibrain_right" else None)
+    return dict(baker=baker, banc=banc, pacheco=pacheco, smell=smell, vision=vision, depth=depth, state=state, hemibrain=hemibrain)
 
 
 def title():

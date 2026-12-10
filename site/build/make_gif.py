@@ -66,7 +66,7 @@ def summary():
     fig.text(0.07, 0.55, f"reduction, moved across  {wl:.2f} to {wh:.2f}", fontsize=24, color=STIM, weight="bold")
     fig.text(0.07, 0.48, f"same reduction fitted on the target itself  {il:.2f} to {ih:.2f}", fontsize=15, color=INK)
     fig.text(0.07, 0.41, "Median correlation with the target's simulated response\nacross cell types.", fontsize=14, color=INK2, va="top")
-    fig.text(0.07, 0.27, "Simulated only. One pair of connectomes (FlyWire and the male CNS);\na third connectome and tests against recorded activity did not pass.\nWeak three or more synapses from the stimulus.",
+    fig.text(0.07, 0.27, "Simulated only, in one model; transfer is expected from the shared neuron model.\nAccuracy is established only within two synapses of the stimulus.\nNo planned test against recordings held.",
              fontsize=13, color=INK, va="top")
     fig.text(0.07, 0.08, "flyalign", fontsize=14, color=EYE)
     return fig
