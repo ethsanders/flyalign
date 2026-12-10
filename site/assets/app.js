@@ -337,12 +337,12 @@
       const detail = h("p", { class: "bdetail", "aria-live": "polite" }); sec.append(detail);
       const describe = (it) => {
         detail.textContent = "";
-        detail.append(h("span", { class: `badge t-${it.verdict}`, text: VERD[it.verdict][0] }), h("b", { text: ` ${it.id}: ` }), document.createTextNode(it.text + "."));
-        const bits = [it.stat, it.plan && `plan ${it.plan}`, it.null && `permutation null: ${it.null}`, it.equivalence && `equivalence: ${it.equivalence}`].filter(Boolean);
+        detail.append(h("span", { class: `badge t-${it.verdict}`, text: VERD[it.verdict][0] }), h("b", { text: " " + (it.plain || it.text[0].toUpperCase() + it.text.slice(1) + ".") }));
+        const bits = [`${it.id}: ${it.text}`, it.stat, it.plan && `plan ${it.plan}`, it.null && `permutation null: ${it.null}`, it.equivalence && `equivalence: ${it.equivalence}`].filter(Boolean);
         if (bits.length) detail.append(h("span", { class: "bmeta", text: " " + bits.join("; ") + "." }));
       };
       g.items.forEach((it, i) => {
-        const b = h("button", { type: "button", class: `tile t-${it.verdict}`, "aria-label": `${it.id}: ${it.text}. ${VERD[it.verdict][0]}.` }, [h("span", { "aria-hidden": "true", text: VERD[it.verdict][1] })]);
+        const b = h("button", { type: "button", class: `tile t-${it.verdict}`, "aria-label": `${it.plain || it.text} ${VERD[it.verdict][0]}.` }, [h("span", { "aria-hidden": "true", text: VERD[it.verdict][1] })]);
         b.style.setProperty("--i", i);
         b.addEventListener("mouseenter", () => describe(it)); b.addEventListener("focus", () => describe(it)); b.addEventListener("click", () => describe(it));
         grid.append(h("li", {}, [b]));
@@ -466,7 +466,7 @@
     const box = $("fig-vision"); if (!box) return; box.textContent = "";
     const V = D.negatives.vision, keys = ["V1", ...Object.keys(V.directions[0].tests)];
     const plain = { V1: "carries over", V2: "target wiring beats source wiring", V3: "wiring correction beats none", V4: "beats the best learned model", V5: "beats the source's other side", V6: "predicts which cell types change", V7: "right wiring beats other wiring", V8: "reduction beats a linear model" };
-    const t = h("table", { class: "vgrid" }); box.append(t);
+    const t = h("table", { class: "vgrid" }); box.append(h("div", { class: "vscroll" }, [t]));
     const hr = h("tr", {}, [h("th", { text: "" })]); keys.forEach((k) => hr.append(h("th", { scope: "col", text: k, title: plain[k] || "" }))); t.append(hr);
     for (const d of V.directions) {
       const tr = h("tr", {}, [h("th", { scope: "row", text: `${DIR[d.src]} → ${DIR[d.tgt]}` })]); t.append(tr);

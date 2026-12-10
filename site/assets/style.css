@@ -285,3 +285,9 @@ dl.post dd b { font-variant-numeric: tabular-nums; color: #FFB3BB; }
 .chart .dline.left path { stroke: #22A6C8; } .chart .dline.left circle { fill: #22A6C8; }
 .chart .dline.right path { stroke: #EE5A9C; } .chart .dline.right circle { fill: #EE5A9C; }
 .chart .dline.dash path { stroke-dasharray: 5 4; }
+dl.terms { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .35rem 1rem; margin: 1rem 0 0; max-width: 78ch; font-size: .95rem; }
+dl.terms dt { font-family: var(--ui); color: #9AA3D6; font-size: .85rem; padding-top: .12rem; }
+dl.terms dd { margin: 0; }
+@media (max-width: 520px) { dl.terms { grid-template-columns: 1fr; gap: 0; } dl.terms dd { margin-bottom: .5rem; } }
+.vscroll { overflow-x: auto; }
+@media (max-width: 600px) { .vgrid { font-size: .74rem; border-spacing: 2px; } .vgrid th[scope=row] { white-space: normal; max-width: 7.5em; } .vgrid td { height: 1.9rem; } }

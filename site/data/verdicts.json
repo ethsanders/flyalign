@@ -12,7 +12,8 @@
      "plan": "revision T1",
      "verdict": "none",
      "null": "not applicable: not a paired test (different unit sets); not retested at channel level",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Do the two connectomes differ more than the two sides of one brain?"
     },
     {
      "id": "M2",
@@ -20,7 +21,8 @@
      "plan": "revision R1a",
      "verdict": "held",
      "null": "not applicable: threshold criterion (equivalence test instead)",
-     "equivalence": "held (4 of 4)"
+     "equivalence": "held (4 of 4)",
+     "plain": "Does the reduction lose almost nothing when moved to the other connectome?"
     },
     {
      "id": "M3",
@@ -28,7 +30,8 @@
      "plan": "revision R1b",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Does the reduction need the target's own wiring rather than the source's?"
     },
     {
      "id": "M4",
@@ -36,7 +39,8 @@
      "plan": "revision R2",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Does the reduction's threshold matter?"
     },
     {
      "id": "M5",
@@ -44,7 +48,8 @@
      "plan": "revision (K0)",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Does the wiring correction predict the target better than assuming no difference?"
     },
     {
      "id": "M6a",
@@ -52,7 +57,8 @@
      "plan": "learners L1",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Does the wiring correction beat maps learned from paired activity?"
     },
     {
      "id": "M6b",
@@ -60,7 +66,8 @@
      "plan": "learners L2",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Does the wiring correction still beat learned maps given four times the paired data?"
     },
     {
      "id": "M6c",
@@ -68,7 +75,8 @@
      "plan": "learners L3",
      "verdict": "held",
      "null": "not applicable: ratio threshold",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Do maps learned from paired activity gain much less than the wiring correction?"
     },
     {
      "id": "M7a",
@@ -76,7 +84,8 @@
      "plan": "controls K1a",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Does the prediction need the target's actual wiring, not other wiring?"
     },
     {
      "id": "M7b",
@@ -84,7 +93,8 @@
      "plan": "controls K1b",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Does the prediction need the target's actual wiring, not other wiring?"
     },
     {
      "id": "M8a",
@@ -92,7 +102,8 @@
      "plan": "shuffle H1",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Does the prediction need the true cell-type assignment of the wiring, not a shuffled one?"
     },
     {
      "id": "M8b",
@@ -100,7 +111,8 @@
      "plan": "shuffle H2",
      "verdict": "held",
      "null": "not applicable: ratio threshold",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Does the prediction need the true cell-type assignment of the wiring, not a shuffled one?"
     },
     {
      "id": "M9a",
@@ -108,7 +120,8 @@
      "plan": "coarse G1",
      "verdict": "failed",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Is the full cell-type wiring needed, or would a coarse summary of it do?"
     },
     {
      "id": "M9b",
@@ -116,7 +129,8 @@
      "plan": "coarse G2",
      "verdict": "held",
      "null": "not applicable: ratio threshold",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Is the full cell-type wiring needed, or would a coarse summary of it do?"
     },
     {
      "id": "M10a",
@@ -124,7 +138,8 @@
      "plan": "matching MT1",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Well-matched cell types only: does the wiring correction predict the target better than assuming no difference?"
     },
     {
      "id": "M10b",
@@ -132,7 +147,8 @@
      "plan": "matching MT2",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Well-matched cell types only: does the wiring correction beat maps learned from paired activity?"
     },
     {
      "id": "M10c",
@@ -140,7 +156,8 @@
      "plan": "matching MT3",
      "verdict": "held",
      "null": "not applicable: ratio threshold",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Well-matched cell types only: does most of the gain remain on well-matched cell types alone?"
     },
     {
      "id": "M11",
@@ -148,7 +165,8 @@
      "plan": "revision2_controls Q*",
      "verdict": "none",
      "null": "not recovered: scripts/r2c_analyze.py scores outside translate.primary, so engine G records no score matrices",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Do the wiring controls also hold for the reduction?"
     },
     {
      "id": "M12",
@@ -156,7 +174,8 @@
      "plan": "controls K4",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Does it work for cell types the stimulus does not reach directly?"
     },
     {
      "id": "M13",
@@ -164,7 +183,8 @@
      "plan": "revision2_stats H1",
      "verdict": "held",
      "null": "unit set depends on the stimulus: not recovered",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Does the reduction beat assuming no difference two or more synapses from the stimulus?"
     },
     {
      "id": "M14a",
@@ -172,7 +192,8 @@
      "plan": "change C1",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Does it predict how each cell type changes, beyond the source's activity?"
     },
     {
      "id": "M14b",
@@ -180,7 +201,8 @@
      "plan": "change C2",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Does the prediction need the target's actual wiring, not other wiring?"
     },
     {
      "id": "M14c",
@@ -188,7 +210,8 @@
      "plan": "change C3",
      "verdict": "held",
      "null": "not applicable: itself a comparison against other stimuli of the fold",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Is the predicted change specific to the stimulus?"
     },
     {
      "id": "M15a",
@@ -196,7 +219,8 @@
      "plan": "central Z0",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Driving non-sensory cell types: does the wiring correction beat maps learned from paired activity?"
     },
     {
      "id": "M15b",
@@ -204,7 +228,8 @@
      "plan": "central Z1",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Driving non-sensory cell types: does the prediction need the target's actual wiring, not other wiring?"
     },
     {
      "id": "M15c",
@@ -212,7 +237,8 @@
      "plan": "central Z2 (C1, C2)",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Driving non-sensory cell types: does the prediction need the target's actual wiring, not other wiring?"
     },
     {
      "id": "M16",
@@ -220,7 +246,8 @@
      "plan": "recon R1",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Does further proofreading of one brain change its simulated response less than switching animals?"
     },
     {
      "id": "M17",
@@ -228,7 +255,8 @@
      "plan": "syndet D1",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Does a change of synapse detector move the response less than a change of connectome?"
     },
     {
      "id": "M18",
@@ -236,7 +264,8 @@
      "plan": "syndet D3",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Does the wiring correction predict what a change of synapse detector does?"
     },
     {
      "id": "M19",
@@ -244,7 +273,8 @@
      "plan": "syndet D4",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "FlyWire rebuilt with another synapse detector: does the wiring correction beat maps learned from paired activity?"
     },
     {
      "id": "M20",
@@ -252,7 +282,8 @@
      "plan": "edgesplit",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Does the wiring correction predict what a change of synapse detector does?"
     },
     {
      "id": "M21a",
@@ -260,7 +291,8 @@
      "plan": "calib C1",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Does the result survive a weight scale set differently?"
     },
     {
      "id": "M21b",
@@ -268,7 +300,8 @@
      "plan": "calib C2",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Does the result survive a weight scale set differently?"
     },
     {
      "id": "M22",
@@ -276,7 +309,8 @@
      "plan": "modelclass MC1, MC2",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Does the result hold with other kinds of neuron model?"
     },
     {
      "id": "M23a",
@@ -284,7 +318,8 @@
      "plan": "replib N1",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Five more stimulus libraries: does the wiring correction beat maps learned from paired activity?"
     },
     {
      "id": "M23b",
@@ -292,7 +327,8 @@
      "plan": "replib N2",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Five more stimulus libraries: does the prediction need the target's actual wiring, not other wiring?"
     },
     {
      "id": "M24a",
@@ -300,7 +336,8 @@
      "plan": "vnc V1",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Nerve cords: does the wiring correction predict the target better than assuming no difference?"
     },
     {
      "id": "M24b",
@@ -308,7 +345,8 @@
      "plan": "vnc V2",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Nerve cords: does the wiring correction beat maps learned from paired activity?"
     },
     {
      "id": "M24c",
@@ -316,7 +354,8 @@
      "plan": "vnc V3",
      "verdict": "held",
      "null": "not applicable: threshold criterion (equivalence test instead)",
-     "equivalence": "held (4 of 4)"
+     "equivalence": "held (4 of 4)",
+     "plain": "Nerve cords: does the reduction lose almost nothing when moved to the other connectome?"
     },
     {
      "id": "M24d",
@@ -324,7 +363,8 @@
      "plan": "vnc V4",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Nerve cords: does the reduction need the target's own wiring rather than the source's?"
     },
     {
      "id": "M24e",
@@ -332,7 +372,8 @@
      "plan": "vnc V5",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Nerve cords: does the prediction need the target's actual wiring, not other wiring?"
     },
     {
      "id": "M24f",
@@ -340,7 +381,8 @@
      "plan": "vnc V6",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Nerve cords: does it predict how each cell type changes, beyond the source's activity?"
     },
     {
      "id": "M24g",
@@ -348,7 +390,8 @@
      "plan": "vnc V7",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Nerve cords: does the prediction need the target's actual wiring, not other wiring?"
     },
     {
      "id": "M24h",
@@ -356,7 +399,8 @@
      "plan": "vnc V8",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Nerve cords: does the reduction's threshold matter?"
     },
     {
      "id": "M25a",
@@ -364,7 +408,8 @@
      "plan": "hemibrain Z0a",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Hemibrain against FlyWire: does the wiring correction predict the target better than assuming no difference?"
     },
     {
      "id": "M25b",
@@ -372,7 +417,8 @@
      "plan": "hemibrain Z0b",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Hemibrain against FlyWire: does the wiring correction beat maps learned from paired activity?"
     },
     {
      "id": "M25c",
@@ -380,7 +426,8 @@
      "plan": "hemibrain Z1a",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Hemibrain against FlyWire: does the prediction need the target's actual wiring, not other wiring?"
     },
     {
      "id": "M25d",
@@ -388,7 +435,8 @@
      "plan": "hemibrain Z1b",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Hemibrain against FlyWire: does the prediction need the target's actual wiring, not other wiring?"
     },
     {
      "id": "M25e",
@@ -396,7 +444,8 @@
      "plan": "hemibrain R1a",
      "verdict": "failed",
      "null": "not applicable: threshold criterion (equivalence test instead)",
-     "equivalence": "failed (0 of 4)"
+     "equivalence": "failed (0 of 4)",
+     "plain": "Hemibrain against FlyWire: does the reduction lose almost nothing when moved to the other connectome?"
     },
     {
      "id": "M25f",
@@ -404,7 +453,8 @@
      "plan": "hemibrain R1b",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Hemibrain against FlyWire: does the reduction need the target's own wiring rather than the source's?"
     },
     {
      "id": "M25g",
@@ -412,7 +462,8 @@
      "plan": "hemibrain C1",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Hemibrain against FlyWire: does it predict how each cell type changes, beyond the source's activity?"
     },
     {
      "id": "M25h",
@@ -420,7 +471,8 @@
      "plan": "hemibrain C2a",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Hemibrain against FlyWire: does the prediction need the target's actual wiring, not other wiring?"
     },
     {
      "id": "M25i",
@@ -428,7 +480,8 @@
      "plan": "hemibrain C2b",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Hemibrain against FlyWire: does the prediction need the target's actual wiring, not other wiring?"
     },
     {
      "id": "M25j",
@@ -436,7 +489,8 @@
      "plan": "hemibrain C3",
      "verdict": "held",
      "null": "not applicable: itself a comparison against other stimuli of the fold",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Hemibrain against FlyWire: is the predicted change specific to the stimulus?"
     },
     {
      "id": "M26",
@@ -444,7 +498,8 @@
      "plan": "hemibrain check",
      "verdict": "failed",
      "null": "not applicable: a check, not a prediction",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Hemibrain against FlyWire: a planned check that the test behaves on reassigned data, run before the test itself."
     },
     {
      "id": "M27a",
@@ -452,7 +507,8 @@
      "plan": "revision2_stats B-R1b",
      "verdict": "held",
      "null": "not applicable: BANC library is outside the three pairs",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "BANC: does the reduction need the target's own wiring rather than the source's?"
     },
     {
      "id": "M27b",
@@ -460,7 +516,8 @@
      "plan": "revision2_stats B-R1a",
      "verdict": "failed",
      "null": "not applicable: threshold criterion (equivalence test instead)",
-     "equivalence": "failed (7 of 12)"
+     "equivalence": "failed (7 of 12)",
+     "plain": "BANC: does the reduction lose almost nothing when moved to the other connectome?"
     },
     {
      "id": "M28",
@@ -468,7 +525,8 @@
      "plan": "xstim X1-X3",
      "verdict": "none",
      "null": "not applicable: not a score of a prediction against a target",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Can stimulation chosen from the wiring difference make one connectome respond more like the other?"
     },
     {
      "id": "M29a",
@@ -476,7 +534,8 @@
      "plan": "baselines B1 (best learner)",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Does the wiring correction beat maps learned from paired activity?"
     },
     {
      "id": "M29b",
@@ -484,7 +543,8 @@
      "plan": "baselines B3",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Does the wiring correction beat maps learned from paired activity?"
     },
     {
      "id": "M30",
@@ -492,7 +552,8 @@
      "plan": "baselines B4",
      "verdict": "held",
      "null": "held",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Does a learned map that is also given the wiring catch up with the wiring correction?"
     },
     {
      "id": "M31a",
@@ -500,7 +561,8 @@
      "plan": "baselines B2",
      "verdict": "failed",
      "null": "not applicable: prediction of no gain",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Predicted that no map learned from paired activity would beat assuming no difference."
     },
     {
      "id": "M31b",
@@ -508,7 +570,8 @@
      "plan": "baselines B1",
      "verdict": "failed",
      "null": "held where recovered (80 of 95 cases)",
-     "equivalence": null
+     "equivalence": null,
+     "plain": "Does the wiring correction beat maps learned from paired activity?"
     }
    ],
    "counts": {
@@ -528,55 +591,64 @@
      "id": "Baker P1",
      "text": "the model's net input ranks recorded responses of 25 auditory cell types",
      "stat": "-0.677 (one-sided p = 1, n = 25)",
-     "verdict": "failed"
+     "verdict": "failed",
+     "plain": null
     },
     {
      "id": "Baker P2",
      "text": "the same, beyond counting synaptic steps from the ear",
      "stat": "-0.691 (one-sided p = 1, n = 25)",
-     "verdict": "failed"
+     "verdict": "failed",
+     "plain": null
     },
     {
      "id": "Baker S1",
      "text": "pulse-versus-sine song preference follows the model's index",
      "stat": "+0.178 (one-sided p = 0.21, n = 23)",
-     "verdict": "failed"
+     "verdict": "failed",
+     "plain": null
     },
     {
      "id": "Baker S2",
      "text": "the female connectome fits these female recordings better than the male one",
      "stat": "-0.229 (one-sided p = 0.83, n = 22)",
-     "verdict": "failed"
+     "verdict": "failed",
+     "plain": null
     },
     {
      "id": "Pacheco P1",
      "text": "the model puts sound-driven activity where it was recorded, across 36 neuropils",
      "stat": "+0.366 (one-sided p = 0.015, n = 36)",
-     "verdict": "failed"
+     "verdict": "failed",
+     "plain": null
     },
     {
      "id": "Pacheco P2",
      "text": "the simulation adds to anatomy",
      "stat": "+0.212 (one-sided p = 0.11, n = 36)",
-     "verdict": "failed"
+     "verdict": "failed",
+     "plain": null
     },
     {
      "id": "Pacheco V1",
      "text": "the model's difference between connectomes follows recorded variability between flies",
      "stat": "-0.580 (one-sided p = 0.98, n = 12)",
-     "verdict": "failed"
+     "verdict": "failed",
+     "plain": null
     },
     {
      "id": "Pacheco V2",
      "text": "the same, controlling for distance from the periphery",
      "stat": "-0.641 (one-sided p = 0.98, n = 12)",
-     "verdict": "failed"
+     "verdict": "failed",
+     "plain": null
     },
     {
      "id": "Antennal lobe P1",
      "text": "wiring spread across three connectomes follows recorded spread between 69 flies",
      "stat": "+0.352 (one-sided p = 0.083, n = 17)",
-     "verdict": "failed"
+     "verdict": "failed",
+     "plain": null
     }
    ],
    "counts": {
@@ -596,49 +668,57 @@
      "id": "Vision V1",
      "text": "transfer loss below 0.03",
      "stat": "held in 4 of 4 directions (all 4 required)",
-     "verdict": "held"
+     "verdict": "held",
+     "plain": "Vision: does the reduction lose almost nothing when moved to the other connectome?"
     },
     {
      "id": "Vision V2",
      "text": "reduction: target wiring beats source wiring",
      "stat": "held in 3 of 4 directions (all 4 required)",
-     "verdict": "failed"
+     "verdict": "failed",
+     "plain": "Vision: does the reduction need the target's own wiring rather than the source's?"
     },
     {
      "id": "Vision V3",
      "text": "W-diff beats no correction",
      "stat": "held in 3 of 4 directions (all 4 required)",
-     "verdict": "failed"
+     "verdict": "failed",
+     "plain": "Vision: does the wiring correction predict the target better than assuming no difference?"
     },
     {
      "id": "Vision V4",
      "text": "W-diff beats the best learned map",
      "stat": "held in 3 of 4 directions (all 4 required)",
-     "verdict": "failed"
+     "verdict": "failed",
+     "plain": "Vision: does the wiring correction beat maps learned from paired activity?"
     },
     {
      "id": "Vision V5",
      "text": "target wiring beats the source's other side",
      "stat": "held in 3 of 4 directions (all 4 required)",
-     "verdict": "failed"
+     "verdict": "failed",
+     "plain": "Vision: does the prediction need the target's actual wiring, not other wiring?"
     },
     {
      "id": "Vision V6",
      "text": "change score above zero",
      "stat": "held in 3 of 4 directions (all 4 required)",
-     "verdict": "failed"
+     "verdict": "failed",
+     "plain": "Vision: does it predict how each cell type changes, beyond the source's activity?"
     },
     {
      "id": "Vision V7",
      "text": "change score needs the target's wiring",
      "stat": "held in 3 of 4 directions (all 4 required)",
-     "verdict": "failed"
+     "verdict": "failed",
+     "plain": "Vision: does the prediction need the target's actual wiring, not other wiring?"
     },
     {
      "id": "Vision V8",
      "text": "reduction beats its linear version",
      "stat": "held in 2 of 4 directions (all 4 required)",
-     "verdict": "failed"
+     "verdict": "failed",
+     "plain": "Vision: does the reduction's threshold matter?"
     }
    ],
    "counts": {
@@ -658,19 +738,22 @@
      "id": "Depth D1",
      "text": "the reduction beats no correction three synapses from the input",
      "stat": "too few qualifying stimuli in the library built for it",
-     "verdict": "untestable"
+     "verdict": "untestable",
+     "plain": null
     },
     {
      "id": "Depth D2",
      "text": "the same at four or more strong synapses",
      "stat": "too few qualifying stimuli in the library built for it",
-     "verdict": "untestable"
+     "verdict": "untestable",
+     "plain": null
     },
     {
      "id": "Depth D3",
      "text": "the reduction's score falls step by step with distance",
      "stat": "too few qualifying stimuli in the library built for it",
-     "verdict": "untestable"
+     "verdict": "untestable",
+     "plain": null
     }
    ],
    "counts": {

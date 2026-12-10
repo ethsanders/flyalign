@@ -22,7 +22,7 @@
   },
   {
    "id": "transfer",
-   "text": "Fitted on one connectome, the reduction predicts the other connectome's response to held-out channels at {across}. Fitted on that connectome itself, it scores {within}. The loss from moving it is {loss}; a negative value means the moved reduction did better. This is expected: both simulations share their neuron model, so the reduction describes the model, not brains.",
+   "text": "Fitted on one connectome, the reduction predicts the other connectome's response to held-out channels at {across}. Fitted on that connectome itself, it scores {within}. The loss from moving it is {loss}; a negative value means the moved reduction did better. Transfer is expected between connectomes that share a neuron model, as these do: the reduction describes the model, not brains.",
    "values": {
     "across": {
      "source": "results/revision/results.json:directions[*].medians.S_forward",
@@ -40,7 +40,7 @@
   },
   {
    "id": "wiring",
-   "text": "Given the source connectome's own wiring instead, it scores {src}: no better than copying the source's rates ({r0}). The target's wiring scores higher on {n_better} of {n_ch} channels in each direction, by a median of {gain}.",
+   "text": "Given the source connectome's own wiring instead, it scores {src}: about the same as copying the source's rates ({r0}). The target's wiring scores higher on {n_better} of {n_ch} channels in each direction, by a median of {gain}.",
    "values": {
     "src": {
      "source": "results/revision/results.json:directions[*].medians.S_source_wiring_on_target",
@@ -66,9 +66,13 @@
   },
   {
    "id": "threshold",
-   "text": "Without the threshold, a linear version of the reduction scores {lin}.",
+   "text": "Without the threshold, linear versions of the reduction score {lin1} for the best (two drive computations) and {lin2} with three.",
    "values": {
-    "lin": {
+    "lin1": {
+     "source": "results/revision/results.json:directions[*].medians.linear_1",
+     "format": "range3"
+    },
+    "lin2": {
      "source": "results/revision/results.json:directions[*].medians.linear_2",
      "format": "range3"
     }
@@ -90,7 +94,7 @@
   },
   {
    "id": "distance",
-   "text": "Scores fall with distance from the stimulated neurons: {h1} for cell types one synapse away, {h2} at two, and {h3} at three, a distance few stimuli reach. Copying the source scores {a1}, {a2} and {a3}. A library built to test three or more synapses out did not reach enough cell types to run the test.",
+   "text": "Scores fall with distance from the stimulated neurons: {h1} for cell types one synapse away and {h2} at two. At three synapses few stimuli qualify ({h3}, the wide range coming mostly from one direction). Copying the source scores {a1}, {a2} and {a3}. A study built to test three or more synapses out could not run its tests, so beyond two synapses accuracy is not established.",
    "values": {
     "h1": {
      "source": "results/revision/results.json:directions[*].R4.distance.any.1.S_forward",
@@ -120,18 +124,18 @@
   },
   {
    "id": "units",
-   "text": "Among cell types whose rate differs by at least 5 Hz between the connectomes, the reduction gets the direction of the difference right for {sign}. Of its 20 largest predicted differences, {top20} are among the 20 largest actual ones; chance is about {chance}.",
+   "text": "Among cell types whose rate differs by at least 5 Hz between the connectomes, the wiring correction (W-diff) predicts the direction of the change for {sign}. Of the 20 it predicts to change most, {top20} are among the 20 that change most; chance is about {chance}.",
    "values": {
     "sign": {
-     "source": "results/revision/results.json:directions[*].R4.per_unit.S_forward.sign_agreement_median",
+     "source": "results/revision/results.json:directions[*].R4.per_unit.W_diff.sign_agreement_median",
      "format": "prange0"
     },
     "top20": {
-     "source": "results/revision/results.json:directions[*].R4.per_unit.S_forward.precision_at_20_median",
+     "source": "results/revision/results.json:directions[*].R4.per_unit.W_diff.precision_at_20_median",
      "format": "intrange20"
     },
     "chance": {
-     "source": "results/revision/results.json:directions[0].R4.per_unit.S_forward.chance_precision",
+     "source": "results/revision/results.json:directions[0].R4.per_unit.W_diff.chance_precision",
      "format": "value2"
     }
    }
@@ -148,7 +152,7 @@
   },
   {
    "id": "detector",
-   "text": "On the same FlyWire neurons, switching from one synapse table to the other changes the response about as much as switching to the male CNS when weights are not calibrated ({det_uncal}, against {male_uncal}). With calibration the two builds agree at {det_cal}. Changing only the strength of shared connections accounts for {hw} of the change; changing only which connections exist, for {he}. The two overlap, so the shares add to more than 100 %.",
+   "text": "On the same FlyWire neurons, switching from one synapse table to the other changes the response about as much as switching to the male CNS when weights are not calibrated ({det_uncal}, against {male_uncal}). With calibration the two builds agree at {det_cal}. The larger share of the change is in how strong shared connections are ({hw} of it); which connections exist produces about half on its own ({he}), and the two overlap.",
    "values": {
     "det_uncal": {
      "source": "results/syndet/results.json:secondary.sides[*].medians.detector",
@@ -193,10 +197,11 @@
  ],
  "limits": [
   "All activity is simulated with one model (Shiu et al. 2024). The reduction describes this model; it is not evidence about how brains work.",
-  "None of the planned tests against recorded fly activity held. For auditory cell types the model ranked responses in the opposite order to the recordings.",
+  "None of the nine planned tests against recorded fly activity held. For auditory cell types the model ranked responses in the opposite order to the recordings.",
   "Accuracy is established only within two synapses of the stimulus. The test further out could not be run.",
   "The reduction did not carry over to vision, carried over only in part into BANC's brain, and not equivalently with the hemibrain.",
   "In every pair, sex, individual animal and reconstruction differ together, so their effects cannot be separated.",
+  "A stimulation pattern chosen from the wiring difference did not reliably make one connectome respond more like the other.",
   "Smell could not be tested: olfactory input drives this model into runaway activity.",
   "Some analysis choices were made after some results were known (the lead predictor, the primary test and two statistical safeguards). The paper's Methods lists every such change."
  ]

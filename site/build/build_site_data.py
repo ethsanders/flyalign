@@ -148,6 +148,52 @@ def driven():
     return dict(source="results/crossanimal_official/meta_{flywire,male}_{left,right}.json (items[].n_driven), library.json", by_brain_side=out)
 
 
+# Plain-language question for each planned test, from the wording of its prediction (no numbers; terms as in the
+# manuscript's "Terms" paragraph). First match wins; a context prefix says which connectomes or units it used.
+PLAIN = [
+    (r"connectomes differ more than the two sides", "Do the two connectomes differ more than the two sides of one brain?"),
+    (r"stimulation chosen from the wiring", "Can stimulation chosen from the wiring difference make one connectome respond more like the other?"),
+    (r"dry check", "A planned check that the test behaves on reassigned data, run before the test itself."),
+    (r"controls repeated for the reduction", "Do the wiring controls also hold for the reduction?"),
+    (r"v630 predicts v783", "Does further proofreading of one brain change its simulated response less than switching animals?"),
+    (r"detector change moves activity less", "Does a change of synapse detector move the response less than a change of connectome?"),
+    (r"predicts (each half of )?the detector change", "Does the wiring correction predict what a change of synapse detector does?"),
+    (r"calibration sweep", "Does the result survive a weight scale set differently?"),
+    (r"model classes", "Does the result hold with other kinds of neuron model?"),
+    (r"units without direct input", "Does it work for cell types the stimulus does not reach directly?"),
+    (r"4x paired data", "Does the wiring correction still beat learned maps given four times the paired data?"),
+    (r"no learner beats no correction", "Predicted that no map learned from paired activity would beat assuming no difference."),
+    (r"hybrid", "Does a learned map that is also given the wiring catch up with the wiring correction?"),
+    (r"learned gain stays below", "Do maps learned from paired activity gain much less than the wiring correction?"),
+    (r"learne?r|learned map", "Does the wiring correction beat maps learned from paired activity?"),
+    (r"transfer loss", "Does the reduction lose almost nothing when moved to the other connectome?"),
+    (r"target wiring beats source wiring", "Does the reduction need the target's own wiring rather than the source's?"),
+    (r"linear version", "Does the reduction's threshold matter?"),
+    (r"coarse", "Is the full cell-type wiring needed, or would a coarse summary of it do?"),
+    (r"shuffle", "Does the prediction need the true cell-type assignment of the wiring, not a shuffled one?"),
+    (r"other side|restricted permutation|third animal|needs the target's wiring", "Does the prediction need the target's actual wiring, not other wiring?"),
+    (r"keep at least half the gain", "Does most of the gain remain on well-matched cell types alone?"),
+    (r"specific to the stimulus", "Is the predicted change specific to the stimulus?"),
+    (r"change score|change above zero", "Does it predict how each cell type changes, beyond the source's activity?"),
+    (r"hops >= 2", "Does the reduction beat assuming no difference two or more synapses from the stimulus?"),
+    (r"units without direct input", "Does it work for cell types the stimulus does not reach directly?"),
+    (r"W-diff beats no correction", "Does the wiring correction predict the target better than assuming no difference?"),
+]
+CONTEXT = [("nerve cord", "Nerve cords: "), ("hemibrain", "Hemibrain against FlyWire: "), ("BANC", "BANC: "),
+           ("non-sensory", "Driving non-sensory cell types: "), ("five libraries", "Five more stimulus libraries: "),
+           ("Princeton", "FlyWire rebuilt with another synapse detector: "), ("high-confidence", "Well-matched cell types only: ")]
+
+
+def plain(text: str, group: str) -> str | None:
+    if group not in ("model", "vision"):
+        return None
+    q = next((p for r, p in PLAIN if re.search(r, text)), None)
+    if q is None:
+        return None
+    pre = next((c for k, c in CONTEXT if k in text), "Vision: " if group == "vision" else "")
+    return pre + (q[0].lower() + q[1:] if pre else q)
+
+
 def verdicts():
     """Every planned test with its verdict, grouped, for the scoreboard. Verdicts come from the result files named in
     each group; only the one-line wording of each prediction is written here."""
@@ -190,6 +236,8 @@ def verdicts():
         dict(id="depth", title="Beyond two synapses", sub="A library built to reach three or more synapses from the input.", source="results/depth/results.json", items=depth),
     ]
     for g in groups:
+        for it in g["items"]:
+            it["plain"] = plain(it["text"], g["id"])
         g["counts"] = {v: sum(1 for i in g["items"] if i["verdict"] == v) for v in ("held", "failed", "untestable", "none")}
     return dict(groups=groups)
 

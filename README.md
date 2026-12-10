@@ -16,15 +16,18 @@ connectome pairs* ([docs/manuscript.md](docs/manuscript.md); preprint link to be
 - Matched cell types in FlyWire and the male CNS respond differently to the same stimuli in this model; part of that
   difference comes from the male simulation sometimes switching into a second activity state (Results 1).
 - A change of synapse detector on the same neurons produces part of the difference once weights are calibrated, and a
-  difference the size of the one between connectomes when they are not (Results 5).
+  difference the size of the one between connectomes when they are not. The larger share is in how strong shared
+  connections are; which connections exist produces about half on its own (Results 5).
 - A threshold-linear cell-type reduction with three fitted scalars, fitted on one connectome and run through the
-  other's wiring, reproduces the other's response. This is expected, since both simulations share their neuron model:
-  the reduction is a surrogate of the model, not evidence about brains (Results 2).
+  other's wiring, reproduces the other's response. Transfer is expected between connectomes that share a neuron model,
+  as these do: the reduction is a surrogate of the model, not evidence about brains (Results 2).
 - Its accuracy is established only within two synapses of the input (Results 4).
 
 **What this is not.** It is not a realistic fly brain, and nothing here is a statement about real flies. None of the
 nine planned tests against recorded fly activity held; across 25 auditory cell types the model ranked responses in the
-opposite order to recordings. The reduction did not transfer for vision, transferred only in part into BANC's brain, and
+opposite order to recordings, which an exploratory test found consistent with the model's inhibition by a few neurons.
+A stimulation pattern chosen from the wiring difference did not reliably make one connectome respond more like the
+other. The reduction did not transfer for vision, transferred only in part into BANC's brain, and
 could not be tested beyond two synapses (Limits and negative results). Some analysis choices were made after results
 were known; they are listed in Methods, "Deviations from the plans".
 

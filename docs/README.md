@@ -14,6 +14,7 @@ by the number check in `tools/prereg-kit/`.
 |---|---|---|---|---|---|
 | [analysis_plan.md](analysis_plan.md) | Analysis plan: correction ladder between mirror twins (frozen before the mixture runs) | 2026-12-01, 3e4ccfb | [ladder_results.md](ladder_results.md) | yes |  |
 | [analysis_plan_baker.md](analysis_plan_baker.md) | Plan: the model against recorded auditory responses of identified cell types (Baker et al. 2022) | 2026-12-08, b0282fd | [baker_results.md](baker_results.md) | yes |  |
+| [analysis_plan_baker_inhibition.md](analysis_plan_baker_inhibition.md) | Plan: does inhibition from three hub GABAergic types produce the inverted Baker ranking in the model? (confirmatory test of an in-model mechanism) | 2026-12-09, 9a23f35 | [baker_inhibition_results.md](baker_inhibition_results.md) | yes | yes |
 | [analysis_plan_baselines.md](analysis_plan_baselines.md) | Analysis plan: stronger learned baselines and a learning curve | 2026-12-01, 7e39b67 | [baselines_results.md](baselines_results.md) | yes | yes |
 | [analysis_plan_calib.md](analysis_plan_calib.md) | Plan: how the main result depends on the male brain's weight scale | 2026-12-02, c64f389 | [calib_results.md](calib_results.md) | yes |  |
 | [analysis_plan_central.md](analysis_plan_central.md) | Analysis plan: central cell types as stimulus channels | 2026-12-04, 3b931b3 | [central_change_results.md](central_change_results.md) | yes |  |
@@ -22,6 +23,9 @@ by the number check in `tools/prereg-kit/`.
 | [analysis_plan_controls.md](analysis_plan_controls.md) | Plan: controls for the two-animal result (FlyWire and male CNS) | 2026-12-02, 0e73bad | [controls_results.md](controls_results.md) | yes |  |
 | [analysis_plan_crossanimal.md](analysis_plan_crossanimal.md) | Analysis plan: translation between two different animals (frozen before any cross-animal simulation) | 2026-12-01, 948af73 | [crossanimal_results.md](crossanimal_results.md) | yes |  |
 | [analysis_plan_depth.md](analysis_plan_depth.md) | Analysis plan: a pre-registered test of depth (stream S1) | 2026-12-08, 3364dec | [depth_results.md](depth_results.md) | yes |  |
+| [analysis_plan_diag_baker.md](analysis_plan_diag_baker.md) | Plan: why the model inverts the Baker et al. 2022 ranking (exploratory diagnosis) | 2026-12-09, 0832ef0 | [baker_diag_results.md](baker_diag_results.md) | yes | yes |
+| [analysis_plan_diag_pacheco.md](analysis_plan_diag_pacheco.md) | Plan: why the Pacheco et al. 2021 checks failed (EXPLORATORY DIAGNOSIS) | 2026-12-09, b83566d | [diag_pacheco_results.md](diag_pacheco_results.md) | yes | yes |
+| [analysis_plan_diag_vision.md](analysis_plan_diag_vision.md) | Plan: why the vision comparisons failed (EXPLORATORY DIAGNOSIS) | 2026-12-09, b83566d | [diag_vision_results.md](diag_vision_results.md) | yes | yes |
 | [analysis_plan_edgesplit.md](analysis_plan_edgesplit.md) | Analysis plan: which connections exist, or how strong they are? (synapse-detector split) | 2026-12-08, 8000051 | [edgesplit_results.md](edgesplit_results.md) | yes |  |
 | [analysis_plan_hemibrain.md](analysis_plan_hemibrain.md) | Analysis plan: a same-sex pair, hemibrain (female) against FlyWire (female), central channels | 2026-12-08, 90f42cf | [hemibrain_results.md](hemibrain_results.md) | yes |  |
 | [analysis_plan_learners.md](analysis_plan_learners.md) | Plan: learned maps with widened grids and clipped predictions (audit finding 7) | 2026-12-03, 9fec13b | [learners_results.md](learners_results.md) | yes |  |
@@ -44,6 +48,7 @@ by the number check in `tools/prereg-kit/`.
 | [analysis_plan_sexpred.md](analysis_plan_sexpred.md) | Analysis plan: pre-registered predictions of female-versus-male response differences | 2026-12-06, bc3e9be | none yet |  |  |
 | [analysis_plan_shuffle.md](analysis_plan_shuffle.md) | Plan: cell-type matches shuffled between the two connectomes | 2026-12-04, 7bdc347 | [shuffle_results.md](shuffle_results.md) | yes |  |
 | [analysis_plan_sidefix.md](analysis_plan_sidefix.md) | Analysis plan: left/right labels of ascending neurons, and what they do to the main result | 2026-12-06, 49f545e | [sidefix_results.md](sidefix_results.md) | yes |  |
+| [analysis_plan_state_sensitivity.md](analysis_plan_state_sensitivity.md) | Analysis plan: second-state sensitivity of the primary brain pair (frozen 2026-12-09, before any computation) | 2026-12-09, 628304a | [state_sensitivity_results.md](state_sensitivity_results.md) | yes | yes |
 | [analysis_plan_stim.md](analysis_plan_stim.md) | Analysis plan: first open-loop stimulation rung (frozen before running) | 2026-12-01, 62885e6 | [stress_stim_results.md](stress_stim_results.md) | yes |  |
 | [analysis_plan_stress.md](analysis_plan_stress.md) | Analysis plan: trying to break the wiring-informed translation result (frozen before running) | 2026-12-01, a1e4b67 | [stress_stim_results.md](stress_stim_results.md) | yes |  |
 | [analysis_plan_syndet.md](analysis_plan_syndet.md) | Plan: a synapse-detection pair on FlyWire v783 | 2026-12-02, 6ec1a2a | [syndet_results.md](syndet_results.md) | yes |  |
@@ -59,13 +64,9 @@ by the number check in `tools/prereg-kit/`.
 
 Not planned tests. Each says so at its top; none changes a planned verdict.
 
-- [baker_diag_results.md](baker_diag_results.md): Why the model inverts the Baker et al. 2022 ranking: exploratory diagnosis (results)
 - [banc_diagnosis.md](banc_diagnosis.md): Why BANC's right side is poorly described by its own reduction: a diagnosis (exploratory)
-- [diag_pacheco_results.md](diag_pacheco_results.md): Why the Pacheco et al. 2021 checks failed: exploratory diagnosis, results
-- [diag_vision_results.md](diag_vision_results.md): Why the vision comparisons failed: exploratory diagnosis, results
 - [exploratory_olfactory_dose.md](exploratory_olfactory_dose.md): Exploratory: olfactory channels at lower stimulation rates (written 2026-12-03, before the run)
 - [repro_results.md](repro_results.md): Reproducibility of the analyses computed on another cluster
-- [state_sensitivity_results.md](state_sensitivity_results.md): Second-state sensitivity of the primary brain pair (exploratory)
 
 ## Internal reviews and audits
 
@@ -95,11 +96,6 @@ Written inside the project: the cold reviews are by an AI reviewer given the cod
 ## Design, methods and reference
 
 - [ADR-0001-backend.md](ADR-0001-backend.md): ADR-0001: Simulation backend
-- [analysis_plan_baker_inhibition.md](analysis_plan_baker_inhibition.md): Plan: does inhibition from three hub GABAergic types produce the inverted Baker ranking in the model? (confirmatory test of an in-model mechanism)
-- [analysis_plan_diag_baker.md](analysis_plan_diag_baker.md): Plan: why the model inverts the Baker et al. 2022 ranking (exploratory diagnosis)
-- [analysis_plan_diag_pacheco.md](analysis_plan_diag_pacheco.md): Plan: why the Pacheco et al. 2021 checks failed (EXPLORATORY DIAGNOSIS)
-- [analysis_plan_diag_vision.md](analysis_plan_diag_vision.md): Plan: why the vision comparisons failed (EXPLORATORY DIAGNOSIS)
-- [analysis_plan_state_sensitivity.md](analysis_plan_state_sensitivity.md): Analysis plan: second-state sensitivity of the primary brain pair (frozen 2026-12-09, before any computation)
 - [citation_check.md](citation_check.md): Citation check of works not read in full (2026-12-07)
 - [claim.md](claim.md): The claim, its evidence and what is missing (repository copy, 2026-12-01)
 - [interfaces.md](interfaces.md): Interfaces for Phases 1–3

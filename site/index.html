@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=33">
+<link rel="stylesheet" href="assets/style.css?v=36">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -52,7 +52,18 @@
   <div class="stage" id="scope">
     <div class="wrap stage-head"><h2>Predicting one brain from the other</h2>
       <p>Each dot is a cell type. Across: a prediction of its rate. Up: what the other connectome's simulation produced.
-        Dots on the dashed line are predicted exactly.</p></div>
+        Dots on the dashed line are predicted exactly.</p>
+      <dl class="terms">
+        <dt>Source, target</dt><dd>One connectome's simulation (the source) is used to predict another's (the target).</dd>
+        <dt>Copy source</dt><dd>No correction: the source's activity, matched by cell type, taken as the prediction.</dd>
+        <dt>Reduction</dt><dd>A much simpler model that treats each cell type as one unit. It drives the stimulated
+          cell types and passes activity through a connectome's cell-type wiring with one rule: rate = slope &times;
+          max(input &minus; threshold, 0). Its three numbers, the threshold, the slope and an input gain, are fitted on
+          the source alone; to predict the target it runs through the target's wiring.</dd>
+        <dt>W-diff</dt><dd>The wiring correction: adds to the source's activity the difference the same rule gives
+          through the target's wiring and through the source's.</dd>
+        <dt>Score</dt><dd>Correlation across cell types with the target's simulated response; 1 is a perfect pattern.</dd>
+      </dl></div>
     <div class="wrap scope">
       <figure class="scope-plot">
         <svg class="chart" id="scatter" role="img" aria-labelledby="scatter-title scatter-desc"><title id="scatter-title">Predicted against simulated response, one dot per cell type</title><desc id="scatter-desc"></desc></svg>
@@ -94,10 +105,9 @@
   <div class="wrap steps">
     <article class="step" id="f-transfer">
       <div class="text">
-        <h3>The reduction transfers between connectomes</h3>
-        <p>The reduction treats each cell type as one unit. Its rate is <i>slope</i> &times; max(<i>input</i> &minus;
-          <i>threshold</i>, 0), where the input reaches it from the stimulus through the cell-type wiring. Three numbers
-          are fitted on simulations of one connectome: the threshold, the slope and an input gain.</p>
+        <h3>The reduction transfers between connectomes, as expected</h3>
+        <p>Defined under "Predicting one brain from the other" above: three numbers, the threshold, the slope and an
+          input gain, fitted on simulations of the source connectome only.</p>
         <p data-claim="transfer"></p>
         <p data-claim="wiring"></p>
       </div>
@@ -112,7 +122,7 @@
     </article>
     <article class="step" id="f-distance">
       <div class="text">
-        <h3>Accuracy falls with distance from the stimulus</h3>
+        <h3>Accurate only within two synapses of the stimulus</h3>
         <p data-claim="distance"></p>
         <p data-claim="units"></p>
       </div>
@@ -120,10 +130,9 @@
     </article>
     <article class="step" id="f-wdiff">
       <div class="text">
-        <h3>The source's simulated activity does not help</h3>
+        <h3>The source's simulated activity adds nothing we could show</h3>
         <p data-claim="wdiff"></p>
-        <p>The prediction therefore comes from the stimulus and the target's wiring, not from translating the source's
-          activity.</p>
+        <p>So the claim is limited, as planned, to predicting the difference given the stimulus and the target's wiring.</p>
       </div>
       <div class="fig"><div class="figbox" id="fig-wdiff"></div></div>
     </article>
@@ -157,15 +166,19 @@
             gives a cell type, the stronger its recorded response.</dd>
           <dt>Happened</dt><dd data-neg="baker-what"></dd>
           <dt>Checked</dt><dd data-neg="baker-checked"></dd>
-          <dt>Diagnosis</dt><dd>An exploratory diagnosis, with its plan fixed before it ran, found no confirmed cause,
-            and the verdict above stands. What it found is consistent with this: the model does reach the cell types that
-            respond most, but through inhibition. Those types receive mostly inhibitory input in the model, much of it
-            from a single GABAergic neuron type, CB3911. The reversal comes mostly from the sine-song zone of Johnston's
-            organ (JO-B) and grows with the drive rate.</dd>
-          <dt>Ruled out</dt><dd>Low-confidence transmitter predictions, the mapping of recorded lines to cell types, which
-            Johnston's organ neurons are driven, neuron size, the scale of the calcium signal and rebound responses were
-            each checked; none explains the reversal.
+          <dt>Diagnosis</dt><dd>An exploratory diagnosis, with its plan fixed before it ran, found the reversal consistent
+            with the model reaching the most responsive cell types through inhibition: the more strongly a type responds
+            in the recordings, the more inhibitory input it gets in the model, and much of that input comes from a few
+            GABAergic neurons, chiefly CB3911. Low-confidence transmitter predictions, the mapping of cell types to
+            neurons, which Johnston's organ neurons are driven, neuron size, the scale of the calcium signal and rebound
+            responses were each ruled out.
             <a href="{{REPO_URL}}/blob/main/docs/baker_diag_results.md">Diagnosis results</a>.</dd>
+          <dt>Tested</dt><dd>A test in the full spiking model, planned after the diagnosis, removed the outgoing synapses
+            of the three hub inhibitory types (four neurons). The ranking moved most of the way to zero but stopped short
+            of the planned threshold, a partial result; the matched control was weak. This is consistent with the
+            reversal arising from the model's inhibition by a few neurons. Whether these neurons inhibit these cell types
+            in real flies is not tested here, and the verdict above stands.
+            <a href="{{REPO_URL}}/blob/main/docs/baker_inhibition_results.md">Test results</a>.</dd>
         </dl>
       </div>
       <div class="fig"><div class="figbox" id="fig-baker"></div></div>
@@ -380,9 +393,9 @@ prereg-kit numbers paper.md results/*.json --rounding</code></pre>
     third-party requests.</p>
 </footer>
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
-<script src="data/site_data.js?v=33"></script>
-<script src="data/brain3d.js?v=33"></script>
-<script src="assets/brain3d_view.js?v=33"></script>
-<script src="assets/app.js?v=33"></script>
+<script src="data/site_data.js?v=36"></script>
+<script src="data/brain3d.js?v=36"></script>
+<script src="assets/brain3d_view.js?v=36"></script>
+<script src="assets/app.js?v=36"></script>
 </body>
 </html>
