@@ -461,7 +461,7 @@ def qc():
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True); allo = {}
     for name, f in (("claims", claims), ("scores", scores), ("detector", detector), ("findings", findings), ("verdicts", verdicts), ("negatives", negatives), ("title", title), ("driven", driven), ("qc", qc), ("facts", facts)):
-        allo[name] = f(); json.dump(allo[name], open(OUT / f"{name}.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+        allo[name] = f(); json.dump(allo[name], open(OUT / f"{name}.json", "w", encoding="utf-8", newline="\n"), indent=1, ensure_ascii=False)
     rp = OUT / "responses.json"
     if rp.exists():
         allo["responses"] = json.load(open(rp, encoding="utf-8"))
