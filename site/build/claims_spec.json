@@ -1,6 +1,6 @@
 {
  "status": "Current claim after the paper checks of 2026-12-09 and 2026-12-10 (manuscript on main). Numbers are filled from the result files named with each claim; the plans and deviations are listed in the manuscript's Methods.",
- "how_it_works": "Every {name} in a claim's text is filled from a result file by build_site_data.py; results are not typed here (fixed design constants of the plans are). A source is 'file.json:path', where the path uses dots, [i] and [*] (all elements); 'format' is one of value2, value3, range2, range3, srange3 (signed), int, minint, percent0, prange0 (fractions as a percent range), intrange20 (fractions of 20 as counts).",
+ "how_it_works": "Every {name} in a claim's text is filled from a result file by build_site_data.py; results are not typed here (fixed design constants of the plans are, and so are the verdict labels such as \"(planned, held)\" written into claim text). A source is 'file.json:path', where the path uses dots, [i] and [*] (all elements); 'format' is one of value2, value3, range2, range3, srange3 (signed), int, minint, percent0, prange0 (fractions as a percent range), intrange20 (fractions of 20 as counts).",
  "claims": [
   {
    "id": "lede",
@@ -132,7 +132,7 @@
   },
   {
    "id": "units",
-   "text": "Among cell types whose rate differs by at least 5 Hz between the connectomes, the wiring correction (W-diff) predicts the direction of the change for {sign}. Of the 20 it predicts to change most, {top20} are among the 20 that change most ({top20p}); chance is about {chance}.",
+   "text": "Among cell types whose rate differs by at least 5 Hz between the connectomes, the wiring correction (W-diff) predicts the direction of the change for {sign}. Of the 20 it predicts to change most, {top20} are among the 20 that change most ({top20p}); chance is about {chance}. No connection was removed to test that it causes the difference.",
    "values": {
     "sign": {
      "source": "results/revision/results.json:directions[*].R4.per_unit.W_diff.sign_agreement_median",

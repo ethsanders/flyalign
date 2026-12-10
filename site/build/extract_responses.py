@@ -5,7 +5,7 @@ stimulated on the left and on the right with the same 180 stimuli) and the publi
 site/data/responses.json: for every single-channel stimulus (the higher-rate repeat of each of the 25 channels) and
 each of the four primary directions, the simulated response of both connectomes per (cell type, side) unit, the
 "assume matched types respond alike" prediction (= the source's response), the wiring model (W_diff) and the
-stimulus-only model, each fitted on the folds that do not contain the stimulus, as in scripts/xa_controls.py
+reduction (S_forward; stored under the older key name "stimulus_only", though it runs through the target's wiring), each fitted on the folds that do not contain the stimulus, as in scripts/xa_controls.py
 (logic copied, not imported, so the frozen analysis scripts are untouched).
 
 Before writing anything it recomputes the controls study's medians over all test stimuli for no correction, W_diff

@@ -13,7 +13,7 @@
      "verdict": "held",
      "null": "not applicable: not a paired test (different unit sets); not retested at channel level",
      "equivalence": null,
-     "stat": "planned, held; medians over different unit sets, not a paired test",
+     "stat": "between connectomes 0.63 to 0.70, between sides 0.76 to 0.81; medians over different unit sets, not a paired test",
      "plain": "Do the two connectomes differ more than the two sides of one brain?"
     },
     {
@@ -312,7 +312,7 @@
      "verdict": "held",
      "null": "held",
      "equivalence": null,
-     "plain": "Does the result hold with other kinds of neuron model?"
+     "plain": "With both connectomes rerun in three other neuron-model classes, does the wiring correction still beat no correction?"
     },
     {
      "id": "M23a",
@@ -465,6 +465,7 @@
      "verdict": "held",
      "null": "held",
      "equivalence": null,
+     "stat": "reported although the plan's rule would have withheld it after the failed dry check (M26)",
      "plain": "Hemibrain against FlyWire: does it predict how each cell type changes, beyond the source's activity?"
     },
     {
@@ -474,6 +475,7 @@
      "verdict": "held",
      "null": "held",
      "equivalence": null,
+     "stat": "reported although the plan's rule would have withheld it after the failed dry check (M26)",
      "plain": "Hemibrain against FlyWire: does the prediction need the target's actual wiring, not other wiring?"
     },
     {
@@ -483,6 +485,7 @@
      "verdict": "held",
      "null": "held",
      "equivalence": null,
+     "stat": "reported although the plan's rule would have withheld it after the failed dry check (M26)",
      "plain": "Hemibrain against FlyWire: does the prediction need the target's actual wiring, not other wiring?"
     },
     {
@@ -492,6 +495,7 @@
      "verdict": "held",
      "null": "not applicable: itself a comparison against other stimuli of the fold",
      "equivalence": null,
+     "stat": "reported although the plan's rule would have withheld it after the failed dry check (M26)",
      "plain": "Hemibrain against FlyWire: is the predicted change specific to the stimulus?"
     },
     {
@@ -501,6 +505,7 @@
      "verdict": "failed",
      "null": "not applicable: a check, not a prediction",
      "equivalence": null,
+     "stat": "a planned check of the change score, not a prediction",
      "plain": "Hemibrain against FlyWire: a planned check that the test behaves on reassigned data, run before the test itself."
     },
     {
@@ -560,7 +565,7 @@
     },
     {
      "id": "M31a",
-     "text": "failed: no learner beats no correction in three or more directions",
+     "text": "no learner beats no correction in three or more directions",
      "plan": "baselines B2",
      "verdict": "failed",
      "null": "not applicable: prediction of no gain",
@@ -569,7 +574,7 @@
     },
     {
      "id": "M31b",
-     "text": "failed: W-diff beats every learner at every size",
+     "text": "W-diff beats every learner at every size",
      "plan": "baselines B1",
      "verdict": "failed",
      "null": "held where recovered (80 of 95 cases)",
@@ -635,6 +640,162 @@
     "held": 1,
     "failed": 3,
     "untestable": 1,
+    "none": 0
+   }
+  },
+  {
+   "id": "metrics",
+   "title": "Other scoring metrics",
+   "sub": "The main comparison scored again under four further metrics, planned before they were computed.",
+   "source": "results/metrics/summary.json",
+   "items": [
+    {
+     "id": "Metric M1 Q1",
+     "text": "under correlation of log rates, W-diff beats no correction",
+     "plan": "metrics Q1",
+     "stat": "held in 4 of 4 directions (all 4 required)",
+     "verdict": "held",
+     "plain": "Scored by correlation of log rates, does the wiring correction beat no correction?"
+    },
+    {
+     "id": "Metric M1 Q2",
+     "text": "under correlation of log rates, W-diff beats the best learned map",
+     "plan": "metrics Q2",
+     "stat": "held in 4 of 4 directions (all 4 required)",
+     "verdict": "held",
+     "plain": "Scored by correlation of log rates, does the wiring correction beat the best learned map?"
+    },
+    {
+     "id": "Metric M2 Q1",
+     "text": "under rank correlation, W-diff beats no correction",
+     "plan": "metrics Q1",
+     "stat": "held in 3 of 4 directions (all 4 required)",
+     "verdict": "failed",
+     "plain": "Scored by rank correlation, does the wiring correction beat no correction?"
+    },
+    {
+     "id": "Metric M2 Q2",
+     "text": "under rank correlation, W-diff beats the best learned map",
+     "plan": "metrics Q2",
+     "stat": "held in 4 of 4 directions (all 4 required)",
+     "verdict": "held",
+     "plain": "Scored by rank correlation, does the wiring correction beat the best learned map?"
+    },
+    {
+     "id": "Metric M3a Q1",
+     "text": "under correlation without the 20 loudest units, W-diff beats no correction",
+     "plan": "metrics Q1",
+     "stat": "held in 4 of 4 directions (all 4 required)",
+     "verdict": "held",
+     "plain": "Scored by correlation without the 20 loudest units, does the wiring correction beat no correction?"
+    },
+    {
+     "id": "Metric M3a Q2",
+     "text": "under correlation without the 20 loudest units, W-diff beats the best learned map",
+     "plan": "metrics Q2",
+     "stat": "held in 4 of 4 directions (all 4 required)",
+     "verdict": "held",
+     "plain": "Scored by correlation without the 20 loudest units, does the wiring correction beat the best learned map?"
+    },
+    {
+     "id": "Metric M3b Q1",
+     "text": "under correlation without the 100 loudest units, W-diff beats no correction",
+     "plan": "metrics Q1",
+     "stat": "held in 4 of 4 directions (all 4 required)",
+     "verdict": "held",
+     "plain": "Scored by correlation without the 100 loudest units, does the wiring correction beat no correction?"
+    },
+    {
+     "id": "Metric M3b Q2",
+     "text": "under correlation without the 100 loudest units, W-diff beats the best learned map",
+     "plan": "metrics Q2",
+     "stat": "held in 4 of 4 directions (all 4 required)",
+     "verdict": "held",
+     "plain": "Scored by correlation without the 100 loudest units, does the wiring correction beat the best learned map?"
+    },
+    {
+     "id": "Metric M4 Q1",
+     "text": "under median absolute log error, W-diff beats no correction",
+     "plan": "metrics Q1",
+     "stat": "held in 4 of 4 directions (all 4 required)",
+     "verdict": "held",
+     "plain": "Scored by median absolute log error, does the wiring correction beat no correction?"
+    },
+    {
+     "id": "Metric M4 Q2",
+     "text": "under median absolute log error, W-diff beats the best learned map",
+     "plan": "metrics Q2",
+     "stat": "held in 0 of 4 directions (all 4 required); after the run this metric was found not to compare like with like (the learned maps give almost every unit a small value), see docs/metrics_results.md",
+     "verdict": "failed",
+     "plain": "Scored by median absolute log error, does the wiring correction beat the best learned map?"
+    }
+   ],
+   "counts": {
+    "held": 8,
+    "failed": 2,
+    "untestable": 0,
+    "none": 0
+   }
+  },
+  {
+   "id": "mismatch",
+   "title": "Mismatched neuron models",
+   "sub": "The male brain simulated with altered neuron parameters, so the two simulations no longer share a neuron model.",
+   "source": "results/crossanimal_official_mismatch_A/results.json, results/crossanimal_official_mismatch_B/results.json",
+   "items": [
+    {
+     "id": "Mismatch A M1",
+     "text": "variant A (threshold raised): W-diff still beats no correction",
+     "plan": "mismatch M1",
+     "stat": "held in 4 of 4 directions (all required)",
+     "verdict": "held",
+     "plain": "Variant A, male neurons with the threshold raised: does the wiring correction still beat no correction?"
+    },
+    {
+     "id": "Mismatch A M2",
+     "text": "variant A (threshold raised): the mismatch lowers W-diff's score",
+     "plan": "mismatch M2",
+     "stat": "lower than in the matched study in 1 of 4 directions (most required)",
+     "verdict": "failed",
+     "plain": "Variant A: does the mismatch cost the wiring correction accuracy?"
+    },
+    {
+     "id": "Mismatch A M3",
+     "text": "variant A (threshold raised): the learned map stays above 0.9 on known channels",
+     "plan": "mismatch M3",
+     "stat": "above 0.9 in 4 of 4 directions (all required)",
+     "verdict": "held",
+     "plain": "Variant A: does a learned map absorb a mismatch it has seen?"
+    },
+    {
+     "id": "Mismatch B M1",
+     "text": "variant B (weights and membrane time changed): W-diff still beats no correction",
+     "plan": "mismatch M1",
+     "stat": "held in 4 of 4 directions (all required)",
+     "verdict": "held",
+     "plain": "Variant B, male neurons with the weights and membrane time changed: does the wiring correction still beat no correction?"
+    },
+    {
+     "id": "Mismatch B M2",
+     "text": "variant B (weights and membrane time changed): the mismatch lowers W-diff's score",
+     "plan": "mismatch M2",
+     "stat": "lower than in the matched study in 4 of 4 directions (most required)",
+     "verdict": "held",
+     "plain": "Variant B: does the mismatch cost the wiring correction accuracy?"
+    },
+    {
+     "id": "Mismatch B M3",
+     "text": "variant B (weights and membrane time changed): the learned map stays above 0.9 on known channels",
+     "plan": "mismatch M3",
+     "stat": "above 0.9 in 2 of 4 directions (all required)",
+     "verdict": "failed",
+     "plain": "Variant B: does a learned map absorb a mismatch it has seen?"
+    }
+   ],
+   "counts": {
+    "held": 4,
+    "failed": 2,
+    "untestable": 0,
     "none": 0
    }
   },

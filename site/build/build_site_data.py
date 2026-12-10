@@ -1,14 +1,23 @@
-"""Build the website's small data files from the study's result files.  Results are not typed by hand (fixed design
-constants of the plans, such as thresholds, are): every value
-is read from a file under results/, and each output records which file it came from.
+"""Build the website's small data files from the study's result files.  Results are not typed by hand: every value
+is read from a file under results/ (or, for the first BANC plan, from its results document), and each output records
+which file it came from.  Typed by hand are fixed design constants of the plans (thresholds, numbers of directions),
+the one-line wording of each prediction, and the verdict labels written into claim text in
+site/build/claims_spec.json ("(planned, held)", "(planned, descriptive)", "(planned, failed)"), which are checked
+against the scoreboard by hand.
 
   python -I site/build/build_site_data.py
--> site/data/claims.json   headline claims (filled from site/build/claims_spec.json)
-   site/data/scores.json   main study: median score of each predictor in the four primary directions
-   site/data/detector.json synapse-detector and proofreading pairs, calibrated and not
-   site/data/qc.json       side-label check, match confidence, calibration scales
-   site/data/site_data.js  the same four objects as one script, so the site also works when opened from disk
-                           (browsers block fetch() of local files); responses.json is added if present
+-> site/data/claims.json     headline claims (filled from site/build/claims_spec.json)
+   site/data/scores.json     main study: median score of each predictor in the four primary directions
+   site/data/detector.json   synapse-detector and proofreading pairs, calibrated and not
+   site/data/findings.json   figure data for the results section
+   site/data/verdicts.json   every planned test or check with its verdict (the scoreboard)
+   site/data/negatives.json  figure data for the results that did not hold
+   site/data/title.json      the paper's title
+   site/data/driven.json     the driven and undriven cell types of the stimulation study
+   site/data/qc.json         side-label check, match confidence, calibration scales
+   site/data/facts.json      small facts used in the page text
+   site/data/site_data.js    all of the above as one script, so the site also works when opened from disk
+                             (browsers block fetch() of local files); responses.json is added if present
 site/data/responses.json (per-cell-type responses) is written by site/build/extract_responses.py, which needs the
 connectome files."""
 import json, re
@@ -168,7 +177,7 @@ PLAIN = [
     (r"detector change moves activity less", "With weights calibrated, does a change of synapse detector move the response less than a change of connectome?"),
     (r"predicts (each half of )?the detector change", "Does the wiring correction predict what a change of synapse detector does?"),
     (r"calibration sweep", "Does the result survive a weight scale set differently?"),
-    (r"model classes", "Does the result hold with other kinds of neuron model?"),
+    (r"model classes", "With both connectomes rerun in three other neuron-model classes, does the wiring correction still beat no correction?"),
     (r"units without direct input", "Does it work for cell types the stimulus does not reach directly?"),
     (r"4x paired data", "Does the wiring correction still beat learned maps given four times the paired data?"),
     (r"beats no correction and (the )?(best )?learned", "Does the wiring correction beat both assuming no difference and maps learned from paired activity?"),
@@ -218,8 +227,19 @@ def verdicts():
             it["equivalence"] = re.sub(r"[(](\d+) of (\d+)[)]", lambda q: f"(equivalent in {q[1]} of {q[2]} directions)", it["equivalence"])
     xs = J("results/xstim/results.json")["pairs"]; n = len(xs)
     for it in model:
-        if it["id"] == "M1":   # planned and held; master.json leaves it blank because it is not a paired test
-            it.update(verdict="held", stat="planned, held; medians over different unit sets, not a paired test")
+        if it["id"] == "M1":   # master.json leaves it blank because it is not a paired test; read from the main study
+            co = J("results/crossanimal_official/results.json")
+            acr = [p["new_channels"]["r0_anatomical"]["median"] for p in co["across_primary"]]
+            wit = [p["new_channels"]["r0_anatomical"]["median"] for p in co["within_animal"]]
+            it.update(verdict="held" if max(acr) < min(wit) else "failed",
+                      stat=(f"between connectomes {min(acr):.2f} to {max(acr):.2f}, between sides {min(wit):.2f} to {max(wit):.2f}; "
+                            "medians over different unit sets, not a paired test"))
+        if it["id"] in ("M31a", "M31b"):
+            it["text"] = re.sub(r"^failed:\s*", "", it["text"])
+        if it["id"] in ("M25g", "M25h", "M25i", "M25j"):
+            it["stat"] = "reported although the plan's rule would have withheld it after the failed dry check (M26)"
+        if it["id"] == "M26":
+            it["stat"] = "a planned check of the change score, not a prediction"
         if it["id"] == "M11":
             rv2 = {k: v for k, v in J("results/revision2_controls/results.json")["verdicts"].items()
                    if isinstance(v, bool) and k.startswith("Q")}
@@ -283,11 +303,54 @@ def verdicts():
                              stat=f"held in {n_ok} of {len(r)} directions (all {len(r)} required)"
                                   + (f"; {n_c} of {len(rc)} after a post hoc correction of the sensory grouping, which does not replace the verdict" if n_c != n_ok else ""),
                              verdict="held" if n_ok == len(r) else "failed"))
+    # the metrics study: Q1 (beats no correction) and Q2 (beats the best learned map) under each planned metric
+    ms = J("results/metrics/summary.json")
+    MN = {"M1_pearson_log_rate": "correlation of log rates", "M2_spearman": "rank correlation",
+          "M3a_pearson_without_20_loudest": "correlation without the 20 loudest units",
+          "M3b_pearson_without_100_loudest": "correlation without the 100 loudest units",
+          "M4_median_abs_log_error": "median absolute log error"}
+    metrics = []
+    for k, lab in MN.items():
+        for q, what in (("Q1", "no correction"), ("Q2", "the best learned map")):
+            n_ok = ms[q][k]
+            it = dict(id=f"Metric {k.split('_')[0]} {q}", text=f"under {lab}, W-diff beats {what}", plan=f"metrics {q}",
+                      stat=f"held in {n_ok} of 4 directions (all 4 required)", verdict="held" if n_ok == 4 else "failed",
+                      plain=f"Scored by {lab}, does the wiring correction beat {what}?")
+            if k.startswith("M4") and q == "Q2":
+                it["stat"] += ("; after the run this metric was found not to compare like with like (the learned maps give "
+                               "almost every unit a small value), see docs/metrics_results.md")
+            metrics.append(it)
+    # the mismatched-model study: the male brain run with altered neuron parameters (variants A and B)
+    mco = {(p["source"], p["target"]): p["new_channels"]["W_diff"]["median"]
+           for p in J("results/crossanimal_official/results.json")["across_primary"]}
+    mismatch = []
+    for v, lab in (("A", "threshold raised"), ("B", "weights and membrane time changed")):
+        P = J(f"results/crossanimal_official_mismatch_{v}/results.json")["across_primary"]
+        m1 = sum(p["new_channels"]["W_diff"]["wilcoxon_p"] < 0.01 and p["new_channels"]["W_diff"]["median_gain"] > 0
+                 and sum(x > 0 for x in p["W_diff_minus_r0_by_fold"]) >= 4 for p in P)
+        m2 = sum(p["new_channels"]["W_diff"]["median"] < mco[(p["source"], p["target"])] for p in P)
+        m3 = sum(p["known_channels"]["r3_ridge_identity"]["median"] > 0.9 for p in P)
+        mismatch += [
+            dict(id=f"Mismatch {v} M1", text=f"variant {v} ({lab}): W-diff still beats no correction", plan=f"mismatch M1",
+                 stat=f"held in {m1} of {len(P)} directions (all required)", verdict="held" if m1 == len(P) else "failed",
+                 plain=f"Variant {v}, male neurons with the {lab}: does the wiring correction still beat no correction?"),
+            dict(id=f"Mismatch {v} M2", text=f"variant {v} ({lab}): the mismatch lowers W-diff's score", plan=f"mismatch M2",
+                 stat=f"lower than in the matched study in {m2} of {len(P)} directions (most required)",
+                 verdict="held" if m2 > len(P) / 2 else "failed",
+                 plain=f"Variant {v}: does the mismatch cost the wiring correction accuracy?"),
+            dict(id=f"Mismatch {v} M3", text=f"variant {v} ({lab}): the learned map stays above 0.9 on known channels", plan=f"mismatch M3",
+                 stat=f"above 0.9 in {m3} of {len(P)} directions (all required)", verdict="held" if m3 == len(P) else "failed",
+                 plain=f"Variant {v}: does a learned map absorb a mismatch it has seen?"),
+        ]
     groups = [
         dict(id="model", title="Inside the model", sub="Predictions about simulated activity: FlyWire against the male CNS, the nerve cords, the hemibrain and BANC.",
              source="results/revision3/master.json (original verdict by the frozen plan)", items=model),
         dict(id="banc", title="BANC plans", sub="The two plans for a third connectome, BANC (a female brain and nerve cord).",
              source="results/threeanimal2/summary.json, docs/threeanimal_results.md", items=banc),
+        dict(id="metrics", title="Other scoring metrics", sub="The main comparison scored again under four further metrics, planned before they were computed.",
+             source="results/metrics/summary.json", items=metrics),
+        dict(id="mismatch", title="Mismatched neuron models", sub="The male brain simulated with altered neuron parameters, so the two simulations no longer share a neuron model.",
+             source="results/crossanimal_official_mismatch_A/results.json, results/crossanimal_official_mismatch_B/results.json", items=mismatch),
         dict(id="recordings", title="Against recordings", sub="Planned comparisons of the model with recorded fly activity.",
              source="results/baker/results.json, results/pacheco/results.json, results/antennal_lobe/recorded.json", items=rec),
         dict(id="vision", title="Vision", sub="The same predictions for three photoreceptor channels.", source="results/vision/results.json", items=vision),
@@ -295,7 +358,7 @@ def verdicts():
     ]
     for g in groups:
         for it in g["items"]:
-            it["plain"] = plain(it["text"], g["id"])
+            it["plain"] = it.get("plain") or plain(it["text"], g["id"])
         g["counts"] = {v: sum(1 for i in g["items"] if i["verdict"] == v) for v in ("held", "failed", "untestable", "none")}
     return dict(groups=groups)
 

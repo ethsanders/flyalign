@@ -170,7 +170,7 @@
       const [t, side] = u.split("|"); const g = el("g", { class: "mv", tabindex: 0 }, svg);
       const c = el("circle", { r: 7, cx: 0, cy: 0, stroke: "var(--wing)", "stroke-width": 1.5 }, g);
       const info = () => { const p = PRED.find((q) => q.value === H0.pred); return `<strong>${t}</strong>, ${side === "stim" ? "stimulated side" : "other side"}<br>${dir.target} simulated: ${fmt(s.target_hz[i], 1)} Hz<br>${p.label}: ${fmt(s[p.field][i], 1)} Hz`; };
-      g.addEventListener("mousemove", (e) => showTip(e, info())); g.addEventListener("mouseleave", hideTip); g.addEventListener("focus", (e) => showTip(e, info())); g.addEventListener("blur", hideTip);
+      tipOn(g, info); g.addEventListener("mousemove", (e) => showTip(e, info()));
       H0.dots.set(i, { g, c, y: Y(s.target_hz[i]), x: (f) => X(s[f][i]) });
       move(g, X(s.source_hz[i]), Y(s.target_hz[i]));
     });
@@ -215,7 +215,7 @@
     function upd() {
       const k = MODES[st.mode][1]; s.place(m, FD.map((d) => d[k]));
       say.innerHTML = st.mode === "within" ? `Fitted on the target itself: <b>${span(FD.map((d) => d.within))}</b>`
-        : st.mode === "across" ? `Fitted on the source, given the target's wiring: <b>${span(FD.map((d) => d.across))}</b>. Difference from fitting on the target: ${sspan(FD.map((d) => d.transfer_loss))}.`
+        : st.mode === "across" ? `Fitted on the source, given the target's wiring: <b>${span(FD.map((d) => d.across))}</b>. Transfer loss (negative: the moved reduction did better): ${sspan(FD.map((d) => d.transfer_loss))}.`
         : `Given the source's own wiring: <b>${span(FD.map((d) => d.source_wiring))}</b>. Copying the source: ${span(FD.map((d) => d.alike))}.`;
     }
     requestAnimationFrame(upd);
@@ -375,7 +375,7 @@
       const g = el("g", { tabindex: "0", class: "pt" }, svg);
       el("circle", { cx: X(rx[i]), cy: Y(ry[i]), r: 6.5, class: "neg" }, g);
       const info = () => `<strong>${c.cls}</strong><br>model net input ${c.input.toLocaleString("en")} (synapses × Hz)<br>recorded ΔF/F ${c.recorded.toFixed(3)}, ${c.flies} flies`;
-      g.addEventListener("mouseenter", (e) => showTip(e, info())); g.addEventListener("focus", (e) => showTip(e, info())); g.addEventListener("mouseleave", hideTip); g.addEventListener("blur", hideTip);
+      tipOn(g, info);
     });
     box.append(h("p", { class: "say" }, [document.createTextNode("Spearman "), h("b", { text: B.r.toFixed(3).replace("-", "−") }), document.createTextNode(` over ${n} cell types (${B.flies} flies). The model predicted points along the dashed line; they fall the other way. Source: ${B.source}.`)]));
   }
@@ -414,7 +414,16 @@
     const dd = document.querySelector(`[data-neg="${key}"]`); if (!dd) return; dd.textContent = "";
     for (const p of parts) dd.append(typeof p === "string" ? document.createTextNode(p) : h("b", { text: p.b }));
   }
-  function tipOn(g, info) { g.addEventListener("mouseenter", (e) => showTip(e, info())); g.addEventListener("focus", (e) => showTip(e, info())); g.addEventListener("mouseleave", hideTip); g.addEventListener("blur", hideTip); }
+  const plainText = (s) => String(s).replace(/<br\s*\/?>/g, "; ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  function tipOn(g, info) {
+    // a focusable mark gets the tooltip text as its name; its chart becomes a group, so the marks are not hidden
+    const label = () => { try { g.setAttribute("aria-label", plainText(info())); } catch (e) { /* data not ready */ } };
+    label(); g.addEventListener("focus", label);
+    if (g.namespaceURI === "http://www.w3.org/2000/svg") {
+      g.setAttribute("role", "img");
+      const svg = g.ownerSVGElement; if (svg && svg.getAttribute("role") === "img") svg.setAttribute("role", "group");
+    }
+    g.addEventListener("mouseenter", (e) => showTip(e, info())); g.addEventListener("focus", (e) => showTip(e, info())); g.addEventListener("mouseleave", hideTip); g.addEventListener("blur", hideTip); }
   function scatter(box, pts, o) {
     const W = o.W || 420, H = o.H || 300, L = 46, R = 12, T = 22, Bm = 40;
     const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
@@ -478,7 +487,7 @@
   function figVision() {
     const box = $("fig-vision"); if (!box) return; box.textContent = "";
     const V = D.negatives.vision, keys = ["V1", ...Object.keys(V.directions[0].tests)];
-    const plain = { V1: "carries over", V2: "target wiring beats source wiring", V3: "wiring correction beats none", V4: "beats the best learned model", V5: "beats the source's other side", V6: "predicts which cell types change", V7: "right wiring beats other wiring", V8: "reduction beats a linear model" };
+    const plain = { V1: "carries over", V2: "target wiring beats source wiring", V3: "wiring correction beats none", V4: "beats the best learned model", V5: "beats the source's other side", V6: "change score above zero", V7: "right wiring beats other wiring", V8: "reduction beats a linear model" };
     const t = h("table", { class: "vgrid" }); box.append(h("div", { class: "vscroll" }, [t]));
     const hr = h("tr", {}, [h("th", { text: "" })]); keys.forEach((k) => hr.append(h("th", { scope: "col", text: k, title: plain[k] || "" }))); t.append(hr);
     for (const d of V.directions) {
@@ -600,6 +609,7 @@
     rows.forEach((r, i) => {
       const y = top + i * rh + rh / 2;
       const g = el("g", { class: "row", tabindex: 0, role: "listitem" }, svg);
+      g.setAttribute("aria-label", `${r.t}, ${r.side}: ${nm(dir.target)} simulated ${fmt(r.target, 1)} Hz`);
       el("rect", { x: 0, y: y - rh / 2, width: W, height: rh, class: "band" }, g);
       const narrow = W < 560;
       el("text", { x: 0, y: y + 4, "font-size": narrow ? 12 : 13 }, g, narrow && r.side !== "stimulated side" ? `${r.t} (other)` : r.t);

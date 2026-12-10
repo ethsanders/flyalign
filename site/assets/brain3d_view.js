@@ -10,9 +10,10 @@
   if (!root) return;
   const canvas = root.querySelector("canvas");
   const gl = B && canvas.getContext("webgl", { antialias: true, premultipliedAlpha: false, alpha: true });
+  let lost = false;
   const noGL = () => { root.classList.add("no-gl"); };   // CSS hides the canvas and the counts and shows the fallback text
   if (!B || !gl) { noGL(); return; }
-  canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); noGL(); });
+  canvas.addEventListener("webglcontextlost", () => { lost = true; clearInterval(ST.timer); noGL(); });   // no restore: the fallback stays
   const $ = (id) => document.getElementById(id);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const BRAINS = [["flywire", "FlyWire"], ["male", "male CNS"]];
@@ -100,6 +101,7 @@
     canvas.width = W; canvas.height = H; stacked = r.width < 700;
   }
   function frame(now) {
+    if (lost) return;
     if (!W) resize();
     const tt = now / 1000, age = reduced ? 9 : (now - ST.t0) / 1000;
     if (!reduced && !ST.drag && now - ST.lastDrag > 2500) ST.yaw = Math.sin(tt * 0.22) * 0.75;
@@ -134,6 +136,7 @@
       root.classList.add("b3-switched");
     } else root.classList.remove("b3-switched");
     if (!sw.length) $("b3-ratio").textContent = r >= 1.5 ? `In these simulations, ${r.toFixed(1)} times as many neurons fire in the male CNS for this stimulus.` : r <= 1 / 1.5 ? `In these simulations, ${(1 / r).toFixed(1)} times as many neurons fire in FlyWire for this stimulus.` : "In these simulations, a similar number of neurons fire in both.";
+    if (!sw.length) $("b3-ratio").textContent += " The two maps differ in sex, animal and reconstruction at once, so this is not a difference between the sexes.";
     ST.t0 = performance.now(); if (reduced) { ST.dirty = true; requestAnimationFrame(frame); }
   }
   function step(k) { const n = list().length; ST.i = (ST.i + k + n) % n; show(); }

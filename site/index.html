@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=41">
+<link rel="stylesheet" href="assets/style.css?v=42">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -47,7 +47,8 @@
       neurons that fired in 0.5 s of simulation, coloured by rate; they flicker faster when they fire faster. Sensory and
       ascending neurons have no cell body in the brain, so they are drawn at the centre of their targets' cell bodies (the
       few with no such targets are not drawn). The two brains are scaled separately and not aligned: compare patterns, not
-      exact positions. Drag to turn.</p></div>
+      exact positions. The two maps differ in sex, animal and reconstruction at once, so the difference shown is not a
+      difference between the sexes. Drag to turn.</p></div>
   </div>
   <div class="stage" id="scope">
     <div class="wrap stage-head"><h2>Predicting one simulated connectome from the other</h2>
@@ -55,12 +56,16 @@
         Dots on the dashed line are predicted exactly.</p>
       <dl class="terms">
         <dt>Connectome</dt><dd>A map of every neuron in one fly's brain and the synapses between them, reconstructed from
-          electron microscopy. FlyWire is a female brain; the male CNS is a male brain and nerve cord. The two differ in sex,
+          electron microscopy. FlyWire is a female brain; the male CNS (central nervous system) is a male brain and nerve cord. The two differ in sex,
           animal and reconstruction at once, so their difference is not a difference between the sexes alone.</dd>
         <dt>BANC, hemibrain</dt><dd>Two further connectomes: BANC is another female brain and nerve cord; the hemibrain
           covers most of one side of a female central brain.</dd>
         <dt>Spiking model</dt><dd>A simulation in which each neuron adds up its synaptic input and fires a spike when
           that crosses a threshold. Here one such model (Shiu et al. 2024) is run unchanged on each connectome.</dd>
+        <dt>Learned map</dt><dd>A baseline that learns, from stimuli where both connectomes' simulated responses are
+          known, how one maps onto the other (for example a ridge regression), without using the wiring.</dd>
+        <dt>Transfer loss</dt><dd>How much worse the reduction scores when fitted on one connectome and run through the
+          other's wiring than when fitted on the target itself; negative means the moved reduction did better.</dd>
         <dt>Synapse</dt><dd>A connection through which one neuron excites or inhibits another.</dd>
         <dt>Cell type</dt><dd>A group of neurons with the same shape and connections, named so that the same type can be
           found in another fly. Cell types are what is compared between connectomes.</dd>
@@ -104,7 +109,10 @@
 <section id="tests">
   <div class="wrap">
     <h2>Planned tests</h2>
-    <p class="intro">One square per planned prediction. Each study's plan was committed before its simulations or
+    <p class="intro">One square per planned test or check. Squares inside the model test the model against itself:
+      the four directions share their simulations and are not independent, the comparisons with learned maps and with
+      wrong wiring are expected to hold by construction, and the lead over learned maps is the part that does not
+      survive every weight scale. Each study's plan was committed before its simulations or
       comparisons ran, but some tests were set at later revisions, after earlier results were known: the lead predictor,
       the primary test and two statistical safeguards. Analyses without a plan are labelled exploratory and are not
       squares here. The planned test of hub inhibition is under "What did not hold"; of five planned case checks
@@ -169,8 +177,9 @@
   <div class="wrap">
     <h2>What did not hold</h2>
     <p class="lede-sm">None of the nine planned tests against recordings from real flies held, and five pointed the wrong
-      way; the case checks against recorded sex differences could not be tested. Inside the model, the reduction's
-      transfer did not extend to vision, held only in part in a third connectome (BANC), was not equivalent in a same-sex pair with the
+      way; four of the five case checks against recorded sex differences could not be tested, and the fifth is not counted.
+      Inside the model, the result did not extend to vision (the transfer loss stayed small, but the other planned
+      predictions failed), held only in part in a third connectome (BANC), was not equivalent in a same-sex pair with the
       hemibrain, and could not be tested beyond two synapses; smell could not be simulated. The recording tests asked whether the model matches real flies. The
       main results are about how simulations on different connectomes differ, and they do not depend on these tests;
       what the failures rule out is reading the model's responses as predictions for real flies. All of this is
@@ -199,7 +208,8 @@
             <a href="{{REPO_URL}}/blob/main/docs/baker_diag_results.md">Diagnosis results</a>.</dd>
           <dt>Tested</dt><dd>A test in the full spiking model, planned after the diagnosis, removed the outgoing synapses
             of the three hub inhibitory types (four neurons). The ranking moved most of the way to zero but stopped short
-            of the planned threshold, a partial result; the matched control was weak. This is consistent with the
+            of the planned threshold, a partial result; the matched control was uninformative: its only eligible cell types barely fire, and removing
+            them changed nothing. This is consistent with the
             reversal arising from the model's inhibition by a few neurons. Whether these neurons inhibit these cell types
             in real flies is not tested here, and the verdict above stands.
             <a href="{{REPO_URL}}/blob/main/docs/baker_inhibition_results.md">Test results</a>.</dd>
@@ -266,8 +276,8 @@
         <dl class="post">
           <dt>Predicted</dt><dd>That the reduction still works three or more synapses from the stimulated neurons.</dd>
           <dt>Happened</dt><dd data-neg="depth-what"></dd>
-          <dt>Means</dt><dd>The study's results are about neurons within two synapses of the input. Whether the
-            reduction works further in is not known.</dd>
+          <dt>Means</dt><dd>The reduction's accuracy is established only within two synapses of the input; whether it
+            works further in is not known.</dd>
         </dl>
       </div>
     </article>
@@ -320,7 +330,7 @@
     </div>
     <ul class="legend" id="legend" aria-label="Series (press to show or hide)"></ul>
     <div class="chartbox">
-      <div><svg class="chart" id="resp" role="img" aria-labelledby="resp-title"><title id="resp-title">Responses per cell type</title></svg>
+      <div><svg class="chart" id="resp" role="list" aria-labelledby="resp-title"><title id="resp-title">Responses per cell type</title></svg>
         <p class="note" id="resp-note"></p></div>
       <aside class="panel" aria-labelledby="score-h">
         <h3 id="score-h">How well each prediction matches</h3>
@@ -370,8 +380,8 @@
       <div>
         <h3>Connectome checks</h3>
         <dl>
-          <dt><code>flyalign check-sides A B</code></dt><dd>Finds cell types whose left and right labels are swapped
-            between two connectomes, from wiring alone. <span data-claim="sides"></span></dd>
+          <dt><code>flyalign check-sides A B</code></dt><dd>Finds cell types whose input pattern matches the other connectome
+            better with left and right exchanged, from wiring alone. <span data-claim="sides"></span></dd>
           <dt><code>flyalign match A B</code></dt><dd>Grades each cell-type match from neuron counts and input pattern;
             <span data-q="match"></span>.</dd>
           <dt><code>flyalign calibrate TARGET REF</code></dt><dd>Finds the weight scale that gives a typical neuron the same total input
@@ -438,9 +448,9 @@ prereg-kit numbers paper.md results/*.json --rounding</code></pre>
     third-party requests.</p>
 </footer>
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
-<script src="data/site_data.js?v=41"></script>
-<script src="data/brain3d.js?v=41"></script>
-<script src="assets/brain3d_view.js?v=41"></script>
-<script src="assets/app.js?v=41"></script>
+<script src="data/site_data.js?v=42"></script>
+<script src="data/brain3d.js?v=42"></script>
+<script src="assets/brain3d_view.js?v=42"></script>
+<script src="assets/app.js?v=42"></script>
 </body>
 </html>
