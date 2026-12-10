@@ -289,5 +289,11 @@ dl.terms { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap
 dl.terms dt { font-family: var(--ui); color: #9AA3D6; font-size: .85rem; padding-top: .12rem; }
 dl.terms dd { margin: 0; }
 @media (max-width: 520px) { dl.terms { grid-template-columns: 1fr; gap: 0; } dl.terms dd { margin-bottom: .5rem; } }
+details.terms-box { margin: .8rem 0 0; max-width: 100%; border: 1px solid rgba(154,163,214,.25); border-radius: 8px; padding: .5rem .9rem; }
+details.terms-box > summary { cursor: pointer; font-family: var(--ui); color: #9AA3D6; font-size: .9rem; }
+details.terms-box > summary span { opacity: .65; margin-left: .4rem; font-size: .85rem; }
+details.terms-box[open] > summary { margin-bottom: .4rem; }
+details.terms-box dl.terms { max-width: none; margin-top: .4rem; }
+@media (min-width: 900px) { details.terms-box dl.terms { grid-template-columns: max-content minmax(0,1fr) max-content minmax(0,1fr); column-gap: 1.2rem; } }
 .vscroll { overflow-x: auto; }
 @media (max-width: 600px) { .vgrid { font-size: .74rem; border-spacing: 2px; } .vgrid th[scope=row] { white-space: normal; max-width: 7.5em; } .vgrid td { height: 1.9rem; } }

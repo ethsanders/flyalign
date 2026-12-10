@@ -8,8 +8,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=44">
-<link rel="stylesheet" href="assets/hero.css?v=44">
+<link rel="stylesheet" href="assets/style.css?v=45">
+<link rel="stylesheet" href="assets/hero.css?v=45">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -74,6 +74,7 @@
     <div class="wrap stage-head"><h2>Predicting one simulated connectome from the other</h2>
       <p>Each dot is a cell type. Across: a prediction of its rate. Up: what the other connectome's simulation produced.
         Dots on the dashed line are predicted exactly.</p>
+      <details class="terms-box"><summary>Terms used here <span>connectome, reduction, score and 11 more</span></summary>
       <dl class="terms">
         <dt>Connectome</dt><dd>A map of every neuron in one fly's brain and the synapses between them, reconstructed from
           electron microscopy. FlyWire is a female brain; the male CNS (central nervous system) is a male brain and nerve cord. The two differ in sex,
@@ -105,7 +106,7 @@
         <dt>Score (pattern correlation)</dt><dd>Correlation across cell types with the target's simulated response; 1 is a perfect pattern.
           Two runs of one connectome, which differ only in their random input, agree at about 0.99; the model has no
           other noise, so this is not a biological ceiling.</dd>
-      </dl></div>
+      </dl></details></div>
     <div class="wrap scope">
       <figure class="scope-plot">
         <svg class="chart" id="scatter" role="img" aria-labelledby="scatter-title scatter-desc"><title id="scatter-title">Predicted against simulated response, one dot per cell type</title><desc id="scatter-desc"></desc></svg>
@@ -155,7 +156,7 @@
     <article class="step" id="f-transfer">
       <div class="text">
         <h3>The reduction transfers between connectomes, as expected</h3>
-        <p>Defined under "Predicting one simulated connectome from the other" above: three numbers, the threshold, the slope and an
+        <p>Defined under "Terms used here" in "Predicting one simulated connectome from the other" above: three numbers, the threshold, the slope and an
           input gain, fitted on simulations of the source connectome only.</p>
         <p data-claim="transfer"></p>
         <p data-claim="wiring"></p>
@@ -473,10 +474,10 @@ prereg-kit numbers paper.md results/*.json --rounding</code></pre>
     third-party requests.</p>
 </footer>
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
-<script src="data/site_data.js?v=44"></script>
-<script src="data/brain3d.js?v=44"></script>
-<script src="assets/brain3d_view.js?v=44"></script>
-<script src="assets/app.js?v=44"></script>
-<script src="assets/hero.js?v=44"></script>
+<script src="data/site_data.js?v=45"></script>
+<script src="data/brain3d.js?v=45"></script>
+<script src="assets/brain3d_view.js?v=45"></script>
+<script src="assets/app.js?v=45"></script>
+<script src="assets/hero.js?v=45"></script>
 </body>
 </html>
