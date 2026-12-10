@@ -53,8 +53,9 @@ networks predict recorded activity in the fly visual system (Lappalainen et al. 
 constrain a network's dynamics when cell parameters are unknown (Beiran and Litwin-Kumar 2025; Litwin-Kumar and Turaga
 2019), although in one fly circuit cell-type wiring fixed ring-attractor dynamics over a wide range of parameters
 (Kakaria and de Bivort 2017), and measured propagation in *C. elegans* departs from anatomy (Randi et al. 2023).
-Wiring variation between flies has been tied to behavioural individuality (Linneweber et al. 2020; Churgin et al.
-2025) and, within one fly, to functional variation through a model (Tobin et al. 2017), connectomes have been
+Wiring variation between flies has been tied to behavioural individuality (Linneweber et al. 2020), variation in
+neural responses to individual preference (Churgin et al. 2025), and, within one fly, wiring to functional variation
+through a model (Tobin et al. 2017), connectomes have been
 compared across individuals and development (Witvliet et al. 2021; Gerhard et al. 2017) and between hemispheres
 (Winding et al. 2023), and statistical tests such as those of bilateral symmetry in the larval connectome (Pedigo
 et al. 2023) compare wiring directly. We ask instead what a wiring difference does to simulated activity. The question
@@ -133,8 +134,8 @@ weights are calibrated, and proofreading stage almost none of it (section 5).
 Fitted on one connectome and scored on its own held-out channels, the reduction scores 0.885 to 0.913; fitted on one
 connectome and given the other's wiring and input, it scores 0.890 to 0.906 on the other (Table 1, Figure 2). The
 transfer loss is -0.015 to +0.012 (planned: below 0.03 in all four directions, held; an equivalence test within ±0.03,
-added at the third revision, holds in all four), distinguishable from zero only from FlyWire left to male left (+0.014). The parameters describe the shared neuron model, so this transfer is expected;
-it is the reference against which a transfer between connectomes should be judged (Figure 7 compares it across the four pairs).
+added at the third revision, holds in all four), distinguishable from zero only from FlyWire left to male left (channel-level median +0.014, p = 0.004). The parameters describe the shared neuron model, so this transfer is expected;
+it is the reference against which a transfer between connectomes should be judged (Figure 7 compares it across the connectome pairs).
 
 Run through the source's own wiring, the fitted reduction scores 0.618 to 0.698 on the target, about no correction
 (0.633 to 0.696); run through the target's, it is ahead by +0.197 to +0.254 in all four directions (planned, held). The
@@ -253,7 +254,8 @@ In three other classes of neuron model and on five further stimulus libraries (w
 independent confirmations) the wiring correction beat no correction and the main study's learned maps in all four
 directions (planned, held; Figure 5). Exchanging the male side labels of 132 cell types changed one planned outcome
 (stimulation). Under rank correlation over all units the wiring correction is behind no correction in one direction
-(0.403 against 0.464), consistent with an effect of units tied at zero (descriptive; Supplementary note 3, with two failed predictions of the
+(0.403 against 0.464; the planned rank-correlation test of the metrics study failed, 3 of 4), consistent with an
+effect of units tied at zero (descriptive; Supplementary note 3, with two failed predictions of the
 mismatched-model study).
 
 ### 7. The reduction transfers in a second female-male pair: the nerve cords
@@ -295,7 +297,7 @@ channel removes most of this, but a small common change remains (dry channel med
 on real data). The plan said the change analysis would not be reported until the cause of a failed check was
 understood. We report it because the post hoc diagnostic located most of the cause (reassignments that share channels),
 which is a judgement made after the result; by that plan's own rule the change results of this pair would have been
-withheld. They carry that caveat; under the stimulus-permutation null, applied later on the study's own code, they hold
+withheld. They carry that caveat; under the stimulus-permutation null, applied later on the study's own code, C1, C2a and C2b hold
 in all four directions (`docs/revision3_results.md`).
 
 ## Limits and negative results
@@ -313,7 +315,7 @@ correction beats the best learned map in only 2 of 4 directions (Figure 8a; plan
 correction of an analysis error. BANC's two sides agree with each other far less than the other connectomes' do
 (Figure 8b). At the second and third revisions (planned), the reduction with the target's wiring beats the source's wiring in all
 four directions of every pair (+0.123 to +0.343; Figure 7d), but its transfer loss exceeds the threshold in one
-direction of each pair with BANC (up to +0.035) and is equivalent within ±0.03 in only 1 (FlyWire with BANC) and 2 (male CNS with BANC) of 4 directions, into
+direction of each pair with BANC (up to +0.035) and is equivalent within ±0.03 in only 1 (FlyWire with BANC) and 2 (male CNS with BANC) of 4 directions. Into
 BANC's right side it is not shown to be ahead of the best learned map (p = 0.68 and 0.74), and fitted on BANC's right side it
 describes that side poorly (0.538 and 0.544). The generalisation to BANC's brain is
 therefore partial. An exploratory diagnosis after these results (`docs/banc_diagnosis.md`) locates the poor fit in a state of the
@@ -345,16 +347,16 @@ with 20 (it was not run at 17; `docs/review4_results.md`). Of five planned case 
 differences, four were not testable in this model and the fifth rests on an unverified cluster-name mapping; we do not
 count it as agreement (Supplementary note 6).
 The most direct test came last. Baker et al. (2022) recorded responses to courtship song in identified auditory
-cell types of female flies; 25 of the 39 recorded lines (111 of 143 flies) could be mapped to FlyWire neurons and, under a plan frozen before any comparison,
-predicted that the model's net synaptic input to a type (most of these types barely fire in the model) would rank the
+cell types of female flies; 25 of the 39 recorded lines (111 of 143 flies) could be mapped to FlyWire neurons. Under a plan frozen before any comparison,
+we predicted that the model's net synaptic input to a type (most of these types barely fire in the model) would rank the
 recorded responses. It ranked them in the opposite order (Spearman -0.677, n = 25, Figure 9; the plan's one-sided test does not
 pass), also beyond anatomy (-0.691); the preference for pulse or sine song was not predicted (+0.178, p = 0.21), and
 the female connectome did not fit these female recordings better than the male one (`docs/baker_results.md`).
 An exploratory diagnosis under a frozen plan (`docs/baker_diag_results.md`) found the inversion consistent with
 the model reaching the most responsive types through inhibition: across types, inhibitory input to a type rises with
 its recorded response (Spearman +0.402), and much of that input comes from a few GABAergic neurons, chiefly CB3911.
-Low-confidence transmitter predictions (at the plan's primary threshold; not decided at the secondary one), the mapping of types to neurons, which Johnston's-organ neurons are driven,
-neuron size, the scale of the calcium signal and rebound responses were each ruled out. A test in the full spiking
+Low-confidence transmitter predictions (at the plan's primary threshold; not decided at the secondary one), the mapping of types to neurons, input from undriven Johnston's-organ neurons
+(the balance between the driven zones was not decided), neuron size, the scale of the calcium signal and rebound responses were each ruled out. A test in the full spiking
 model, planned after the diagnosis (`docs/baker_inhibition_results.md`), removed the outgoing synapses of the three hub
 types (CB3911, AN_multi_33, CB3882; four neurons): the ranking moved from -0.677 to -0.039, short of the planned 0 or
 above (partial); making them excitatory instead gave +0.075. The matched control was weak, since the only eligible
@@ -460,7 +462,7 @@ frozen plan (every analysis that uses the male CNS or BANC side labels); every p
 outcome is unchanged except one in the stimulation study (2 of 4 directions instead of 0 of 4). FlyWire v630 is used at weight scale 1. The Princeton build keeps
 rows between the model's neurons, drops autapses, sums counts over neuropils and keeps every pair; it is calibrated to
 the released FlyWire (0.7284). BANC v888 has calibration 2.0857. In the
-nerve-cord pair, 84.5 % and 91.3 % of neurons have a type in the other cord, and the BANC cord, calibrated to the male cord
+nerve-cord pair, 84.5 % of the male cord's neurons and 91.3 % of BANC's have a type in the other cord, and the BANC cord, calibrated to the male cord
 (ratio 2.5627), runs at weight scale 1.4308. An *instance* is a connectome and a stimulated side.
 
 ### Stimulus library and folds
@@ -545,8 +547,9 @@ male CNS 4 of 4, FlyWire and BANC 1 of 4, male CNS and BANC 2 of 4. In two hemib
 reduction scores better on the hemibrain than the hemibrain's own (channel means -0.091 and -0.088): not a failure of
 transfer, but not equivalence either, and a sign that the hemibrain-fitted reference is poor.
 
-**Permutation null.** Because mixtures share channels, the channel-level test can pass on data without a real
-relation (found in the nerve-cord study). A null planned and frozen after that finding permutes the target's
+**Permutation null.** With many channels, the channel-level test can pass on data without a stimulus-specific
+relation, because a predictor that better matches the pattern common to all stimuli wins on every stimulus (found in
+the nerve-cord study). A null planned and frozen after that finding permutes the target's
 responses among the analysed stimuli of each test fold, keeping predictions and fits, 1,000 times per direction (seed
 20261209). It was applied to six headline comparisons per pair: the reduction with the target's against the source's wiring, against
 its linear version and against no correction; the wiring correction against no correction and against the best
@@ -640,8 +643,8 @@ Supplementary Table 1) and reason. None changed a planned verdict; each planned 
    freeze) showed that under the published signs the male model does not respond to photoreceptor drive.
 6. *Depth pilot rule* (2026-12-08, `analysis_plan_depth.md`, 3364dec). Not a deviation but a flaw of the frozen rule,
    which was followed: the condition was chosen by the largest smallest qualifying count over both distance bins, and
-   since the four-synapse bin qualified no stimulus (or one) in every condition, all four tied and the tie-break chose
-   the shortest window, which had the fewest qualifying three-synapse stimuli (5 to 9 against 7 to 28 in the other conditions). The study was
+   since the bin of four or more synapses along strong connections qualified no stimulus (or one) in every condition, all four tied and the tie-break chose
+   the shortest window, which had the fewest qualifying stimuli three synapses out by any connection (5 to 9 against 7 to 28 in the other conditions). The study was
    untestable as planned; no other condition was run.
 7. *Hemibrain change scores* (2026-12-08, 429d663). The plan said the change analysis would not be reported until the
    cause of a failed dry check was understood. A post hoc diagnostic the same day found most of the cause (random
@@ -678,11 +681,11 @@ of the male CNS v1.0 and BANC release 888 (built from the same files as the brai
 
 **Code.** All simulation and analysis code, the frozen analysis plans with their commit history, and every result
 file named in the text are in the project repository [repository address and commit to be added on release].
-Simulations ran with the NumPy simulator on CPU or the PyTorch simulator on NVIDIA L40S, H200 and A100 GPUs (each GPU
-run's meta file records its GPU) with PyTorch 2.15.0 (CUDA 13.2), Python 3.13.18, NumPy 2.5.3 and SciPy 1.18.1;
+Simulations ran with the NumPy simulator on CPU or the PyTorch simulator on NVIDIA L40S, H200 and A100 GPUs (the meta
+files of most GPU runs record the GPU) with PyTorch 2.15.0 (CUDA 13.2), Python 3.13.18, NumPy 2.5.3 and SciPy 1.18.1;
 the reference simulator is Brian2 2.11.0; the NumPy simulator matches it spike for spike, and the PyTorch simulator
-matches the NumPy one on CPU and, for the GPU runner, over the whole library (`docs/official_rerun_results.md`). Package versions are in `requirements-lock.txt`; the PyTorch version is in each GPU
-run's meta file.
+matches the NumPy one on CPU and, for the GPU runner, over the whole library (`docs/official_rerun_results.md`). Package versions are in `requirements-lock.txt`; the PyTorch version is in the meta files of
+most GPU runs.
 
 **Author contributions.** E.S. is the sole author: he designed and directed the study and its analyses, with the AI
 assistance described below, and edited and approved the paper. **Competing interests.** None. **Funding.** This work received no specific funding. Simulations were run on
@@ -747,7 +750,8 @@ file in the repository. The author directed the project and takes responsibility
 ## Supplementary Table 1: frozen analysis plans
 
 Generated by `scripts/prereg_table.py` from the repository's git history. "Frozen in": the first commit in which the plan
-says it is frozen. "First results": the first commit of a results document citing the plan. The one plan without a
+says it is frozen. "First results": the first commit of a results document citing the plan. Where both are the same commit, "frozen
+before it" means only that the plan was committed no later than its first result. The one plan without a
 results document fixes predictions for a future experiment in flies.
 
 | plan | title | frozen in | date | addenda | first results document citing it | frozen before it |
