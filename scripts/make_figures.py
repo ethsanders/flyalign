@@ -61,6 +61,7 @@ def lab(s):
 dirlab = lambda r: f"{lab(r['source'])} → {lab(r['target'])}"
 rng = lambda v, f='{:.3f}': f.format(min(v)) + ' to ' + f.format(max(v))
 srng = lambda v: rng(v, '{:+.3f}')
+one = lambda v, f='{}': f.format(v[0]) if min(v) == max(v) else rng(v, f)   # a range of counts, printed as one number when its two ends are equal
 dir2 = lambda r: f"{lab(r['source'])}\n→ {lab(r['target'])}"       # the same on two lines, for narrow panels
 def ttl(ax, letter, text, sub=None):
     """Panel title at the left, with a bold panel letter and an optional small second line (kept out of the layout so that it cannot squeeze the panel)."""
@@ -194,7 +195,7 @@ def fig2_main(out):
     CAP['fig2_main'] = (
         '**Figure 2. Predicting one connectome\'s simulated response from the other\'s, on stimulus channels not used for fitting.** '
         'Panels a to d: the four primary directions (source → target). Each row is one predictor; the marker is the median, over the stimuli analysed, of the pattern correlation between the predicted and the simulated response of the target '
-        f"({rng([r['n_units'] for r in AP], '{:,}')} units). Vertical line: trial-to-trial ceiling of the target ({rng(ceil)}). " + stat +
+        f"({one([r['n_units'] for r in AP], '{:,}')} units). Vertical line: trial-to-trial ceiling of the target ({rng(ceil)}). " + stat +
         'The learned maps are fitted on the paired activity of the two connectomes; a global gain cannot change a correlation and sits on the no-correction value. '
         + ((f"The row \"best of the widened-grid study\" is, per direction, the learned map with the highest median on these test stimuli among those of a later planned study that use activity alone (five learners, each with its original tuning grid, "
             f"with predictions clipped to possible rates, and with a grid widened until its edge stopped helping), a choice that favours the learned maps: {rng([b['test_median'] for b in LB])}. ") if has_l else '') +
@@ -231,12 +232,12 @@ def fig3_controls(out):
         '**a** The same wiring model given different wiring. Filled circle: W-diff with the wiring of the target '
         f"({rng(m('W_diff'))}). Open circles: W-diff given the other side of the target (reported without a prediction; {rng(m('K1c_target_other_side'))}), the other side of the source ({rng(m('K1a_source_other_side'))}) "
         f"and a restricted permutation of the wiring difference ({rng(m('K1b_restricted_permutation'))}). Diamonds: the forward model with the wiring of the target ({rng(m('W_forward'))}) and of the source ({rng(m('K2_forward_source_wiring'))}). "
-        f"Planned tests over channel sets ({rng([r['n_channel_sets'] for r in AP], '{}')} sets): the true target beats the source\'s other side in {hold('K1a_true_vs_source_other_side')} of 4 directions and the permutation in {hold('K1b_true_vs_restricted_permutation')} of 4; "
+        f"Planned tests over channel sets ({one([r['n_channel_sets'] for r in AP], '{}')} sets): the true target beats the source\'s other side in {hold('K1a_true_vs_source_other_side')} of 4 directions and the permutation in {hold('K1b_true_vs_restricted_permutation')} of 4; "
         f"the forward model with the target\'s wiring beats the one with the source\'s in {hold('K2_forward_target_vs_source_wiring')} of 4. "
         '**b** All analysed units against the units with no direct input from any stimulated group '
-        f"({rng([k['n_units'] for k in K4], '{:,}')} of {rng([r['n_units'] for r in AP], '{:,}')} units). On those units W-diff scores {rng([k['medians']['W_diff'] for k in K4])} against {rng([k['medians']['r0_anatomical'] for k in K4])} with no correction; "
+        f"({one([k['n_units'] for k in K4], '{:,}')} of {one([r['n_units'] for r in AP], '{:,}')} units). On those units W-diff scores {rng([k['medians']['W_diff'] for k in K4])} against {rng([k['medians']['r0_anatomical'] for k in K4])} with no correction; "
         f"it beats no correction in {sum(k['W_diff_vs_r0']['holds'] for k in K4)} of 4 directions and the best learned map in {sum(k['W_diff_vs_best_learned']['holds'] for k in K4)} of 4 "
-        f"({rng([k['W_diff_vs_r0']['n_sets'] for k in K4], '{}')} channel sets). The best learned map is chosen per direction and per set of units. Units two synapses from the stimulated neurons are not excluded. "
+        f"(over {one([k['W_diff_vs_r0']['n_sets'] for k in K4], '{}')} channel sets against no correction and {one([k['W_diff_vs_best_learned']['n_sets'] for k in K4], '{}')} against the best learned map). The best learned map is chosen per direction and per set of units. Units two synapses from the stimulated neurons are not excluded. "
         + null_note(['M7a', 'M7b', 'M12']) + 'The same controls for the reduction: Supplementary note 2. '
         'Sources: `results/controls/results.json`, `results/revision3/master.json`.')
 
@@ -332,13 +333,13 @@ def fig5_robustness(out):
     an = lambda r: [m for m in MULTS if m != '1' and SM[r][m] is not None]; g_all = lambda r, key: [v for m in an(r) for v in SM[r][m][key]]; full = lambda r, key: [m for m in an(r) if SM[r][m][key] == 4]
     CAP['fig5_robustness'] = (
         '**Figure 5. Robustness of the main result.** In every panel one marker is one primary direction. '
-        f"**a** Three other classes of neuron model, one of them under two parameter schemes (four variants), each simulated with its own stimulus library ({rng([n for c, _ in CLASSES for n in cls_n[c]], '{}')} stimuli analysed), next to the main study. Median pattern correlation on unseen channels: "
+        f"**a** Three other classes of neuron model, one of them under two parameter schemes (four variants), each simulated with its own stimulus library ({one([n for c, _ in CLASSES for n in cls_n[c]], '{}')} stimuli analysed), next to the main study. Median pattern correlation on unseen channels: "
         f"no correction {rng([v for c, _ in CLASSES for v in cls_r[c]])} and W-diff {rng([v for c, _ in CLASSES for v in cls_w[c]])} across the four variants (main study {rng(cls_r['main'])} and {rng(cls_w['main'])}). "
         f"The planned criteria MC1 and MC2 of the model-class study hold in {mc['MC1']} and {mc['MC2']} of {4 * len(CLASSES)} class-by-direction cases. "
         '**b** The same predictions scored in other ways; the value is the median over stimuli of the difference in score, positive when W-diff is better (upper line of each pair: against no correction; lower line: against the best learned map; a marker that would cover another is moved up or down). '
         + ' '.join(f"{t.replace(chr(10), ' ')}: against no correction {srng(d0[m])}, against the best learned map {srng(d1[m])}." for m, t in METRICS) +
         ' The median absolute log error of that study is on another scale and is not drawn; see `docs/metrics_results.md`. '
-        f"**c** The male connectome simulated with its calibrated weight scale multiplied by the factor shown ({rng([s for m in an('informed') for s in SM['informed'][m]['stimuli']], '{}')} stimuli analysed per direction). "
+        f"**c** The male connectome simulated with its calibrated weight scale multiplied by the factor shown ({one([s for m in an('informed') for s in SM['informed'][m]['stimuli']], '{}')} stimuli analysed per direction). "
         'Top and middle: W-diff minus no correction and minus the best learned map, medians over channel sets; filled markers, the wiring model is given the scale in use; open markers, it uses the calibrated scale. '
         f"Given the scale: minus no correction {srng(g_all('informed', 'gain_vs_r0'))}, holding in all four directions at {', '.join(full('informed', 'holds_vs_r0'))}; minus the best learned map {srng(g_all('informed', 'gain_vs_learned'))}, holding in all four at {', '.join(full('informed', 'holds_vs_learned'))}. "
         f"Not given it: minus no correction {srng(g_all('nominal', 'gain_vs_r0'))}, all four at {', '.join(full('nominal', 'holds_vs_r0'))}; minus the best learned map {srng(g_all('nominal', 'gain_vs_learned'))}, all four at {', '.join(full('nominal', 'holds_vs_learned'))}. "
@@ -383,17 +384,17 @@ def fig6_reconstruction(out):
         '**Figure 6. How much of the difference between the two connectomes could be reconstruction.** '
         'Top row: median over stimuli of the pattern correlation, with matched cell types and no correction, between the FlyWire model (v783, Buhmann synapses) and another build, on the left and the right side. '
         'Filled circle: the same neurons reconstructed differently. Open square: the male CNS on the same units and stimuli. Tick: trial-to-trial ceiling. '
-        f"**a** FlyWire v630 against v783 (proofreading stage): {rng(md(RC, 'recon'))} against {rng(md(RC, 'animal'))} for the male CNS; ceiling {rng(md(RC, 'ceiling'))}; {rng([s['n_stimuli'] for s in rs], '{}')} stimuli, {rng([s['n_channel_sets'] for s in rs], '{}')} channel sets, {rng([s['n_units'] for s in rs], '{:,}')} units. "
+        f"**a** FlyWire v630 against v783 (proofreading stage): {rng(md(RC, 'recon'))} against {rng(md(RC, 'animal'))} for the male CNS; ceiling {rng(md(RC, 'ceiling'))}; {one([s['n_stimuli'] for s in rs], '{}')} stimuli, {one([s['n_channel_sets'] for s in rs], '{}')} channel sets, {one([s['n_units'] for s in rs], '{:,}')} units. "
         f"Planned prediction R1 (reconstruction pair closer than connectome pair): {'held' if RC['R1_holds'] else 'did not hold'}. "
         f"**b** Princeton against Buhmann synapses on the FlyWire neurons, the Princeton build given the weight calibration: {rng(md(pr, 'detector'))} against {rng(md(pr, 'connectome'))}; D1 {'held' if pr['D1_holds'] else 'did not hold'}; "
         f"share of the between-connectome shortfall {rng([s['D2_share_of_shortfall']['median'] for s in pr['sides']])}. "
         f"**c** The same without the calibration (secondary analysis): {rng(md(se, 'detector'))} against {rng(md(se, 'connectome'))}; D1 {'held' if se['D1_holds'] else 'did not hold'}. "
         'Bottom row: the main analysis (as in Figure 2) for the four primary directions, with the best learned map of each direction; a marker that would cover another is moved up or down within its row. '
         f"**d** Buhmann synapses on the FlyWire side (the main study): W-diff {rng(d4(SD['D4_buhmann'], 'W_diff'))}, no correction {rng(d4(SD['D4_buhmann'], 'r0_anatomical'))}, best learned map {rng(d4(SD['D4_buhmann'], None))}; "
-        f"W-diff beats the best learned map in {hold4(SD['D4_buhmann'], 'W_diff_vs_best_learned')} of 4 directions ({rng([r['n_mixtures_analysed'] for r in SD['D4_buhmann']], '{}')} stimuli). "
-        f"**e** Princeton synapses, calibrated: W-diff {rng(d4(pr['D4'], 'W_diff'))}, no correction {rng(d4(pr['D4'], 'r0_anatomical'))}, best learned map {rng(d4(pr['D4'], None))}; W-diff beats no correction in {hold4(pr['D4'], 'W_diff_vs_r0')} of 4 directions and the best learned map in {hold4(pr['D4'], 'W_diff_vs_best_learned')} of 4 (D4 {'held' if pr['D4_holds'] else 'did not hold'}; {rng([r['n_mixtures_analysed'] for r in pr['D4']], '{}')} stimuli). "
+        f"W-diff beats the best learned map in {hold4(SD['D4_buhmann'], 'W_diff_vs_best_learned')} of 4 directions ({one([r['n_mixtures_analysed'] for r in SD['D4_buhmann']], '{}')} stimuli). "
+        f"**e** Princeton synapses, calibrated: W-diff {rng(d4(pr['D4'], 'W_diff'))}, no correction {rng(d4(pr['D4'], 'r0_anatomical'))}, best learned map {rng(d4(pr['D4'], None))}; W-diff beats no correction in {hold4(pr['D4'], 'W_diff_vs_r0')} of 4 directions and the best learned map in {hold4(pr['D4'], 'W_diff_vs_best_learned')} of 4 (D4 {'held' if pr['D4_holds'] else 'did not hold'}; {one([r['n_mixtures_analysed'] for r in pr['D4']], '{}')} stimuli). "
         f"**f** Princeton synapses and the male CNS calibrated to them, no calibration of the Princeton build: W-diff {rng(d4(se['D4'], 'W_diff'))}, no correction {rng(d4(se['D4'], 'r0_anatomical'))}, best learned map {rng(d4(se['D4'], None))}; beats no correction in {hold4(se['D4'], 'W_diff_vs_r0')} of 4 and the best learned map in {hold4(se['D4'], 'W_diff_vs_best_learned')} of 4 "
-        f"(D4 {'held' if se['D4_holds'] else 'did not hold'}; {rng([r['n_mixtures_analysed'] for r in se['D4']], '{}')} stimuli analysed after guard trips). Tests in panels a to f are over channel sets, as planned. "
+        f"(D4 {'held' if se['D4_holds'] else 'did not hold'}; {one([r['n_mixtures_analysed'] for r in se['D4']], '{}')} stimuli analysed after guard trips). Tests in panels a to f are over channel sets, as planned. "
         + null_note(['M16', 'M17', 'M18', 'M19']) +
         "Sources: `results/recon/results.json`, `results/syndet/results.json`, `results/revision3/master.json`; `results/controls/results.json` for the order of the directions only.")
 
@@ -475,7 +476,7 @@ def fig7_replication(out):
     hb = [row(f"{x['source']}__{x['target']}", need(x, 'medians'), need(x, 'best_learned'), need(x, 'ceiling')) for x in need(H, 'primary')]
     banc = [row(x['direction'], need(x, 'medians'), need(x, 'best_learned'), None) for p_ in ('flywire__banc', 'male__banc') for x in need(need(P3, p_), 'directions')]
     panels = [('a', 'Brains: FlyWire and male CNS', '25 touch and taste channels, 180 stimuli', brain), ('b', 'Nerve cords: male CNS and BANC', f"{V['n_channels']} channels, {V['n_stimuli']} stimuli", vnc),
-              ('c', 'Same sex: hemibrain and FlyWire', f"{H['verdict']['n_channels']} central cell types driven, {H['n_stimuli']} stimuli", hb),
+              ('c', 'Same sex: hemibrain and FlyWire', f"{H['verdict']['n_channels']} central cell types driven, {need(H, 'n_stimuli')} stimuli ({one([need(x, 'n_stimuli') for x in need(H, 'primary')])} analysed)", hb),
               ('d', "BANC's brain, FlyWire, male CNS", '13 channels, 156 stimuli (no ceiling)', banc)]
     allv = [r[k] for *_, rows in panels for r in rows for k, _, _ in REPL_KINDS]; xlim = (floor_to(min(allv) - 0.04, 0.1), 1.0)
     fig = plt.figure(figsize=(W2, 6.6), layout='constrained'); gs = fig.add_gridspec(2, 2, height_ratios=[1, 2.0])
@@ -591,17 +592,25 @@ def fig4_change(out):
     a1txt = ((f"not ahead in any direction by the channel-level test (no direction reaches p < 0.01; channel medians {srng([c['a']['median'] for c in A1])}; "
               f"smallest p = {pmin['a']['wilcoxon_p']:.2g}, from {dlab(pmin['direction'])}, where the reduction is nearer to leading") if nA == 0 and pmin['a']['median'] < 0 else
              f"ahead in {nA} of 4 directions by the channel-level test (channel medians {srng([c['a']['median'] for c in A1])}") + '; `docs/revision2_stats_results.md`, Part 2)'
-    one = lambda v: str(v[0]) if min(v) == max(v) else rng(v, '{}')
+    T13 = need(need(need(J('results/revision2_stats/results.json'), 'part1'), 'T13'), 'groups')
+    AS = need(need(T13, 'change/results.json/across_primary/*/tests/W_diff_vs_S_change', where='revision2_stats T13'), 'cases'); assert len(AS) == 4
+    hset = lambda k: sum(bool(t['sets']['holds']) for t in T(k))
+    a1chg = (f"Taken instead as the reduction's output through the target's wiring minus its output through the source's (the reduction row plotted in panels a to d), "
+             f"W-diff is ahead: by the channel-level test in {sum(bool(c['a']['holds']) for c in AS)} of 4 directions (channel medians {srng([c['a']['median'] for c in AS])}; `docs/revision2_stats_results.md`, T13), "
+             f"over channel sets in {hset('W_diff_vs_S_change')} of 4 ({sm('W_diff_vs_S_change')}) and at both levels of the test above in {hold('W_diff_vs_S_change')} of 4. ")
     CAP['fig4_change'] = (
         '**Figure 4. The wiring model predicts the difference between the connectomes, and the prediction needs the right cell-type matches.** '
         'Panels a to d: the four primary directions. The change score of a predictor is the correlation, over units, between its predicted change (prediction minus the source activity it saw) and the simulated target response, '
         'after the source activity has been regressed out of both; marker: median over test stimuli of channels not used for fitting. '
         f"Vertical line: the same score between the two target trials ({rng(ceil)}). W-diff {rng([cm(r, 'W_diff') for r in AP])}; with the wiring of the source\'s other side given as the target\'s {rng([cm(r, 'other_wiring') for r in AP])}; "
         f"the difference in summed synaptic input between the two wirings, with no transfer function and no fitted parameter, {rng([cm(r, 'raw_drive') for r in AP])}; W-diff with no extra passes {rng([cm(r, 'W_diff_0pass') for r in AP])}; "
-        f"the reduction (S-forward), which uses no simulated activity of the test stimulus, {rng([cm(r, 'S_change') for r in AP])}; two learned maps {rng([cm(r, k) for r in AP for k in ('r2_gain_per_unit', 'r3_ridge_identity')])}. "
+        f"the reduction (S-forward), its output through the target's wiring minus its output through the source's, which uses no simulated activity of the test stimulus, {rng([cm(r, 'S_change') for r in AP])}; two learned maps {rng([cm(r, k) for r in AP for k in ('r2_gain_per_unit', 'r3_ridge_identity')])}. "
         f"Planned tests, each required over distinct channel sets and over single channels (median positive, Wilcoxon p < 0.01 at both levels): W-diff above zero in {hold('C1_W_diff_above_zero')} of 4 directions; "
         f"W-diff minus the other wiring {sm('C2_W_diff_vs_other_wiring')} over channel sets, holding in {hold('C2_W_diff_vs_other_wiring')} of 4; the same predicted change scored against the target\'s responses to other stimuli {rng(mism)}, "
-        f"specificity holding in {hold('C3_matched_vs_mismatched')} of 4. Without a prediction: W-diff minus the summed-input difference {sm('W_diff_vs_raw_drive')} ({hold('W_diff_vs_raw_drive')} of 4); W-diff minus the reduction (S-forward) change: {a1txt}, although positive over channel sets in {hold('W_diff_vs_S_change')} of 4. "
+        f"specificity holding in {hold('C3_matched_vs_mismatched')} of 4. Without a prediction: W-diff minus the summed-input difference {sm('W_diff_vs_raw_drive')} ({hold('W_diff_vs_raw_drive')} of 4); W-diff minus the reduction (S-forward), with the reduction's predicted change taken against the source activity the predictor saw, as W-diff's is "
+        f"(the comparison the text reports; reduction change score {rng([cm(r, 'S_forward') for r in AP])}): {a1txt}; "
+        f"over channel sets {sm('W_diff_vs_S_forward')}, positive with p < 0.01 in {hset('W_diff_vs_S_forward')} of 4 and at both levels of the test above in {hold('W_diff_vs_S_forward')} of 4. "
+        + a1chg + "Both versions are in `results/change/results.json`, on the same units, stimuli and channel sets. "
         f"Panel e: W-diff given the target wiring with its {need(H, 'n_eligible_types'):,} eligible cell types relabelled by a permutation, scored as in Figure 2. Open markers: median over seeds ({one(seeds)} seeds for the full shuffles, {one([d['seeds'] for d in HS['D0.5']['per_direction']])} for the partial ones); bars: range over seeds. "
         f"No correction {rng(r0)}; true wiring {rng(tr)}; shuffled within cell class and size bin {rng(sh['C'])}, which keeps {rng(frac, '{:+.2f}')} of the gain over no correction (negative: worse than no correction). "
         f"Shuffling 10, 25 and 50 % of the types gives {rng(sh['D0.1'])}, {rng(sh['D0.25'])} and {rng(sh['D0.5'])}. "
