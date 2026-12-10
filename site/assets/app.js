@@ -316,7 +316,7 @@
       ceilLine.setAttribute("x1", s.X(d.ceiling)); ceilLine.setAttribute("x2", s.X(d.ceiling)); ceilLine.setAttribute("y1", s.Y[0] - 9); ceilLine.setAttribute("y2", s.Y[1] + 9);
       say.innerHTML = k === "BB" ? `The shipped model run twice: <b>${r3(v.score)}</b>, the ceiling for any comparison.`
         : `Agreement of ${v.label} with the shipped model: <b>${r3(v.score)}</b>` + (k === "PP" ? (st.cal ? "." : `, close to the male CNS (${r3(male)}).`) : `. Accounts for ${Math.round(100 * v.share)} % of the change from the full Princeton table.`);
-      note.textContent = `Median correlation across cell types over held-out stimuli, no correction. ${k === "PB" || k === "BP" ? `This comparison uses ${v.n.toLocaleString("en")} cell-type units; the unit set differs a little between builds. ` : ""}` +
+      note.textContent = `Median correlation across cell types over the library's stimuli, no correction. ${k === "PB" || k === "BP" ? `This comparison uses ${v.n.toLocaleString("en")} cell-type units; the unit set differs a little between builds. ` : ""}` +
         `The two hybrid builds were run with calibration only. Sources: results/edgesplit/results.json, results/syndet/results.json.`;
     }
     upd();
@@ -444,6 +444,12 @@
     fillNeg("vision-what", [`Only ${allHold.length === 1 ? "the transfer (V1)" : allHold.join(", ")} held in all four directions. Most failures are in one direction, `, { b: `${DIR[worst.src]} → ${DIR[worst.tgt]}` }, `. With three channels a prediction holds only if every channel agrees. The transfer loss stayed small, but the other planned predictions failed, so the result does not extend to vision in this model. Point at a square in the grid for each channel's value.`]);
     const vg = D.verdicts.groups.find((g) => g.id === "vision");
     if (vg && $("vision-h")) $("vision-h").textContent = `Vision: ${vg.counts.failed} of ${vg.items.length} planned predictions failed`;
+    const bg = D.verdicts.groups.find((g) => g.id === "banc");
+    if (bg) {
+      const t2 = bg.items.filter((it) => / T2$/.test(it.id)).map((it) => it.stat.match(/held in (\d+) of (\d+)/));
+      fillNeg("banc-what", [`In the pairs with BANC's brain the wiring correction beat the best learned map in only `,
+        { b: [...new Set(t2.map((m) => `${m[1]} of ${m[2]}`))].join(" and ") }, ` directions${new Set(t2.map((m) => m[1])).size === 1 ? " in each pair" : ""} (planned, failed), and the reduction's transfer loss exceeded the threshold in one direction of each pair. Into BANC's right side it is not shown to be ahead of the best learned map.`]);
+    }
     const HB = N.hemibrain;
     fillNeg("hemibrain-what", [`The transfer loss stayed below 0.03 in ${HB.n_dir - HB.n_fail} of ${HB.n_dir} directions; it was `, { b: HB.worst }, ` from the hemibrain to FlyWire left. The equivalence test added later finds the transfer equivalent in `, { b: `${HB.eq_held} of ${HB.eq_n}` }, ` directions. Fitted on the truncated hemibrain itself, the reduction describes the hemibrain less well (${HB.within_hb.toFixed(3)}) than when fitted on FlyWire.`]);
     fillNeg("hemibrain-dry", [`The planned dry check of the change score failed: with target responses reassigned at random, ${HB.dry_held} of ${HB.dry_n} change-score comparisons still held. By the plan's own rule the change results of this pair would have been withheld; they are reported with that caveat.`]);
@@ -480,34 +486,11 @@
       for (const k of keys) {
         const ok = k === "V1" ? d.v1.holds : d.tests[k].holds;
         const td = h("td", { class: ok ? "held" : "failed", tabindex: "0", text: ok ? "✓" : "✕" }); tr.append(td);
-        tipOn(td, () => k === "V1" ? `<strong>V1 ${plain.V1}</strong><br>transfer loss ${d.v1.transfer_loss_median.toFixed(3)} (needs ≤ 0.03)` :
+        tipOn(td, () => k === "V1" ? `<strong>V1 ${plain.V1}</strong><br>transfer loss ${d.v1.transfer_loss_median.toFixed(3)} (needs < 0.03)` :
           `<strong>${k} ${plain[k]}</strong><br>${Object.entries(d.tests[k].per_channel).map(([c, v]) => `${c}: ${m3(v)}`).join("<br>")}<br><span class="muted">holds only if every channel is positive</span>`);
       }
     }
     const leg = h("p", { class: "say" }, [document.createTextNode("Columns: " + keys.map((k) => `${k} ${plain[k]}`).join("; ") + `. Source: ${V.source}.`)]); box.append(leg);
-  }
-
-  function figDepth() {
-    const box = $("fig-depth"); if (!box) return; box.textContent = "";
-    const Dp = D.negatives.depth, W = 440, H = 300, L = 46, R = 120, T = 16, Bm = 40;
-    const X = (v) => L + ((v - 1) / 2) * (W - L - R), Y = (v) => H - Bm - ((v + 0.1) / 1.1) * (H - T - Bm);
-    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img", "aria-label": "Median score of the reduction at one, two and three synapses from the input, four directions" }, box);
-    for (const v of [0, 0.5, 1]) { el("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), class: "grid" }, svg); el("text", { x: L - 6, y: Y(v) + 4, "text-anchor": "end", class: "tick" }, svg, String(v)); }
-    for (const v of [1, 2, 3]) el("text", { x: X(v), y: H - Bm + 16, "text-anchor": "middle", class: "tick" }, svg, String(v));
-    el("text", { x: (L + W - R) / 2, y: H - 6, "text-anchor": "middle", class: "axis" }, svg, "synapses from the stimulated neurons");
-    el("text", { x: 0, y: 0, transform: `translate(12 ${(T + H - Bm) / 2}) rotate(-90)`, "text-anchor": "middle", class: "axis" }, svg, "reduction's score (median)");
-    const ends = [];
-    Dp.directions.forEach((d) => {
-      const side = d.src.endsWith("left") ? "left" : "right", fw = d.src.startsWith("flywire");
-      const pts = [1, 2, 3].map((k) => [X(k), Y(d.by_hop[String(k)])]);
-      const g = el("g", { tabindex: "0", class: `dline ${side}${fw ? "" : " dash"}` }, svg);
-      el("path", { d: "M" + pts.map((p) => p.join(",")).join("L") }, g); pts.forEach(([x, y]) => el("circle", { cx: x, cy: y, r: 4.5 }, g));
-      tipOn(g, () => `<strong>${DIR[d.src]} → ${DIR[d.tgt]}</strong><br>${[1, 2, 3].map((k) => `${k} synapse${k > 1 ? "s" : ""}: ${m3(d.by_hop[String(k)])}`).join("<br>")}<br>${d.channels} channels reach 3 synapses`);
-      ends.push({ y: pts[2][1], t: `${DIR[d.src]} → ${DIR[d.tgt].replace(/ (left|right)$/, "")}`, cls: side });
-    });
-    ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 14);
-    ends.forEach((e) => el("text", { x: X(3) + 10, y: e.y + 4, class: "tick" }, svg, e.t));
-    box.append(h("p", { class: "say" }, [document.createTextNode(`Descriptive only: the plan needed ${Dp.min_channels} channels at three synapses and had at most ${Math.max(...Dp.directions.map((d) => d.channels))}. Solid lines start from FlyWire, dashed from the male CNS. Source: ${Dp.source}.`)]));
   }
 
   /* ---- command builder ---- */

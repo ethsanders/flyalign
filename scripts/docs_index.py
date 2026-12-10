@@ -59,10 +59,11 @@ def main() -> None:
            "simulations or comparisons ran; some tests were added at later revisions, after earlier results were known,",
            "and anything beyond a plan is labelled post hoc or exploratory (the paper's Methods, \"Deviations from the",
            "plans\", lists each). Each plan below is paired with the first results document that cites it, or else with",
-           "the document named after it; \"frozen before results\" is checked from the git history",
+           "the document named after it; \"frozen before results\" is checked from the git history; where plan and first",
+           "result are in the same commit it means only that the plan was committed no later than its first result",
            "([preregistration_table.md](preregistration_table.md), written by `scripts/prereg_table.py`).", "",
-           "Start with the paper, [manuscript.md](manuscript.md). Every number in it is checked against a result file",
-           "by the number check in `tools/prereg-kit/`.", ""]
+           "Start with the paper, [manuscript.md](manuscript.md). Every number in it occurs in a result or reference file",
+           "(number check in `tools/prereg-kit/`; it matches values, not meaning).", ""]
     used |= {"manuscript.md", "preregistration_table.md"}
 
     out += ["## Planned studies", "",
@@ -76,8 +77,14 @@ def main() -> None:
             resname = next((n for n in (f"{stem}_results.md", f"{stem}_predictions.md") if (DOCS / n).exists()), "")
         used |= {plan, resname}
         expl = "yes" if resname and (DOCS / resname).exists() and is_exploratory(DOCS / resname) else ""
-        out.append(f"| {link(plan)} | {r.get('title', '')} | {r.get('date', '')}, {r.get('frozen in', '')} | "
-                   f"{link(resname) if resname else 'none yet'} | {r.get('frozen before it', '')} | {expl} |")
+        if resname.endswith("_predictions.md"):
+            resname_cell = f"{link(resname)} (predictions for a future fly experiment; no results document)"
+        else:
+            resname_cell = link(resname) if resname else "none yet"
+        ttl = re.sub(r"\s*\(?[^()]*`?docs/campaign_[^`)]*`?[^()]*\)?", "", r.get("title", ""))
+        ttl = re.sub(r",?\s*campaign of [0-9-]+|;?\s*campaign stream \w+", "", ttl).replace("()", "").strip()
+        out.append(f"| {link(plan)} | {ttl} | {r.get('date', '')}, {r.get('frozen in', '')} | "
+                   f"{resname_cell} | {r.get('frozen before it', '')} | {expl} |")
     out.append("")
 
     groups = [
@@ -107,7 +114,8 @@ def main() -> None:
             if p.name.endswith(("_response.md", "_results.md")):
                 return " (the project's reply to an internal review)"
             return " (internal AI review, not peer review)"
-        out += [f"- [{p.name}]({p.name}): {title(p)}{tag(p)}" for p in chosen] + [""]
+        NOTE = {"paper_draft.md": " (superseded draft; the paper is manuscript.md)", "claim.md": " (historical claim record)"}
+        out += [f"- [{p.name}]({p.name}): {title(p)}{tag(p)}{NOTE.get(p.name, '')}" for p in chosen] + [""]
         used |= {p.name for p in chosen}
     OUT.write_text("\n".join(out), encoding="utf-8", newline="\n")
     print(f"wrote {OUT.relative_to(ROOT)}: {len(files)} documents")

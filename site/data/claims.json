@@ -3,17 +3,18 @@
  "claims": [
   {
    "id": "lede",
-   "text": "Run one whole-brain fly model (Shiu et al. 2024) on two connectomes, maps of every connection in a fly's brain, give both the same stimulus, and different neurons fire. A much simpler model that only follows activity from cell type to cell type, fitted on the first connectome's simulation and run through the second's wiring, reproduces the second's response at a correlation of 0.890 to 0.906. That transfer is expected, since both simulations share their neuron model, and its accuracy is established only within two synapses of the stimulated neurons. Rebuilding one connectome with a different synapse detector, without recalibrating overall synapse strength, shifts the response about as much as switching to the other connectome (0.64 to 0.74, against 0.64 to 0.70). These are statements about the model, not about real flies: none of the planned comparisons with recordings held.",
+   "text": "Run one whole-brain fly model (Shiu et al. 2024) on two connectomes, maps of every connection in a fly's brain, give both the same simulated touch and taste input, and matched cell types respond differently (pattern correlation 0.63 to 0.70, where two runs of one connectome agree at 0.99). A much simpler model that only follows activity from cell type to cell type, fitted on the first connectome's simulation and run through the second's wiring, reproduces the second's response at 0.890 to 0.906 on input held out from fitting. That transfer is expected, since both simulations share their neuron model, and its accuracy is established only within two synapses of the stimulated neurons. It held in a second pair, the nerve cords, but only in part into a third connectome's brain (BANC), not equivalently with the truncated hemibrain, and not for vision. With weights calibrated, rebuilding one connectome with a different synapse detector produces 0.29 to 0.41 of the difference between connectomes; left uncalibrated, about as much as switching connectome. These are statements about the model, not about real flies: none of the planned comparisons with recordings held.",
    "pending": null,
    "sources": {
     "across": "results/revision/results.json:directions[*].medians.S_forward",
-    "det_uncal": "results/syndet/results.json:secondary.sides[*].medians.detector",
-    "male_uncal": "results/syndet/results.json:secondary.sides[*].medians.connectome"
+    "r0": "results/revision/results.json:directions[*].medians.r0_anatomical",
+    "ceil": "results/revision/results.json:directions[*].ceiling.target",
+    "det_share": "results/syndet/results.json:primary.sides[*].D2_share_of_shortfall.median"
    }
   },
   {
    "id": "transfer",
-   "text": "Fitted on one connectome, the reduction predicts the other connectome's response to held-out channels at 0.890 to 0.906. Fitted on that connectome itself, it scores 0.885 to 0.913. The loss from moving it is −0.015 to +0.012; a negative value means the moved reduction did better. Transfer is expected between connectomes that share a neuron model, as these do: the reduction describes the model, not brains.",
+   "text": "Between FlyWire and the male CNS, the reduction fitted on one connectome predicts the other's response to held-out channels at 0.890 to 0.906. Fitted on that connectome itself, it scores 0.885 to 0.913. The loss from moving it is −0.015 to +0.012; a negative value means the moved reduction did better. Transfer is expected between connectomes that share a neuron model, as these do: the reduction describes the model, not brains. It also held between the nerve cords; for BANC, the hemibrain and vision, see What did not hold.",
    "pending": null,
    "sources": {
     "across": "results/revision/results.json:directions[*].medians.S_forward",
@@ -53,7 +54,7 @@
   },
   {
    "id": "distance",
-   "text": "Scores fall with distance from the stimulated neurons: 0.925 to 0.936 for cell types one synapse away and 0.666 to 0.846 at two. At three synapses few stimuli qualify (−0.011 to 0.826, the wide range coming mostly from one direction). Copying the source scores 0.726 to 0.735, 0.187 to 0.377 and −0.019 to 0.022. A study built to test three or more synapses out could not run its tests, so beyond two synapses accuracy is not established.",
+   "text": "Scores fall with distance from the stimulated neurons: 0.925 to 0.936 for cell types one synapse away and 0.666 to 0.846 at two. At three synapses few stimuli qualify (−0.011 to 0.826, the wide range coming mostly from one direction). Copying the source scores 0.726 to 0.735, 0.187 to 0.377 and −0.019 to 0.022. Cell types one synapse away carry most of what is scored (87 to 92 % of the target's variation across cell types), so the whole-response scores mostly reflect them. A study built to test three or more synapses out could not run its tests, so beyond two synapses accuracy is not established.",
    "pending": null,
    "sources": {
     "h1": "results/revision/results.json:directions[*].R4.distance.any.1.S_forward",
@@ -61,17 +62,19 @@
     "h3": "results/revision/results.json:directions[*].R4.distance.any.3.S_forward",
     "a1": "results/revision/results.json:directions[*].R4.distance.any.1.r0_anatomical",
     "a2": "results/revision/results.json:directions[*].R4.distance.any.2.r0_anatomical",
-    "a3": "results/revision/results.json:directions[*].R4.distance.any.3.r0_anatomical"
+    "a3": "results/revision/results.json:directions[*].R4.distance.any.3.r0_anatomical",
+    "ss1": "results/revision2_stats/results.json:part4.hops[*].share_ss_hop1_median"
    }
   },
   {
    "id": "units",
-   "text": "Among cell types whose rate differs by at least 5 Hz between the connectomes, the wiring correction (W-diff) predicts the direction of the change for 96 to 100 %. Of the 20 it predicts to change most, 12 to 15 are among the 20 that change most; chance is about 0.01.",
+   "text": "Among cell types whose rate differs by at least 5 Hz between the connectomes, the wiring correction (W-diff) predicts the direction of the change for 96 to 100 %. Of the 20 it predicts to change most, 12 to 15 are among the 20 that change most (60 to 75 %); chance is about 1 %.",
    "pending": null,
    "sources": {
     "sign": "results/revision/results.json:directions[*].R4.per_unit.W_diff.sign_agreement_median",
     "top20": "results/revision/results.json:directions[*].R4.per_unit.W_diff.precision_at_20_median",
-    "chance": "results/revision/results.json:directions[0].R4.per_unit.W_diff.chance_precision"
+    "chance": "results/revision/results.json:directions[0].R4.per_unit.W_diff.chance_precision",
+    "top20p": "results/revision/results.json:directions[*].R4.per_unit.W_diff.precision_at_20_median"
    }
   },
   {
@@ -84,14 +87,16 @@
   },
   {
    "id": "detector",
-   "text": "On the same FlyWire neurons, switching from one synapse table to the other changes the response about as much as switching to the male CNS when weights are not calibrated (0.64 to 0.74, against 0.64 to 0.70). With calibration the two builds agree at 0.85 to 0.93. In calibrated hybrids (planned, descriptive), the larger share of the change is in how strong shared connections are (87 to 100 % of it); which connections exist produces about half on its own (51 to 56 %), and the two overlap.",
+   "text": "On the same FlyWire neurons, switching from one synapse table to the other, with weights calibrated, gives agreement of 0.848 to 0.925, where the male CNS on the same cell types gives 0.634 to 0.693: a detector change moves the response less than a change of connectome (planned, held), but produces 0.292 to 0.408 of the shortfall between connectomes. Without calibration it changes the response about as much as switching to the male CNS (0.64 to 0.74, against 0.64 to 0.70). In calibrated hybrids (planned, descriptive), the larger share of the change is in how strong shared connections are (87 to 100 % of it); which connections exist produces about half on its own (51 to 56 %), and the two overlap.",
    "pending": null,
    "sources": {
     "det_uncal": "results/syndet/results.json:secondary.sides[*].medians.detector",
     "male_uncal": "results/syndet/results.json:secondary.sides[*].medians.connectome",
     "det_cal": "results/syndet/results.json:primary.sides[*].medians.detector",
     "hw": "results/edgesplit/results.json:sides[*].builds.fwHw.share_of_detector_change",
-    "he": "results/edgesplit/results.json:sides[*].builds.fwHe.share_of_detector_change"
+    "he": "results/edgesplit/results.json:sides[*].builds.fwHe.share_of_detector_change",
+    "male_cal": "results/syndet/results.json:primary.sides[*].medians.connectome",
+    "det_share": "results/syndet/results.json:primary.sides[*].D2_share_of_shortfall.median"
    }
   },
   {
@@ -111,7 +116,7 @@
   "Accuracy is established only within two synapses of the stimulus. The test further out could not be run.",
   "The reduction's transfer loss stayed small in vision, but the other planned vision predictions failed, so the result does not extend to vision in this model. It carried over only in part into BANC's brain, and not equivalently with the hemibrain.",
   "In each female-male pair, sex, individual animal and reconstruction differ together, so their effects cannot be separated; the same-sex pair with the hemibrain cannot separate sex from truncation.",
-  "A stimulation pattern chosen from the wiring difference did not reliably make one connectome respond more like the other.",
+  "On the cell types that receive no drive (the planned primary outcome), a stimulation pattern chosen from the wiring difference did not reliably make one connectome respond more like the other; on all cell types agreement rose, through the driven cells themselves.",
   "Smell could not be simulated as planned: olfactory input drives this model into runaway activity. The one smell test that could run, on wiring against recordings, had low power and did not hold.",
   "The results depend on one calibration scalar per connectome, computed from wiring; across weight scales, the wiring correction's lead over learned maps is the fragile part. Transmitter signs and cell-type matches carry errors.",
   "Some analysis choices were made after some results were known (the lead predictor, the primary test and two statistical safeguards). The paper's Methods lists every such change."

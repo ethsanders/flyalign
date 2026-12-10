@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>flyalign: comparing simulated fly brains</title>
-<meta name="description" content="One whole-brain fly model run on several connectomes: how much the simulated responses differ, what produces it, and every planned test, including the ones that failed. Open tools.">
+<meta name="description" content="One whole-brain fly model run on several connectomes: how much the simulated responses differ, what produces it, and the planned tests, including the ones that failed. Open tools.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=38">
+<link rel="stylesheet" href="assets/style.css?v=39">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -28,9 +28,9 @@
       <p class="lede" data-claim="lede"></p>
     </div>
     <div class="b3-stage">
-      <canvas tabindex="0" role="img" aria-label="The two brains in 3D, one point per neuron. Bright points fired for the stimulus shown. Drag or use the arrow keys to turn them."></canvas>
-      <div class="b3-tag b3-tag-l"><span class="b3-name">FlyWire</span><span class="b3-n" id="b3-n-flywire">0</span><span class="b3-unit">neurons fire</span></div>
-      <div class="b3-tag b3-tag-r"><span class="b3-name">male CNS</span><span class="b3-n" id="b3-n-male">0</span><span class="b3-unit">neurons fire</span></div>
+      <canvas tabindex="0" role="img" aria-label="The two connectomes in 3D, one point per neuron. Bright points fired in the simulation of the stimulus shown. Drag or use the arrow keys to turn them."></canvas>
+      <div class="b3-tag b3-tag-l"><span class="b3-name">FlyWire</span><span class="b3-n" id="b3-n-flywire">0</span><span class="b3-unit">neurons fire (simulated)</span></div>
+      <div class="b3-tag b3-tag-r"><span class="b3-name">male CNS</span><span class="b3-n" id="b3-n-male">0</span><span class="b3-unit">neurons fire (simulated)</span></div>
       <p class="b3-fallback">This view needs WebGL, which this browser does not provide. Everything below works without it.</p>
     </div>
     <div class="b3-bar wrap">
@@ -50,12 +50,17 @@
       exact positions. Drag to turn.</p></div>
   </div>
   <div class="stage" id="scope">
-    <div class="wrap stage-head"><h2>Predicting one brain from the other</h2>
+    <div class="wrap stage-head"><h2>Predicting one simulated connectome from the other</h2>
       <p>Each dot is a cell type. Across: a prediction of its rate. Up: what the other connectome's simulation produced.
         Dots on the dashed line are predicted exactly.</p>
       <dl class="terms">
         <dt>Connectome</dt><dd>A map of every neuron in one fly's brain and the synapses between them, reconstructed from
-          electron microscopy. FlyWire is a female brain; the male CNS is a male brain and nerve cord.</dd>
+          electron microscopy. FlyWire is a female brain; the male CNS is a male brain and nerve cord. The two differ in sex,
+          animal and reconstruction at once, so their difference is not a difference between the sexes alone.</dd>
+        <dt>BANC, hemibrain</dt><dd>Two further connectomes: BANC is another female brain and nerve cord; the hemibrain
+          covers most of one side of a female central brain.</dd>
+        <dt>Spiking model</dt><dd>A simulation in which each neuron adds up its synaptic input and fires a spike when
+          that crosses a threshold. Here one such model (Shiu et al. 2024) is run unchanged on each connectome.</dd>
         <dt>Synapse</dt><dd>A connection through which one neuron excites or inhibits another.</dd>
         <dt>Cell type</dt><dd>A group of neurons with the same shape and connections, named so that the same type can be
           found in another fly. Cell types are what is compared between connectomes.</dd>
@@ -67,7 +72,9 @@
           the source alone; to predict the target it runs through the target's wiring.</dd>
         <dt>W-diff</dt><dd>The wiring correction: adds to the source's activity the difference the same rule gives
           through the target's wiring and through the source's.</dd>
-        <dt>Score</dt><dd>Correlation across cell types with the target's simulated response; 1 is a perfect pattern.</dd>
+        <dt>Score</dt><dd>Correlation across cell types with the target's simulated response; 1 is a perfect pattern.
+          Two runs of one connectome, which differ only in their random input, agree at about 0.99; the model has no
+          other noise, so this is not a biological ceiling.</dd>
       </dl></div>
     <div class="wrap scope">
       <figure class="scope-plot">
@@ -100,8 +107,9 @@
     <p class="intro">One square per planned prediction. Each study's plan was committed before its simulations or
       comparisons ran, but some tests were set at later revisions, after earlier results were known: the lead predictor,
       the primary test and two statistical safeguards. Analyses without a plan are labelled exploratory and are not
-      squares here; the planned test of hub inhibition and five case checks against recorded sex differences are in the
-      text. Point at a square to read it.</p>
+      squares here. The planned test of hub inhibition is under "What did not hold"; of five planned case checks
+      against recorded sex differences, four were not testable in this model and the fifth rests on an unverified
+      cluster-name mapping, so it is not counted as agreement (paper, Supplementary note 6). Point at a square to read it.</p>
     <div id="board" class="board"></div>
   </div>
 </section>
@@ -114,7 +122,7 @@
     <article class="step" id="f-transfer">
       <div class="text">
         <h3>The reduction transfers between connectomes, as expected</h3>
-        <p>Defined under "Predicting one brain from the other" above: three numbers, the threshold, the slope and an
+        <p>Defined under "Predicting one simulated connectome from the other" above: three numbers, the threshold, the slope and an
           input gain, fitted on simulations of the source connectome only.</p>
         <p data-claim="transfer"></p>
         <p data-claim="wiring"></p>
@@ -160,8 +168,9 @@
 <section id="failed">
   <div class="wrap">
     <h2>What did not hold</h2>
-    <p class="lede-sm">Every planned test against recordings from real flies failed. Inside the model, the result did not
-      extend to vision, held only in part in a third connectome (BANC), was not equivalent in a same-sex pair with the
+    <p class="lede-sm">None of the nine planned tests against recordings from real flies held, and five pointed the wrong
+      way; the case checks against recorded sex differences could not be tested. Inside the model, the reduction's
+      transfer did not extend to vision, held only in part in a third connectome (BANC), was not equivalent in a same-sex pair with the
       hemibrain, and could not be tested beyond two synapses; smell could not be simulated. The recording tests asked whether the model matches real flies. The
       main results are about how simulations on different connectomes differ, and they do not depend on these tests;
       what the failures rule out is reading the model's responses as predictions for real flies. All of this is
@@ -204,8 +213,8 @@
         <dl class="post">
           <dt>Predicted</dt><dd>Pacheco et al. (2021) imaged where in the brain sound evokes activity, across 36 brain
             regions. The model should put its sound-driven activity in the same regions (needs p &lt; 0.01), should add
-            to what region size alone predicts, and the regions where the two connectomes' simulations differ most should be
-            those where real flies differ most (with and without controlling for distance from the ear).</dd>
+            to what anatomy predicts (neuropil size and input within two synaptic steps of the ear), and the regions where the two connectomes' simulations differ most should be
+            those where real flies differ most (with and without controlling for distance from the ear and the number of regions per fly).</dd>
           <dt>Happened</dt><dd data-neg="pacheco-what"></dd>
           <dt>Checked</dt><dd data-neg="pacheco-checked"></dd>
           <dt>Diagnosis</dt><dd>An exploratory diagnosis, with its plan fixed before it ran, found the shortfall in where
@@ -266,8 +275,8 @@
       <div class="text">
         <h3>A third connectome, BANC: carried over only in part</h3>
         <dl class="post">
-          <dt>Happened</dt><dd>In the pairs with BANC's brain the wiring correction did not beat the best learned map in
-            every direction (planned, failed), and the reduction's transfer loss exceeded the threshold in one direction of
+          <dt>Happened</dt><dd data-neg="banc-what">In the pairs with BANC's brain the wiring correction did not beat the best
+            learned map in every direction (planned, failed), and the reduction's transfer loss exceeded the threshold in one direction of
             each pair. Into BANC's right side it is not shown to be ahead of the best learned map.</dd>
           <dt>Diagnosis</dt><dd>An exploratory diagnosis, done after the results, located the poor fit in a state of the
             model's dynamics, without testing that the state causes it: near a threshold, the simulated BANC switches at
@@ -429,9 +438,9 @@ prereg-kit numbers paper.md results/*.json --rounding</code></pre>
     third-party requests.</p>
 </footer>
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
-<script src="data/site_data.js?v=38"></script>
-<script src="data/brain3d.js?v=38"></script>
-<script src="assets/brain3d_view.js?v=38"></script>
-<script src="assets/app.js?v=38"></script>
+<script src="data/site_data.js?v=39"></script>
+<script src="data/brain3d.js?v=39"></script>
+<script src="assets/brain3d_view.js?v=39"></script>
+<script src="assets/app.js?v=39"></script>
 </body>
 </html>

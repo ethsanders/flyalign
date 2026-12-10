@@ -7,7 +7,8 @@ Versions of the software. The research record (plans, results, deviations) is in
 - `flyalign predict`: the threshold-linear cell-type reduction (threshold, slope and input gain fitted on the source
   connectome's simulations only), run through the target's wiring.
 - Command line: `predict`, `check-sides`, `match`, `calibrate`, `detector`, `channels`, `download`, `validate`.
-- `Brain` constructors for FlyWire v783, the male CNS v1.0 official files and BANC v888; synthetic test brains.
+- `Brain` constructors for FlyWire v783, the male CNS v1.0 official files, BANC v888, the hemibrain v1.2, and
+  the nerve cords of the male CNS and BANC; synthetic test brains.
 - PyTorch simulator (`flyalign.sim_torch`), checked spike for spike against the NumPy reference (`flyalign validate`),
   with a deterministic integer delivery mode and a runaway-activity guard.
 - `tools/prereg-kit/`: plan-before-results and number checks for any project.

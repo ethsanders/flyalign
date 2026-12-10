@@ -167,6 +167,7 @@
      "verdict": "none",
      "null": "not recovered: scripts/r2c_analyze.py scores outside translate.primary, so engine G records no score matrices",
      "equivalence": null,
+     "stat": "24 of 25 repeated controls held; not held: detector pair at scale 1 against the best learned map",
      "plain": "Do the wiring controls also hold for the reduction?"
     },
     {
@@ -248,16 +249,16 @@
      "verdict": "held",
      "null": "held",
      "equivalence": null,
-     "plain": "Does further proofreading of one brain change its simulated response less than switching animals?"
+     "plain": "Does further proofreading of one brain change its simulated response less than switching to the other connectome?"
     },
     {
      "id": "M17",
-     "text": "a detector change moves activity less than a connectome change",
+     "text": "with calibration, a detector change moves activity less than a connectome change",
      "plan": "syndet D1",
      "verdict": "held",
      "null": "held",
      "equivalence": null,
-     "plain": "Does a change of synapse detector move the response less than a change of connectome?"
+     "plain": "With weights calibrated, does a change of synapse detector move the response less than a change of connectome?"
     },
     {
      "id": "M18",
@@ -581,6 +582,60 @@
     "failed": 7,
     "untestable": 0,
     "none": 1
+   }
+  },
+  {
+   "id": "banc",
+   "title": "BANC plans",
+   "sub": "The two plans for a third connectome, BANC (a female brain and nerve cord).",
+   "source": "results/threeanimal2/summary.json, docs/threeanimal_results.md",
+   "items": [
+    {
+     "id": "BANC 1",
+     "text": "first BANC plan: the result in the pairs with BANC",
+     "stat": "4 of 14 channels survived the pilot, 10 required (docs/threeanimal_results.md)",
+     "plan": "threeanimal",
+     "verdict": "untestable",
+     "plain": "First BANC plan: could enough stimulus channels be simulated in BANC to test the result?"
+    },
+    {
+     "id": "BANC FlyWire T1",
+     "text": "FlyWire and BANC: W-diff beats no correction",
+     "plan": "threeanimal2 T1",
+     "stat": "held in 4 of 4 directions (all 4 required)",
+     "verdict": "held",
+     "plain": "FlyWire and BANC: does the wiring correction predict the target better than assuming no difference?"
+    },
+    {
+     "id": "BANC FlyWire T2",
+     "text": "FlyWire and BANC: W-diff beats the best learned map",
+     "plan": "threeanimal2 T2",
+     "stat": "held in 2 of 4 directions (all 4 required)",
+     "verdict": "failed",
+     "plain": "FlyWire and BANC: does the wiring correction beat maps learned from paired activity?"
+    },
+    {
+     "id": "BANC male T1",
+     "text": "male CNS and BANC: W-diff beats no correction",
+     "plan": "threeanimal2 T1",
+     "stat": "held in 3 of 4 directions (all 4 required); 4 of 4 after a post hoc correction of the sensory grouping, which does not replace the verdict",
+     "verdict": "failed",
+     "plain": "Male CNS and BANC: does the wiring correction predict the target better than assuming no difference?"
+    },
+    {
+     "id": "BANC male T2",
+     "text": "male CNS and BANC: W-diff beats the best learned map",
+     "plan": "threeanimal2 T2",
+     "stat": "held in 2 of 4 directions (all 4 required)",
+     "verdict": "failed",
+     "plain": "Male CNS and BANC: does the wiring correction beat maps learned from paired activity?"
+    }
+   ],
+   "counts": {
+    "held": 1,
+    "failed": 3,
+    "untestable": 1,
+    "none": 0
    }
   },
   {

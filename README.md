@@ -33,8 +33,8 @@ synapses, moved the ranking toward zero but short of the planned threshold (part
 the wiring difference did not reliably make one connectome respond more like the other. In vision the reduction's
 transfer loss stayed small but the other planned predictions failed, so the result does not extend to vision in this
 model; it held only in part in BANC's brain, was not equivalent in the same-sex pair with the truncated hemibrain, and
-could not be tested beyond two synapses (Limits and negative results). Some analysis choices were made after results
-were known; they are listed in Methods, "Deviations from the plans".
+could not be tested beyond two synapses (Limits and negative results). The lead predictor, the primary test and two statistical
+safeguards were set after some results were known; Methods, "Deviations from the plans", lists every such change.
 
 Numbers are not repeated here: they are in the paper, each checked against a result file, and on the project's
 website, which is generated from the same result files (`site/`).
@@ -86,7 +86,8 @@ revisions, after earlier results were known, and anything beyond a plan is label
 paper's Methods, "Deviations from the plans", lists each). [docs/README.md](docs/README.md) indexes the documents:
 each plan with its results and whether it was frozen before them (checked from git history), the exploratory and
 diagnostic analyses, and the internal reviews and audits, which are AI reviews and the project's responses to them,
-not journal peer review. Result files are in `results/`; large
+not journal peer review. Some frozen plans refer to internal working notes (a hand-over file and campaign
+rulebooks) that are not part of this repository; the plans are kept verbatim. Result files are in `results/`; large
 arrays are not included and the scripts named in each results document regenerate them.
 
 `tools/prereg-kit/` is a separate, dependency-free package for any field: it checks from git history that each

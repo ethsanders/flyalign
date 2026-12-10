@@ -1,4 +1,5 @@
-"""Build the website's small data files from the study's result files.  No number is typed by hand: every value
+"""Build the website's small data files from the study's result files.  Results are not typed by hand (fixed design
+constants of the plans, such as thresholds, are): every value
 is read from a file under results/, and each output records which file it came from.
 
   python -I site/build/build_site_data.py
@@ -22,7 +23,7 @@ def get(src):
     f, _, path = src.partition(":"); x = [J(f)]
     for tok in re.findall(r"[^.\[\]]+|\[\*\]|\[\d+\]", path):
         if tok == "[*]":
-            x = [e for v in x for e in v]
+            x = [e for v in x for e in (v.values() if isinstance(v, dict) else v)]
         elif tok.startswith("["):
             x = [v[int(tok[1:-1])] for v in x]
         else:
@@ -86,7 +87,7 @@ def scores():
                       ceiling=o["noise_ceiling"]["new"],
                       predictors=dict(assume_alike=m["r0_anatomical"], best_learned_map=bl_score, wiring_model=m["W_diff"],
                                       stimulus_only=m["S_forward"], wrong_wiring_source_other_side=m["K1a_source_other_side"],
-                                      shuffled_wiring=m["K1b_restricted_permutation"]),
+                                      restricted_permutation=m["K1b_restricted_permutation"]),
                       best_learned_map_name=bl,
                       within_target=rv[(c["source"], c["target"])]["S_within_target"],
                       source_wiring_on_target=rv[(c["source"], c["target"])]["S_source_wiring_on_target"],
@@ -158,12 +159,13 @@ def driven():
 # Plain-language question for each planned test, from the wording of its prediction (no numbers; terms as in the
 # manuscript's "Terms" paragraph). First match wins; a context prefix says which connectomes or units it used.
 PLAIN = [
+    (r"first BANC plan", "First BANC plan: could enough stimulus channels be simulated in BANC to test the result?"),
     (r"connectomes differ more than the two sides", "Do the two connectomes differ more than the two sides of one brain?"),
     (r"stimulation chosen from the wiring", "Can stimulation chosen from the wiring difference make one connectome respond more like the other?"),
     (r"dry check", "A planned check that the test behaves on reassigned data, run before the test itself."),
     (r"controls repeated for the reduction", "Do the wiring controls also hold for the reduction?"),
-    (r"v630 predicts v783", "Does further proofreading of one brain change its simulated response less than switching animals?"),
-    (r"detector change moves activity less", "Does a change of synapse detector move the response less than a change of connectome?"),
+    (r"v630 predicts v783", "Does further proofreading of one brain change its simulated response less than switching to the other connectome?"),
+    (r"detector change moves activity less", "With weights calibrated, does a change of synapse detector move the response less than a change of connectome?"),
     (r"predicts (each half of )?the detector change", "Does the wiring correction predict what a change of synapse detector does?"),
     (r"calibration sweep", "Does the result survive a weight scale set differently?"),
     (r"model classes", "Does the result hold with other kinds of neuron model?"),
@@ -188,13 +190,14 @@ PLAIN = [
     (r"units without direct input", "Does it work for cell types the stimulus does not reach directly?"),
     (r"W-diff beats no correction", "Does the wiring correction predict the target better than assuming no difference?"),
 ]
-CONTEXT = [("nerve cord", "Nerve cords: "), ("hemibrain", "Hemibrain against FlyWire: "), ("BANC", "BANC: "),
+CONTEXT = [("nerve cord", "Nerve cords: "), ("hemibrain", "Hemibrain against FlyWire: "), ("first BANC plan", ""),
+           ("FlyWire and BANC", "FlyWire and BANC: "), ("male CNS and BANC", "Male CNS and BANC: "), ("BANC", "BANC: "),
            ("non-sensory", "Driving non-sensory cell types: "), ("five libraries", "Five more stimulus libraries: "),
            ("Princeton", "FlyWire rebuilt with another synapse detector: "), ("high-confidence", "Well-matched cell types only: ")]
 
 
 def plain(text: str, group: str) -> str | None:
-    if group not in ("model", "vision"):
+    if group not in ("model", "vision", "banc"):
         return None
     q = next((p for r, p in PLAIN if re.search(r, text)), None)
     if q is None:
@@ -217,6 +220,14 @@ def verdicts():
     for it in model:
         if it["id"] == "M1":   # planned and held; master.json leaves it blank because it is not a paired test
             it.update(verdict="held", stat="planned, held; medians over different unit sets, not a paired test")
+        if it["id"] == "M11":
+            rv2 = {k: v for k, v in J("results/revision2_controls/results.json")["verdicts"].items()
+                   if isinstance(v, bool) and k.startswith("Q")}
+            no = [k for k, v in rv2.items() if not v]
+            it["stat"] = (f"{len(rv2) - len(no)} of {len(rv2)} repeated controls held; not held: "
+                          + ", ".join(no).replace("QD4_secondary", "detector pair at scale 1 against the best learned map"))
+        if it["id"] == "M17":
+            it["text"] = "with calibration, a detector change moves activity less than a connectome change"
         if it["id"] == "M28":
             x1, x2 = sum(p["X1"] for p in xs), sum(p["X2"] for p in xs)
             it.update(text="stimulation chosen from the wiring improves agreement on units that receive no drive",
@@ -257,9 +268,26 @@ def verdicts():
           "D3": "the reduction's score falls step by step with distance"}
     depth = [dict(id=f"Depth {k}", text=dt[k], stat=depth_reason(k),
                   verdict="untestable" if dp[k] == "untestable" else ("held" if dp[k] in ("holds", "held", True) else "failed")) for k in dt]
+    # the BANC plans: the first not testable, the second's planned tests T1 and T2 in the two pairs with BANC
+    t2 = J("results/threeanimal2/summary.json")["pairs"]
+    first = (ROOT / "docs/threeanimal_results.md").read_text(encoding="utf-8")
+    mm = re.search(r"(\d+) of the (\d+) candidate channels survive the pilot[^;.]*; the plan requires at least (\d+)", first)
+    banc = [dict(id="BANC 1", text="first BANC plan: the result in the pairs with BANC",
+                 stat=(f"{mm[1]} of {mm[2]} channels survived the pilot, {mm[3]} required (docs/threeanimal_results.md)" if mm else "not testable"),
+                 plan="threeanimal", verdict="untestable")]
+    for pk, lab in (("flywire__banc", "FlyWire and BANC"), ("male__banc", "male CNS and BANC")):
+        for tk, what in (("T1", "W-diff beats no correction"), ("T2", "W-diff beats the best learned map")):
+            r = t2[pk][tk]; n_ok = sum(bool(v) for v in r.values())
+            rc = J("results/threeanimal2_sensory/summary.json")["pairs"][pk][f"{tk}_corrected"]; n_c = sum(bool(v) for v in rc.values())
+            banc.append(dict(id=f"BANC {lab.split()[0]} {tk}", text=f"{lab}: {what}", plan=f"threeanimal2 {tk}",
+                             stat=f"held in {n_ok} of {len(r)} directions (all {len(r)} required)"
+                                  + (f"; {n_c} of {len(rc)} after a post hoc correction of the sensory grouping, which does not replace the verdict" if n_c != n_ok else ""),
+                             verdict="held" if n_ok == len(r) else "failed"))
     groups = [
         dict(id="model", title="Inside the model", sub="Predictions about simulated activity: FlyWire against the male CNS, the nerve cords, the hemibrain and BANC.",
              source="results/revision3/master.json (original verdict by the frozen plan)", items=model),
+        dict(id="banc", title="BANC plans", sub="The two plans for a third connectome, BANC (a female brain and nerve cord).",
+             source="results/threeanimal2/summary.json, docs/threeanimal_results.md", items=banc),
         dict(id="recordings", title="Against recordings", sub="Planned comparisons of the model with recorded fly activity.",
              source="results/baker/results.json, results/pacheco/results.json, results/antennal_lobe/recorded.json", items=rec),
         dict(id="vision", title="Vision", sub="The same predictions for three photoreceptor channels.", source="results/vision/results.json", items=vision),
