@@ -4,23 +4,23 @@ Ethan Sanders, School of Electrical and Computer Engineering, Georgia Institute 
 
 ## Abstract
 
-Whole-brain models built on one connectome are now rerun on others. We ran fly connectomes through one leaky
+Whole-brain models are now rerun on other connectomes. We ran fly connectomes through one leaky
 integrate-and-fire model (Shiu et al. 2024) and measured how much their simulated responses to the same stimuli
 differ, and what produces the difference. In FlyWire (female) against the male CNS, matched cell types respond
-differently (pattern correlation 0.63 to 0.70, against 0.99 between trials); the nerve cords of BANC and the male CNS
-differ as much (0.613 to 0.630). Proofreading stage contributes almost nothing. A change of synapse detector on the
+differently (pattern correlation 0.63 to 0.70, against 0.99 between trials; 0.655 to 0.716 without stimuli on which the
+simulated male switches into a second activity state); the nerve cords of BANC and the male CNS
+differ as much (0.613 to 0.630). Further proofreading of one brain (FlyWire v630 against v783) changes almost nothing. A change of synapse detector on the
 same neurons produces 0.292 to 0.408 of the shortfall once weights are calibrated by one wiring-based scalar, and a
 between-connectome-sized difference when they are not. A threshold-linear cell-type reduction with three fitted
 scalars, fitted on one connectome and run through the other's wiring, reproduces the other's response (0.890 to
 0.906; equivalent within ±0.03 to fitting there). This transfer is expected, since the simulations share their neuron
 model: the reduction is a surrogate of the model, not evidence about brains. Through the source's own wiring it does
-no better than assuming no difference, and shuffled wiring does far worse, as such controls must. Accuracy is
-established only near the input: scores fall from about 0.9 one synapse out to 0.618 to 0.846 at two, and beyond two
+no better than assuming no difference. Accuracy is
+established only near the input: scores fall from about 0.9 one synapse out to 0.666 to 0.846 at two, and beyond two
 no test was possible. The reduction transferred in the nerve-cord pair (0.884 to 0.921), not equivalently in a
 same-sex pair with the truncated hemibrain, only in part into BANC's brain, and not for vision. None of nine planned
 tests against recordings held, and across 25 auditory cell types the model ranked responses in the opposite order.
-The lead predictor, the primary test and two statistical safeguards were set after some results were known; Methods
-lists every such change.
+The lead predictor, primary test and two statistical safeguards were set after some results were known (Methods).
 
 ## Author summary
 
@@ -51,10 +51,12 @@ one model is therefore expected to transfer between connectomes that share that 
 proposed as a route to a linear "effectome" (Pospisil et al. 2024); connectome-constrained
 networks predict recorded activity in the fly visual system (Lappalainen et al. 2024), but a connectome often does not
 constrain a network's dynamics when cell parameters are unknown (Beiran and Litwin-Kumar 2025; Litwin-Kumar and Turaga
-2019; Kakaria and de Bivort 2017), and measured propagation in *C. elegans* departs from anatomy (Randi et al. 2023).
-Wiring variation between flies has been tied to behavioural and functional individuality (Linneweber et al. 2020; Tobin
-et al. 2017; Churgin et al. 2025), connectomes have been compared across individuals and development (Witvliet et al.
-2021; Winding et al. 2023), and statistical tests such as those of bilateral symmetry in the larval connectome (Pedigo
+2019), although in one fly circuit cell-type wiring fixed ring-attractor dynamics over a wide range of parameters
+(Kakaria and de Bivort 2017), and measured propagation in *C. elegans* departs from anatomy (Randi et al. 2023).
+Wiring variation between flies has been tied to behavioural individuality (Linneweber et al. 2020; Churgin et al.
+2025) and, within one antennal lobe, to functional variation through a model (Tobin et al. 2017), connectomes have been
+compared across individuals and development (Witvliet et al. 2021; Gerhard et al. 2017) and between hemispheres
+(Winding et al. 2023), and statistical tests such as those of bilateral symmetry in the larval connectome (Pedigo
 et al. 2023) compare wiring directly. We ask instead what a wiring difference does to simulated activity. The question
 is about connectome datasets, not individual flies: FlyWire and the male CNS differ in animal, sex, imaging,
 segmentation and synapse detection at once, and reconstruction choices alone change wiring by about the smallest
@@ -72,8 +74,9 @@ scalar, and as much as a change of connectome when they are not (section 5). Thi
 the model as a surrogate: fitted on one connectome, it reproduces the other's response from the other's wiring, as
 expected. We test it on stimuli held out from all fitting, against the same reduction fitted within each connectome,
 with controls that ask whether the specific assignment of wiring to cell types matters, with a permutation null and an
-equivalence test, and by replication in further pairs, under plans frozen before each simulation (Supplementary Table
-1). The reduction does not attribute a response difference to particular connections, and no analysis here does. It
+equivalence test, and by replication in further pairs, under plans frozen before each simulation or analysis (Supplementary Table
+1); the permutation null and the equivalence test were added after the first results (Methods, Deviations from the
+plans). The reduction does not attribute a response difference to particular connections, and no analysis here does. It
 held in a second female-male pair, held only in part in a third connectome and in a same-sex pair, was accurate only
 within two synapses of the input, and did not extend to vision (Limits).
 
@@ -86,7 +89,7 @@ f(d) = a max(d - theta, 0), three drive computations in all; a, theta and one in
 alone (Methods; Figure 1). It was a planned comparator in the earlier studies and became the lead predictor at the
 revision of 2026-12-08, after their results were known (Methods, Deviations from the plans). *The wiring correction*
 (W-diff in the figures; the lead predictor of the earlier plans) adds to the source's activity the difference between
-the reduction's output through the target's and the source's wiring. *Learned maps* turn the source's response into the
+the transfer function applied to the drive that activity gives through the target's and through the source's wiring. *Learned maps* turn the source's response into the
 target's, fitted on paired activity. Scores are Pearson correlations across cell-type units with the target's
 simulated response, medians over stimuli. The four primary directions (FlyWire left to male left, FlyWire right to
 male right and the reverses) reuse four simulations and are not independent. A comparison holds in a direction when,
@@ -115,9 +118,13 @@ sets, held in all four directions, as it does by the channel-level test (`docs/r
 FlyWire v783 and the male CNS (brain only, weights calibrated; Methods) were each stimulated on the left and on the
 right with the same 180 stimuli built from 25 touch and taste channels. With cell types matched and no correction, one
 connectome's response predicts the other's at 0.633 to 0.696, where the target's two trials agree at 0.989 to 0.993.
+The simulated male CNS switches at random into a second, high-activity state in 31 and 23 of 360 trials (left, right;
+FlyWire in none); without the affected stimuli the score is 0.655 to 0.716, while the wiring correction and the
+reduction change by less than 0.012 (exploratory; `docs/state_sensitivity_results.md`).
 Between the two sides of one connectome the same score is 0.814 in FlyWire and 0.762 to 0.767 in the male CNS (planned,
 held; medians over different unit sets, not a paired test), as identified connections are more reproducible between
-sides than across animals (Eichler et al. 2017). The nerve cords of the male CNS and BANC differ about as much (0.613 to
+sides than across animals (identified connections are largely reproducible between the two sides of one larva; Eichler
+et al. 2017). The nerve cords of the male CNS and BANC differ about as much (0.613 to
 0.630, section 7), and the hemibrain and FlyWire, both female, more (0.501 to 0.554 on central units, section 8). In
 the brain pair, a change of synapse detector alone produces 0.292 to 0.408 of the between-connectome shortfall and
 proofreading stage almost none of it (section 5).
@@ -153,7 +160,7 @@ Maps learned from paired responses reproduce the target almost to the ceiling on
 data (planned; Supplementary note 1). Such a map has never seen the target units a new channel drives, so by
 construction it cannot generalise to them; the comparison shows that paired activity on other channels does not stand
 in for wiring, and we do not count it as a validation of the reduction. The wiring correction is ahead of the best
-learned map by +0.162 to +0.206. From male right to FlyWire right that map is the global gain, which cannot change a
+map of the main study's learned set by +0.162 to +0.206. From male right to FlyWire right that map is the global gain, which cannot change a
 correlation, so there the comparison is the one with no correction.
 
 ### 3. Controls: the specific cell-type assignment of the wiring matters, and input totals carry part of it
@@ -260,7 +267,7 @@ The wiring correction beats no correction by 0.169 to 0.245 and the best learned
 score is 0.769 to 0.797 with the target's wiring against 0.118 to 0.270 with the source's other side. As in the brains,
 and here significantly, it is behind the reduction (-0.072 to -0.011). With 53 channels the channel-level test also
 reached p < 0.01 on dry-run data with target responses reassigned to other stimuli (channel medians up to 0.070, against
-0.169 to 0.639 on real data); this was found after the results and did not change a verdict. A stimulus-permutation
+0.085 to 0.772 on real data); this was found after the results and did not change a verdict. A stimulus-permutation
 null was then planned and applied, post hoc to these results, to the six headline comparisons of each pair (Methods);
 each exceeded all 1,000 permutations in every direction of both pairs. Here the effects stand further from that null than
 in the brains: the wiring correction's lead over no correction is 2.82 to 4.25 times the null's 99th percentile, the
@@ -289,22 +296,28 @@ in all four directions (`docs/revision3_results.md`).
 
 ## Limits and negative results
 
+**A second activity state.** Part of the difference between FlyWire and the male CNS comes from the simulated male
+CNS switching at random into a second, high-activity state on some stimuli (31 and 23 of 360 trials; FlyWire in
+none): without those stimuli no correction scores 0.655 to 0.716 instead of 0.633 to 0.696 (exploratory, under a plan
+frozen before the computation; `docs/state_sensitivity_results.md`). The corrections are almost unaffected (changes
+below 0.012). The same kind of state limits the comparison with BANC (below).
+
 **A third connectome.** Under the wiring-only calibration BANC's brain enters the runaway state for most single-channel
 stimuli, so a first plan was not testable. Under the first rule of a second plan (transmitter sign by cell type from
 FlyWire; 13 channels, 156 stimuli) the FlyWire and male CNS pair passes again, but in the pairs with BANC the wiring
-correction beats the best learned map in only 2 of 4 directions (Figure 8a; descriptive), also after a post hoc
+correction beats the best learned map in only 2 of 4 directions (Figure 8a; planned, failed), also after a post hoc
 correction of an analysis error. BANC's two sides agree with each other far less than the other connectomes' do
 (Figure 8b). At the second revision (planned), the reduction with the target's wiring beats the source's wiring in all
 four directions of every pair (+0.123 to +0.343; Figure 7d), but its transfer loss exceeds the threshold in one
 direction of each pair with BANC (up to +0.035) and is equivalent within ±0.03 in only 1 and 2 of 4 directions, into
 BANC's right side it is not ahead of the best learned map (p = 0.68 and 0.74), and fitted on BANC's right side it
 describes that side poorly (0.538 and 0.544). The generalisation to BANC's brain is
-therefore partial. An exploratory diagnosis after these results (`docs/banc_diagnosis.md`) finds the cause in the model's
-dynamics rather than the data: simulated BANC switches at random, near a threshold, into a second state in which about
+therefore partial. An exploratory diagnosis after these results (`docs/banc_diagnosis.md`) locates the poor fit in a state of the
+model's dynamics, without testing that the state causes it: simulated BANC switches at random, near a threshold, into a second state in which about
 2,000 to 3,000 neurons fire, largely of the central brain (1187 of the 1318 neurons common to both sides' assembly; among
 those with a cell class, central-complex intrinsic, input and output neurons, 190, 169 and 130, form the largest group,
 with 557 unlabelled), whose cell types receive more input than in FlyWire after
-the single calibration scalar (FlyWire never does; the male CNS does so in a smaller form). On stimuli where BANC's right
+the single calibration scalar. FlyWire never enters this state; the male CNS enters a smaller one. On stimuli where BANC's right
 side stays in the usual state, its own reduction scores 0.852; where both trials switch, 0.381. Every remedy in view
 would be chosen after seeing the result, so we ran no further test.
 
@@ -312,7 +325,7 @@ would be chosen after seeing the result, so we ran no further test.
 antennal-lobe study; P1, P2, S1 and S2 of the auditory cell-type study) none held, and five pointed the wrong way. Driven
 through Johnston's organ, the model was compared with the auditory recordings of Pacheco et al. (2021) on where
 activity is across 36 neuropils: the planned partial correlation, with neuropil size controlled, is +0.366 (one-sided p
-= 0.015, short of the planned 0.01; Figure 8c), against +0.308 for anatomy alone, and the simulation adds nothing to
+= 0.015, short of the planned 0.01; Figure 8c), against +0.308 for anatomy alone, and the simulation is not shown to add to
 anatomy (+0.212, p = 0.11); the uncontrolled correlation, not a planned test, is +0.514. The model's difference between the
 connectomes went the wrong way against recorded variability between flies (V1, Spearman -0.580; V2, -0.641; n = 12
 neuropils; `docs/pacheco_results.md`). In the antennal lobe, wiring spread across the three connectomes was not related
@@ -339,8 +352,9 @@ model, and Poisson drive of photoreceptor types is not light. In an exploratory 
 candidate channels are excitatory in both connectomes (at most 0.037 of one channel's output inhibitory). Smell was not
 testable: of 51 olfactory channels, one stayed below the ignition guard where ten were required (Supplementary note 7).
 
-**Stimulation.** A stimulation pattern chosen from the wiring difference did not make one connectome respond more like
-the other (planned; Supplementary note 6).
+**Stimulation.** On the units that receive no drive (the planned primary outcome), a stimulation pattern chosen from the
+wiring difference did not make one connectome respond more like the other; on all units agreement rose, through the
+driven cells themselves (planned; Supplementary note 6).
 
 **Conditions of the model and the data.** The same wiring generates the activity and enters the prediction, in one
 model family; the result says that this model's response is close to a thresholded linear function of cell-type input,
@@ -361,7 +375,7 @@ stays good when the wiring is swapped, because the simulations share their neuro
 population per cell type (Wilson and Cowan 1972); mean-field theory says when such a description of a sparse spiking
 network holds and identifies runaway excitation, our ignition, as a regime where it fails (Brunel 2000), and
 linear-response theory writes a recurrent network's response as a sum over paths through its connectivity (Trousdale
-et al. 2012; Grytskyy et al. 2013), which is why transfer across neuron-model classes is expected. That the threshold
+et al. 2012; Grytskyy et al. 2013), which is why transfer between connectomes, and across neuron-model classes, is expected. That the threshold
 matters fits a sparse, mostly silent network, where it decides which linear system applies (Hahnloser et al. 2000;
 Ahmadian et al. 2013). That accuracy falls with depth is a measurement, not a tested mechanism.
 
@@ -380,11 +394,11 @@ be expected, the coarse controls that input totals carry part of the gain, the n
 liberal, and BANC and vision where the result stops.
 
 Why fit a reduction when both connectomes can be simulated? As a surrogate it is cheap, it is checked against the full
-model, and it says which cell types it expects to change most (0.600 to 0.750 of its top 20 are among the 20 that do).
+model, and it says which cell types it expects to change most (0.650 to 0.700 of its top 20 are among the 20 that do).
 We have not shown that it attributes a response difference to particular connections: that would need, for a worked
 case, removing the connections it points to and simulating again, which we did not do. Learned maps cannot stand in for
 it on new inputs: on new channels they add at most 0.017, the narrow-training-set
-effect known from hyperalignment (Haxby et al. 2011) and from aligning population dynamics across animals (Gallego et
+effect known from hyperalignment (Haxby et al. 2011) and from aligning population dynamics across days and across animals (Gallego et
 al. 2020; Safaie et al. 2023), whereas models trained on large, naturalistic stimulus sets do generalise (Feilong et
 al. 2023; Wang et al. 2025). By construction such a map cannot reach target units it never saw driven; wiring says where
 a new input goes.
@@ -424,8 +438,8 @@ frozen plan (every analysis that uses the male CNS or BANC side labels); every p
 outcome is unchanged except one in the stimulation study (2 of 4 directions instead of 0 of 4). FlyWire v630 is used at weight scale 1. The Princeton build keeps
 rows between the model's neurons, drops autapses, sums counts over neuropils and keeps every pair; it is calibrated to
 the released FlyWire (0.7284). BANC v888 has calibration 2.0857. In the
-nerve-cord pair, 84.5 % and 91.3 % of neurons have a type in the other cord, and the BANC cord's calibration to the male
-cord is 1.4308. An *instance* is a connectome and a stimulated side.
+nerve-cord pair, 84.5 % and 91.3 % of neurons have a type in the other cord, and the BANC cord, calibrated to the male cord
+(ratio 2.5627), runs at weight scale 1.4308. An *instance* is a connectome and a stimulated side.
 
 ### Stimulus library and folds
 
@@ -460,8 +474,8 @@ and n(q) the number of neurons in q. The transfer function is f(d) = a max(d - t
 of 0 and the 5th, 10th, ..., 95th percentiles of the positive drives (20 values), and for each theta a is the
 least-squares slope, fitted on the source's own drive and response on fitting stimuli only, once per fold. *No
 correction* is the source's activity x matched by cell type. *The wiring correction* is max(x + f(d_target) - f(d_source),
-0), with both drives computed from x, followed by two further propagation passes with sensory groups held at their
-driven rates (three drive computations in all); the number of passes was selected in an earlier within-FlyWire study
+0), with both drives computed from x, followed by two further propagation passes in which the analysed units take the previous prediction and all other
+groups stay at the source's activity (three drive computations in all); the number of passes was selected in an earlier within-FlyWire study
 and fixed thereafter. *The forward wiring model* is f of the drive computed from x through the target's wiring. *The reduction* (in earlier documents the stimulus-only model, S-forward) holds the stimulated groups at the nominal rate (rate times the number of stimulated neurons of that type and
 side in the target, over group size, times one gain fitted on the source), starts every other group at zero, and uses
 the same transfer function and number of drive computations. *Learned maps*: a global gain, a gain per unit and an
@@ -496,8 +510,8 @@ mixtures share channels and the channels of one fold share a fit. Earlier studie
 sets (93 to 98 sets of stimuli sharing fold and channels per direction) or over single stimuli, which treats rate
 variants of one channel set as independent; where the Results quote those studies, their tests are named, and tests
 over single stimuli are descriptive. No correction for multiple comparisons is applied: each plan fixed a few named
-predictions in advance, each must hold in four directions at p < 0.01, and other comparisons are descriptive. The two
-comparisons with recordings report one-sided p-values.
+predictions in advance, each must hold in four directions at p < 0.01, and other comparisons are descriptive. The planned
+tests against recordings report one-sided p-values.
 
 **Equivalence of the transfer loss.** The earlier plans asked for a transfer loss (the reduction fitted on the target
 minus fitted on the source, scored on the target) below 0.03, a threshold on a median, not an equivalence test. At the
@@ -513,7 +527,7 @@ relation (found in the nerve-cord study). A null planned and frozen after that f
 responses among the analysed stimuli of each test fold, keeping predictions and fits, 1,000 times per direction (seed
 20261209). It was applied to six headline comparisons per pair: the reduction with the target's against the source's wiring, against
 its linear version and against no correction; the wiring correction against no correction and against the best
-learned map; and the change score with the target's wiring against the source's other side. A comparison holds if its channel median exceeds the null's 99th percentile with permutation p <= 0.01 and
+learned map; and the change score with the target's wiring against the source's other side. A comparison holds if its channel median is positive and exceeds the null's 99th percentile and
 the channel-level test also holds. Stimuli of a fold share channels, so this null keeps part of the real signal and
 is conservative; a null reassigning only to stimuli that share no channel (seed 20261210) is reported descriptively.
 At the third revision the within-fold null was applied to every cited prediction whose per-stimulus scores could be
@@ -532,7 +546,7 @@ one learner, its cause was not traced, and neither comparison is a headline comp
 **Reproducibility.** The analyses of the nerve-cord, hemibrain and vision studies were rerun on both clusters from
 the committed simulations; medians and verdicts reproduce, with differences only in descriptive p-values and learned
 maps (`docs/repro_results.md`). The reduction's threshold is fitted on a grid whose error is often nearly flat: in
-these three studies 10 of 32, 34 of 40 and 72 of 120 fits have a runner-up within 1 % of the best error. Taking the
+these three studies 34 of 40 (nerve cord), 72 of 120 (hemibrain) and 10 of 32 (vision) fits have a runner-up within 1 % of the best error. Taking the
 runner-up in those fits moves medians by at most 0.0901 and changes no verdict (exploratory); a shift of that size
 from a near-tie means theta itself is poorly identified.
 
@@ -582,8 +596,9 @@ Every change made after some results were known, with its date (git commit dates
 Supplementary Table 1) and reason. None changed a planned verdict; each planned verdict is reported as planned.
 
 1. *Lead predictor* (2026-12-08, plan `analysis_plan_revision.md`, 5bddbc4). The earlier plans made the wiring correction
-   the lead predictor and the reduction a comparator. After an internal cold review (not peer review) pointed out that the reduction scored within
-   about 0.01 of the wiring correction in every direction (`docs/review_cold_2026-12-08.md`), the reduction became the
+   the lead predictor and the reduction a comparator. After an internal cold review (not peer review) pointed out that the forward model through the target's
+   wiring scored within about 0.01 of the wiring correction in every direction and the reduction as high (0.890 to
+   0.906; `docs/review_cold_2026-12-08.md`), the reduction became the
    lead. The earlier lead outcome, the wiring correction against no
    correction by the test over channel sets, held in all four directions (Table 1 note).
 2. *Primary test* (2026-12-08, same plan; channel-level retests of every earlier prediction under
@@ -625,7 +640,7 @@ its run (Supplementary note 3).
 github.com/flyconnectome/flywire_annotations (commit a83b277, 2026-09-29); the male CNS v1.0 official flat files
 (connectome weights and body annotations at minimum confidence 0.5, body neurotransmitters; Berg et al. 2026);
 BANC release 888 (edge list and metadata; Bates, Phelps et al. 2026); the Princeton synapse table for FlyWire v783
-(`connections_princeton_no_threshold.csv.gz`, FlyWire Codex storage, `codex/data/fafb/783/`; Yu et al. 2025). All were downloaded on 2026-12-01; the code records each input file's SHA-256 in every result file.
+(`connections_princeton_no_threshold.csv.gz`, FlyWire Codex storage, `codex/data/fafb/783/`; Yu et al. 2025). All were downloaded on 2026-12-01, the Princeton synapse table on 2026-12-02; each simulation's meta file records the SHA-256 of its input files.
 No connectome data are redistributed with the code.
 
 **Recordings.** Median auditory responses of Pacheco et al. (2021) and the antennal-lobe responses of Churgin et
@@ -637,11 +652,12 @@ of the male CNS v1.0 and BANC release 888 (built from the same files as the brai
 **Code.** All simulation and analysis code, the frozen analysis plans with their commit history, and every result
 file named in the text are in the project repository [repository address and commit to be added on release].
 Simulations ran on NVIDIA L40S, H200 and A100 GPUs (each run's meta file records its GPU) with PyTorch 2.15.0 (CUDA 13.2), Python 3.13.18, NumPy 2.5.3 and SciPy 1.18.1;
-the reference simulator is Brian2 2.11.0, against which the PyTorch simulator matches spike for spike on CPU.
-Exact package versions are in `requirements-lock.txt`.
+the reference simulator is Brian2 2.11.0; the NumPy simulator matches it spike for spike, and the PyTorch simulator
+matches the NumPy one on CPU. Package versions are in `requirements-lock.txt`; the PyTorch version is in each run's
+meta file.
 
-**Author contributions.** E.S. is the sole author: he designed the study, ran the simulations and analyses, and wrote
-the paper. **Competing interests.** None. **Funding.** This work received no specific funding. Simulations were run on
+**Author contributions.** E.S. is the sole author: he designed and directed the study and its analyses, with the AI
+assistance described below, and edited and approved the paper. **Competing interests.** None. **Funding.** This work received no specific funding. Simulations were run on
 computing resources of the Georgia Institute of Technology.
 
 **Use of AI tools.** An AI assistant (Claude, Anthropic) was used throughout: to write and run the analysis code,
@@ -653,7 +669,7 @@ file in the repository. The author directed the project and takes responsibility
 
 1. Ahmadian, Y., Rubin, D. B. & Miller, K. D. Analysis of the stabilized supralinear network. *Neural Comput.* **25**, 1994–2037 (2013). https://doi.org/10.1162/NECO_a_00472
 2. Azevedo, A., Lesser, E., Phelps, J. S. et al. Connectomic reconstruction of a female *Drosophila* ventral nerve cord. *Nature* **631**, 360–368 (2024). https://doi.org/10.1038/s41586-024-07389-x
-3. Baker, C. A., McKellar, C., Pang, R., Nern, A., Dorkenwald, S., Pacheco, D. A., Eckstein, N., Funke, J., Dickson, B. J. & Murthy, M. Neural network organization for courtship-song feature detection in *Drosophila*. *Curr. Biol.* **32**, 3317-3333 (2022). https://doi.org/10.1016/j.cub.2022.06.019
+3. Baker, C. A., McKellar, C., Pang, R., Nern, A., Dorkenwald, S., Pacheco, D. A., Eckstein, N., Funke, J., Dickson, B. J. & Murthy, M. Neural network organization for courtship-song feature detection in *Drosophila*. *Curr. Biol.* **32**, 3317–3333.e7 (2022). https://doi.org/10.1016/j.cub.2022.06.019
 4. Bates, A. S., Phelps, J. S., Kim, M. et al. Distributed control circuits across a brain-and-cord connectome. *Nature* **656**, 957–970 (2026). https://doi.org/10.1038/s41586-026-10735-w
 5. Beiran, M. & Litwin-Kumar, A. Prediction of neural activity in connectome-constrained recurrent networks. *Nat. Neurosci.* **28**, 2561–2574 (2025). https://doi.org/10.1038/s41593-025-02080-4
 6. Berg, S., Beckett, I. R., Costa, M. et al. Sexual dimorphism in the complete *Drosophila* male central nervous system connectome. *Cell* **189**, 5504–5526.e15 (2026). https://doi.org/10.1016/j.cell.2026.08.015
@@ -769,7 +785,8 @@ in many searches (11 of 40 for ridge, 30 of 40 for the perceptron's width), and 
 map from 0.435 to 0.614 to 0.551 to 0.642; neither changes the comparison. With widened grids the activity-only
 learners beat no correction in 28 of 40 learner, direction and size cases, by small amounts (counted from the
 gain-over-no-correction verdicts in `results/learners/pair_*.json`: five learners, two data sizes, four directions).
-Over channel sets in the widened-grid study the wiring correction is ahead of the best learned map by +0.136 to +0.173
+Over channel sets in the widened-grid study, at the main study's data size, the wiring correction is ahead of the best
+learned map by +0.136 to +0.173 (+0.137 to +0.178 at four times the data)
 (`docs/learners_results.md`). When the best learned map is the global gain, as from male right to FlyWire right in the
 main study and in all 16 model-class rows (Supplementary note 3), "beats the best learned map" is the same comparison
 as "beats no correction", because a global gain cannot change a correlation.
@@ -856,7 +873,7 @@ the side relabelling (0.397 against 0.464, -0.075, p = 2e-04, in the metrics stu
 sides of FlyWire, without a prediction, the same happens from left to right (-0.090, p = 3e-11). 0.877 to 0.939 of the
 units are zero in both the prediction and the target, and over the units that are non-zero in the prediction, the
 source or the target, the wiring correction is ahead in all four directions (0.442 to 0.579 against 0.279 to 0.390;
-descriptive). The reversal is a property of the ties, not of the prediction. The planned median absolute log error
+descriptive). The reversal is consistent with an effect of the ties rather than of the prediction (descriptive). The planned median absolute log error
 takes each predictor's median over units active in the prediction or in the target; learned maps give a small non-zero
 value to almost every unit and so are scored mostly on units silent in the target. We found this only after the run,
 so the failed verdict (0 of 4 against the best learned map) stands as the planned outcome; a corrected version on units
@@ -877,8 +894,8 @@ to +0.069, over the source's other side +0.042 to +0.061 and over the restricted
 change score the wiring correction reaches 0.628 to 0.755 (ceiling 0.967 to 0.970) against 0.119 to 0.207 with the
 source's other side, with specificity +0.465 to +0.487 of a possible +0.5, each over channel sets and over single
 channels (32 to 33 channels). The reduction scores 0.834 to 0.853 on the whole response; the differences from the
-wiring correction (+0.002 to +0.018) are not significant. Against the reduction referenced to the source activity, the
-wiring correction holds in 0 of 4 directions. Purely excitatory types with at least five neurons per side are not a
+wiring correction (+0.002 to +0.018) are not significant. On the change score, against the reduction referenced to the source activity,
+the wiring correction holds in 0 of 4 directions. Purely excitatory types with at least five neurons per side are not a
 random sample of non-sensory types, the pilot "selects for weak or local effects", as its plan said in advance, and the
 higher uncorrected agreement here (0.784 to 0.806) was not tested as an explanation of the smaller gain.
 
@@ -900,7 +917,8 @@ of the best learned map in only one (Figure 6f).
 **Recorded sex differences.** No published recording compares, in both sexes, any of the cell types the model predicts
 to differ. Of five case checks planned against recordings in both sexes (`docs/sexdiff_cases_results.md`), four were not
 testable in this model: song-detector neurons are not driven by Johnston's-organ input in either connectome, olfactory
-drive ignites the model, and the visual descending neuron is not reached by photoreceptor drive. The fifth is a wiring
+drive ignites the model, and the visual descending neuron could not be tested because the visual channels are photoreceptors and its
+reported input route (LC10) is not a channel. The fifth is a wiring
 observation, not a test of the simulation: projection neurons of the cVA-sensing glomerulus DA1 send 24.57 to 27.06
 calibrated synapses per neuron to one lateral-horn cluster (aSP-f) in the male CNS and none in FlyWire, and 2.83 to
 3.00 to another (aSP-g) in FlyWire against 0.00 to 0.50 in the male CNS. The planned verdict is "agrees" with the
@@ -911,8 +929,7 @@ therefore treat it as unresolved, not as agreement.
 **Stimulation.** A stimulation pattern chosen from the wiring difference did not make one connectome respond more like
 the other on the units that receive no drive, the primary outcome: agreement is 0.255 to 0.407 without stimulation and
 changes by -0.013 to +0.019 with it (planned; descriptive). The prediction that it improves held in 1 of 4 directions
-and that it beats all three controls in 2 of 4 (0 of 4 under the original male side labels; it now holds where the
-controls lose more, not where the pattern gains).
+and that it beats all three controls in 2 of 4 (0 of 4 under the original male side labels).
 
 ## Supplementary note 7: olfactory ignition
 
