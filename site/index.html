@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=31">
+<link rel="stylesheet" href="assets/style.css?v=32">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -157,10 +157,15 @@
             gives a cell type, the stronger its recorded response.</dd>
           <dt>Happened</dt><dd data-neg="baker-what"></dd>
           <dt>Checked</dt><dd data-neg="baker-checked"></dd>
-          <dt>Candidates</dt><dd>Transmitter signs (predicted from images, and known to carry errors), how the model's
-            output is read against calcium imaging, the mapping of recorded lines to cell types, the stimulus, and the
-            dominance of inhibition. An exploratory analysis with a plan frozen first is checking them; no cause is
-            established yet.</dd>
+          <dt>Diagnosis</dt><dd>An exploratory diagnosis, with its plan fixed before it ran, found no confirmed cause,
+            and the verdict above stands. What it found is consistent with this: the model does reach the cell types that
+            respond most, but through inhibition. Those types receive mostly inhibitory input in the model, much of it
+            from a single GABAergic neuron type, CB3911. The reversal comes mostly from the sine-song zone of Johnston's
+            organ (JO-B) and grows with the drive rate.</dd>
+          <dt>Ruled out</dt><dd>Low-confidence transmitter predictions, the mapping of recorded lines to cell types, which
+            Johnston's organ neurons are driven, neuron size, the scale of the calcium signal and rebound responses were
+            each checked; none explains the reversal.
+            <a href="{{REPO_URL}}/blob/main/docs/baker_diag_results.md">Diagnosis results</a>.</dd>
         </dl>
       </div>
       <div class="fig"><div class="figbox" id="fig-baker"></div></div>
@@ -363,9 +368,9 @@ prereg-kit numbers paper.md results/*.json --rounding</code></pre>
     third-party requests.</p>
 </footer>
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
-<script src="data/site_data.js?v=31"></script>
-<script src="data/brain3d.js?v=31"></script>
-<script src="assets/brain3d_view.js?v=31"></script>
-<script src="assets/app.js?v=31"></script>
+<script src="data/site_data.js?v=32"></script>
+<script src="data/brain3d.js?v=32"></script>
+<script src="assets/brain3d_view.js?v=32"></script>
+<script src="assets/app.js?v=32"></script>
 </body>
 </html>

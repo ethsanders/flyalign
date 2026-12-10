@@ -59,7 +59,10 @@ by the number check in `tools/prereg-kit/`.
 
 Not planned tests. Each says so at its top; none changes a planned verdict.
 
+- [baker_diag_results.md](baker_diag_results.md): Why the model inverts the Baker et al. 2022 ranking: exploratory diagnosis (results)
 - [banc_diagnosis.md](banc_diagnosis.md): Why BANC's right side is poorly described by its own reduction: a diagnosis (exploratory)
+- [diag_pacheco_results.md](diag_pacheco_results.md): Why the Pacheco et al. 2021 checks failed: exploratory diagnosis, results
+- [diag_vision_results.md](diag_vision_results.md): Why the vision comparisons failed: exploratory diagnosis, results
 - [exploratory_olfactory_dose.md](exploratory_olfactory_dose.md): Exploratory: olfactory channels at lower stimulation rates (written 2026-12-03, before the run)
 - [repro_results.md](repro_results.md): Reproducibility of the analyses computed on another cluster
 - [state_sensitivity_results.md](state_sensitivity_results.md): Second-state sensitivity of the primary brain pair (exploratory)
@@ -92,6 +95,7 @@ Written inside the project: the cold reviews are by an AI reviewer given the cod
 ## Design, methods and reference
 
 - [ADR-0001-backend.md](ADR-0001-backend.md): ADR-0001: Simulation backend
+- [analysis_plan_baker_inhibition.md](analysis_plan_baker_inhibition.md): Plan: does inhibition from three hub GABAergic types produce the inverted Baker ranking in the model? (confirmatory test of an in-model mechanism)
 - [analysis_plan_diag_baker.md](analysis_plan_diag_baker.md): Plan: why the model inverts the Baker et al. 2022 ranking (exploratory diagnosis)
 - [analysis_plan_diag_pacheco.md](analysis_plan_diag_pacheco.md): Plan: why the Pacheco et al. 2021 checks failed (EXPLORATORY DIAGNOSIS)
 - [analysis_plan_diag_vision.md](analysis_plan_diag_vision.md): Plan: why the vision comparisons failed (EXPLORATORY DIAGNOSIS)
