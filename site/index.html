@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=39">
+<link rel="stylesheet" href="assets/style.css?v=40">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -388,7 +388,7 @@
           which is checked against the authors' Brian2 code.</p>
         <h3>Pre-registration integrity kit</h3>
         <p><code>prereg-kit</code> is not specific to this project. From git history it checks that each analysis plan
-          was committed before the first result that cites it, and it checks that each number in a manuscript appears in a
+          was committed no later than the first result that cites it (the same commit counts), and it checks that each number in a manuscript appears in a
           reference or result file.</p>
 <pre><code>pip install ./tools/prereg-kit
 prereg-kit plans --plans "docs/analysis_plan*.md"
@@ -438,9 +438,9 @@ prereg-kit numbers paper.md results/*.json --rounding</code></pre>
     third-party requests.</p>
 </footer>
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
-<script src="data/site_data.js?v=39"></script>
-<script src="data/brain3d.js?v=39"></script>
-<script src="assets/brain3d_view.js?v=39"></script>
-<script src="assets/app.js?v=39"></script>
+<script src="data/site_data.js?v=40"></script>
+<script src="data/brain3d.js?v=40"></script>
+<script src="assets/brain3d_view.js?v=40"></script>
+<script src="assets/app.js?v=40"></script>
 </body>
 </html>

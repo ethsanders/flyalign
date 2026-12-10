@@ -6,11 +6,11 @@ Standard library only (Python 3.10 or later), plus `git` on the path.
 
 1. **Plans frozen before results.** For each analysis plan, find the first commit where the plan says it is frozen
    (a marker you choose), and the first commit where a results document cites the plan. Then check that the first
-   commit is an ancestor of the second.
+   commit is an ancestor of the second, or the same commit: the plan was committed no later than its first result.
 2. **Every number backed.** Check that every number printed in a manuscript also appears in a reference document or
    a result file, either exactly or, if you allow it, rounded to the precision the manuscript prints.
 
-It was written for the flyalign project. There, 30 analysis plans were each frozen before the results that cite them,
+It was written for the flyalign project. There, 30 analysis plans were each committed no later than the results that cite them,
 and the manuscript's numbers were checked against a source-annotated draft.
 
 ## Install

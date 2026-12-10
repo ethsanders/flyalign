@@ -91,7 +91,7 @@ rulebooks) that are not part of this repository; the plans are kept verbatim. Re
 arrays are not included and the scripts named in each results document regenerate them.
 
 `tools/prereg-kit/` is a separate, dependency-free package for any field: it checks from git history that each
-analysis plan was committed before the first results citing it, and that every number in a manuscript occurs in a
+analysis plan was committed no later than the first results citing it (the same commit counts), and that every number in a manuscript occurs in a
 reference or result file. See its README.
 
 `.github/workflows/ci.yml` runs the tests, the prereg-kit tests, and a check that the website's data and the
