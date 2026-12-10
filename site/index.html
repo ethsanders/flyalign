@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=32">
+<link rel="stylesheet" href="assets/style.css?v=33">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -179,6 +179,13 @@
             regions where the two connectomes' simulations differ most should be those where real flies differ most.</dd>
           <dt>Happened</dt><dd data-neg="pacheco-what"></dd>
           <dt>Checked</dt><dd data-neg="pacheco-checked"></dd>
+          <dt>Diagnosis</dt><dd>An exploratory diagnosis, with its plan fixed before it ran, found the shortfall in where
+            activity lies consistent with two choices fixed in the plan: the drive rate (lower rates match better) and
+            pooling the three recorded stimuli. Both readings are after the fact, and the verdict stands. For the
+            comparison between connectomes no cause was found: one neuropil, transmitter signs, near-silent cell types,
+            unequal numbers of driven ear neurons and pooling the sexes were each ruled out, and the name mapping was not
+            decided. The coefficient changes sign between drive rates, so it is not a stable property of the model.
+            <a href="{{REPO_URL}}/blob/main/docs/diag_pacheco_results.md">Diagnosis results</a>.</dd>
         </dl>
       </div>
       <div class="fig"><div class="figbox" id="fig-pacheco"></div></div>
@@ -206,6 +213,11 @@
           <dt>A condition</dt><dd>The connectomes sign photoreceptors differently: all output is inhibitory in the male
             CNS, mixed in FlyWire. Photoreceptor outputs were made excitatory in both, and random input to photoreceptor
             types is not light, so the result does not extend to vision in this model.</dd>
+          <dt>Diagnosis</dt><dd>An exploratory diagnosis found no cause. The sign rule was applied as intended, and neither
+            disagreement in downstream signs, the grouping of dorsal-rim photoreceptors nor unequal photoreceptor counts
+            tracks the failures. The closest candidate, few active target cell types where comparisons fail, fell just
+            short of its planned threshold.
+            <a href="{{REPO_URL}}/blob/main/docs/diag_vision_results.md">Diagnosis results</a>.</dd>
         </dl>
       </div>
       <div class="fig"><div class="figbox" id="fig-vision"></div></div>
@@ -368,9 +380,9 @@ prereg-kit numbers paper.md results/*.json --rounding</code></pre>
     third-party requests.</p>
 </footer>
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
-<script src="data/site_data.js?v=32"></script>
-<script src="data/brain3d.js?v=32"></script>
-<script src="assets/brain3d_view.js?v=32"></script>
-<script src="assets/app.js?v=32"></script>
+<script src="data/site_data.js?v=33"></script>
+<script src="data/brain3d.js?v=33"></script>
+<script src="assets/brain3d_view.js?v=33"></script>
+<script src="assets/app.js?v=33"></script>
 </body>
 </html>
