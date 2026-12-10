@@ -26,8 +26,8 @@ connectome pairs* ([docs/manuscript.md](docs/manuscript.md); preprint link to be
 - Its accuracy is established only within two synapses of the input (Results 4).
 
 **What this is not.** It is not a realistic fly brain, and nothing here is a statement about real flies. None of the
-nine planned tests against recorded fly activity held; across 25 auditory cell types the model ranked responses in the
-opposite order to recordings. An exploratory diagnosis found that reversal consistent with the model reaching the
+nine planned tests against recorded fly activity held; across 25 auditory cell types the model ranked responses
+largely opposite to the recordings. An exploratory diagnosis found that reversal consistent with the model reaching the
 most responsive types through inhibition from a few neurons; a test planned after it, removing those neurons' outgoing
 synapses, moved the ranking toward zero but short of the planned threshold (partial). A stimulation pattern chosen from
 the wiring difference did not reliably make one connectome respond more like the other. In vision the reduction's

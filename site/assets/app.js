@@ -432,8 +432,8 @@
 
   function negText() {
     const N = D.negatives, B = N.baker, P = N.pacheco, S = N.smell, V = N.vision, Dp = N.depth;
-    fillNeg("baker-what", ["The order came out reversed: Spearman ", { b: m3(B.r) }, ` over ${B.n} cell types (${B.flies} flies). Most of these types barely fire in the model, which is why net input rather than rate was compared.`]);
-    fillNeg("baker-checked", ["The result stays reversed with anatomy controlled for (", { b: m3(B.p2) }, "). The female connectome does not fit these recordings from female flies better than the male one."]);
+    fillNeg("baker-what", ["The ranking came out largely opposite to the recordings: Spearman ", { b: m3(B.r) }, ` over ${B.n} cell types (${B.flies} flies). Most of these types barely fire in the model, which is why net input rather than rate was compared.`]);
+    fillNeg("baker-checked", ["It stays largely opposite with anatomy controlled for (", { b: m3(B.p2) }, "). The female connectome does not fit these recordings from female flies better than the male one."]);
     fillNeg("pacheco-what", ["Where: Spearman ", { b: m3(P.p1.r) }, ` with neuropil size controlled (one-sided ${pf(P.p1.p_one_sided)}, ${P.p1.n} regions), short of the planned 0.01. Between connectomes: the model's difference between the two connectomes went the wrong way against recorded variability between flies (`, { b: m3(P.v1.r) }, `, ${P.v1.n} regions; figure).`]);
     fillNeg("pacheco-checked", [`Anatomy alone, controlled the same way, gets ${m3(P.anatomy.r)}, and the second prediction, that the simulation adds to anatomy, did not hold: it is not shown to add (${m3(P.p2.r)}, one-sided ${pf(P.p2.p_one_sided)}).`]);
     const pw = S.power.filter((r) => r.glomeruli === 20).map((r) => r.power);
