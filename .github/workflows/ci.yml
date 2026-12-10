@@ -34,5 +34,6 @@ jobs:
           python-version: "3.12"
       - run: pip install -e .
       - run: python site/build/build_site_data.py
-      - run: git diff --exit-code -- site/data
+      - run: python scripts/docs_index.py
+      - run: git diff --exit-code -- site/data docs/README.md
       - run: node --check site/assets/app.js && node --check site/assets/brain3d_view.js
