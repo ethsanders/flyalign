@@ -649,6 +649,11 @@ Supplementary Table 1) and reason. None changed a planned verdict; each planned 
    within-fold permutation null, applied on 2026-12-09 on the study's own code, holds for them in all four directions.
 8. *BANC diagnosis* (2026-12-08, `docs/banc_diagnosis.md`, 5dea571). Exploratory, after the partial BANC result; no
    remedy was frozen or tested, because each would be chosen after seeing the result.
+9. *Second activity state and failure diagnoses* (2026-12-09; `analysis_plan_state_sensitivity.md`, 628304a;
+   `analysis_plan_diag_baker.md`, 0832ef0; `analysis_plan_diag_pacheco.md` and `analysis_plan_diag_vision.md`, b83566d;
+   `analysis_plan_baker_inhibition.md`, 9a23f35). Exploratory analyses added after all planned results, each under a
+   plan frozen before it ran; the hypothesis of the inhibition test was chosen from the Baker diagnosis, which used
+   the recordings. None re-scores a planned test.
 
 Earlier post hoc changes are labelled where they are reported: the corrected sensory grouping of the three-connectome
 analysis (2026-12-02; Figure 8a), the corrected perceptron (Supplementary note 1) and the metric found ill-defined after
