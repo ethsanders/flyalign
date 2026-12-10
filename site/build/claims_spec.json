@@ -3,6 +3,24 @@
  "how_it_works": "Every {name} in a claim's text is filled from a result file by build_site_data.py; no number is typed here. A source is 'file.json:path', where the path uses dots, [i] and [*] (all elements); 'format' is one of value2, value3, range2, range3, srange3 (signed), int, minint, percent0, prange0 (fractions as a percent range), intrange20 (fractions of 20 as counts).",
  "claims": [
   {
+   "id": "lede",
+   "text": "Run one whole-brain fly model (Shiu et al. 2024) on two different connectomes, give both the same stimulus, and different neurons fire. Most of that difference can be predicted without simulating the second brain: the stimulus, the second connectome's wiring and three numbers fitted on the first brain's simulation reproduce its response at a correlation of {across}. Changing only how synapses were detected in one connectome, before calibration, shifts the response about as much as switching to another animal ({det_uncal}, against {male_uncal}). These are statements about the model, not about real flies: none of the planned comparisons with recordings held.",
+   "values": {
+    "across": {
+     "source": "results/revision/results.json:directions[*].medians.S_forward",
+     "format": "range3"
+    },
+    "det_uncal": {
+     "source": "results/syndet/results.json:secondary.sides[*].medians.detector",
+     "format": "range2"
+    },
+    "male_uncal": {
+     "source": "results/syndet/results.json:secondary.sides[*].medians.connectome",
+     "format": "range2"
+    }
+   }
+  },
+  {
    "id": "transfer",
    "text": "Fitted on one connectome, the reduction predicts the other connectome's response to held-out channels at {across}. Fitted on that connectome itself, it scores {within}. The loss from moving it is {loss}; a negative value means the moved reduction did better. This is expected: both simulations share their neuron model, so the reduction describes the model, not brains.",
    "values": {

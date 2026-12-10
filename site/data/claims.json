@@ -2,6 +2,16 @@
  "status": "Current claim after the 2026-12-08 revision (framing rule frozen in docs/analysis_plan_revision.md). Numbers are filled from results/revision/results.json, results/edgesplit/results.json and earlier result files; see docs/revision_results.md and docs/edgesplit_results.md.",
  "claims": [
   {
+   "id": "lede",
+   "text": "Run one whole-brain fly model (Shiu et al. 2024) on two different connectomes, give both the same stimulus, and different neurons fire. Most of that difference can be predicted without simulating the second brain: the stimulus, the second connectome's wiring and three numbers fitted on the first brain's simulation reproduce its response at a correlation of 0.890 to 0.906. Changing only how synapses were detected in one connectome, before calibration, shifts the response about as much as switching to another animal (0.64 to 0.74, against 0.64 to 0.70). These are statements about the model, not about real flies: none of the planned comparisons with recordings held.",
+   "pending": null,
+   "sources": {
+    "across": "results/revision/results.json:directions[*].medians.S_forward",
+    "det_uncal": "results/syndet/results.json:secondary.sides[*].medians.detector",
+    "male_uncal": "results/syndet/results.json:secondary.sides[*].medians.connectome"
+   }
+  },
+  {
    "id": "transfer",
    "text": "Fitted on one connectome, the reduction predicts the other connectome's response to held-out channels at 0.890 to 0.906. Fitted on that connectome itself, it scores 0.885 to 0.913. The loss from moving it is −0.015 to +0.012; a negative value means the moved reduction did better. This is expected: both simulations share their neuron model, so the reduction describes the model, not brains.",
    "pending": null,
