@@ -55,7 +55,7 @@ constrain a network's dynamics when cell parameters are unknown (Beiran and Litw
 (Kakaria and de Bivort 2017), and measured propagation in *C. elegans* departs from anatomy (Randi et al. 2023).
 Wiring variation between flies has been tied to behavioural individuality (Linneweber et al. 2020), variation in
 neural responses to individual preference (Churgin et al. 2025), and, within one fly, wiring to functional variation
-through a model (Tobin et al. 2017), connectomes have been
+through a model (Tobin et al. 2017). Connectomes have been
 compared across individuals and development (Witvliet et al. 2021; Gerhard et al. 2017) and between hemispheres
 (Winding et al. 2023), and statistical tests such as those of bilateral symmetry in the larval connectome (Pedigo
 et al. 2023) compare wiring directly. We ask instead what a wiring difference does to simulated activity. The question
@@ -600,19 +600,19 @@ neurons per side and only net excitatory neurons (241 types; 40 drawn; 37 surviv
 Each study's plan (question, simulations, analysis, predictions, meaning of each outcome) was committed before the
 simulation or analysis it describes. Supplementary Table 1 lists the 47 plans with the commit and date of each freeze (freeze times are git commit
 times in the project repository);
-for all 46 with a results document the freeze precedes the first results. What a reader can check is commit order:
+for all 46 with a results document the freeze was committed no later than the first results (in the same commit for some; see the note to Supplementary Table 1). What a reader can check is commit order:
 for the nerve-cord, vision, hemibrain, Baker and depth studies and the official rerun, the commit adding the frozen plan
 precedes the first commit adding the main simulation output by 9 to 87 minutes, and the simulations those commits hold
 ran for 4 to 1742 seconds of recorded wall time (`docs/review4_results.md`). Pilot runs and wiring censuses preceded
 several freezes, as their plans provided (the vision pilot by four minutes). Commit order cannot show that no
 simulation was run and discarded before a freeze: the simulation result files record package versions, hardware, wall
-time and the SHA-256 of every input file, but no clock time and no code commit, and the job logs record no times. A
+time and, except in the stimulation studies, the SHA-256 of every input file, but no clock time and no code commit, and the job logs record no times. A
 third-party timestamp of the plans (for example a deposit at release) would be needed for more. Anything beyond a plan is labelled post hoc
 or exploratory. After the main results existed, an internal audit (an AI reviewer given the analysis code without our
 conclusions; not journal peer review; `docs/audit_2026-12-02.md`) found no leakage of the target's activity into the wiring correction or across folds, but found weaknesses
 (controls that could not fail, pseudoreplicated p-values, learned-map grids at their edge, an error in the
-three-connectome analysis, among others); the controls of section 3, the reduction, the units without direct input and the distance analysis of section 4,
-the test over channel sets, the post hoc three-connectome correction and the widened-grid study are the responses. The
+three-connectome analysis, among others); the controls of section 3, the reduction and the units without direct input of section 4,
+the test over channel sets, the post hoc three-connectome correction and the widened-grid study are the responses (the distance analysis of section 4 answers the later cold review). The
 plan for the olfactory study did not name the runaway state as the expected obstacle, although the project's first
 study had recorded that 50 of 53 olfactory stimuli ended in it.
 
@@ -670,7 +670,7 @@ its run (Supplementary note 3).
 github.com/flyconnectome/flywire_annotations (commit a83b277, 2026-09-29); the male CNS v1.0 official flat files
 (connectome weights and body annotations at minimum confidence 0.5, body neurotransmitters; Berg et al. 2026);
 BANC release 888 (edge list and metadata; Bates, Phelps et al. 2026); the Princeton synapse table for FlyWire v783
-(`connections_princeton_no_threshold.csv.gz`, FlyWire Codex storage, `codex/data/fafb/783/`; Yu et al. 2025). All were downloaded on 2026-12-01, the Princeton synapse table on 2026-12-02; each simulation's meta file records the SHA-256 of its input files.
+(`connections_princeton_no_threshold.csv.gz`, FlyWire Codex storage, `codex/data/fafb/783/`; Yu et al. 2025). All were downloaded on 2026-12-01, the Princeton synapse table on 2026-12-02; the meta files of every simulation except those of the stimulation studies (`results/stim`, `results/xstim`) and one synthetic-individual run record the SHA-256 of their input files.
 No connectome data are redistributed with the code.
 
 **Recordings.** Median auditory responses of Pacheco et al. (2021) and the antennal-lobe responses of Churgin et
@@ -712,11 +712,11 @@ file in the repository. The author directed the project and takes responsibility
 12. Feilong, M., Nastase, S. A., Jiahui, G. et al. The individualized neural tuning model: precise and generalizable cartography of functional architecture in individual brains. *Imaging Neurosci.* **1**, imag-1-00032 (2023). https://doi.org/10.1162/imag_a_00032
 13. Gallego, J. A., Perich, M. G., Chowdhury, R. H., Solla, S. A. & Miller, L. E. Long-term stability of cortical population dynamics underlying consistent behavior. *Nat. Neurosci.* **23**, 260–270 (2020). https://doi.org/10.1038/s41593-019-0555-4
 14. Gerhard, S., Andrade, I., Fetter, R. D., Cardona, A. & Schneider-Mizell, C. M. Conserved neural circuit structure across *Drosophila* larval development revealed by comparative connectomics. *eLife* **6**, e29089 (2017). https://doi.org/10.7554/eLife.29089
-15. Gerstner, W., Kistler, W. M., Naud, R. et al. *Neuronal Dynamics: From Single Neurons to Networks and Models of Cognition* (Cambridge Univ. Press, 2014). https://doi.org/10.1017/CBO9781107447615
+15. Gerstner, W., Kistler, W. M., Naud, R. & Paninski, L. *Neuronal Dynamics: From Single Neurons to Networks and Models of Cognition* (Cambridge Univ. Press, 2014). https://doi.org/10.1017/CBO9781107447615
 16. Grytskyy, D., Tetzlaff, T., Diesmann, M. & Helias, M. A unified view on weakly correlated recurrent networks. *Front. Comput. Neurosci.* **7**, 131 (2013). https://doi.org/10.3389/fncom.2013.00131
 17. Hahnloser, R. H. R., Sarpeshkar, R., Mahowald, M. A., Douglas, R. J. & Seung, H. S. Digital selection and analogue amplification coexist in a cortex-inspired silicon circuit. *Nature* **405**, 947–951 (2000). https://doi.org/10.1038/35016072
 18. Haxby, J. V., Guntupalli, J. S., Connolly, A. C. et al. A common, high-dimensional model of the representational space in human ventral temporal cortex. *Neuron* **72**, 404–416 (2011). https://doi.org/10.1016/j.neuron.2011.08.026
-19. Heinrich, L., Funke, J., Pape, C. et al. Synaptic cleft segmentation in non-isotropic volume electron microscopy of the complete *Drosophila* brain. In *Medical Image Computing and Computer Assisted Intervention – MICCAI 2018* (eds Frangi, A. F., Schnabel, J. A. et al.) 317–325 (Springer, 2018). https://doi.org/10.1007/978-3-030-00934-2_36
+19. Heinrich, L., Funke, J., Pape, C., Nunez-Iglesias, J. & Saalfeld, S. Synaptic cleft segmentation in non-isotropic volume electron microscopy of the complete *Drosophila* brain. In *Medical Image Computing and Computer Assisted Intervention – MICCAI 2018* (eds Frangi, A. F., Schnabel, J. A. et al.) 317–325 (Springer, 2018). https://doi.org/10.1007/978-3-030-00934-2_36
 20. Kakaria, K. S. & de Bivort, B. L. Ring attractor dynamics emerge from a spiking model of the entire protocerebral bridge. *Front. Behav. Neurosci.* **11**, 8 (2017). https://doi.org/10.3389/fnbeh.2017.00008
 21. Kohl, J., Ostrovsky, A. D., Frechter, S. & Jefferis, G. S. X. E. A bidirectional circuit switch reroutes pheromone signals in male and female brains. *Cell* **155**, 1610–1623 (2013). https://doi.org/10.1016/j.cell.2013.11.025
 22. Lappalainen, J. K., Tschopp, F. D., Prakhya, S. et al. Connectome-constrained networks predict neural activity across the fly visual system. *Nature* **634**, 1132–1140 (2024). https://doi.org/10.1038/s41586-024-07939-3

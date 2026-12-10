@@ -332,7 +332,7 @@ def fig5_robustness(out):
     save(fig, out, 'fig5_robustness')
     an = lambda r: [m for m in MULTS if m != '1' and SM[r][m] is not None]; g_all = lambda r, key: [v for m in an(r) for v in SM[r][m][key]]; full = lambda r, key: [m for m in an(r) if SM[r][m][key] == 4]
     CAP['fig5_robustness'] = (
-        '**Figure 5. Robustness of the main result.** In every panel one marker is one primary direction. '
+        '**Figure 5. Robustness of the main result.** In panels a and b, and in the top and middle of c, one marker is one primary direction. '
         f"**a** Three other classes of neuron model, one of them under two parameter schemes (four variants), each simulated with its own stimulus library ({one([n for c, _ in CLASSES for n in cls_n[c]], '{}')} stimuli analysed), next to the main study. Median pattern correlation on unseen channels: "
         f"no correction {rng([v for c, _ in CLASSES for v in cls_r[c]])} and W-diff {rng([v for c, _ in CLASSES for v in cls_w[c]])} across the four variants (main study {rng(cls_r['main'])} and {rng(cls_w['main'])}). "
         f"The planned criteria MC1 and MC2 of the model-class study hold in {mc['MC1']} and {mc['MC2']} of {4 * len(CLASSES)} class-by-direction cases. "
