@@ -348,8 +348,17 @@ cell types of female flies (111 flies used); we mapped each type to FlyWire neur
 predicted that the model's net synaptic input to a type (most of these types barely fire in the model) would rank the
 recorded responses. It ranked them in the opposite order (Spearman -0.677, n = 25, Figure 9; the plan's one-sided test does not
 pass), also beyond anatomy (-0.691); the preference for pulse or sine song was not predicted (+0.178, p = 0.21), and
-the female connectome did not fit these female recordings better than the male one (`docs/baker_results.md`). The
-cause was not analysed. In this auditory pathway, the model's ranking of cell types is not supported by recordings.
+the female connectome did not fit these female recordings better than the male one (`docs/baker_results.md`).
+An exploratory diagnosis under a frozen plan (`docs/baker_diag_results.md`) found the inversion consistent with
+the model reaching the most responsive types through inhibition: across types, inhibitory input to a type rises with
+its recorded response (Spearman +0.402), and much of that input comes from a few GABAergic neurons, chiefly CB3911.
+Low-confidence transmitter predictions, the mapping of types to neurons, which Johnston's-organ neurons are driven,
+neuron size, the scale of the calcium signal and rebound responses were each ruled out. A test in the full spiking
+model, planned after the diagnosis (`docs/baker_inhibition_results.md`), removed the outgoing synapses of the three hub
+types (CB3911, AN_multi_33, CB3882; four neurons): the ranking moved from -0.677 to -0.039, short of the planned 0 or
+above (partial); making them excitatory instead gave +0.075. The matched control was weak, since the only eligible
+control types barely fire and removing them changed nothing. This locates the inversion in the model's inhibition
+from a few neurons; whether these neurons inhibit these types in real flies is not tested here. In this auditory pathway, the model's ranking of cell types is not supported by recordings.
 
 **Vision and smell.** Only three photoreceptor channels match between FlyWire and the male CNS, and the connectomes
 sign photoreceptors differently: all output is inhibitory in the male CNS (histaminergic), while FlyWire's released
