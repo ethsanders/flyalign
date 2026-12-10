@@ -1,0 +1,3401 @@
+{
+ "plan": "docs/analysis_plan_diag_pacheco.md",
+ "plan_commit": "b83566d",
+ "inputs": {
+  "/localscratch/<user>/flyalign/data/pacheco_raw/median_auditory_responses_wildtype.h5": "04730553f0da3b4ee5f1fb06a6d7956bb0bdb7d3ad9bd6cc346be13dd551051f",
+  "/localscratch/<user>/flyalign/data/flywire_neuropil/per_neuron_neuropil_count_pre_783.feather": "35442a46f076892dff91bd6e55fa1489b3acc64fda1d35cee7dbbbbc509a3dff",
+  "/localscratch/<user>/flyalign/data/flywire_neuropil/per_neuron_neuropil_count_post_783.feather": "e2418f4794fe47984bb4bc15ffc194003ea8e349a428551f30af94947d85d712",
+  "results/pacheco/sim/counts_flywire.npz": "699813b14653cba9bc6fa5daeafedacb81adb0afa7cb6ddae187f1c511be1443",
+  "results/pacheco/sim/counts_male.npz": "432c01e881655231bd0e1293fa913047ca2be86badc5dcee00661bd792a4843a",
+  "results/pacheco/sim/driven_flywire.npy": "2b3cec735019c09a6999724242b2ee2a4d22122db83980f4a08a05a65329646a",
+  "results/pacheco/sim/driven_male.npy": "177ad7419bf239f297dd5bf77ad537d1c29fc61d46c507a860c60722a11e20b9",
+  "results/baker/sim/counts_flywire_zones.npz": "569a99ea968965ebd41efa671d6e3cbb20779437d3f30dfa8261822fbcd295d5",
+  "results/baker/mapping.json": "7ce76829dd5ad3aa444c0ce56f4bbc640f7fbe85ff74b8d952467f44b3eaad13",
+  "results/baker/results.json": "887e7a97038f7f53b8393fc191ee273dae814f423078920d78b0bafa805a7db3",
+  "results/pacheco/results.json": "63292309f416db8aa370faa1fb49821f939fbd0268feee64a7020e3d1423c410"
+ },
+ "check0": {
+  "passed": true,
+  "differences": [],
+  "r": {
+   "P1": 0.366,
+   "P2": 0.2123,
+   "anatomy_alone": 0.3079,
+   "P1_stimulated_neurons_excluded": 0.366,
+   "raw_spearman_where": 0.5139,
+   "V1": -0.5804,
+   "V2": -0.6413,
+   "variability_vs_hop": 0.8193,
+   "model_difference_vs_hop": 0.1071
+  },
+  "n": {
+   "P1": 36,
+   "P2": 36,
+   "anatomy_alone": 36,
+   "P1_stimulated_neurons_excluded": 36,
+   "raw_spearman_where": 36,
+   "V1": 12,
+   "V2": 12,
+   "variability_vs_hop": 22,
+   "model_difference_vs_hop": 15
+  }
+ },
+ "r_full_P1": 0.366,
+ "r_crit_P1_p01": 0.3916,
+ "A1": {
+  "groups": [
+   {
+    "group": "SAD013",
+    "neurons": 2,
+    "driven": 0,
+    "mean_rate": 18.0,
+    "r_without": 0.3794,
+    "d": 0.0134,
+    "top_neuropils": [
+     "IPS",
+     "WED",
+     "SAD"
+    ]
+   },
+   {
+    "group": "DNp12",
+    "neurons": 2,
+    "driven": 0,
+    "mean_rate": 29.75,
+    "r_without": 0.3769,
+    "d": 0.0109,
+    "top_neuropils": [
+     "GNG",
+     "WED",
+     "SAD"
+    ]
+   },
+   {
+    "group": "PVLP010",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 1.0,
+    "r_without": 0.375,
+    "d": 0.009,
+    "top_neuropils": [
+     "AVLP",
+     "PVLP",
+     "AMMC"
+    ]
+   },
+   {
+    "group": "CB0677",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 1.0,
+    "r_without": 0.371,
+    "d": 0.005,
+    "top_neuropils": [
+     "VES",
+     "IPS",
+     "LAL"
+    ]
+   },
+   {
+    "group": "DNp18",
+    "neurons": 2,
+    "driven": 0,
+    "mean_rate": 2.0,
+    "r_without": 0.3702,
+    "d": 0.0042,
+    "top_neuropils": [
+     "SPS",
+     "SAD",
+     "IPS"
+    ]
+   },
+   {
+    "group": "PVLP076",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 1.0,
+    "r_without": 0.3695,
+    "d": 0.0035,
+    "top_neuropils": [
+     "AVLP",
+     "PVLP",
+     "PLP"
+    ]
+   },
+   {
+    "group": "PVLP141",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 1.0,
+    "r_without": 0.3677,
+    "d": 0.0017,
+    "top_neuropils": [
+     "AVLP",
+     "SPS",
+     "PVLP"
+    ]
+   },
+   {
+    "group": "DNpe014",
+    "neurons": 2,
+    "driven": 0,
+    "mean_rate": 14.5,
+    "r_without": 0.3669,
+    "d": 0.0009,
+    "top_neuropils": [
+     "SPS",
+     "IPS",
+     "SAD"
+    ]
+   },
+   {
+    "group": "AN_multi_33",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 24.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AMMC",
+     "SAD",
+     "AVLP"
+    ]
+   },
+   {
+    "group": "CB0104",
+    "neurons": 2,
+    "driven": 0,
+    "mean_rate": 16.75,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SAD",
+     "AMMC",
+     "GNG"
+    ]
+   },
+   {
+    "group": "CB0307",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 35.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SAD",
+     "AMMC",
+     "GNG"
+    ]
+   },
+   {
+    "group": "CB0344",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 9.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SAD",
+     "IPS",
+     "AMMC"
+    ]
+   },
+   {
+    "group": "CB0466",
+    "neurons": 2,
+    "driven": 0,
+    "mean_rate": 22.75,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "WED",
+     "SAD",
+     "AVLP"
+    ]
+   },
+   {
+    "group": "CB0478",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 34.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SPS",
+     "SAD",
+     "IPS"
+    ]
+   },
+   {
+    "group": "CB0517",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 9.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SAD",
+     "IPS",
+     "AMMC"
+    ]
+   },
+   {
+    "group": "CB0534",
+    "neurons": 2,
+    "driven": 0,
+    "mean_rate": 15.25,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "GNG",
+     "AVLP",
+     "WED"
+    ]
+   },
+   {
+    "group": "CB0591",
+    "neurons": 2,
+    "driven": 0,
+    "mean_rate": 8.75,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SAD",
+     "GNG",
+     "AMMC"
+    ]
+   },
+   {
+    "group": "CB0758",
+    "neurons": 2,
+    "driven": 0,
+    "mean_rate": 15.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AMMC",
+     "SAD",
+     "WED"
+    ]
+   },
+   {
+    "group": "CB0956",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 2.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AVLP",
+     "AMMC",
+     "SAD"
+    ]
+   },
+   {
+    "group": "CB1038b",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 3.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SAD",
+     "AMMC",
+     "GNG"
+    ]
+   },
+   {
+    "group": "CB1038d",
+    "neurons": 2,
+    "driven": 0,
+    "mean_rate": 28.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SAD",
+     "AMMC",
+     "GNG"
+    ]
+   },
+   {
+    "group": "CB1125",
+    "neurons": 2,
+    "driven": 0,
+    "mean_rate": 6.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SAD",
+     "AMMC",
+     "IPS"
+    ]
+   },
+   {
+    "group": "CB1138",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 7.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "IPS",
+     "SAD",
+     "SPS"
+    ]
+   },
+   {
+    "group": "CB1231b",
+    "neurons": 2,
+    "driven": 0,
+    "mean_rate": 5.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SAD",
+     "AMMC",
+     "GNG"
+    ]
+   },
+   {
+    "group": "CB1425",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 12.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "WED",
+     "SAD",
+     "AVLP"
+    ]
+   },
+   {
+    "group": "CB1455",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 18.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SAD",
+     "WED",
+     "AMMC"
+    ]
+   },
+   {
+    "group": "CB1476",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 8.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AVLP",
+     "SAD",
+     "WED"
+    ]
+   },
+   {
+    "group": "CB1760",
+    "neurons": 3,
+    "driven": 0,
+    "mean_rate": 2.83,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "WED",
+     "AVLP",
+     "SAD"
+    ]
+   },
+   {
+    "group": "CB1817a",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 17.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AVLP",
+     "SAD",
+     "AMMC"
+    ]
+   },
+   {
+    "group": "CB1817b",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 1.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AVLP",
+     "AMMC",
+     "SAD"
+    ]
+   },
+   {
+    "group": "CB1908",
+    "neurons": 3,
+    "driven": 0,
+    "mean_rate": 9.17,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AVLP",
+     "SAD",
+     "AMMC"
+    ]
+   },
+   {
+    "group": "CB2034",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 12.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SAD",
+     "WED",
+     "AMMC"
+    ]
+   },
+   {
+    "group": "CB2162",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 15.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SAD",
+     "AMMC",
+     "GNG"
+    ]
+   },
+   {
+    "group": "CB2228",
+    "neurons": 2,
+    "driven": 0,
+    "mean_rate": 1.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AVLP",
+     "WED",
+     "SAD"
+    ]
+   },
+   {
+    "group": "CB2263",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 4.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SPS",
+     "IPS",
+     "GNG"
+    ]
+   },
+   {
+    "group": "CB2475",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 31.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "WED",
+     "SAD",
+     "AVLP"
+    ]
+   },
+   {
+    "group": "CB2521",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 10.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "WED",
+     "SAD",
+     "AMMC"
+    ]
+   },
+   {
+    "group": "CB2556",
+    "neurons": 4,
+    "driven": 0,
+    "mean_rate": 22.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AVLP",
+     "WED",
+     "SAD"
+    ]
+   },
+   {
+    "group": "CB2566",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 2.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "GNG",
+     "WED",
+     "SAD"
+    ]
+   },
+   {
+    "group": "CB2789",
+    "neurons": 4,
+    "driven": 0,
+    "mean_rate": 23.12,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SAD",
+     "WED",
+     "AMMC"
+    ]
+   },
+   {
+    "group": "CB2940",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 7.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AVLP",
+     "SAD",
+     "WED"
+    ]
+   },
+   {
+    "group": "CB3024",
+    "neurons": 4,
+    "driven": 0,
+    "mean_rate": 5.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SAD",
+     "WED",
+     "AMMC"
+    ]
+   },
+   {
+    "group": "CB3491",
+    "neurons": 4,
+    "driven": 0,
+    "mean_rate": 10.12,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "WED",
+     "AVLP",
+     "SAD"
+    ]
+   },
+   {
+    "group": "CB3581",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 4.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "WED",
+     "SAD",
+     "IPS"
+    ]
+   },
+   {
+    "group": "CB3588",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 7.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "WED",
+     "SAD",
+     "AVLP"
+    ]
+   },
+   {
+    "group": "CB3631",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 11.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "WED",
+     "SAD",
+     "AMMC"
+    ]
+   },
+   {
+    "group": "CB3710",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 6.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "WED",
+     "SAD",
+     "AVLP"
+    ]
+   },
+   {
+    "group": "CB3716",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 14.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "IPS",
+     "SPS",
+     "GNG"
+    ]
+   },
+   {
+    "group": "CB3741",
+    "neurons": 2,
+    "driven": 0,
+    "mean_rate": 13.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "IPS",
+     "SAD",
+     "WED"
+    ]
+   },
+   {
+    "group": "CB3876",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 57.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SAD",
+     "AMMC",
+     "GNG"
+    ]
+   },
+   {
+    "group": "CB3877",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 2.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AMMC",
+     "SAD",
+     "GNG"
+    ]
+   },
+   {
+    "group": "CB3878",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 5.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AMMC",
+     "SAD",
+     "GNG"
+    ]
+   },
+   {
+    "group": "CB3882",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 49.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AVLP",
+     "WED",
+     "SAD"
+    ]
+   },
+   {
+    "group": "CB3911",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 56.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AVLP",
+     "SAD",
+     "AMMC"
+    ]
+   },
+   {
+    "group": "CB3913",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 3.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SAD",
+     "WED",
+     "AMMC"
+    ]
+   },
+   {
+    "group": "CB4161",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 1.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AMMC",
+     "SAD",
+     "GNG"
+    ]
+   },
+   {
+    "group": "DNb06",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 34.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "IPS",
+     "SPS",
+     "GNG"
+    ]
+   },
+   {
+    "group": "DNg108",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 1.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "GNG",
+     "SAD",
+     "IPS"
+    ]
+   },
+   {
+    "group": "DNg24",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 6.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SAD",
+     "AMMC",
+     "GNG"
+    ]
+   },
+   {
+    "group": "DNg29",
+    "neurons": 2,
+    "driven": 0,
+    "mean_rate": 41.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SAD",
+     "AMMC",
+     "AVLP"
+    ]
+   },
+   {
+    "group": "DNg56",
+    "neurons": 2,
+    "driven": 0,
+    "mean_rate": 8.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "GNG",
+     "SAD",
+     "WED"
+    ]
+   },
+   {
+    "group": "DNg99",
+    "neurons": 2,
+    "driven": 0,
+    "mean_rate": 4.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SAD",
+     "IPS",
+     "GNG"
+    ]
+   },
+   {
+    "group": "DNge091",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 4.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SAD",
+     "GNG",
+     "AMMC"
+    ]
+   },
+   {
+    "group": "DNge113",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 15.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AMMC",
+     "SAD",
+     "GNG"
+    ]
+   },
+   {
+    "group": "DNge130",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 20.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SAD",
+     "AMMC",
+     "GNG"
+    ]
+   },
+   {
+    "group": "DNge145",
+    "neurons": 2,
+    "driven": 0,
+    "mean_rate": 9.25,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SAD",
+     "AMMC",
+     "GNG"
+    ]
+   },
+   {
+    "group": "DNp01",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 41.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "PVLP",
+     "AMMC",
+     "AVLP"
+    ]
+   },
+   {
+    "group": "DNp02",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 2.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "GNG",
+     "PVLP",
+     "AMMC"
+    ]
+   },
+   {
+    "group": "DNp06",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 1.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AVLP",
+     "PVLP",
+     "SAD"
+    ]
+   },
+   {
+    "group": "DNp11",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 4.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "GNG",
+     "PVLP",
+     "AVLP"
+    ]
+   },
+   {
+    "group": "DNp40",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 9.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "IPS",
+     "GNG",
+     "SPS"
+    ]
+   },
+   {
+    "group": "DNp55",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 2.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AVLP",
+     "GNG",
+     "SAD"
+    ]
+   },
+   {
+    "group": "DNp73",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 4.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AMMC",
+     "SAD",
+     "GNG"
+    ]
+   },
+   {
+    "group": "DNpe019",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 1.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "IPS",
+     "SPS",
+     "GNG"
+    ]
+   },
+   {
+    "group": "JO-A1",
+    "neurons": 21,
+    "driven": 21,
+    "mean_rate": 77.69,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SAD",
+     "AMMC",
+     "AVLP"
+    ]
+   },
+   {
+    "group": "JO-A2",
+    "neurons": 33,
+    "driven": 33,
+    "mean_rate": 79.09,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AMMC",
+     "AVLP",
+     "SAD"
+    ]
+   },
+   {
+    "group": "JO-A3",
+    "neurons": 6,
+    "driven": 6,
+    "mean_rate": 80.75,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AMMC",
+     "SAD"
+    ]
+   },
+   {
+    "group": "JO-A4",
+    "neurons": 2,
+    "driven": 2,
+    "mean_rate": 75.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SAD",
+     "AMMC",
+     "GNG"
+    ]
+   },
+   {
+    "group": "JO-A5",
+    "neurons": 37,
+    "driven": 37,
+    "mean_rate": 78.93,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AMMC",
+     "SAD",
+     "AVLP"
+    ]
+   },
+   {
+    "group": "JO-B1_a",
+    "neurons": 105,
+    "driven": 105,
+    "mean_rate": 79.23,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AMMC",
+     "SAD",
+     "AL"
+    ]
+   },
+   {
+    "group": "JO-B1_b",
+    "neurons": 27,
+    "driven": 27,
+    "mean_rate": 80.69,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AMMC",
+     "SAD",
+     "AL"
+    ]
+   },
+   {
+    "group": "JO-B1_c",
+    "neurons": 22,
+    "driven": 22,
+    "mean_rate": 79.07,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AMMC",
+     "SAD",
+     "WED"
+    ]
+   },
+   {
+    "group": "JO-B2",
+    "neurons": 36,
+    "driven": 36,
+    "mean_rate": 79.44,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AMMC",
+     "SAD"
+    ]
+   },
+   {
+    "group": "JO-B3",
+    "neurons": 29,
+    "driven": 29,
+    "mean_rate": 79.81,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AMMC",
+     "SAD"
+    ]
+   },
+   {
+    "group": "JO-B4_a",
+    "neurons": 15,
+    "driven": 15,
+    "mean_rate": 74.67,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SAD",
+     "AMMC",
+     "WED"
+    ]
+   },
+   {
+    "group": "JO-B4_b",
+    "neurons": 25,
+    "driven": 25,
+    "mean_rate": 82.22,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SAD",
+     "AMMC",
+     "WED"
+    ]
+   },
+   {
+    "group": "SAD021_c",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 12.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AVLP",
+     "WED",
+     "SAD"
+    ]
+   },
+   {
+    "group": "SAD049",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 4.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SAD",
+     "AMMC",
+     "SPS"
+    ]
+   },
+   {
+    "group": "SAD052",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 25.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "WED",
+     "SAD",
+     "AMMC"
+    ]
+   },
+   {
+    "group": "SAD053",
+    "neurons": 2,
+    "driven": 0,
+    "mean_rate": 21.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "AMMC",
+     "SAD",
+     "PVLP"
+    ]
+   },
+   {
+    "group": "Sm42",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 4.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": []
+   },
+   {
+    "group": "WED025",
+    "neurons": 2,
+    "driven": 0,
+    "mean_rate": 13.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "PLP",
+     "IPS",
+     "WED"
+    ]
+   },
+   {
+    "group": "WED163c",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 1.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "VES",
+     "SPS",
+     "IPS"
+    ]
+   },
+   {
+    "group": "WEDPN1B",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 21.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "IPS",
+     "PLP",
+     "SAD"
+    ]
+   },
+   {
+    "group": "cM01a",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 14.5,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SPS",
+     "IPS",
+     "PLP"
+    ]
+   },
+   {
+    "group": "cM01b",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 4.0,
+    "r_without": 0.366,
+    "d": 0.0,
+    "top_neuropils": [
+     "SPS",
+     "IPS",
+     "PLP"
+    ]
+   },
+   {
+    "group": "CB0527",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 1.0,
+    "r_without": 0.3642,
+    "d": -0.0018,
+    "top_neuropils": [
+     "SPS",
+     "IPS",
+     "GNG"
+    ]
+   },
+   {
+    "group": "DNp35",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 1.0,
+    "r_without": 0.3642,
+    "d": -0.0018,
+    "top_neuropils": [
+     "AVLP",
+     "GNG",
+     "PVLP"
+    ]
+   },
+   {
+    "group": "DNpe017",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 2.5,
+    "r_without": 0.364,
+    "d": -0.002,
+    "top_neuropils": [
+     "SPS",
+     "IPS",
+     "SAD"
+    ]
+   },
+   {
+    "group": "CB0033",
+    "neurons": 2,
+    "driven": 0,
+    "mean_rate": 18.25,
+    "r_without": 0.3633,
+    "d": -0.0027,
+    "top_neuropils": [
+     "WED",
+     "IPS",
+     "SAD"
+    ]
+   },
+   {
+    "group": "CB1076",
+    "neurons": 3,
+    "driven": 0,
+    "mean_rate": 5.83,
+    "r_without": 0.3633,
+    "d": -0.0027,
+    "top_neuropils": [
+     "WED",
+     "SAD",
+     "AVLP"
+    ]
+   },
+   {
+    "group": "WED119",
+    "neurons": 2,
+    "driven": 0,
+    "mean_rate": 9.0,
+    "r_without": 0.3633,
+    "d": -0.0027,
+    "top_neuropils": [
+     "WED",
+     "AVLP",
+     "SAD"
+    ]
+   },
+   {
+    "group": "CB0010",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 24.0,
+    "r_without": 0.3593,
+    "d": -0.0067,
+    "top_neuropils": [
+     "GNG",
+     "VES",
+     "AMMC"
+    ]
+   },
+   {
+    "group": "WEDPN9",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 14.5,
+    "r_without": 0.3549,
+    "d": -0.0111,
+    "top_neuropils": [
+     "IPS",
+     "PLP",
+     "WED"
+    ]
+   },
+   {
+    "group": "DNb05",
+    "neurons": 1,
+    "driven": 0,
+    "mean_rate": 35.0,
+    "r_without": 0.3522,
+    "d": -0.0138,
+    "top_neuropils": [
+     "PLP",
+     "AL",
+     "SPS"
+    ]
+   }
+  ],
+  "n_groups": 105,
+  "largest_d": 0.0134,
+  "top3_positive_sum": 0.0333,
+  "reading": "does not decide"
+ },
+ "A2": {
+  "neuropils": [
+   {
+    "neuropil": "AMMC",
+    "d": -0.142,
+    "residual": 17.032,
+    "unreached": false,
+    "regions": 1304,
+    "model_share": 0.1983,
+    "mean_hop": 1.825
+   },
+   {
+    "neuropil": "SAD",
+    "d": -0.0686,
+    "residual": 5.982,
+    "unreached": false,
+    "regions": 728,
+    "model_share": 0.0923,
+    "mean_hop": 2.422
+   },
+   {
+    "neuropil": "GNG",
+    "d": -0.0232,
+    "residual": -0.769,
+    "unreached": false,
+    "regions": 851,
+    "model_share": 0.0082,
+    "mean_hop": 3.161
+   },
+   {
+    "neuropil": "WED",
+    "d": -0.0747,
+    "residual": 9.84,
+    "unreached": false,
+    "regions": 1091,
+    "model_share": 0.0841,
+    "mean_hop": 2.378
+   },
+   {
+    "neuropil": "AVLP",
+    "d": -0.0203,
+    "residual": 3.073,
+    "unreached": false,
+    "regions": 1485,
+    "model_share": 0.0107,
+    "mean_hop": 2.646
+   },
+   {
+    "neuropil": "PVLP",
+    "d": -0.0036,
+    "residual": -3.075,
+    "unreached": false,
+    "regions": 436,
+    "model_share": 0.0065,
+    "mean_hop": 2.846
+   },
+   {
+    "neuropil": "PLP",
+    "d": -0.0257,
+    "residual": 3.665,
+    "unreached": false,
+    "regions": 898,
+    "model_share": 0.0028,
+    "mean_hop": 2.968
+   },
+   {
+    "neuropil": "AOTU",
+    "d": 0.0067,
+    "residual": 1.168,
+    "unreached": true,
+    "regions": 102,
+    "model_share": 0.0,
+    "mean_hop": 3.236
+   },
+   {
+    "neuropil": "AL",
+    "d": 0.0026,
+    "residual": 9.84,
+    "unreached": true,
+    "regions": 1479,
+    "model_share": 0.0009,
+    "mean_hop": 3.225
+   },
+   {
+    "neuropil": "MB_VL",
+    "d": 0.0457,
+    "residual": 11.524,
+    "unreached": true,
+    "regions": 245,
+    "model_share": 0.0,
+    "mean_hop": 3.727
+   },
+   {
+    "neuropil": "MB_ML",
+    "d": 0.0627,
+    "residual": 12.49,
+    "unreached": true,
+    "regions": 479,
+    "model_share": 0.0,
+    "mean_hop": 3.765
+   },
+   {
+    "neuropil": "MB_PED",
+    "d": 0.0138,
+    "residual": 3.002,
+    "unreached": true,
+    "regions": 189,
+    "model_share": 0.0,
+    "mean_hop": 3.484
+   },
+   {
+    "neuropil": "MB_CA",
+    "d": 0.0627,
+    "residual": 12.931,
+    "unreached": true,
+    "regions": 553,
+    "model_share": 0.0,
+    "mean_hop": 3.333
+   },
+   {
+    "neuropil": "LH",
+    "d": -0.0175,
+    "residual": 2.501,
+    "unreached": true,
+    "regions": 723,
+    "model_share": 0.0002,
+    "mean_hop": 3.289
+   },
+   {
+    "neuropil": "EB",
+    "d": -0.0051,
+    "residual": -1.713,
+    "unreached": true,
+    "regions": 25,
+    "model_share": 0.0,
+    "mean_hop": 3.931
+   },
+   {
+    "neuropil": "FB",
+    "d": 0.0043,
+    "residual": -7.969,
+    "unreached": true,
+    "regions": 96,
+    "model_share": 0.0,
+    "mean_hop": 3.85
+   },
+   {
+    "neuropil": "PB",
+    "d": 0.012,
+    "residual": -3.394,
+    "unreached": true,
+    "regions": 18,
+    "model_share": 0.0,
+    "mean_hop": 3.651
+   },
+   {
+    "neuropil": "NO",
+    "d": -0.0072,
+    "residual": -4.239,
+    "unreached": true,
+    "regions": 5,
+    "model_share": 0.0,
+    "mean_hop": 3.67
+   },
+   {
+    "neuropil": "BU",
+    "d": 0.0156,
+    "residual": 2.88,
+    "unreached": true,
+    "regions": 22,
+    "model_share": 0.0,
+    "mean_hop": 3.701
+   },
+   {
+    "neuropil": "LAL",
+    "d": -0.0011,
+    "residual": -1.341,
+    "unreached": false,
+    "regions": 291,
+    "model_share": 0.0012,
+    "mean_hop": 2.919
+   },
+   {
+    "neuropil": "SLP",
+    "d": -0.0001,
+    "residual": 2.887,
+    "unreached": true,
+    "regions": 666,
+    "model_share": 0.0,
+    "mean_hop": 3.543
+   },
+   {
+    "neuropil": "SIP",
+    "d": 0.0154,
+    "residual": 2.253,
+    "unreached": true,
+    "regions": 206,
+    "model_share": 0.0,
+    "mean_hop": 3.331
+   },
+   {
+    "neuropil": "SMP",
+    "d": -0.0364,
+    "residual": -4.577,
+    "unreached": true,
+    "regions": 229,
+    "model_share": 0.0,
+    "mean_hop": 3.511
+   },
+   {
+    "neuropil": "CRE",
+    "d": 0.0152,
+    "residual": 4.016,
+    "unreached": true,
+    "regions": 285,
+    "model_share": 0.0,
+    "mean_hop": 3.379
+   },
+   {
+    "neuropil": "SCL",
+    "d": 0.0152,
+    "residual": -3.008,
+    "unreached": true,
+    "regions": 204,
+    "model_share": 0.0002,
+    "mean_hop": 3.135
+   },
+   {
+    "neuropil": "ICL",
+    "d": 0.0042,
+    "residual": -3.381,
+    "unreached": false,
+    "regions": 248,
+    "model_share": 0.0019,
+    "mean_hop": 2.989
+   },
+   {
+    "neuropil": "IB",
+    "d": 0.0111,
+    "residual": -5.133,
+    "unreached": true,
+    "regions": 64,
+    "model_share": 0.0004,
+    "mean_hop": 3.014
+   },
+   {
+    "neuropil": "ATL",
+    "d": -0.0087,
+    "residual": -6.357,
+    "unreached": true,
+    "regions": 3,
+    "model_share": 0.0,
+    "mean_hop": 3.069
+   },
+   {
+    "neuropil": "VES",
+    "d": 0.0253,
+    "residual": -8.443,
+    "unreached": false,
+    "regions": 155,
+    "model_share": 0.0042,
+    "mean_hop": 2.891
+   },
+   {
+    "neuropil": "EPA",
+    "d": 0.0325,
+    "residual": -7.955,
+    "unreached": false,
+    "regions": 18,
+    "model_share": 0.0114,
+    "mean_hop": 2.624
+   },
+   {
+    "neuropil": "GOR",
+    "d": 0.0203,
+    "residual": -7.235,
+    "unreached": false,
+    "regions": 19,
+    "model_share": 0.0057,
+    "mean_hop": 2.744
+   },
+   {
+    "neuropil": "SPS",
+    "d": -0.0036,
+    "residual": -3.815,
+    "unreached": false,
+    "regions": 349,
+    "model_share": 0.0096,
+    "mean_hop": 2.773
+   },
+   {
+    "neuropil": "IPS",
+    "d": 0.0492,
+    "residual": -11.996,
+    "unreached": false,
+    "regions": 186,
+    "model_share": 0.0166,
+    "mean_hop": 2.688
+   },
+   {
+    "neuropil": "FLA",
+    "d": 0.019,
+    "residual": -11.715,
+    "unreached": true,
+    "regions": 6,
+    "model_share": 0.0005,
+    "mean_hop": 3.717
+   },
+   {
+    "neuropil": "CAN",
+    "d": 0.0005,
+    "residual": -0.02,
+    "unreached": false,
+    "regions": 26,
+    "model_share": 0.0101,
+    "mean_hop": 2.867
+   },
+   {
+    "neuropil": "PRW",
+    "d": -0.0284,
+    "residual": -8.95,
+    "unreached": true,
+    "regions": 7,
+    "model_share": 0.0,
+    "mean_hop": 3.879
+   }
+  ],
+  "top5": [
+   "MB_ML",
+   "MB_CA",
+   "IPS",
+   "MB_VL",
+   "EPA"
+  ],
+  "top5_unreached": 3,
+  "n_unreached": 21,
+  "reading": "does not decide"
+ },
+ "A3": {
+  "zero_ties_1Hz": 12,
+  "alternatives": {
+   "any_spike": {
+    "r": 0.3477,
+    "d": -0.0183,
+    "zero_ties": 11
+   },
+   "rate_weighted": {
+    "r": 0.3775,
+    "d": 0.0115,
+    "zero_ties": 11
+   },
+   "rate_ge_2Hz": {
+    "r": 0.3988,
+    "d": 0.0328,
+    "zero_ties": 15
+   },
+   "rate_ge_5Hz": {
+    "r": 0.3945,
+    "d": 0.0285,
+    "zero_ties": 15
+   }
+  },
+  "reading": "does not decide"
+ },
+ "A4": {
+  "recorded": {
+   "rois_in_36": 13691,
+   "classified": 12476,
+   "unclassified": 1215,
+   "negative": 520,
+   "negative_share": 0.0417,
+   "negative_share_all_rois": 0.0516,
+   "windows": [
+    {
+     "stimulus": "Pulse",
+     "start": 60,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Pulse",
+     "start": 63,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Pulse",
+     "start": 66,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Pulse",
+     "start": 69,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Pulse",
+     "start": 72,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Pulse",
+     "start": 75,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Pulse",
+     "start": 78,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Pulse",
+     "start": 81,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Pulse",
+     "start": 84,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Pulse",
+     "start": 87,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Pulse",
+     "start": 90,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Pulse",
+     "start": 93,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Pulse",
+     "start": 96,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Pulse",
+     "start": 99,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Pulse",
+     "start": 102,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Pulse",
+     "start": 105,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Pulse",
+     "start": 108,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Pulse",
+     "start": 111,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Pulse",
+     "start": 114,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Pulse",
+     "start": 117,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Pulse",
+     "start": 120,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Sine",
+     "start": 61,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Sine",
+     "start": 64,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Sine",
+     "start": 67,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Sine",
+     "start": 70,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Sine",
+     "start": 73,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Sine",
+     "start": 76,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Sine",
+     "start": 79,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Sine",
+     "start": 82,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Sine",
+     "start": 85,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Sine",
+     "start": 88,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Sine",
+     "start": 91,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Sine",
+     "start": 94,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Sine",
+     "start": 97,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Sine",
+     "start": 100,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Sine",
+     "start": 103,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Sine",
+     "start": 106,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Sine",
+     "start": 109,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Sine",
+     "start": 112,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Sine",
+     "start": 115,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Sine",
+     "start": 118,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "Sine",
+     "start": 121,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "White Noise",
+     "start": 62,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "White Noise",
+     "start": 65,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "White Noise",
+     "start": 68,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "White Noise",
+     "start": 71,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "White Noise",
+     "start": 74,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "White Noise",
+     "start": 77,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "White Noise",
+     "start": 80,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "White Noise",
+     "start": 83,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "White Noise",
+     "start": 86,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "White Noise",
+     "start": 89,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "White Noise",
+     "start": 92,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "White Noise",
+     "start": 95,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "White Noise",
+     "start": 98,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "White Noise",
+     "start": 101,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "White Noise",
+     "start": 104,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "White Noise",
+     "start": 107,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "White Noise",
+     "start": 110,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "White Noise",
+     "start": 113,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "White Noise",
+     "start": 116,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "White Noise",
+     "start": 119,
+     "length": 1,
+     "baseline_points": 10
+    },
+    {
+     "stimulus": "White Noise",
+     "start": 122,
+     "length": 1,
+     "baseline_points": 10
+    }
+   ],
+   "windows_baseline_fallback": 0,
+   "per_neuropil": {
+    "AMMC": {
+     "classified": 1293,
+     "negative_share": 0.001
+    },
+    "SAD": {
+     "classified": 719,
+     "negative_share": 0.0
+    },
+    "GNG": {
+     "classified": 821,
+     "negative_share": 0.013
+    },
+    "WED": {
+     "classified": 1069,
+     "negative_share": 0.004
+    },
+    "AVLP": {
+     "classified": 1401,
+     "negative_share": 0.003
+    },
+    "PVLP": {
+     "classified": 401,
+     "negative_share": 0.027
+    },
+    "PLP": {
+     "classified": 826,
+     "negative_share": 0.042
+    },
+    "AOTU": {
+     "classified": 91,
+     "negative_share": 0.0
+    },
+    "AL": {
+     "classified": 1325,
+     "negative_share": 0.057
+    },
+    "MB_VL": {
+     "classified": 211,
+     "negative_share": 0.009
+    },
+    "MB_ML": {
+     "classified": 423,
+     "negative_share": 0.009
+    },
+    "MB_PED": {
+     "classified": 168,
+     "negative_share": 0.012
+    },
+    "MB_CA": {
+     "classified": 418,
+     "negative_share": 0.215
+    },
+    "LH": {
+     "classified": 574,
+     "negative_share": 0.127
+    },
+    "EB": {
+     "classified": 19,
+     "negative_share": 0.474
+    },
+    "FB": {
+     "classified": 87,
+     "negative_share": 0.828
+    },
+    "PB": {
+     "classified": 15,
+     "negative_share": 0.533
+    },
+    "NO": {
+     "classified": 5,
+     "negative_share": 1.0
+    },
+    "BU": {
+     "classified": 19,
+     "negative_share": 0.105
+    },
+    "LAL": {
+     "classified": 266,
+     "negative_share": 0.023
+    },
+    "SLP": {
+     "classified": 552,
+     "negative_share": 0.072
+    },
+    "SIP": {
+     "classified": 179,
+     "negative_share": 0.039
+    },
+    "SMP": {
+     "classified": 179,
+     "negative_share": 0.089
+    },
+    "CRE": {
+     "classified": 246,
+     "negative_share": 0.045
+    },
+    "SCL": {
+     "classified": 178,
+     "negative_share": 0.028
+    },
+    "ICL": {
+     "classified": 213,
+     "negative_share": 0.047
+    },
+    "IB": {
+     "classified": 54,
+     "negative_share": 0.019
+    },
+    "ATL": {
+     "classified": 2,
+     "negative_share": 0.5
+    },
+    "VES": {
+     "classified": 146,
+     "negative_share": 0.027
+    },
+    "EPA": {
+     "classified": 16,
+     "negative_share": 0.0
+    },
+    "GOR": {
+     "classified": 18,
+     "negative_share": 0.056
+    },
+    "SPS": {
+     "classified": 326,
+     "negative_share": 0.006
+    },
+    "IPS": {
+     "classified": 180,
+     "negative_share": 0.0
+    },
+    "FLA": {
+     "classified": 3,
+     "negative_share": 1.0
+    },
+    "CAN": {
+     "classified": 26,
+     "negative_share": 0.0
+    },
+    "PRW": {
+     "classified": 7,
+     "negative_share": 0.571
+    }
+   }
+  },
+  "model": {
+   "theta": 574.5,
+   "n_neurons_1_to_2Hz": 22,
+   "inhibited_added": 366,
+   "r_with_inhibited": 0.3366,
+   "d": -0.0294,
+   "zero_ties": 0,
+   "inhibited_share_per_neuropil": {
+    "AMMC": 0.233,
+    "SAD": 0.253,
+    "GNG": 0.54,
+    "WED": 0.345,
+    "AVLP": 0.642,
+    "PVLP": 0.591,
+    "PLP": 0.523,
+    "AOTU": 0.856,
+    "AL": 0.432,
+    "MB_VL": 0.548,
+    "MB_ML": 0.692,
+    "MB_PED": 0.612,
+    "MB_CA": 0.748,
+    "LH": 0.586,
+    "EB": 0.896,
+    "FB": 0.385,
+    "PB": 0.605,
+    "NO": 0.763,
+    "BU": 0.58,
+    "LAL": 0.709,
+    "SLP": 0.592,
+    "SIP": 0.641,
+    "SMP": 0.734,
+    "CRE": 0.756,
+    "SCL": 0.622,
+    "ICL": 0.478,
+    "IB": 0.321,
+    "ATL": 0.821,
+    "VES": 0.432,
+    "EPA": 0.477,
+    "GOR": 0.447,
+    "SPS": 0.311,
+    "IPS": 0.405,
+    "FLA": 0.771,
+    "CAN": 0.313,
+    "PRW": 0.616
+   },
+   "spearman_inhibited_share_vs_recorded_negative_share": 0.4623
+  },
+  "reading": "refutes (recorded side)"
+ },
+ "V1_full": -0.5804,
+ "V_neuropils": [
+  "AMMC",
+  "SAD",
+  "GNG",
+  "WED",
+  "AVLP",
+  "PVLP",
+  "PLP",
+  "AL",
+  "LAL",
+  "VES",
+  "SPS",
+  "IPS"
+ ],
+ "B0": {
+  "without": {
+   "AMMC": -0.5909,
+   "SAD": -0.5909,
+   "GNG": -0.4545,
+   "WED": -0.5909,
+   "AVLP": -0.5818,
+   "PVLP": -0.5818,
+   "PLP": -0.4909,
+   "AL": -0.5727,
+   "LAL": -0.5818,
+   "VES": -0.5727,
+   "SPS": -0.7273,
+   "IPS": -0.5727
+  },
+  "reading": "refutes"
+ },
+ "B1": {
+  "jo_negative_fraction": {
+   "flywire|JO-A|left": 0.0,
+   "flywire|JO-A|right": 0.0,
+   "flywire|JO-B|left": 0.0,
+   "flywire|JO-B|right": 0.0,
+   "male|JO-A|left": 0.0,
+   "male|JO-A|right": 0.0,
+   "male|JO-B|left": 0.0,
+   "male|JO-B|right": 0.0
+  },
+  "jo_difference": {
+   "JO-A|left": 0.0,
+   "JO-A|right": 0.0,
+   "JO-B|left": 0.0,
+   "JO-B|right": 0.0
+  },
+  "shared_types": 7175,
+  "sign_disagreeing_types": 177,
+  "s_j": {
+   "AMMC": 0.0177,
+   "SAD": 0.021,
+   "GNG": 0.0242,
+   "WED": 0.0156,
+   "AVLP": 0.0102,
+   "PVLP": 0.0075,
+   "PLP": 0.0128,
+   "AL": 0.1328,
+   "LAL": 0.0117,
+   "VES": 0.0048,
+   "SPS": 0.0083,
+   "IPS": 0.0196
+  },
+  "neuropils_s_positive": 12,
+  "spearman_s_dmod": 0.1888,
+  "spearman_s_variability": -0.3357,
+  "d_mod_without_disagreeing": {
+   "AMMC": 0.3125,
+   "SAD": 0.3385,
+   "GNG": 0.5628,
+   "WED": 0.2913,
+   "AVLP": 0.2076,
+   "PVLP": 0.2403,
+   "PLP": 0.1833,
+   "AL": 0.2659,
+   "LAL": 0.1917,
+   "VES": 0.5538,
+   "SPS": 0.4008,
+   "IPS": 0.4657
+  },
+  "V1_type_without_disagreeing": -0.5804,
+  "reading": "refutes"
+ },
+ "B2": {
+  "silent_share_q": {
+   "AMMC": 0.1729,
+   "SAD": 0.1241,
+   "GNG": 0.274,
+   "WED": 0.1898,
+   "AVLP": 0.3832,
+   "PVLP": 0.2442,
+   "PLP": 0.2708,
+   "AL": 0.1317,
+   "LAL": 0.0041,
+   "VES": 0.2379,
+   "SPS": 0.2724,
+   "IPS": 0.2411
+  },
+  "d_noise": {
+   "AMMC": 0.0063,
+   "SAD": 0.0065,
+   "GNG": 0.0082,
+   "WED": 0.0057,
+   "AVLP": 0.0044,
+   "PVLP": 0.0076,
+   "PLP": 0.0118,
+   "AL": 0.0006,
+   "LAL": 0.0051,
+   "VES": 0.0049,
+   "SPS": 0.0095,
+   "IPS": 0.0087
+  },
+  "d_noise_flywire": {
+   "AMMC": 0.0102,
+   "SAD": 0.0102,
+   "GNG": 0.0122,
+   "WED": 0.0082,
+   "AVLP": 0.0065,
+   "PVLP": 0.0087,
+   "PLP": 0.0085,
+   "AL": NaN,
+   "LAL": NaN,
+   "VES": 0.0058,
+   "SPS": 0.0058,
+   "IPS": 0.0106
+  },
+  "d_noise_male": {
+   "AMMC": 0.0023,
+   "SAD": 0.0028,
+   "GNG": 0.0042,
+   "WED": 0.0031,
+   "AVLP": 0.0023,
+   "PVLP": 0.0065,
+   "PLP": 0.0152,
+   "AL": 0.0006,
+   "LAL": 0.0051,
+   "VES": 0.0039,
+   "SPS": 0.0132,
+   "IPS": 0.0069
+  },
+  "median_ratio_noise_to_dmod": 0.0197,
+  "spearman_noise_dmod": 0.1678,
+  "spearman_noise_variability": -0.0559,
+  "spearman_q_variability": 0.1469,
+  "d_mod_active_types": {
+   "AMMC": {
+    "d": 0.3386,
+    "types": 109
+   },
+   "SAD": {
+    "d": 0.3608,
+    "types": 117
+   },
+   "GNG": {
+    "d": 0.6195,
+    "types": 105
+   },
+   "WED": {
+    "d": 0.3286,
+    "types": 108
+   },
+   "AVLP": {
+    "d": 0.2269,
+    "types": 83
+   },
+   "PVLP": {
+    "d": 0.2522,
+    "types": 68
+   },
+   "PLP": {
+    "d": 0.1954,
+    "types": 43
+   },
+   "AL": {
+    "d": 0.5372,
+    "types": 28
+   },
+   "LAL": {
+    "d": 0.1912,
+    "types": 23
+   },
+   "VES": {
+    "d": 0.5686,
+    "types": 35
+   },
+   "SPS": {
+    "d": 0.4523,
+    "types": 70
+   },
+   "IPS": {
+    "d": 0.5558,
+    "types": 77
+   }
+  },
+  "neuropils_computable_active": 12,
+  "V1_type_active": -0.3497,
+  "reading": "refutes"
+ },
+ "B3": {
+  "suspect_types": 115,
+  "shared_types": 7175,
+  "m_j": {
+   "AMMC": 0.0095,
+   "SAD": 0.0066,
+   "GNG": 0.007,
+   "WED": 0.0074,
+   "AVLP": 0.0142,
+   "PVLP": 0.0124,
+   "PLP": 0.006,
+   "AL": 0.0051,
+   "LAL": 0.0104,
+   "VES": 0.0013,
+   "SPS": 0.0063,
+   "IPS": 0.0084
+  },
+  "u_j": {
+   "AMMC": 0.1021,
+   "SAD": 0.0999,
+   "GNG": 0.066,
+   "WED": 0.1235,
+   "AVLP": 0.1051,
+   "PVLP": 0.0628,
+   "PLP": 0.0665,
+   "AL": 0.0444,
+   "LAL": 0.0973,
+   "VES": 0.0579,
+   "SPS": 0.0944,
+   "IPS": 0.1044
+  },
+  "spearman_m_dmod": -0.3497,
+  "spearman_u_dmod": -0.1049,
+  "top5_suspect": {
+   "AMMC": [
+    {
+     "type": "CB3200",
+     "flywire": 2,
+     "male": 8
+    },
+    {
+     "type": "SAD030",
+     "flywire": 3,
+     "male": 7
+    },
+    {
+     "type": "SAD011,SAD019",
+     "flywire": 9,
+     "male": 2
+    },
+    {
+     "type": "CB1585",
+     "flywire": 11,
+     "male": 3
+    },
+    {
+     "type": "CB2108",
+     "flywire": 14,
+     "male": 3
+    }
+   ],
+   "SAD": [
+    {
+     "type": "CB3200",
+     "flywire": 2,
+     "male": 8
+    },
+    {
+     "type": "SAD030",
+     "flywire": 3,
+     "male": 7
+    },
+    {
+     "type": "SAD011,SAD019",
+     "flywire": 9,
+     "male": 2
+    },
+    {
+     "type": "CB1585",
+     "flywire": 11,
+     "male": 3
+    },
+    {
+     "type": "AN_GNG_167",
+     "flywire": 10,
+     "male": 2
+    }
+   ],
+   "GNG": [
+    {
+     "type": "AN_GNG_175",
+     "flywire": 27,
+     "male": 6
+    },
+    {
+     "type": "CB2054",
+     "flywire": 11,
+     "male": 1
+    },
+    {
+     "type": "AN_GNG_167",
+     "flywire": 10,
+     "male": 2
+    },
+    {
+     "type": "CB1703",
+     "flywire": 4,
+     "male": 1
+    },
+    {
+     "type": "CB3659",
+     "flywire": 3,
+     "male": 1
+    }
+   ],
+   "WED": [
+    {
+     "type": "CB1585",
+     "flywire": 11,
+     "male": 3
+    },
+    {
+     "type": "CB2826",
+     "flywire": 5,
+     "male": 2
+    },
+    {
+     "type": "SAD030",
+     "flywire": 3,
+     "male": 7
+    },
+    {
+     "type": "CB2108",
+     "flywire": 14,
+     "male": 3
+    },
+    {
+     "type": "CB1407",
+     "flywire": 5,
+     "male": 2
+    }
+   ],
+   "AVLP": [
+    {
+     "type": "CB2108",
+     "flywire": 14,
+     "male": 3
+    },
+    {
+     "type": "PVLP133",
+     "flywire": 25,
+     "male": 4
+    },
+    {
+     "type": "CB1688",
+     "flywire": 5,
+     "male": 2
+    },
+    {
+     "type": "AVLP298",
+     "flywire": 7,
+     "male": 3
+    },
+    {
+     "type": "AVLP548_b",
+     "flywire": 6,
+     "male": 2
+    }
+   ],
+   "PVLP": [
+    {
+     "type": "PVLP133",
+     "flywire": 25,
+     "male": 4
+    },
+    {
+     "type": "CB1688",
+     "flywire": 5,
+     "male": 2
+    },
+    {
+     "type": "PVLP101b",
+     "flywire": 4,
+     "male": 1
+    },
+    {
+     "type": "CB1852",
+     "flywire": 4,
+     "male": 9
+    },
+    {
+     "type": "PLP182",
+     "flywire": 12,
+     "male": 2
+    }
+   ],
+   "PLP": [
+    {
+     "type": "PLP182",
+     "flywire": 12,
+     "male": 2
+    },
+    {
+     "type": "SLP223",
+     "flywire": 10,
+     "male": 3
+    },
+    {
+     "type": "LC28b",
+     "flywire": 16,
+     "male": 61
+    },
+    {
+     "type": "CL016",
+     "flywire": 9,
+     "male": 3
+    },
+    {
+     "type": "PVLP133",
+     "flywire": 25,
+     "male": 4
+    }
+   ],
+   "AL": [
+    {
+     "type": "VC5_lvPN",
+     "flywire": 5,
+     "male": 12
+    },
+    {
+     "type": "CB1132",
+     "flywire": 4,
+     "male": 1
+    },
+    {
+     "type": "CB2117",
+     "flywire": 2,
+     "male": 5
+    },
+    {
+     "type": "CB3325",
+     "flywire": 2,
+     "male": 5
+    },
+    {
+     "type": "mAL4",
+     "flywire": 28,
+     "male": 4
+    }
+   ],
+   "LAL": [
+    {
+     "type": "LAL093",
+     "flywire": 10,
+     "male": 2
+    },
+    {
+     "type": "CL005",
+     "flywire": 8,
+     "male": 3
+    },
+    {
+     "type": "CB2245",
+     "flywire": 9,
+     "male": 4
+    },
+    {
+     "type": "LAL004",
+     "flywire": 4,
+     "male": 1
+    },
+    {
+     "type": "WED040",
+     "flywire": 15,
+     "male": 7
+    }
+   ],
+   "VES": [
+    {
+     "type": "CL005",
+     "flywire": 8,
+     "male": 3
+    },
+    {
+     "type": "LAL093",
+     "flywire": 10,
+     "male": 2
+    },
+    {
+     "type": "AN_GNG_182",
+     "flywire": 5,
+     "male": 11
+    },
+    {
+     "type": "AVLP461",
+     "flywire": 5,
+     "male": 2
+    },
+    {
+     "type": "CB4103",
+     "flywire": 1,
+     "male": 10
+    }
+   ],
+   "SPS": [
+    {
+     "type": "CB2263",
+     "flywire": 8,
+     "male": 2
+    },
+    {
+     "type": "CB2415",
+     "flywire": 5,
+     "male": 2
+    },
+    {
+     "type": "AN_SPS_IPS_2",
+     "flywire": 6,
+     "male": 2
+    },
+    {
+     "type": "CB2319",
+     "flywire": 3,
+     "male": 1
+    },
+    {
+     "type": "CB4103",
+     "flywire": 1,
+     "male": 10
+    }
+   ],
+   "IPS": [
+    {
+     "type": "WED040",
+     "flywire": 15,
+     "male": 7
+    },
+    {
+     "type": "CB2263",
+     "flywire": 8,
+     "male": 2
+    },
+    {
+     "type": "CB1585",
+     "flywire": 11,
+     "male": 3
+    },
+    {
+     "type": "WED155b",
+     "flywire": 5,
+     "male": 2
+    },
+    {
+     "type": "CB2415",
+     "flywire": 5,
+     "male": 2
+    }
+   ]
+  },
+  "reading": "does not decide"
+ },
+ "B4": {
+  "driven": {
+   "flywire": 358,
+   "male": 138
+  },
+  "matched_flywire_rate": 40.0,
+  "input_flywire": 14320.0,
+  "input_male": 11040.0,
+  "V1_type_matched": -0.4545,
+  "grid": {
+   "fw20_male20": -0.4,
+   "fw20_male40": 0.3,
+   "fw20_male80": 0.2242,
+   "fw40_male20": 0.119,
+   "fw40_male40": -0.3364,
+   "fw40_male80": -0.4545,
+   "fw80_male20": 0.3273,
+   "fw80_male40": -0.2867,
+   "fw80_male80": -0.5804
+  },
+  "reading": "refutes"
+ },
+ "B5": {
+  "one_sex_per_fly": true,
+  "flies_female": 17,
+  "flies_male": 16,
+  "variability_female": {
+   "AMMC": 0.3389,
+   "SAD": 0.2821,
+   "WED": 0.4686,
+   "AVLP": 0.4653,
+   "PVLP": 0.6362,
+   "PLP": 0.5874,
+   "AL": 0.6411,
+   "MB_CA": 0.7475
+  },
+  "variability_male": {
+   "AMMC": 0.3663,
+   "SAD": 0.3952,
+   "WED": 0.4583,
+   "AVLP": 0.5842,
+   "PLP": 0.6615,
+   "MB_CA": 0.6759,
+   "LH": 0.6934,
+   "SLP": 0.7572,
+   "SPS": 0.6284
+  },
+  "V1_type_female": -0.5714,
+  "V1_type_male": -0.3714,
+  "between_sex": {
+   "AMMC": 0.0319,
+   "SAD": 0.0338,
+   "GNG": 0.1172,
+   "WED": 0.0395,
+   "AVLP": 0.36,
+   "PVLP": 0.0912,
+   "PLP": 0.2021,
+   "AOTU": 0.2945,
+   "AL": 0.435,
+   "MB_VL": 0.1448,
+   "MB_ML": 0.4298,
+   "MB_PED": 0.3484,
+   "MB_CA": 0.276,
+   "LH": 0.2677,
+   "EB": 0.5135,
+   "FB": 0.1129,
+   "PB": 0.197,
+   "BU": 0.6266,
+   "LAL": 0.3947,
+   "SLP": 0.5752,
+   "SIP": 0.6472,
+   "SMP": 0.4489,
+   "CRE": 0.5256,
+   "SCL": 0.2145,
+   "ICL": 0.3959,
+   "IB": 0.4479,
+   "VES": 0.1959,
+   "EPA": 0.1731,
+   "GOR": 0.5427,
+   "SPS": 0.1594,
+   "IPS": 0.2185,
+   "CAN": 0.1223
+  },
+  "n_neuropils": 15,
+  "spearman_dmod_between_sex": -0.45,
+  "reading": "refutes"
+ },
+ "C1": {
+  "by_rate": {
+   "20": {
+    "P1_r": 0.5541,
+    "V1_type": -0.4
+   },
+   "40": {
+    "P1_r": 0.3996,
+    "V1_type": -0.3364
+   },
+   "80": {
+    "P1_r": 0.366,
+    "V1_type": -0.5804
+   }
+  },
+  "P1_range": 0.1881,
+  "reading": "supports"
+ },
+ "C2": {
+  "JO-A only": 0.3101,
+  "JO-B only": 0.3905
+ },
+ "C3": {
+  "by_stimulus": {
+   "Pulse": {
+    "regions_total": 7274,
+    "r": 0.474
+   },
+   "Sine": {
+    "regions_total": 10108,
+    "r": 0.3739
+   },
+   "White Noise": {
+    "regions_total": 7727,
+    "r": 0.5371
+   }
+  },
+  "span": 0.1632,
+  "table_stimulus_by_drive": {
+   "Pulse": {
+    "both zones": 0.474,
+    "JO-A only": 0.4229,
+    "JO-B only": 0.4845
+   },
+   "Sine": {
+    "both zones": 0.3739,
+    "JO-A only": 0.3055,
+    "JO-B only": 0.4007
+   },
+   "White Noise": {
+    "both zones": 0.5371,
+    "JO-A only": 0.4897,
+    "JO-B only": 0.549
+   }
+  },
+  "reading": "supports"
+ },
+ "D1": {
+  "classes": [
+   {
+    "line": "SS16374",
+    "cls": "AVLP_pr01",
+    "neurons": 14,
+    "active": 0,
+    "I_root": -1033.5357142857142,
+    "R": 0.0689535764474025,
+    "dominant_neuropil": "AVLP",
+    "residual": 3.073,
+    "neuropil_d": -0.0203,
+    "type_influence": {}
+   },
+   {
+    "line": "SS21914",
+    "cls": "AVLP_pr04",
+    "neurons": 2,
+    "active": 0,
+    "I_root": -12.75,
+    "R": 0.01825379775230499,
+    "dominant_neuropil": "AVLP",
+    "residual": 3.073,
+    "neuropil_d": -0.0203,
+    "type_influence": {}
+   },
+   {
+    "line": "SS23281",
+    "cls": "AVLP_pr05",
+    "neurons": 19,
+    "active": 0,
+    "I_root": -18.86842105263158,
+    "R": 0.01955299309872234,
+    "dominant_neuropil": "AVLP",
+    "residual": 3.073,
+    "neuropil_d": -0.0203,
+    "type_influence": {}
+   },
+   {
+    "line": "SS27885",
+    "cls": "AVLP_pr02",
+    "neurons": 5,
+    "active": 0,
+    "I_root": -114.0,
+    "R": 0.1312180749759952,
+    "dominant_neuropil": "SIP",
+    "residual": 2.253,
+    "neuropil_d": 0.0154,
+    "type_influence": {}
+   },
+   {
+    "line": "SS27919",
+    "cls": "WED-VLP",
+    "neurons": 25,
+    "active": 0,
+    "I_root": -2086.96,
+    "R": 0.07360377886832654,
+    "dominant_neuropil": "AVLP",
+    "residual": 3.073,
+    "neuropil_d": -0.0203,
+    "type_influence": {}
+   },
+   {
+    "line": "SS27932",
+    "cls": "IPS_pr01",
+    "neurons": 7,
+    "active": 1,
+    "I_root": 801.7857142857143,
+    "R": 0.001592916052458516,
+    "dominant_neuropil": "WED",
+    "residual": 9.84,
+    "neuropil_d": -0.0747,
+    "type_influence": {
+     "WED025": 0.0
+    }
+   },
+   {
+    "line": "SS27936",
+    "cls": "WED_pr01",
+    "neurons": 6,
+    "active": 0,
+    "I_root": -1038.5833333333333,
+    "R": 0.02864949410944647,
+    "dominant_neuropil": "WED",
+    "residual": 9.84,
+    "neuropil_d": -0.0747,
+    "type_influence": {}
+   },
+   {
+    "line": "SS29136",
+    "cls": "AVLP_pr11",
+    "neurons": 5,
+    "active": 0,
+    "I_root": -10.8,
+    "R": 0.0025122385733896196,
+    "dominant_neuropil": "AVLP",
+    "residual": 3.073,
+    "neuropil_d": -0.0203,
+    "type_influence": {}
+   },
+   {
+    "line": "SS29146",
+    "cls": "AVLP_pr12",
+    "neurons": 10,
+    "active": 0,
+    "I_root": 0.0,
+    "R": 0.009257795553337998,
+    "dominant_neuropil": "ICL",
+    "residual": -3.381,
+    "neuropil_d": 0.0042,
+    "type_influence": {}
+   },
+   {
+    "line": "SS35473",
+    "cls": "A2",
+    "neurons": 2,
+    "active": 1,
+    "I_root": -1786.0,
+    "R": 0.022292642482093943,
+    "dominant_neuropil": "AVLP",
+    "residual": 3.073,
+    "neuropil_d": -0.0203,
+    "type_influence": {
+     "CB1817b": 0.0
+    }
+   },
+   {
+    "line": "SS35916",
+    "cls": "WED_pr02",
+    "neurons": 13,
+    "active": 6,
+    "I_root": 1439.0384615384614,
+    "R": -0.0341839785415688,
+    "dominant_neuropil": "WED",
+    "residual": 9.84,
+    "neuropil_d": -0.0747,
+    "type_influence": {
+     "CB1760": 0.0,
+     "CB2228": 0.0,
+     "CB3491": 0.0
+    }
+   },
+   {
+    "line": "SS35996",
+    "cls": "AVLP/PVLP_pr01",
+    "neurons": 3,
+    "active": 0,
+    "I_root": 13.166666666666666,
+    "R": 0.002777483823708423,
+    "dominant_neuropil": "AVLP",
+    "residual": 3.073,
+    "neuropil_d": -0.0203,
+    "type_influence": {}
+   },
+   {
+    "line": "SS36007",
+    "cls": "GNG_pr01",
+    "neurons": 7,
+    "active": 0,
+    "I_root": -11.214285714285714,
+    "R": 0.004877231807966574,
+    "dominant_neuropil": "AVLP",
+    "residual": 3.073,
+    "neuropil_d": -0.0203,
+    "type_influence": {}
+   },
+   {
+    "line": "SS36012",
+    "cls": "IPS_pr02",
+    "neurons": 2,
+    "active": 2,
+    "I_root": 6522.75,
+    "R": 0.013760304459511182,
+    "dominant_neuropil": "WED",
+    "residual": 9.84,
+    "neuropil_d": -0.0747,
+    "type_influence": {
+     "CB0033": -0.0027
+    }
+   },
+   {
+    "line": "SS36978",
+    "cls": "B1",
+    "neurons": 96,
+    "active": 17,
+    "I_root": 1247.2760416666667,
+    "R": 0.008308704559226117,
+    "dominant_neuropil": "WED",
+    "residual": 9.84,
+    "neuropil_d": -0.0747,
+    "type_influence": {
+     "CB1076": -0.0027,
+     "CB1425": 0.0,
+     "CB2475": 0.0,
+     "CB2521": 0.0,
+     "CB2556": 0.0,
+     "CB2789": 0.0,
+     "CB3581": 0.0,
+     "CB3588": 0.0,
+     "CB3631": 0.0,
+     "CB3710": 0.0,
+     "SAD052": 0.0,
+     "SAD053": 0.0
+    }
+   },
+   {
+    "line": "SS37007",
+    "cls": "AVLP_pr22",
+    "neurons": 15,
+    "active": 0,
+    "I_root": 5.3,
+    "R": 0.008089703508626386,
+    "dominant_neuropil": "AVLP",
+    "residual": 3.073,
+    "neuropil_d": -0.0203,
+    "type_influence": {}
+   },
+   {
+    "line": "SS38918",
+    "cls": "AVLP_pr23",
+    "neurons": 1,
+    "active": 0,
+    "I_root": -560.0,
+    "R": 0.01966926715730574,
+    "dominant_neuropil": "AVLP",
+    "residual": 3.073,
+    "neuropil_d": -0.0203,
+    "type_influence": {}
+   },
+   {
+    "line": "SS38981",
+    "cls": "B2",
+    "neurons": 6,
+    "active": 2,
+    "I_root": 2800.6666666666665,
+    "R": 0.0054630381371085805,
+    "dominant_neuropil": "SAD",
+    "residual": 5.982,
+    "neuropil_d": -0.0686,
+    "type_influence": {
+     "CB0758": 0.0
+    }
+   },
+   {
+    "line": "SS40303",
+    "cls": "IPS/WED_pr01",
+    "neurons": 12,
+    "active": 0,
+    "I_root": -8.583333333333334,
+    "R": 0.013160668336772187,
+    "dominant_neuropil": "WED",
+    "residual": 9.84,
+    "neuropil_d": -0.0747,
+    "type_influence": {}
+   },
+   {
+    "line": "SS40316",
+    "cls": "PVLP_pr03",
+    "neurons": 11,
+    "active": 0,
+    "I_root": 30.727272727272727,
+    "R": 0.011397905556807243,
+    "dominant_neuropil": "AVLP",
+    "residual": 3.073,
+    "neuropil_d": -0.0203,
+    "type_influence": {}
+   },
+   {
+    "line": "SS41728",
+    "cls": "AVLP_pr31",
+    "neurons": 10,
+    "active": 0,
+    "I_root": -36.05,
+    "R": 0.006571277032160265,
+    "dominant_neuropil": "AVLP",
+    "residual": 3.073,
+    "neuropil_d": -0.0203,
+    "type_influence": {}
+   },
+   {
+    "line": "SS41730",
+    "cls": "AVLP_pr32",
+    "neurons": 1,
+    "active": 0,
+    "I_root": 0.0,
+    "R": 0.005573039555028382,
+    "dominant_neuropil": "AVLP",
+    "residual": 3.073,
+    "neuropil_d": -0.0203,
+    "type_influence": {}
+   },
+   {
+    "line": "SS43299",
+    "cls": "SAD_pr02",
+    "neurons": 6,
+    "active": 1,
+    "I_root": 325.1666666666667,
+    "R": 0.004280148509787592,
+    "dominant_neuropil": "SAD",
+    "residual": 5.982,
+    "neuropil_d": -0.0686,
+    "type_influence": {
+     "CB3024": 0.0
+    }
+   },
+   {
+    "line": "SS45858",
+    "cls": "AVLP_pr35",
+    "neurons": 1,
+    "active": 0,
+    "I_root": 21.0,
+    "R": 0.0012465492188357954,
+    "dominant_neuropil": "PLP",
+    "residual": 3.665,
+    "neuropil_d": -0.0257,
+    "type_influence": {}
+   },
+   {
+    "line": "SS47261",
+    "cls": "AVLP_pr36",
+    "neurons": 14,
+    "active": 0,
+    "I_root": -6.5,
+    "R": 0.022479856351204926,
+    "dominant_neuropil": "AVLP",
+    "residual": 3.073,
+    "neuropil_d": -0.0203,
+    "type_influence": {}
+   }
+  ],
+  "n_negative": 15,
+  "n_positive": 10,
+  "share_negative_in_positive_residual": 0.9333,
+  "share_positive_in_positive_residual": 1.0,
+  "reading": "refutes"
+ }
+}
