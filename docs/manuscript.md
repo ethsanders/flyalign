@@ -679,7 +679,9 @@ al. 2020; public release files, SHA-256 recorded in `results/hemibrain/meta_hemi
 of the male CNS v1.0 and BANC release 888 (built from the same files as the brains; `results/vnc/build.json`).
 
 **Code.** All simulation and analysis code, the frozen analysis plans with their commit history, and every result
-file named in the text are in the project repository https://github.com/ethsanders/flyalign (release tag v1.0).
+file named in the text are in the project repository https://github.com/ethsanders/flyalign (release tag v1.0). The code and results this paper
+reports are those of commit 23abc307554fea4057b3d73bb4d3923095654b72; between that commit and the tag, only this sentence was added
+and cited commit IDs were mapped to the public history (`HISTORY_REWRITE.md`).
 Simulations ran with the NumPy simulator on CPU or the PyTorch simulator on NVIDIA L40S, H200 and A100 GPUs (the meta
 files of most GPU runs record the GPU) with PyTorch 2.15.0 (CUDA 13.2), Python 3.13.18, NumPy 2.5.3 and SciPy 1.18.1;
 the reference simulator is Brian2 2.11.0; the NumPy simulator matches it spike for spike, and the PyTorch simulator
