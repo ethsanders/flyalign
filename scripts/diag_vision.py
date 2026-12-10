@@ -101,8 +101,8 @@ for si, s in enumerate(('left', 'right')):
         E2b.append(dict(side=s, channel=c, D1=d1, D2=d2, share_on_types_not_in_both=one1, top_disagreeing_targets=[(t, round(v, 4)) for t, v in top if v > 0],
                         F_side=sum(v for (d, ch), v in F.items() if ch == c and d.split(' -> ')[0].endswith(s))))
 c6 = sp_([e['D1'] for e in E2b], [e['F_side'] for e in E2b]); hi = [e for e in E2b if e['F_side'] >= 2]
-sup = c6 is not None and c6 >= 0.6 and all(e['D1'] > 0 for e in hi); ref = (c6 is not None and c6 <= 0) or (hi and all(e['D1'] == 0 for e in hi))
-R['E2b'] = dict(types_in_both=len(both), sign_disagreeing_types=len(dis), cells=E2b, spearman_D1_F=c6, reading='supports' if sup else 'refutes' if ref else 'does not decide')
+sup = c6 is not None and c6 >= 0.6 and all(e['D1'] > 0 for e in hi); refu = (c6 is not None and c6 <= 0) or (hi and all(e['D1'] == 0 for e in hi))
+R['E2b'] = dict(types_in_both=len(both), sign_disagreeing_types=len(dis), cells=E2b, spearman_D1_F=c6, reading='supports' if sup else 'refutes' if refu else 'does not decide')
 R['E2c'] = dict(reading='not decidable without a model change', flipped_share={n: E2a[n]['flipped_share'] for n in E2a})
 
 # ---- E3a no-split analysis ------------------------------------------------------------------------------------------

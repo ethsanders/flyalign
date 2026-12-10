@@ -595,22 +595,21 @@ def fig4_change(out):
     T13 = need(need(need(J('results/revision2_stats/results.json'), 'part1'), 'T13'), 'groups')
     AS = need(need(T13, 'change/results.json/across_primary/*/tests/W_diff_vs_S_change', where='revision2_stats T13'), 'cases'); assert len(AS) == 4
     hset = lambda k: sum(bool(t['sets']['holds']) for t in T(k))
-    a1chg = (f"Taken instead as the reduction's output through the target's wiring minus its output through the source's (the reduction row plotted in panels a to d), "
-             f"W-diff is ahead: by the channel-level test in {sum(bool(c['a']['holds']) for c in AS)} of 4 directions (channel medians {srng([c['a']['median'] for c in AS])}; `docs/revision2_stats_results.md`, T13), "
-             f"over channel sets in {hset('W_diff_vs_S_change')} of 4 ({sm('W_diff_vs_S_change')}) and at both levels of the test above in {hold('W_diff_vs_S_change')} of 4. ")
+    a1chg = (f"Against the plotted version of the reduction (target's wiring minus source's), W-diff is ahead by the channel-level test in {sum(bool(c['a']['holds']) for c in AS)} of 4 directions (channel medians {srng([c['a']['median'] for c in AS])}; `docs/revision2_stats_results.md`, T13), "
+             f"over channel sets in {hset('W_diff_vs_S_change')} of 4 ({sm('W_diff_vs_S_change')}) and at both levels in {hold('W_diff_vs_S_change')} of 4. ")
     CAP['fig4_change'] = (
         '**Figure 4. The wiring model predicts the difference between the connectomes, and the prediction needs the right cell-type matches.** '
         'Panels a to d: the four primary directions. The change score of a predictor is the correlation, over units, between its predicted change (prediction minus the source activity it saw) and the simulated target response, '
         'after the source activity has been regressed out of both; marker: median over test stimuli of channels not used for fitting. '
         f"Vertical line: the same score between the two target trials ({rng(ceil)}). W-diff {rng([cm(r, 'W_diff') for r in AP])}; with the wiring of the source\'s other side given as the target\'s {rng([cm(r, 'other_wiring') for r in AP])}; "
         f"the difference in summed synaptic input between the two wirings, with no transfer function and no fitted parameter, {rng([cm(r, 'raw_drive') for r in AP])}; W-diff with no extra passes {rng([cm(r, 'W_diff_0pass') for r in AP])}; "
-        f"the reduction (S-forward), its output through the target's wiring minus its output through the source's, which uses no simulated activity of the test stimulus, {rng([cm(r, 'S_change') for r in AP])}; two learned maps {rng([cm(r, k) for r in AP for k in ('r2_gain_per_unit', 'r3_ridge_identity')])}. "
+        f"the reduction (S-forward), as its output through the target's wiring minus that through the source's, which uses no simulated activity of the test stimulus, {rng([cm(r, 'S_change') for r in AP])}; two learned maps {rng([cm(r, k) for r in AP for k in ('r2_gain_per_unit', 'r3_ridge_identity')])}. "
         f"Planned tests, each required over distinct channel sets and over single channels (median positive, Wilcoxon p < 0.01 at both levels): W-diff above zero in {hold('C1_W_diff_above_zero')} of 4 directions; "
         f"W-diff minus the other wiring {sm('C2_W_diff_vs_other_wiring')} over channel sets, holding in {hold('C2_W_diff_vs_other_wiring')} of 4; the same predicted change scored against the target\'s responses to other stimuli {rng(mism)}, "
-        f"specificity holding in {hold('C3_matched_vs_mismatched')} of 4. Without a prediction: W-diff minus the summed-input difference {sm('W_diff_vs_raw_drive')} ({hold('W_diff_vs_raw_drive')} of 4); W-diff minus the reduction (S-forward), with the reduction's predicted change taken against the source activity the predictor saw, as W-diff's is "
-        f"(the comparison the text reports; reduction change score {rng([cm(r, 'S_forward') for r in AP])}): {a1txt}; "
-        f"over channel sets {sm('W_diff_vs_S_forward')}, positive with p < 0.01 in {hset('W_diff_vs_S_forward')} of 4 and at both levels of the test above in {hold('W_diff_vs_S_forward')} of 4. "
-        + a1chg + "Both versions are in `results/change/results.json`, on the same units, stimuli and channel sets. "
+        f"specificity holding in {hold('C3_matched_vs_mismatched')} of 4. Without a prediction: W-diff minus the summed-input difference {sm('W_diff_vs_raw_drive')} ({hold('W_diff_vs_raw_drive')} of 4); W-diff minus the reduction with the reduction's change taken, as W-diff's, against the source activity it saw "
+        f"(the comparison in the text; change score {rng([cm(r, 'S_forward') for r in AP])}, not plotted): {a1txt}; "
+        f"over channel sets {sm('W_diff_vs_S_forward')}, positive with p < 0.01 in {hset('W_diff_vs_S_forward')} of 4, at both levels in {hold('W_diff_vs_S_forward')} of 4. "
+        + a1chg + "Both versions: `results/change/results.json`, same units, stimuli and channel sets. "
         f"Panel e: W-diff given the target wiring with its {need(H, 'n_eligible_types'):,} eligible cell types relabelled by a permutation, scored as in Figure 2. Open markers: median over seeds ({one(seeds)} seeds for the full shuffles, {one([d['seeds'] for d in HS['D0.5']['per_direction']])} for the partial ones); bars: range over seeds. "
         f"No correction {rng(r0)}; true wiring {rng(tr)}; shuffled within cell class and size bin {rng(sh['C'])}, which keeps {rng(frac, '{:+.2f}')} of the gain over no correction (negative: worse than no correction). "
         f"Shuffling 10, 25 and 50 % of the types gives {rng(sh['D0.1'])}, {rng(sh['D0.25'])} and {rng(sh['D0.5'])}. "
