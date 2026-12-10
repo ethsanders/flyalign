@@ -1,3 +1,5 @@
+> **Superseded.** This is an earlier draft, kept as a record. The paper is [`docs/manuscript.md`](manuscript.md); where the two differ, the manuscript is the current text.
+
 # A cell-type reduction of a whole-brain fly model transfers between connectomes and predicts where their simulated responses differ
 
 

@@ -2,6 +2,10 @@
 
 Versions of the software. The research record (plans, results, deviations) is in `docs/README.md` and the paper.
 
+## 1.0.0 (2026-12-10, tag v1.0)
+
+- First release, with the preprint. Its contents are those listed under 0.2.0, which was never released on its own.
+
 ## 0.2.0 (version number since 2026-12-08; not yet released)
 
 - `flyalign predict`: the threshold-linear cell-type reduction (threshold, slope and input gain fitted on the source

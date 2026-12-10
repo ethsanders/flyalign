@@ -686,13 +686,15 @@ the reference simulator is Brian2 2.11.0; the NumPy simulator matches it spike f
 matches the NumPy one on CPU and, for the GPU runner, over the whole library (`docs/official_rerun_results.md`). Package versions are in `requirements-lock.txt`; the PyTorch version is in the meta files of
 most GPU runs.
 
-**Author contributions.** E.S. is the sole author: he designed and directed the study and its analyses, with the AI
+**Author contributions.** E.S.S. is the sole author: he designed and directed the study and its analyses, with the AI
 assistance described below, and edited and approved the paper. **Competing interests.** None. **Funding.** This work received no specific funding. Simulations were run on
 computing resources of the Georgia Institute of Technology.
 
 **Use of AI tools.** An AI assistant (Claude, Anthropic) was used throughout: to write and run the analysis code,
-operate the computing cluster, check references and draft and edit the text. Each analysis plan was frozen in the
-repository before its analysis ran, and every number in the paper is generated from, or checked against, a result
+operate the computing cluster, check references and draft and edit the text. Each analysis plan was committed to the
+repository no later than its first results (in the same commit for one, the official rerun's plan; Supplementary
+Table 1); the permutation-null addendum was frozen after the nerve-cord results and applied post hoc (Deviations
+from the plans, item 3). Every number in the paper is generated from, or checked against, a result
 file in the repository. The author directed the project and takes responsibility for its content.
 
 ## References
@@ -785,7 +787,7 @@ results document fixes predictions for a future experiment in flies.
 | `analysis_plan_revision.md` | Analysis plan: revision analyses answering the cold review (R1 to R4) | 5bddbc4 | 2026-12-08 |  | revision_results.md (2026-12-08, d27f1d4) | yes |
 | `analysis_plan_revision2_controls.md` | Analysis plan: the analysis-only controls repeated for the reduction (stream A1, campaign of 2026-12-09) | 735990b | 2026-12-08 |  | revision2_controls_results.md (2026-12-08, 1f8b1d7) | yes |
 | `analysis_plan_revision2_null.md` | Analysis plan addendum: a stimulus-permutation null for the channel-level test (stream A2) | 2199cae | 2026-12-08 |  | revision2_stats_results.md (2026-12-08, 1a185e8) | yes |
-| `analysis_plan_revision2_stats.md` | Analysis plan: revision 2, statistics (stream A2 of `docs/campaign_2026-12-09.md`) | 60824ab | 2026-12-08 |  | revision2_stats_results.md (2026-12-08, 1a185e8) | yes |
+| `analysis_plan_revision2_stats.md` | Analysis plan: revision 2, statistics (stream A2 of the campaign of 2026-12-09) | 60824ab | 2026-12-08 |  | revision2_stats_results.md (2026-12-08, 1a185e8) | yes |
 | `analysis_plan_revision3.md` | Analysis plan, revision 3: the permutation null for every cited prediction, an equivalence test for the transfer loss, and a master verdict table | 82f2e52 | 2026-12-08 |  | revision3_results.md (2026-12-08, 8f4d723) | yes |
 | `analysis_plan_sexdiff_cases.md` | Analysis plan: case checks of the model's female-versus-male differences against recordings in both sexes (stream F) | 9f32f71 | 2026-12-08 |  | sexdiff_cases_results.md (2026-12-08, 87a70c7) | yes |
 | `analysis_plan_sexpred.md` | Analysis plan: pre-registered predictions of female-versus-male response differences | bc3e9be | 2026-12-06 |  |  |  |

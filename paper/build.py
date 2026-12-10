@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Build paper.pdf from the markdown draft.
+"""Build the paper PDF from the markdown manuscript.
 
-    python -I build.py              # paper.tex + paper.pdf, internal material left out
+    python -I build.py              # paper.tex + paper.pdf from docs/manuscript.md, internal material left out
+    python -I build.py --src ../docs/manuscript.md --out manuscript   # the release PDF
+    python -I build.py --final      # footer "Preprint" and the date (the default when the source is manuscript.md)
+    python -I build.py --draft      # footer "Draft, not for circulation" (the default for any other source)
     python -I build.py --internal   # also source notes, [CHECK: ...] marks, working sections
     python -I build.py --no-pdf     # write paper.tex only
 
@@ -32,7 +35,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEF_SRC = os.path.normpath(os.path.join(HERE, '..', 'docs', 'paper_draft.md'))
+DEF_SRC = os.path.normpath(os.path.join(HERE, '..', 'docs', 'manuscript.md'))
 DEF_FIGDIR = os.path.normpath(os.path.join(HERE, '..', 'docs', 'figures'))
 DEF_TECTONIC = 'tectonic'
 TECTONIC_TIMEOUT_S = 300
@@ -1060,6 +1063,11 @@ def main():
                     default='School of Electrical and Computer Engineering, Georgia Institute of Technology')
     ap.add_argument('--date', default=None, help='date for the footer (default: today)')
     ap.add_argument('--no-pdf', action='store_true', help='write the .tex only, do not run tectonic')
+    kind = ap.add_mutually_exclusive_group()
+    kind.add_argument('--final', action='store_true',
+                      help='final footer ("Preprint" and the date); the default when --src is manuscript.md')
+    kind.add_argument('--draft', action='store_true',
+                      help='draft footer ("Draft, not for circulation"); the default for any other --src')
     ap.add_argument('--tectonic', default=None, help='path of tectonic')
     ap.add_argument('--overfull-pt', type=float, default=10.0, help='report overfull boxes wider than this')
     args = ap.parse_args()
@@ -1085,7 +1093,12 @@ def main():
     else:
         d = datetime.date.today()
         date = '%d %s %d' % (d.day, d.strftime('%B'), d.year)
-    footer = r'\textsc{Draft}, not for circulation' + (' (internal version)' if args.internal else '')
+    final = args.final or (not args.draft and not args.internal
+                            and os.path.basename(args.src).lower() == 'manuscript.md')
+    if final:
+        footer = 'Preprint'
+    else:
+        footer = r'\textsc{Draft}, not for circulation' + (' (internal version)' if args.internal else '')
     fields = {'TITLE': title_tex, 'PDFTITLE': esc(title_plain), 'AUTHOR': esc(args.author),
               'AFFILIATION': esc(args.affiliation), 'DATE': esc(date), 'FOOTER': footer,
               'FRONT': front_tex, 'ABSTRACT': abstract_tex, 'BODY': body_tex}

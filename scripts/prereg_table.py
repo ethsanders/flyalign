@@ -1,6 +1,10 @@
 """Table of the frozen analysis plans: for each docs/analysis_plan_*.md, the first commit in which the plan says it is
 frozen (the word "frozen", or an opening "Written <date>, ... before ..."), and the first commit in which a results
 document names the plan; then whether the first is an ancestor of the second.  Standard library and git only.
+Both searches use --full-history: with git's default history simplification, a later commit on another line of
+history that holds an identical copy of the file (for example a release branch that merged main) can be reported
+in place of the commit that first added it.  Titles drop references to the internal campaign notes
+(docs/campaign_*.md), which are not published.
   python -I scripts/prereg_table.py -> docs/preregistration_table.md"""
 import re, subprocess
 from pathlib import Path
@@ -9,14 +13,15 @@ git = lambda *a: subprocess.run(['git', *a], capture_output=True, text=True, che
 FROZEN = re.compile(r'\bfrozen\b|^Written \d{4}-\d\d-\d\d,[^\n]*?\bbefore\b|^Written \d{4}-\d\d-\d\d,[^\n]*\n[^\n]*?\bbefore\b', re.I | re.M)
 rows = []
 for p in sorted(Path('docs').glob('analysis_plan*.md')):
-    log = git('log', '--reverse', '--format=%h %cs %s', '--', p.as_posix()).splitlines()
+    log = git('log', '--full-history', '--reverse', '--format=%h %cs %s', '--', p.as_posix()).splitlines()
     frozen = next((line.split(' ', 2) for line in log if FROZEN.search(git('show', f"{line.split(' ', 1)[0]}:{p.as_posix()}"))), None)
     text = p.read_text(encoding='utf-8'); title = text.splitlines()[0].lstrip('# ').strip()
+    title = re.sub(r'`?docs/campaign_(\d{4}-\d\d-\d\d)\.md`?', r'the campaign of \1', title)
     addenda = len(re.findall(r'^## Addendum', text, flags=re.M))
     cites = []
     for r in Path('docs').glob('*results*.md'):
         if p.name in r.read_text(encoding='utf-8', errors='ignore'):
-            d = (git('log', '--reverse', '--format=%ct %cs %h', '-S', p.name, '--', r.as_posix()).splitlines() or [''])[0].split()
+            d = (git('log', '--full-history', '--reverse', '--format=%ct %cs %h', '-S', p.name, '--', r.as_posix()).splitlines() or [''])[0].split()
             if d: cites.append((int(d[0]), d[1], d[2], r.name))
     first_res = min(cites) if cites else None
     before = ''

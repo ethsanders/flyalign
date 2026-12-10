@@ -82,7 +82,7 @@ def main() -> None:
         else:
             resname_cell = link(resname) if resname else "none yet"
         ttl = re.sub(r"\s*\(?[^()]*`?docs/campaign_[^`)]*`?[^()]*\)?", "", r.get("title", ""))
-        ttl = re.sub(r",?\s*campaign of [0-9-]+|;?\s*campaign stream \w+", "", ttl).replace("()", "").strip()
+        ttl = re.sub(r",?\s*(?:of the )?campaign of [0-9-]+|;?\s*campaign stream \w+", "", ttl).replace("()", "").strip()
         out.append(f"| {link(plan)} | {ttl} | {r.get('date', '')}, {r.get('frozen in', '')} | "
                    f"{resname_cell} | {r.get('frozen before it', '')} | {expl} |")
     out.append("")

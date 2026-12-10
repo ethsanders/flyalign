@@ -115,7 +115,9 @@ tests/            library tests, including spike-for-spike checks against Brian2
 
 ## Data and licences
 
-- Code and text of this repository: MIT (`LICENSE`).
+- Code: MIT (`LICENSE`), copyright Ethan S. Sanders.
+- The project's own text and figures (the paper, the documents in `docs/`, the figures and the website's text and
+  images): CC BY 4.0 (`LICENSE-CC-BY.md`).
 - No connectome data are included or redistributed; `flyalign download` fetches them. FlyWire: CC BY-NC 4.0. Male
   CNS v1.0: CC BY 4.0. BANC, the hemibrain and the FlyWire annotations: see each release's terms. The Shiu et al. model
   code: MIT. Exact sources, commits and dates are in the paper's "Data and code availability".

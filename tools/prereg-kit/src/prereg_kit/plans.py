@@ -56,7 +56,7 @@ def check_plans(repo=".", plans="docs/analysis_plan*.md", results=("docs/*result
     res_files = sorted({p for g in results for p in repo.glob(g)})
     for p in sorted(repo.glob(plans)):
         rel = p.relative_to(repo).as_posix()
-        log = _git(repo, "log", "--reverse", "--format=%H %cs", "--", rel).splitlines()
+        log = _git(repo, "log", "--full-history", "--reverse", "--format=%H %cs", "--", rel).splitlines()
         frozen = None
         for line in log:
             h, d = line.split(" ", 1)
@@ -68,7 +68,7 @@ def check_plans(repo=".", plans="docs/analysis_plan*.md", results=("docs/*result
         for r in res_files:
             if r == p or p.name not in r.read_text(encoding="utf-8", errors="ignore"):
                 continue
-            first = _git(repo, "log", "--reverse", "--format=%ct %cs %H", "-S", p.name, "--", r.relative_to(repo).as_posix()).splitlines()
+            first = _git(repo, "log", "--full-history", "--reverse", "--format=%ct %cs %H", "-S", p.name, "--", r.relative_to(repo).as_posix()).splitlines()
             if first:
                 t, d, h = first[0].split(); cites.append((int(t), d, h, r.relative_to(repo).as_posix()))
         fr = min(cites) if cites else None
