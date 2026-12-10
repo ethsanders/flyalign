@@ -384,7 +384,7 @@ def fig6_reconstruction(out):
         '**Figure 6. How much of the difference between the two connectomes could be reconstruction.** '
         'Top row: median over stimuli of the pattern correlation, with matched cell types and no correction, between the FlyWire model (v783, Buhmann synapses) and another build, on the left and the right side. '
         'Filled circle: the same neurons reconstructed differently. Open square: the male CNS on the same units and stimuli. Tick: trial-to-trial ceiling. '
-        f"**a** FlyWire v630 against v783 (proofreading stage): {rng(md(RC, 'recon'))} against {rng(md(RC, 'animal'))} for the male CNS; ceiling {rng(md(RC, 'ceiling'))}; {one([s['n_stimuli'] for s in rs], '{}')} stimuli, {one([s['n_channel_sets'] for s in rs], '{}')} channel sets, {one([s['n_units'] for s in rs], '{:,}')} units. "
+        f"**a** FlyWire v630 against v783 (proofreading stage): {rng(md(RC, 'recon'))} against {rng(md(RC, 'animal'))} for the male CNS; ceiling {rng(md(RC, 'ceiling'))}; per side, {one([s['n_stimuli'] for s in rs], '{}')} stimuli, {one([s['n_channel_sets'] for s in rs], '{}')} channel sets, {one([s['n_units'] for s in rs], '{:,}')} units. "
         f"Planned prediction R1 (reconstruction pair closer than connectome pair): {'held' if RC['R1_holds'] else 'did not hold'}. "
         f"**b** Princeton against Buhmann synapses on the FlyWire neurons, the Princeton build given the weight calibration: {rng(md(pr, 'detector'))} against {rng(md(pr, 'connectome'))}; D1 {'held' if pr['D1_holds'] else 'did not hold'}; "
         f"share of the between-connectome shortfall {rng([s['D2_share_of_shortfall']['median'] for s in pr['sides']])}. "
