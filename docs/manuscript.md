@@ -7,20 +7,20 @@ Ethan Sanders, School of Electrical and Computer Engineering, Georgia Institute 
 Whole-brain models are now rerun on other connectomes. We ran fly connectomes through one leaky
 integrate-and-fire model (Shiu et al. 2024) and measured how much their simulated responses to the same stimuli
 differ, and what produces the difference. In FlyWire (female) against the male CNS, matched cell types respond
-differently (pattern correlation 0.63 to 0.70, against 0.99 between trials; 0.655 to 0.716 without stimuli on which the
+differently (pattern correlation 0.63 to 0.70, against 0.99 between trials; 0.655 to 0.716, exploratory, without stimuli on which the
 simulated male switches into a second activity state); the nerve cords of BANC and the male CNS
-differ as much (0.613 to 0.630). Further proofreading of one brain (FlyWire v630 against v783) changes almost nothing. A change of synapse detector on the
+differ as much (0.613 to 0.630). Further proofreading of FlyWire (v630 against v783) changes almost nothing. A change of synapse detector on the
 same neurons produces 0.292 to 0.408 of the shortfall once weights are calibrated by one wiring-based scalar, and a
 between-connectome-sized difference when they are not. A threshold-linear cell-type reduction with three fitted
 scalars, fitted on one connectome and run through the other's wiring, reproduces the other's response (0.890 to
 0.906; equivalent within ±0.03 to fitting there). This transfer is expected, since the simulations share their neuron
 model: the reduction is a surrogate of the model, not evidence about brains. Through the source's own wiring it scores
-about the same as assuming no difference. Accuracy is
+about as well as assuming no difference. Accuracy is
 established only near the input: scores fall from about 0.9 one synapse out to 0.666 to 0.846 at two, and beyond two
 no test was possible. The reduction transferred in the nerve-cord pair (0.884 to 0.921), not equivalently in a
 same-sex pair with the truncated hemibrain, only in part into BANC's brain, and not for vision. None of nine planned
-tests against recordings held, and across 25 auditory cell types the model ranked responses in the opposite order.
-The lead predictor, primary test and two statistical safeguards were set after some results were known (Methods).
+tests against recordings held, and across 25 auditory cell types the model ranked responses largely opposite to the recordings (Spearman -0.68).
+The lead predictor, primary test and two statistical safeguards were set after some results were known.
 
 ## Author summary
 
@@ -254,7 +254,7 @@ In three other classes of neuron model and on five further stimulus libraries (w
 independent confirmations) the wiring correction beat no correction and the main study's learned maps in all four
 directions (planned, held; Figure 5). Exchanging the male side labels of 132 cell types changed one planned outcome
 (stimulation). Under rank correlation over all units the wiring correction is behind no correction in one direction
-(0.403 against 0.464; the planned rank-correlation test of the metrics study failed, 3 of 4), consistent with an
+(0.403 against 0.464 from FlyWire left to male left in the revision study; the planned rank-correlation test of the metrics study failed, 3 of 4), consistent with an
 effect of units tied at zero (descriptive; Supplementary note 3, with two failed predictions of the
 mismatched-model study).
 
@@ -320,9 +320,8 @@ BANC's right side it is not shown to be ahead of the best learned map (p = 0.68 
 describes that side poorly (0.538 and 0.544). The generalisation to BANC's brain is
 therefore partial. An exploratory diagnosis after these results (`docs/banc_diagnosis.md`) locates the poor fit in a state of the
 model's dynamics, without testing that the state causes it: simulated BANC switches at random, near a threshold, into a second state in which about
-2,000 to 3,000 neurons fire, largely of the central brain (1187 of the 1318 neurons common to both sides' assembly; among
-those with a cell class, central-complex intrinsic, input and output neurons, 190, 169 and 130, form the largest group,
-with 557 unlabelled), whose cell types receive more input than in FlyWire after
+2,000 to 3,000 neurons fire, largely of the central brain (1187 of the 1318 neurons common to both sides' assembly; 557 have no cell class, and among
+the rest central-complex intrinsic, input and output neurons, 190, 169 and 130, form the largest group), whose cell types receive more input than in FlyWire after
 the single calibration scalar. FlyWire never enters this state; the male CNS enters a smaller one. On stimuli where BANC's right
 side stays in the usual state, its own reduction scores 0.852 and 0.859 (the two fits); where both trials switch, 0.381 and 0.387. Every remedy in view
 would be chosen after seeing the result, so we ran no further test.
@@ -379,11 +378,11 @@ testable: of 51 olfactory channels, one stayed below the ignition guard where te
 **Stimulation.** On the units that receive no drive (the planned primary outcome), a stimulation pattern chosen from the
 wiring difference did not reliably make one connectome respond more like the other (the planned improvement held in 1
 of 4 directions); on all units agreement rose, through the
-driven cells themselves (planned; Supplementary note 6).
+driven cells themselves (planned; 0.633 to 0.692 without stimulation, 0.836 to 0.873 with; `docs/xstim_results.md`).
 
 **Conditions of the model and the data.** The same wiring generates the activity and enters the prediction, in one
 model family; the result says that this model's response is close to a thresholded linear function of cell-type input,
-not that brains work this way. Others have set the male CNS weight differently (0.1594 mV per synapse, Peng and Li;
+not that brains work this way. Others have set the male CNS weight differently (0.2683 mV per synapse in Peng and Li's primary setting, with a wiring-only 0.1594 mV among their alternatives;
 0.18 mV, Muñoz Arias 2026, against our 0.154 mV), and transmitter signs carry errors (Eckstein et al. 2024). Cell-type
 matches come from the male CNS annotations, checked by us only for side and confidence; 22 male CNS types still match
 better with left and right exchanged. Under the planned median absolute log error the wiring
@@ -600,18 +599,18 @@ neurons per side and only net excitatory neurons (241 types; 40 drawn; 37 surviv
 Each study's plan (question, simulations, analysis, predictions, meaning of each outcome) was committed before the
 simulation or analysis it describes. Supplementary Table 1 lists the 47 plans with the commit and date of each freeze (freeze times are git commit
 times in the project repository);
-for all 46 with a results document the freeze was committed no later than the first results (in the same commit for some; see the note to Supplementary Table 1). What a reader can check is commit order:
+for all 46 with a results document the freeze was committed no later than the first results (in the same commit for one, the official rerun's plan; see the note to Supplementary Table 1). What a reader can check is commit order:
 for the nerve-cord, vision, hemibrain, Baker and depth studies and the official rerun, the commit adding the frozen plan
 precedes the first commit adding the main simulation output by 9 to 87 minutes, and the simulations those commits hold
 ran for 4 to 1742 seconds of recorded wall time (`docs/review4_results.md`). Pilot runs and wiring censuses preceded
 several freezes, as their plans provided (the vision pilot by four minutes). Commit order cannot show that no
 simulation was run and discarded before a freeze: the simulation result files record package versions, hardware, wall
-time and, except in the stimulation studies, the SHA-256 of every input file, but no clock time and no code commit, and the job logs record no times. A
+time and, except in the stimulation studies and one synthetic-individual run, the SHA-256 of every input file, but no clock time and no code commit, and the job logs record no times. A
 third-party timestamp of the plans (for example a deposit at release) would be needed for more. Anything beyond a plan is labelled post hoc
 or exploratory. After the main results existed, an internal audit (an AI reviewer given the analysis code without our
 conclusions; not journal peer review; `docs/audit_2026-12-02.md`) found no leakage of the target's activity into the wiring correction or across folds, but found weaknesses
 (controls that could not fail, pseudoreplicated p-values, learned-map grids at their edge, an error in the
-three-connectome analysis, among others); the controls of section 3, the reduction and the units without direct input of section 4,
+three-connectome analysis, among others); the controls of section 3 with the units without direct input (Supplementary note 2), the reduction of section 2,
 the test over channel sets, the post hoc three-connectome correction and the widened-grid study are the responses (the distance analysis of section 4 answers the later cold review). The
 plan for the olfactory study did not name the runaway state as the expected obstacle, although the project's first
 study had recorded that 50 of 53 olfactory stimuli ended in it.
@@ -634,7 +633,7 @@ Supplementary Table 1) and reason. None changed a planned verdict; each planned 
 3. *Permutation null* (2026-12-08, `analysis_plan_revision2_null.md`, 2199cae). Frozen two minutes after the nerve-cord
    results were committed (72db30b), because that study's dry run showed the channel-level test passing on reassigned
    data; applied post hoc to the nerve-cord and brain pairs, and at the third revision (82f2e52) to every cited
-   prediction.
+   prediction whose per-stimulus scores could be recovered.
 4. *Equivalence test* (2026-12-08, `analysis_plan_revision3.md`, 82f2e52). Added after the transfer-loss threshold
    results of the brain, nerve-cord and hemibrain pairs were known, because a threshold on a median is not an
    equivalence test (Statistics).
