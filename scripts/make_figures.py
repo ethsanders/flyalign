@@ -343,7 +343,7 @@ def fig5_robustness(out):
         'Top and middle: W-diff minus no correction and minus the best learned map, medians over channel sets; filled markers, the wiring model is given the scale in use; open markers, it uses the calibrated scale. '
         f"Given the scale: minus no correction {srng(g_all('informed', 'gain_vs_r0'))}, holding in all four directions at {', '.join(full('informed', 'holds_vs_r0'))}; minus the best learned map {srng(g_all('informed', 'gain_vs_learned'))}, holding in all four at {', '.join(full('informed', 'holds_vs_learned'))}. "
         f"Not given it: minus no correction {srng(g_all('nominal', 'gain_vs_r0'))}, all four at {', '.join(full('nominal', 'holds_vs_r0'))}; minus the best learned map {srng(g_all('nominal', 'gain_vs_learned'))}, all four at {', '.join(full('nominal', 'holds_vs_learned'))}. "
-        f"Bottom: stimuli of the male connectome that tripped the ignition guard, left and right side, of {n_lib}; at {', '.join(m for m in MULTS if m != '1' and SM['informed'][m] is None)} the analysis could not be run. "
+        f"Bottom: stimuli of the male connectome that tripped the ignition guard, left and right side, of {n_lib}; at {', '.join(m for m in MULTS if m != '1' and SM['informed'][m] is None)} too few stimuli remained to test and the channel-set analysis did not run. "
         'Planned predictions C1 and C2: ' + ('held' if K['C1_holds'] else 'did not hold') + ' and ' + ('held' if K['C2_holds'] else 'did not hold') + '.' + cap_d +
         ' ' + null_note(['M22', 'M21a', 'M21b', 'M23a', 'M23b']) +
         'Sources: `results/crossanimal_official/results.json`, `results/modelclass_*/results.json`, `results/modelclass_summary.json`, `results/metrics/pair_*.json`, `results/calib/summary.json`, `results/revision3/master.json`.')
@@ -505,7 +505,7 @@ def fig7_replication(out):
         f"**c** The hemibrain (truncated) and FlyWire: {desc(hb)}; ceiling {g(hb, 'ceil')}. Planned predictions held: "
         + ', '.join(k for k in ('Z0a', 'Z0b', 'Z1a', 'Z1b', 'R1b', 'C1', 'C2a', 'C2b', 'C3') if hv[k]) + '; failed: ' + (', '.join(k for k in ('Z0a', 'Z0b', 'Z1a', 'Z1b', 'R1a', 'R1b', 'C1', 'C2a', 'C2b', 'C3') if not hv[k]) or 'none')
         + f" (R1a: transfer loss below 0.03); transfer loss equivalent in {eqtxt(eqs('hemibrain', HB4))}; the dry check of the change score failed (`docs/hemibrain_results.md`). "
-        f"**d** BANC's brain against FlyWire and against the male CNS, three-connectome library, transmitter signs by cell type from FlyWire: {desc(banc)}. "
+        f"**d** BANC's brain against FlyWire and against the male CNS, three-connectome library, transmitter signs by cell type from FlyWire, with the post hoc correction of the sensory grouping (as the filled markers of Figure 8a): {desc(banc)}. "
         f"The reduction with the target's wiring beats the source's wiring in {P3['flywire__banc']['B_R1b_count']} and {P3['male__banc']['B_R1b_count']} of 4 directions; its transfer loss is below 0.03 in "
         f"{P3['flywire__banc']['B_R1a_count']} and {P3['male__banc']['B_R1a_count']} of 4 and equivalent in {eqtxt(eqs('BANC library: flywire__banc'))} and {eqtxt(eqs('BANC library: male__banc'))} (FlyWire–BANC, male CNS–BANC). "
         'Sources: `results/revision2_stats/results.json` (a, d), `results/crossanimal_official/results.json` (ceilings in a), `results/vnc/results.json` (b), `results/hemibrain/analysis/results.json` (c), '
