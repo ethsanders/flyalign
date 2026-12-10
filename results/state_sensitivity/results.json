@@ -1,0 +1,457 @@
+{
+ "plan": "docs/analysis_plan_state_sensitivity.md",
+ "plan_commit": "628304a",
+ "exploratory": true,
+ "simulations": "results/crossanimal_official",
+ "on_threshold_active_neurons": 1000,
+ "histogram_edges": [
+  0,
+  200,
+  400,
+  600,
+  800,
+  1000,
+  1500,
+  2000,
+  3000,
+  "inf"
+ ],
+ "step1_instances": {
+  "flywire_left": {
+   "trials": 360,
+   "on_trials": 0,
+   "stimuli": 180,
+   "on_stimuli_both": 0,
+   "on_stimuli_one": 0,
+   "on_trials_by_kind": {
+    "single": {
+     "trials": 100,
+     "on_trials": 0
+    },
+    "multi": {
+     "trials": 200,
+     "on_trials": 0
+    },
+    "reserved": {
+     "trials": 60,
+     "on_trials": 0
+    }
+   },
+   "ignited_stimuli": 0,
+   "active_histogram": [
+    277,
+    49,
+    0,
+    19,
+    15,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_active": 879
+  },
+  "flywire_right": {
+   "trials": 360,
+   "on_trials": 0,
+   "stimuli": 180,
+   "on_stimuli_both": 0,
+   "on_stimuli_one": 0,
+   "on_trials_by_kind": {
+    "single": {
+     "trials": 100,
+     "on_trials": 0
+    },
+    "multi": {
+     "trials": 200,
+     "on_trials": 0
+    },
+    "reserved": {
+     "trials": 60,
+     "on_trials": 0
+    }
+   },
+   "ignited_stimuli": 0,
+   "active_histogram": [
+    309,
+    17,
+    0,
+    14,
+    20,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_active": 897
+  },
+  "male_left": {
+   "trials": 360,
+   "on_trials": 31,
+   "stimuli": 180,
+   "on_stimuli_both": 14,
+   "on_stimuli_one": 3,
+   "on_trials_by_kind": {
+    "single": {
+     "trials": 100,
+     "on_trials": 5
+    },
+    "multi": {
+     "trials": 200,
+     "on_trials": 18
+    },
+    "reserved": {
+     "trials": 60,
+     "on_trials": 8
+    }
+   },
+   "ignited_stimuli": 2,
+   "active_histogram": [
+    277,
+    39,
+    9,
+    2,
+    2,
+    29,
+    0,
+    2,
+    0
+   ],
+   "max_active": 2467
+  },
+  "male_right": {
+   "trials": 360,
+   "on_trials": 23,
+   "stimuli": 180,
+   "on_stimuli_both": 10,
+   "on_stimuli_one": 3,
+   "on_trials_by_kind": {
+    "single": {
+     "trials": 100,
+     "on_trials": 2
+    },
+    "multi": {
+     "trials": 200,
+     "on_trials": 14
+    },
+    "reserved": {
+     "trials": 60,
+     "on_trials": 7
+    }
+   },
+   "ignited_stimuli": 1,
+   "active_histogram": [
+    287,
+    35,
+    12,
+    1,
+    2,
+    22,
+    0,
+    0,
+    1
+   ],
+   "max_active": 3517
+  }
+ },
+ "step2_reproduction": {
+  "rows": [
+   {
+    "direction": "flywire_left -> male_left",
+    "predictor": "r0_anatomical",
+    "reproduced": 0.6909,
+    "published": 0.6909,
+    "published_in": "results/crossanimal_official/results.json",
+    "n_reproduced": 173,
+    "n_published": 173,
+    "n_units": 2260,
+    "n_units_published": 2260,
+    "match": true
+   },
+   {
+    "direction": "flywire_left -> male_left",
+    "predictor": "W_diff",
+    "reproduced": 0.8811,
+    "published": 0.8811,
+    "published_in": "results/crossanimal_official/results.json",
+    "n_reproduced": 176,
+    "n_published": 176,
+    "n_units": 2260,
+    "n_units_published": 2260,
+    "match": true
+   },
+   {
+    "direction": "flywire_left -> male_left",
+    "predictor": "S_forward",
+    "reproduced": 0.8984,
+    "published": 0.8984,
+    "published_in": "results/controls/results.json",
+    "n_reproduced": 176,
+    "n_published": null,
+    "n_units": 2260,
+    "n_units_published": 2260,
+    "match": true
+   },
+   {
+    "direction": "flywire_right -> male_right",
+    "predictor": "r0_anatomical",
+    "reproduced": 0.6328,
+    "published": 0.6328,
+    "published_in": "results/crossanimal_official/results.json",
+    "n_reproduced": 162,
+    "n_published": 162,
+    "n_units": 1619,
+    "n_units_published": 1619,
+    "match": true
+   },
+   {
+    "direction": "flywire_right -> male_right",
+    "predictor": "W_diff",
+    "reproduced": 0.8463,
+    "published": 0.8463,
+    "published_in": "results/crossanimal_official/results.json",
+    "n_reproduced": 164,
+    "n_published": 164,
+    "n_units": 1619,
+    "n_units_published": 1619,
+    "match": true
+   },
+   {
+    "direction": "flywire_right -> male_right",
+    "predictor": "S_forward",
+    "reproduced": 0.8905,
+    "published": 0.8905,
+    "published_in": "results/controls/results.json",
+    "n_reproduced": 164,
+    "n_published": null,
+    "n_units": 1619,
+    "n_units_published": 1619,
+    "match": true
+   },
+   {
+    "direction": "male_left -> flywire_left",
+    "predictor": "r0_anatomical",
+    "reproduced": 0.6955,
+    "published": 0.6955,
+    "published_in": "results/crossanimal_official/results.json",
+    "n_reproduced": 169,
+    "n_published": 169,
+    "n_units": 2260,
+    "n_units_published": 2260,
+    "match": true
+   },
+   {
+    "direction": "male_left -> flywire_left",
+    "predictor": "W_diff",
+    "reproduced": 0.9097,
+    "published": 0.9097,
+    "published_in": "results/crossanimal_official/results.json",
+    "n_reproduced": 169,
+    "n_published": 169,
+    "n_units": 2260,
+    "n_units_published": 2260,
+    "match": true
+   },
+   {
+    "direction": "male_left -> flywire_left",
+    "predictor": "S_forward",
+    "reproduced": 0.9056,
+    "published": 0.9056,
+    "published_in": "results/controls/results.json",
+    "n_reproduced": 169,
+    "n_published": null,
+    "n_units": 2260,
+    "n_units_published": 2260,
+    "match": true
+   },
+   {
+    "direction": "male_right -> flywire_right",
+    "predictor": "r0_anatomical",
+    "reproduced": 0.6354,
+    "published": 0.6354,
+    "published_in": "results/crossanimal_official/results.json",
+    "n_reproduced": 163,
+    "n_published": 163,
+    "n_units": 1619,
+    "n_units_published": 1619,
+    "match": true
+   },
+   {
+    "direction": "male_right -> flywire_right",
+    "predictor": "W_diff",
+    "reproduced": 0.8778,
+    "published": 0.8778,
+    "published_in": "results/crossanimal_official/results.json",
+    "n_reproduced": 171,
+    "n_published": 171,
+    "n_units": 1619,
+    "n_units_published": 1619,
+    "match": true
+   },
+   {
+    "direction": "male_right -> flywire_right",
+    "predictor": "S_forward",
+    "reproduced": 0.8908,
+    "published": 0.8908,
+    "published_in": "results/controls/results.json",
+    "n_reproduced": 171,
+    "n_published": null,
+    "n_units": 1619,
+    "n_units_published": 1619,
+    "match": true
+   }
+  ],
+  "holds": true
+ },
+ "step3_unaffected": [
+  {
+   "direction": "flywire_left -> male_left",
+   "predictor": "r0_anatomical",
+   "n_all": 173,
+   "n_unaffected": 158,
+   "median_all": 0.6909,
+   "median_unaffected": 0.7065,
+   "difference": 0.0156,
+   "n_affected_stimuli": 17,
+   "n_affected_and_analysed": 15
+  },
+  {
+   "direction": "flywire_left -> male_left",
+   "predictor": "W_diff",
+   "n_all": 176,
+   "n_unaffected": 161,
+   "median_all": 0.8811,
+   "median_unaffected": 0.8921,
+   "difference": 0.011,
+   "n_affected_stimuli": 17,
+   "n_affected_and_analysed": 15
+  },
+  {
+   "direction": "flywire_left -> male_left",
+   "predictor": "S_forward",
+   "n_all": 176,
+   "n_unaffected": 161,
+   "median_all": 0.8984,
+   "median_unaffected": 0.9054,
+   "difference": 0.007,
+   "n_affected_stimuli": 17,
+   "n_affected_and_analysed": 15
+  },
+  {
+   "direction": "flywire_right -> male_right",
+   "predictor": "r0_anatomical",
+   "n_all": 162,
+   "n_unaffected": 150,
+   "median_all": 0.6328,
+   "median_unaffected": 0.6603,
+   "difference": 0.0275,
+   "n_affected_stimuli": 13,
+   "n_affected_and_analysed": 12
+  },
+  {
+   "direction": "flywire_right -> male_right",
+   "predictor": "W_diff",
+   "n_all": 164,
+   "n_unaffected": 152,
+   "median_all": 0.8463,
+   "median_unaffected": 0.8527,
+   "difference": 0.0064,
+   "n_affected_stimuli": 13,
+   "n_affected_and_analysed": 12
+  },
+  {
+   "direction": "flywire_right -> male_right",
+   "predictor": "S_forward",
+   "n_all": 164,
+   "n_unaffected": 152,
+   "median_all": 0.8905,
+   "median_unaffected": 0.8987,
+   "difference": 0.0082,
+   "n_affected_stimuli": 13,
+   "n_affected_and_analysed": 12
+  },
+  {
+   "direction": "male_left -> flywire_left",
+   "predictor": "r0_anatomical",
+   "n_all": 169,
+   "n_unaffected": 154,
+   "median_all": 0.6955,
+   "median_unaffected": 0.7159,
+   "difference": 0.0204,
+   "n_affected_stimuli": 17,
+   "n_affected_and_analysed": 15
+  },
+  {
+   "direction": "male_left -> flywire_left",
+   "predictor": "W_diff",
+   "n_all": 169,
+   "n_unaffected": 154,
+   "median_all": 0.9097,
+   "median_unaffected": 0.9136,
+   "difference": 0.0039,
+   "n_affected_stimuli": 17,
+   "n_affected_and_analysed": 15
+  },
+  {
+   "direction": "male_left -> flywire_left",
+   "predictor": "S_forward",
+   "n_all": 169,
+   "n_unaffected": 154,
+   "median_all": 0.9056,
+   "median_unaffected": 0.9099,
+   "difference": 0.0043,
+   "n_affected_stimuli": 17,
+   "n_affected_and_analysed": 15
+  },
+  {
+   "direction": "male_right -> flywire_right",
+   "predictor": "r0_anatomical",
+   "n_all": 163,
+   "n_unaffected": 151,
+   "median_all": 0.6354,
+   "median_unaffected": 0.6552,
+   "difference": 0.0198,
+   "n_affected_stimuli": 13,
+   "n_affected_and_analysed": 12
+  },
+  {
+   "direction": "male_right -> flywire_right",
+   "predictor": "W_diff",
+   "n_all": 171,
+   "n_unaffected": 159,
+   "median_all": 0.8778,
+   "median_unaffected": 0.874,
+   "difference": -0.0038,
+   "n_affected_stimuli": 13,
+   "n_affected_and_analysed": 12
+  },
+  {
+   "direction": "male_right -> flywire_right",
+   "predictor": "S_forward",
+   "n_all": 171,
+   "n_unaffected": 159,
+   "median_all": 0.8908,
+   "median_unaffected": 0.8952,
+   "difference": 0.0044,
+   "n_affected_stimuli": 13,
+   "n_affected_and_analysed": 12
+  }
+ ],
+ "outcome": {
+  "rule": "any median moving by 0.02 or more (absolute difference, unaffected minus all)",
+  "max_abs_difference": 0.0275,
+  "any_moves_0p02_or_more": true,
+  "moving": [
+   [
+    "flywire_right -> male_right",
+    "r0_anatomical",
+    0.0275
+   ],
+   [
+    "male_left -> flywire_left",
+    "r0_anatomical",
+    0.0204
+   ]
+  ]
+ }
+}
