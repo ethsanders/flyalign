@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=30">
+<link rel="stylesheet" href="assets/style.css?v=31">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -157,12 +157,10 @@
             gives a cell type, the stronger its recorded response.</dd>
           <dt>Happened</dt><dd data-neg="baker-what"></dd>
           <dt>Checked</dt><dd data-neg="baker-checked"></dd>
-          <dt>Might explain it</dt><dd>Calcium imaging measures calcium, not spikes, and some of these neurons may signal
-            without spiking. Transmitter identity in both connectomes is predicted from electron-microscope images; a wrong
-            sign on a few strong inputs would flip a cell type's net input. Each recorded line maps to only part of its
-            cell type. Half a second of random input stands for ten seconds of song.</dd>
-          <dt>Would test it</dt><dd>Rerunning with the transmitter signs of the strongest inhibitory inputs to the
-            top responders reversed, under a new frozen plan.</dd>
+          <dt>Candidates</dt><dd>Transmitter signs (predicted from images, and known to carry errors), how the model's
+            output is read against calcium imaging, the mapping of recorded lines to cell types, the stimulus, and the
+            dominance of inhibition. An exploratory analysis with a plan frozen first is checking them; no cause is
+            established yet.</dd>
         </dl>
       </div>
       <div class="fig"><div class="figbox" id="fig-baker"></div></div>
@@ -176,9 +174,6 @@
             regions where the two connectomes' simulations differ most should be those where real flies differ most.</dd>
           <dt>Happened</dt><dd data-neg="pacheco-what"></dd>
           <dt>Checked</dt><dd data-neg="pacheco-checked"></dd>
-          <dt>Might explain it</dt><dd>Each fly was imaged over only a quarter of the brain, and the recorded regions
-            are those the authors classed as auditory. Neuropil calcium is not spike rate. One simulated stimulus stands
-            for three recorded ones.</dd>
         </dl>
       </div>
       <div class="fig"><div class="figbox" id="fig-pacheco"></div></div>
@@ -187,9 +182,8 @@
       <div class="text">
         <h3>Smell: could not be simulated, and the wiring test was too weak</h3>
         <dl class="post">
-          <dt>Simulation</dt><dd>Olfactory input puts this model, in both connectomes, either into next to no response
-            or into one state of several thousand active neurons, the same for every odour channel. So no comparison
-            between connectomes was run for smell.</dd>
+          <dt>Simulation</dt><dd>Olfactory input drives this model into runaway activity: almost no olfactory channel
+            stayed below the runaway guard, too few to run the planned comparison between connectomes.</dd>
           <dt>Predicted</dt><dd>Without simulation: glomeruli whose wiring differs most between FlyWire, the male CNS and
             BANC should also be the ones whose recorded responses (Churgin et al. 2025) differ most between flies.</dd>
           <dt>Happened</dt><dd data-neg="smell-what"></dd>
@@ -204,9 +198,9 @@
           <dt>Predicted</dt><dd>The study's predictions, repeated for three photoreceptor channels, each required to
             hold in all four directions (FlyWire to male CNS and back, left and right).</dd>
           <dt>Happened</dt><dd data-neg="vision-what"></dd>
-          <dt>A condition</dt><dd>Real photoreceptors inhibit their targets. Under the published signs the male model
-            does not respond to them at all, so photoreceptor outputs were made excitatory in both connectomes. Nothing
-            here is about vision in the fly.</dd>
+          <dt>A condition</dt><dd>The connectomes sign photoreceptors differently: all output is inhibitory in the male
+            CNS, mixed in FlyWire. Photoreceptor outputs were made excitatory in both, and random input to photoreceptor
+            types is not light, so the result does not extend to vision in this model.</dd>
         </dl>
       </div>
       <div class="fig"><div class="figbox" id="fig-vision"></div></div>
@@ -221,7 +215,6 @@
             reduction works further in is not known.</dd>
         </dl>
       </div>
-      <div class="fig"><div class="figbox" id="fig-depth"></div></div>
     </article>
     <article class="step" id="f-banc">
       <div class="text">
@@ -370,9 +363,9 @@ prereg-kit numbers paper.md results/*.json --rounding</code></pre>
     third-party requests.</p>
 </footer>
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
-<script src="data/site_data.js?v=30"></script>
-<script src="data/brain3d.js?v=30"></script>
-<script src="assets/brain3d_view.js?v=30"></script>
-<script src="assets/app.js?v=30"></script>
+<script src="data/site_data.js?v=31"></script>
+<script src="data/brain3d.js?v=31"></script>
+<script src="assets/brain3d_view.js?v=31"></script>
+<script src="assets/app.js?v=31"></script>
 </body>
 </html>

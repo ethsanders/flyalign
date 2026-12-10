@@ -372,7 +372,6 @@
     cl.forEach((c, i) => {
       const g = el("g", { tabindex: "0", class: "pt" }, svg);
       el("circle", { cx: X(rx[i]), cy: Y(ry[i]), r: 6.5, class: "neg" }, g);
-      if (B.top4 && B.top4.some((t) => t.cls === c.cls)) { el("circle", { cx: X(rx[i]), cy: Y(ry[i]), r: 11, class: "ring" }, g); el("text", { x: X(rx[i]) + 14, y: Y(ry[i]) + 4, class: "tick" }, g, c.cls); }
       const info = () => `<strong>${c.cls}</strong><br>model net input ${c.input.toLocaleString("en")} (synapses × Hz)<br>recorded ΔF/F ${c.recorded.toFixed(3)}, ${c.flies} flies`;
       g.addEventListener("mouseenter", (e) => showTip(e, info())); g.addEventListener("focus", (e) => showTip(e, info())); g.addEventListener("mouseleave", hideTip); g.addEventListener("blur", hideTip);
     });
@@ -431,33 +430,28 @@
 
   function negText() {
     const N = D.negatives, B = N.baker, P = N.pacheco, S = N.smell, V = N.vision, Dp = N.depth;
-    fillNeg("baker-what", ["The order came out reversed: Spearman ", { b: m3(B.r) }, ` over ${B.n} cell types (${B.flies} flies). The four strongest responders in the recordings (${B.top4.map((t) => t.cls).join(", ")}) all receive net inhibition in the model. ${B.silent} of the ${B.n} types barely fire in the model (below 1 Hz).`]);
-    fillNeg("baker-checked", [`The test is not broken: on 1,000 shuffles of the flies' labels it gave p < 0.05 in ${(B.dry_share05 * 100).toFixed(1)}% of cases, as it should. Anatomy alone (share of input within two synapses of the ear) does not rank the responses either (${m3(B.anatomy_r)}). The recordings come from female flies, but the female FlyWire model fits them no better than the male CNS model (${m3(B.female_rho)} against ${m3(B.male_rho)}). And the two connectomes disagree on whether a cell type's input is net excitatory or net inhibitory for `, { b: `${B.sign_opposite} of ${B.sign_pairs}` }, " types."]);
-    fillNeg("pacheco-what", ["Where: Spearman ", { b: m3(P.p1.r) }, ` (one-sided ${pf(P.p1.p_one_sided)}, ${P.p1.n} regions): missed the bar of 0.01. Between connectomes: the regions where the two simulations differ most are, if anything, those where real flies differ least (`, { b: m3(P.v1.r) }, `, ${P.v1.n} regions).`]);
-    fillNeg("pacheco-checked", [`Anatomy alone, the region's input within two synapses, already gets ${m3(P.anatomy.r)}; with anatomy controlled for, the simulation adds ${m3(P.p2.r)} (one-sided ${pf(P.p2.p_one_sided)}), not distinguishable from nothing. Real flies differ more in regions further from the ear (${m3(P.var_hop.r)}, ${P.var_hop.n} regions); the difference between the two simulated connectomes does not follow distance (${m3(P.diff_hop.r)}, ${P.diff_hop.n} regions).`]);
+    fillNeg("baker-what", ["The order came out reversed: Spearman ", { b: m3(B.r) }, ` over ${B.n} cell types (${B.flies} flies). Most of these types barely fire in the model, which is why net input rather than rate was compared.`]);
+    fillNeg("baker-checked", ["The result stays reversed with anatomy controlled for (", { b: m3(B.p2) }, "). The female connectome does not fit these recordings from female flies better than the male one."]);
+    fillNeg("pacheco-what", ["Where: Spearman ", { b: m3(P.p1.r) }, ` with neuropil size controlled (one-sided ${pf(P.p1.p_one_sided)}, ${P.p1.n} regions), short of the planned 0.01. Between connectomes: the model's difference between the two connectomes went the wrong way against recorded variability between flies (`, { b: m3(P.v1.r) }, `, ${P.v1.n} regions; figure).`]);
+    fillNeg("pacheco-checked", [`Anatomy alone, controlled the same way, gets ${m3(P.anatomy.r)}, and the simulation adds nothing to anatomy (${m3(P.p2.r)}, one-sided ${pf(P.p2.p_one_sided)}).`]);
     const pw = S.power.filter((r) => r.glomeruli === 20).map((r) => r.power);
     fillNeg("smell-what", ["No relation detected: Spearman ", { b: m3(S.p1.rho) }, ` (one-sided ${pf(S.p1.p_one_sided)}) over ${S.p1.n} glomeruli, ${S.n_flies} flies. This is uninformative rather than negative: in the plan's power calculation, even a strong true relation (0.7) would be detected in only ${Math.round(Math.min(...pw) * 100)}% to ${Math.round(Math.max(...pw) * 100)}% of studies with 20 glomeruli.`]);
     const hold = (d, k) => (k === "V1" ? d.v1.holds : d.tests[k].holds);
     const keys = ["V1", ...Object.keys(V.directions[0].tests)];
     const allHold = keys.filter((k) => V.directions.every((d) => hold(d, k))), worst = V.directions.slice().sort((a, b) => keys.filter((k) => !hold(a, k)).length - keys.filter((k) => !hold(b, k)).length).pop();
-    fillNeg("vision-what", [`Only ${allHold.length === 1 ? "the transfer (V1)" : allHold.join(", ")} held in all four directions. Most failures are in one direction, `, { b: `${DIR[worst.src]} → ${DIR[worst.tgt]}` }, `, where ${keys.filter((k) => !hold(worst, k)).length} of ${keys.length} predictions failed. With three channels a prediction holds only if every channel agrees. Point at a square in the grid for each channel's value.`]);
-    const ch = Dp.directions.map((d) => d.channels), h3 = Dp.directions.map((d) => d.by_hop["3"]);
-    fillNeg("depth-what", [`The plan needed ${Dp.min_channels} input channels whose activity reaches three synapses; only ${Math.min(...ch)} to ${Math.max(...ch)} did, and no stimulus reached four. So no planned test ran. Described only: the reduction's median score falls from about `, { b: Math.min(...Dp.directions.map((d) => d.by_hop["1"])).toFixed(2) }, " at one synapse to between ", { b: m3(Math.min(...h3)) }, " and ", { b: m3(Math.max(...h3)) }, " at three."]);
-    const st = (window.FLYALIGN_BRAIN3D || {}).stimuli || [], sw = st.filter((s) => s.male.switched), swf = st.filter((s) => s.flywire.switched);
-    fillNeg("banc-male", [`The male CNS does the same on a smaller scale. Of the ${st.length} single-channel stimuli in the 3D view, `, { b: String(sw.length) }, ` switched in the male CNS (${sw.map((s) => `${s.channel} ${s.side}`).join(", ")}) and ${swf.length} in FlyWire. The 3D view marks them.`]);
+    fillNeg("vision-what", [`Only ${allHold.length === 1 ? "the transfer (V1)" : allHold.join(", ")} held in all four directions. Most failures are in one direction, `, { b: `${DIR[worst.src]} → ${DIR[worst.tgt]}` }, `. With three channels a prediction holds only if every channel agrees. Point at a square in the grid for each channel's value.`]);
+    const ch = Dp.directions.map((d) => d.channels);
+    fillNeg("depth-what", [`A study with a larger library, planned to test three and four synapses out, could test neither. At three synapses only ${Math.min(...ch)} to ${Math.max(...ch)} channels qualified, short of the ${Dp.min_channels} required; at four synapses, none.`]);
+    const SS = N.state;
+    fillNeg("banc-male", [`The male CNS simulation also sometimes switches into a second, high-activity state: in the main FlyWire and male CNS comparison, ${SS.male_left.on} of ${SS.male_left.trials} trials on the left and ${SS.male_right.on} of ${SS.male_right.trials} on the right. Without the affected stimuli the two brains agree slightly more (`, { b: SS.r0_unaff }, " instead of ", { b: SS.r0_all }, `); the corrections move by at most ${SS.corr_max}. Exploratory; source: ${SS.source}.`]);
   }
 
   function figPacheco() {
     const box = $("fig-pacheco"); if (!box) return; box.textContent = "";
-    const P = D.negatives.pacheco, wrap = h("div", { class: "pair2" }); box.append(wrap);
-    const a = h("div"), b = h("div"); wrap.append(a, b);
-    const rv = P.neuropils.filter((t) => t.recorded_var != null), md = P.neuropils.filter((t) => t.model_diff != null);
-    const xt = [1, 2, 3, 4];
-    scatter(a, rv.map((t) => ({ x: t.hop, y: t.recorded_var, tip: `<strong>${t.np}</strong><br>${t.hop.toFixed(2)} synapses from the ear<br>recorded variability between flies ${t.recorded_var.toFixed(3)}` })),
-      { W: 260, H: 240, x0: 1, x1: 4, y0: 0, xt, yt: [0, 0.5, 1], xlab: "synapses from the ear", ylab: "between flies", title: "Real flies", cls: "pos", aria: `Recorded variability against distance, ${rv.length} regions` });
-    scatter(b, md.map((t) => ({ x: t.hop, y: t.model_diff, tip: `<strong>${t.np}</strong><br>${t.hop.toFixed(2)} synapses from the ear<br>difference between the simulated connectomes ${t.model_diff.toFixed(3)}` })),
-      { W: 260, H: 240, x0: 1, x1: 4, y0: 0, xt, yt: [0, 0.5, 1], xlab: "synapses from the ear", ylab: "between connectomes", title: "Two simulated connectomes", aria: `Model difference against distance, ${md.length} regions` });
-    box.append(h("p", { class: "say" }, [document.createTextNode("Real flies differ more further from the ear ("), h("b", { text: m3(P.var_hop.r) }), document.createTextNode("); the simulations do not ("), h("b", { text: m3(P.diff_hop.r) }), document.createTextNode(`). Source: ${P.source}.`)]));
+    const P = D.negatives.pacheco, pts = P.neuropils.filter((t) => t.recorded_var != null && t.model_diff != null);
+    scatter(box, pts.map((t) => ({ x: t.recorded_var, y: t.model_diff, tip: `<strong>${t.np}</strong><br>recorded variability between flies ${t.recorded_var.toFixed(3)}<br>difference between the simulated connectomes ${t.model_diff.toFixed(3)}` })),
+      { x0: 0, x1: 0.8, y0: 0, y1: 0.8, xt: [0, 0.4, 0.8], yt: [0, 0.4, 0.8], xlab: "recorded variability between flies", ylab: "difference between simulated connectomes", aria: `Model difference against recorded variability, ${pts.length} regions` });
+    box.append(h("p", { class: "say" }, [document.createTextNode("Predicted: points rising to the right. Spearman "), h("b", { text: m3(P.v1.r) }), document.createTextNode(` over ${pts.length} regions. Source: ${P.source}.`)]));
   }
 
   function figSmell() {
@@ -690,7 +684,7 @@
   }
 
   if (!D) { document.body.insertAdjacentHTML("afterbegin", '<p class="note">data/site_data.js is missing: run site/build/build_site_data.py.</p>'); return; }
-  renderText(); renderTitle(); drawScoreboard(); figBaker(); figBanc(); negText(); figPacheco(); figSmell(); figVision(); figDepth(); initHero(); drawFindings(); initExplorer(); drawSummary(); initBuilder();
+  renderText(); renderTitle(); drawScoreboard(); figBaker(); figBanc(); negText(); figPacheco(); figSmell(); figVision(); initHero(); drawFindings(); initExplorer(); drawSummary(); initBuilder();
   let rt = null, lastW = innerWidth;
   addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(() => { if (R) { drawHero(); draw(); } drawFindings(); drawSummary(); }, 150); });
 })();

@@ -233,7 +233,14 @@ def negatives():
                  directions=[dict(src=d["source"], tgt=d["target"], channels=d["tests"]["D3"]["steps"]["1>2"]["n_channels"],
                                   by_hop=d["tests"]["D3"]["channel_level_medians"], d2_stimuli=d["tests"]["D2"].get("n_stimuli", 0))
                              for d in dp["directions"]])
-    return dict(baker=baker, banc=banc, pacheco=pacheco, smell=smell, vision=vision, depth=depth)
+    baker["p2"] = bk["tests"]["P2"]["r"]
+    ss = J("results/state_sensitivity/results.json"); inst = ss["step1_instances"]
+    r0 = [x for x in ss["step3_unaffected"] if x["predictor"] == "r0_anatomical"]
+    rng = lambda v: f"{min(v):.3f} to {max(v):.3f}"
+    state = dict(source="results/state_sensitivity/results.json", **{b: dict(on=inst[b]["on_trials"], trials=inst[b]["trials"]) for b in ("male_left", "male_right")},
+                 r0_all=rng([x["median_all"] for x in r0]), r0_unaff=rng([x["median_unaffected"] for x in r0]),
+                 corr_max=f'{max(abs(x["difference"]) for x in ss["step3_unaffected"] if x["predictor"] != "r0_anatomical"):.3f}')
+    return dict(baker=baker, banc=banc, pacheco=pacheco, smell=smell, vision=vision, depth=depth, state=state)
 
 
 def title():
