@@ -2,7 +2,7 @@
 
 **[Website: results, figures and an interactive 3D brain](https://ethsanders.github.io/flyalign/)**
 
-Run one whole-brain *Drosophila* model on different connectomes and measure how much, and why, the simulated
+Run one whole-brain *Drosophila* model on different connectomes and measure how much the simulated
 responses differ.
 
 The model is the leaky integrate-and-fire model of Shiu et al. 2024

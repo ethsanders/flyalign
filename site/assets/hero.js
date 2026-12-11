@@ -14,9 +14,9 @@
   const $ = (id) => document.getElementById(id);
 
   /* ---- text: the title, and the key numbers quoted from the lede claim (no number is typed here) ---- */
-  const title = D && D.title && D.title.title;
+  const title = ($("hx-title").textContent || "").trim();  /* the headline is the page's own; the citation keeps the paper title */
   if (title) {
-    const h1 = $("hx-title"), i = title.indexOf(": ");
+    const h1 = $("hx-title"), m = /[:?] /.exec(title), i = m ? m.index : -1;
     if (i > 0) { const s = document.createElement("span"); s.className = "hx-title-2"; s.textContent = title.slice(i + 2); h1.textContent = title.slice(0, i + 1) + " "; h1.append(s); }
     else h1.textContent = title;
   }
