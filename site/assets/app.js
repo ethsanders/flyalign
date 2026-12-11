@@ -176,8 +176,8 @@
     });
     $("h-stim").textContent = `${s.channel} (${R.channels[s.channel]?.cell_class || "sensory"}), ${s.rate_hz} Hz`;
     $("h-dir").value = H0.dir;
-    $("h-note").textContent = `Dots: the ${s.units.length} most active cell types for this stimulus in either connectome or prediction, on both sides of the brain. ` +
-      `Horizontal: predicted rate. Vertical: ${nm(dir.target)}'s simulated rate. The correlation is over all ${dir.n_units.toLocaleString("en")} cell-type units, not only the dots. ` +
+    $("h-note").textContent = `Dots: the ${s.units.length} most active cell types for this stimulus in either connectome or prediction, both sides of the brain. ` +
+      `Horizontal: predicted rate. Vertical: ${nm(dir.target)}'s simulated rate. The correlation is over all ${dir.n_units.toLocaleString("en")} cell-type units, not just the dots. ` +
       `This channel was not used for fitting. Two repeated runs of ${nm(dir.target)} agree at ${r3(s.scores.trial_to_trial)}. Simulated activity, not recordings.`;
     requestAnimationFrame(updateHero);
   }
@@ -233,7 +233,7 @@
       const k = st.mode === "thr" ? "across" : st.mode === "lin1" ? "linear_best" : "linear";
       s.place(m, FD.map((d) => d[k]));
       say.innerHTML = st.mode === "thr" ? `With the threshold: <b>${span(FD.map((d) => d.across))}</b>`
-        : st.mode === "lin1" ? `Without it, best linear version (two drive computations, i.e. two steps of passing activity along the wiring): <b>${span(FD.map((d) => d.linear_best))}</b>`
+        : st.mode === "lin1" ? `Without it, the best linear version (two drive computations, meaning two steps of passing activity along the wiring): <b>${span(FD.map((d) => d.linear_best))}</b>`
         : `Without it, linear version with three drive computations: <b>${span(FD.map((d) => d.linear))}</b>`;
     }
     requestAnimationFrame(upd);
@@ -441,31 +441,31 @@
 
   function negText() {
     const N = D.negatives, B = N.baker, P = N.pacheco, S = N.smell, V = N.vision, Dp = N.depth;
-    fillNeg("baker-what", ["The ranking came out largely opposite to the recordings: Spearman ", { b: m3(B.r) }, ` over ${B.n} cell types (${B.flies} flies). Most of these types barely fire in the model, which is why net input rather than rate was compared.`]);
-    fillNeg("baker-checked", ["It stays largely opposite with anatomy controlled for (", { b: m3(B.p2) }, "). The female connectome does not fit these recordings from female flies better than the male one."]);
-    fillNeg("pacheco-what", ["Where: Spearman ", { b: m3(P.p1.r) }, ` with neuropil size controlled (one-sided ${pf(P.p1.p_one_sided)}, ${P.p1.n} regions), short of the planned 0.01. Between connectomes: the model's difference between the two connectomes went the wrong way against recorded variability between flies (`, { b: m3(P.v1.r) }, `, ${P.v1.n} regions; figure).`]);
-    fillNeg("pacheco-checked", [`Anatomy alone, controlled the same way, gets ${m3(P.anatomy.r)}, and the second prediction, that the simulation adds to anatomy, did not hold: it is not shown to add (${m3(P.p2.r)}, one-sided ${pf(P.p2.p_one_sided)}).`]);
+    fillNeg("baker-what", ["The ranking came out largely opposite to the recordings: Spearman ", { b: m3(B.r) }, ` over ${B.n} cell types (${B.flies} flies). Most of these types barely fire in the model, which is why I compared net input, not rate.`]);
+    fillNeg("baker-checked", ["It stays largely opposite with anatomy controlled for (", { b: m3(B.p2) }, "). And the female connectome fits these recordings from female flies no better than the male one."]);
+    fillNeg("pacheco-what", ["Where: Spearman ", { b: m3(P.p1.r) }, ` with neuropil size controlled (one-sided ${pf(P.p1.p_one_sided)}, ${P.p1.n} regions), short of the planned 0.01. Between connectomes, the model's difference went the wrong way against recorded variability between flies (`, { b: m3(P.v1.r) }, `, ${P.v1.n} regions; figure).`]);
+    fillNeg("pacheco-checked", [`Anatomy alone, controlled the same way, gets ${m3(P.anatomy.r)}, and the simulation is not shown to add to it (${m3(P.p2.r)}, one-sided ${pf(P.p2.p_one_sided)}), so the second prediction did not hold.`]);
     const pw = S.power.filter((r) => r.glomeruli === 20).map((r) => r.power);
-    fillNeg("smell-what", ["No relation detected: Spearman ", { b: m3(S.p1.rho) }, ` (one-sided ${pf(S.p1.p_one_sided)}) over ${S.p1.n} glomeruli, ${S.n_flies} flies. A test of low power: for a true rank correlation of 0.7, the design calculation gives ${Math.round(Math.min(...pw) * 100)}% to ${Math.round(Math.max(...pw) * 100)}% with 20 glomeruli (it was not run at ${S.p1.n}).`]);
+    fillNeg("smell-what", ["No relation detected: Spearman ", { b: m3(S.p1.rho) }, ` (one-sided ${pf(S.p1.p_one_sided)}) over ${S.p1.n} glomeruli, ${S.n_flies} flies. A weak test: for a true rank correlation of 0.7, the design calculation gives ${Math.round(Math.min(...pw) * 100)}% to ${Math.round(Math.max(...pw) * 100)}% with 20 glomeruli (it was not run at ${S.p1.n}).`]);
     const hold = (d, k) => (k === "V1" ? d.v1.holds : d.tests[k].holds);
     const keys = ["V1", ...Object.keys(V.directions[0].tests)];
     const allHold = keys.filter((k) => V.directions.every((d) => hold(d, k))), worst = V.directions.slice().sort((a, b) => keys.filter((k) => !hold(a, k)).length - keys.filter((k) => !hold(b, k)).length).pop();
-    fillNeg("vision-what", [`Only ${allHold.length === 1 ? "the transfer (V1)" : allHold.join(", ")} held in all four directions. Most failures are in one direction, `, { b: `${DIR[worst.src]} → ${DIR[worst.tgt]}` }, `. With three channels a prediction holds only if every channel agrees. The transfer loss stayed small, but the other planned predictions failed, so the result does not extend to vision in this model. Point at a square in the grid for each channel's value.`]);
+    fillNeg("vision-what", [`Only ${allHold.length === 1 ? "the transfer (V1)" : allHold.join(", ")} held in all four directions. Most failures are in one direction, `, { b: `${DIR[worst.src]} → ${DIR[worst.tgt]}` }, `. With three channels, a prediction holds only if every channel agrees. Point at a square in the grid for each channel's value.`]);
     const vg = D.verdicts.groups.find((g) => g.id === "vision");
     if (vg && $("vision-h")) $("vision-h").textContent = `Vision: ${vg.counts.failed} of ${vg.items.length} planned predictions failed`;
     const bg = D.verdicts.groups.find((g) => g.id === "banc");
     if (bg) {
       const t2 = bg.items.filter((it) => / T2$/.test(it.id)).map((it) => it.stat.match(/held in (\d+) of (\d+)/));
-      fillNeg("banc-what", [`In the pairs with BANC's brain the wiring correction beat the best learned map in only `,
-        { b: [...new Set(t2.map((m) => `${m[1]} of ${m[2]}`))].join(" and ") }, ` directions${new Set(t2.map((m) => m[1])).size === 1 ? " in each pair" : ""} (planned, failed), and the reduction's transfer loss exceeded the threshold in one direction of each pair. Into BANC's right side it is not shown to be ahead of the best learned map.`]);
+      fillNeg("banc-what", [`In the pairs with BANC's brain, the wiring correction beat the best learned map in only `,
+        { b: [...new Set(t2.map((m) => `${m[1]} of ${m[2]}`))].join(" and ") }, ` directions${new Set(t2.map((m) => m[1])).size === 1 ? " in each pair" : ""}. The plan needed it to win in every direction, so this test failed. The reduction's transfer loss also went over the threshold in one direction of each pair. When predicting BANC's right side, I can't show that the wiring correction is ahead of the best learned map.`]);
     }
     const HB = N.hemibrain;
     fillNeg("hemibrain-what", [`The transfer loss stayed below 0.03 in ${HB.n_dir - HB.n_fail} of ${HB.n_dir} directions; it was `, { b: HB.worst }, ` from the hemibrain to FlyWire left. The equivalence test added later finds the transfer equivalent in `, { b: `${HB.eq_held} of ${HB.eq_n}` }, ` directions. Fitted on the truncated hemibrain itself, the reduction describes the hemibrain less well (${HB.within_hb.toFixed(3)}) than when fitted on FlyWire.`]);
-    fillNeg("hemibrain-dry", [`The planned dry check of the change score failed: with target responses reassigned at random, ${HB.dry_held} of ${HB.dry_n} change-score comparisons still held. By the plan's own rule the change results of this pair would have been withheld; they are reported with that caveat.`]);
+    fillNeg("hemibrain-dry", [`The planned dry check of the change score failed: with target responses reassigned at random, ${HB.dry_held} of ${HB.dry_n} change-score comparisons still held. By the plan's own rule, this pair's change results would have been withheld; I report them with that caveat.`]);
     const ch = Dp.directions.map((d) => d.channels);
-    fillNeg("depth-what", [`A study with a larger library, planned to test three and four synapses out, could test neither. At three synapses only ${Math.min(...ch)} to ${Math.max(...ch)} channels qualified, short of the ${Dp.min_channels} required; at four synapses along strong connections, none.`]);
+    fillNeg("depth-what", [`A study with a larger library, planned to test three and four synapses out, couldn't test either. At three synapses only ${Math.min(...ch)} to ${Math.max(...ch)} channels qualified, short of the ${Dp.min_channels} required; at four synapses along strong connections, none.`]);
     const SS = N.state;
-    fillNeg("banc-male", [`The male CNS simulation also sometimes switches into a second, high-activity state: in the main FlyWire and male CNS stimulus library, ${SS.male_left.on} of ${SS.male_left.trials} trials on the left and ${SS.male_right.on} of ${SS.male_right.trials} on the right. Part of the difference between the two is associated with this state: without the affected stimuli, copying the source scores `, { b: SS.r0_unaff }, " instead of ", { b: SS.r0_all }, `; the corrections move by at most ${SS.corr_max}. Exploratory; source: ${SS.source}.`]);
+    fillNeg("banc-male", [`The male CNS simulation sometimes switches into a second, high-activity state too: ${SS.male_left.on} of ${SS.male_left.trials} trials on the left and ${SS.male_right.on} of ${SS.male_right.trials} on the right, in the main FlyWire and male CNS library. Part of the difference between the two goes with it: without the affected stimuli, copying the source scores `, { b: SS.r0_unaff }, " instead of ", { b: SS.r0_all }, `; the corrections move by at most ${SS.corr_max}. Exploratory; source: ${SS.source}.`]);
   }
 
   function figPacheco() {
