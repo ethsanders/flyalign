@@ -2,6 +2,9 @@
 
 **[Website: results, figures and an interactive 3D brain](https://ethsanders.github.io/flyalign/)**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25078611.svg)](https://doi.org/10.5281/zenodo.25078611)
+Archived on Zenodo: [doi:10.5281/zenodo.25078611](https://doi.org/10.5281/zenodo.25078611) (all versions; v1.0 is [doi:10.5281/zenodo.25078612](https://doi.org/10.5281/zenodo.25078612)).
+
 Run one whole-brain *Drosophila* model on different connectomes and measure how much the simulated
 responses differ.
 
@@ -131,6 +134,9 @@ tests/            library tests, including spike-for-spike checks against Brian2
 
 Cite the paper (preprint to be added), this software (`CITATION.cff`), the Shiu et al. model, and every connectome
 dataset you use:
+
+- Sanders, E. S. flyalign: comparing whole-brain *Drosophila* connectome models (software). Zenodo.
+  doi:10.5281/zenodo.25078611 (v1.0: doi:10.5281/zenodo.25078612). Website: https://ethsanders.github.io/flyalign/
 
 - Shiu, P. K., Sterne, G. R., Spiller, N., et al. A *Drosophila* computational brain model reveals sensorimotor
   processing. *Nature* **634**, 210–219 (2024). doi:10.1038/s41586-024-07763-9
